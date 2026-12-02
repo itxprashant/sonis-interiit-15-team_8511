@@ -1,0 +1,121 @@
+{
+ "margin": 1.680374629019449,
+ "base": "../muril-large-cased",
+ "parts": [
+  {
+   "dir": "span_r1",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r1/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r2",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r2/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r3",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r3/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r4",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r4/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r5",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r5/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r6",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r6/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r1",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r1/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r2",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r2/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r3",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r3/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r4",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r4/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r5",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r5/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r6",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r6/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  }
+ ],
+ "note": "L12 recipe of frontend/experiments/short_sense_pair on MuRIL-large-cased (shared base, symlink): span lr 2.5e-4 x3 epochs (5e-4 diverged), pair lr 1e-4 x3 epochs, runs r1-r6, seed 4; decider mean, rule first_rf; margin set on dev-R tune by the study's rule"
+}

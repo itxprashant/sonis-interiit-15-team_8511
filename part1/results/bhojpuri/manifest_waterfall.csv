@@ -1,0 +1,10 @@
+step,clips,hours,removed_clips,removed_hours
+Vaani pool (pinned revision),287492,489.9,0,0.0
+ASR on every clip,287492,489.9,0,-0.0
+Language: Vaani-LID s_hindi <= 0.5,247192,418.88,40300,71.02
+Amplitude step,247192,418.88,0,-0.0
+2 s active-speech gate,224538,408.42,22654,10.46
+Human transcripts: drop unusable,223572,406.34,966,2.08
+Spelling rules + ByT5 on the random half (no removal),223572,406.34,0,-0.0
+Confidence: ASR clips need mean log-prob >= -0.28,202537,374.35,21035,31.99
+Remove repeated audio,202497,374.25,40,0.1

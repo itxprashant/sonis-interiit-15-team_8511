@@ -1,0 +1,47 @@
+# code.zip subset: one git pathspec per line, `#` starts a comment.
+# Build:  python -m eval.release.build_code_zip --ref <commit>   (the commit the team freeze.txt names on its part3/ line; default HEAD)
+# Test:   the repository's eval/release/tests/test_scrub.py (import scan + scrub scan; not in code.zip, it reads the local term list)
+# A plain path that does not exist at the ref is skipped by the builder.
+#
+# code.zip holds three things (1 Dec 2026): (1) the system and its evaluation: what the generation command and the benchmark run;
+# (2) the research behind it: every experiment and study package, the data they read and the builders of every set; (3) the
+# documents that explain both: docs/ (the experiment index docs/experiments.md, docs/results.md, research notes, reports, plans, the
+# LOGBOOK of every run, the superseded docs in docs/archive). Left out: the organisers' own documents (the problem statement and the
+# guidelines), the repository's working files for agents (AGENTS.md, final_todo.md), caches and generated files.
+
+# --- 1. the system and its evaluation ---
+shared
+tagger
+frontend
+eval
+pyproject.toml
+requirements
+README.md
+NOTICE                 # licences of what Part 3 ships and the notices its third-party licences require
+LICENSES               # Apache-2.0 and MIT texts named in NOTICE
+cluster.env.example
+conftest.py
+weights                # the shipped tagger's meta.json and SHA256SUMS (its .pt is a download: eval/release/weights.md)
+
+# --- 1. the training-data lineage of the final tagger (and the earlier datasets it grew from) ---
+dataset_generation
+fallback_retrieval     # the fallback retrieval banks the shipped E4B fallback reads (fallback_retrieval/data) and the study that built them
+
+# --- 2. research packages outside the shipped path (studies; nothing here is a default) ---
+spelling_ranker
+# the experiments themselves live with their component, inside the folders above: eval/experiments, frontend/experiments,
+# tagger/experiments, dataset_generation/experiments (index: docs/experiments.md)
+
+# --- 3. documents ---
+docs
+
+# --- Exclusions ---
+:(exclude)**/__pycache__/**
+:(exclude)**/*.pyc
+# the organisers' documents (the problem statement, its evaluation appendix and the guidelines) are not ours to redistribute
+:(exclude)docs/reference/**
+:(exclude)docs/archive/reference/Rime.pdf
+:(exclude)docs/archive/midterm/guidelines.pdf
+:(exclude)docs/archive/midterm/midterm_report_guidelines.md
+# needs the git repository (it checks the subset at a ref); the zip has no .git
+:(exclude)eval/release/tests/test_scrub.py

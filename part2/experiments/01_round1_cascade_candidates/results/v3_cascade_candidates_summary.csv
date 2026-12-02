@@ -1,0 +1,13 @@
+system,slice,n,cer,wavlm_sim,ecapa,ecapa_to_native
+zeroshot,"all hi/ta targets (en, gu, bn enrollments)",120,0.0495,0.971,0.7985,0.313
+natzs,"all hi/ta targets (en, gu, bn enrollments)",120,,,0.2678,0.8357
+vc_natzs,"all hi/ta targets (en, gu, bn enrollments)",120,,,0.7528,0.2982
+vc_zs,"all hi/ta targets (en, gu, bn enrollments)",120,,,0.7972,0.2523
+pvc_nat,"all hi/ta targets (en, gu, bn enrollments)",120,0.0518,0.9545,0.7027,0.3617
+pvc_mix,"all hi/ta targets (en, gu, bn enrollments)",120,0.0556,0.9645,0.7649,0.3486
+zeroshot,English enrollment only (PS-valid),60,0.0466,0.9696,0.7954,0.2932
+natzs,English enrollment only (PS-valid),60,,,0.2434,0.8333
+vc_natzs,English enrollment only (PS-valid),60,,,0.7363,0.2675
+vc_zs,English enrollment only (PS-valid),60,,,0.7815,0.2161
+pvc_nat,English enrollment only (PS-valid),60,0.0481,0.9577,0.7007,0.3401
+pvc_mix,English enrollment only (PS-valid),60,0.055,0.9642,0.7696,0.3329

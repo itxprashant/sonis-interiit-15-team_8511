@@ -1,0 +1,2 @@
+run,checkpoint,revision,gpu,exit_status,walltime_seconds,gpu_hours,train_pairs,dev_pairs,epochs_completed,best_epoch,best_dev_loss,early_stopped,predictions,dev_predictions,test_predictions,changed_predictions,changed_fraction
+byt5-small-defaults,google/byt5-small,68377bdc18a2ffec8a0533fef03b1c513a4dd49d,NVIDIA A100-SXM4-80GB,0,1921,0.5336,9037,600,5,3,0.1471,true,5149,2744,2405,4580,0.8894931054573704

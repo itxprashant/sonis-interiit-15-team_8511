@@ -1,0 +1,73 @@
+{
+ "_comment": "Round 3: continued from a_gop checkpoint-30000 (weights only, fresh optimizer), LR halved, warmup 500, on the conversational + long pairs (long/pairs/conv_long_strong: no read speech, 50 % long-target hours). Schedule set for 55000 steps; the run was stopped at checkpoint-50000, which is the one used (init of r4_c3_clean).",
+ "output_dir": "{WORK}/final/runs/c3_strong_long",
+ "data_config": "{WORK}/final/long/pairs/conv_long_strong/data_config.json",
+ "use_lora": true,
+ "lora_r": 32,
+ "lora_alpha": 64,
+ "lora_dropout": 0.05,
+ "lora_targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "use_prompts": true,
+ "prompt_langs": [
+  "hi",
+  "ta",
+  "en",
+  "bho"
+ ],
+ "prompt_tokens": 32,
+ "prompt_lr": 0.0005,
+ "learning_rate": 5e-05,
+ "weight_decay": 0.01,
+ "warmup_type": "steps",
+ "warmup_steps": 500,
+ "lr_scheduler_type": "cosine",
+ "max_grad_norm": 1.0,
+ "steps": 55000,
+ "seed": 42,
+ "batch_tokens": 16384,
+ "num_workers": 3,
+ "attn_implementation": "flex_attention",
+ "mixed_precision": "bf16",
+ "audio_codebook_weights": [
+  8,
+  8,
+  6,
+  6,
+  4,
+  4,
+  2,
+  2
+ ],
+ "drop_cond_ratio": 0.1,
+ "prompt_ratio_range": [
+  0.0,
+  0.3
+ ],
+ "mask_ratio_range": [
+  0.0,
+  1.0
+ ],
+ "language_ratio": 0.8,
+ "use_pinyin_ratio": 0.3,
+ "instruct_ratio": 1.0,
+ "only_instruct_ratio": 0.5,
+ "log_every": 50,
+ "save_every": 5000,
+ "prompt_weight_decay": 0.01,
+ "gop": {
+  "weight": 0.1,
+  "start": 1000,
+  "k_letters": 6,
+  "n_rivals": 4,
+  "recognizer": "{LARGE}/weights/gop_recognizer"
+ },
+ "init_from": "{WORK}/final/runs/a_gop/checkpoint-30000"
+}

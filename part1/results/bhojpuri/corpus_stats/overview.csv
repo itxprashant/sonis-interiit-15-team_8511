@@ -1,0 +1,12 @@
+statistic,original,kept
+utterances,287492.0,202497.0
+hours,489.9,374.25
+states,5.0,5.0
+districts,27.0,26.0
+speakers,2628.0,2469.0
+utt_per_speaker_mean,109.4,82.0
+utt_per_speaker_median,100.0,77.0
+utt_per_speaker_max,348.0,308.0
+top10pct_speaker_share,21.21,20.83
+female_share,54.29,55.03
+generic_share,50.81,50.44

@@ -1,0 +1,167 @@
+table,surface,lang,expansion,kind,ambiguity,resolved_by,note
+short_forms.tsv,etc.,en,et cetera,short form (abbr),none,always,corrected: spelling of the reading fixed (etcetera -> et cetera) | already in short_forms.tsv titles.tsv
+short_forms.tsv,etc,en,et cetera,short form (abbr),none,always,corrected: spelling of the reading fixed (etcetera -> et cetera) | already in short_forms.tsv titles.tsv
+short_forms.tsv,ETC,en,et cetera,short form (abbr),none,always,corrected: spelling of the reading fixed (etcetera -> et cetera) | already in short_forms.tsv titles.tsv
+short_forms.tsv,vs,en,versus,short form (abbr),none,always,keep: cricket/legal context (India vs Australia) | already in short_forms.tsv titles.tsv
+short_forms.tsv,Vs,en,versus,short form (abbr),none,always,keep: cricket/legal context (India vs Australia) | already in short_forms.tsv titles.tsv
+short_forms.tsv,vs.,en,versus,short form (abbr),none,always,keep: cricket/legal context (India vs Australia) | already in short_forms.tsv titles.tsv
+short_forms.tsv,govt,en,government,short form (abbr),none,always,keep: about 15x more frequent in Indian English than general English | already in short_forms.tsv titles.tsv
+short_forms.tsv,i.e.,en,that is,short form (abbr),none,always,corrected: spacing in reading fixed
+short_forms.tsv,Co.,en,company,short form (abbr),none,after a company name (Insurance Co. Ltd.),corrected: removed county and cotton; context is company names | already in titles.tsv
+short_forms.tsv,co.,en,company,short form (abbr),none,after a company name (Insurance Co. Ltd.),corrected: removed county and cotton; context is company names | already in titles.tsv
+short_forms.tsv,co,en,company,short form (abbr),none,after a company name (Insurance Co. Ltd.),corrected: removed county and cotton; context is company names | already in titles.tsv
+short_forms.tsv,Co,en,company,short form (abbr),none,after a company name (Insurance Co. Ltd.),corrected: removed county and cotton; context is company names | already in titles.tsv
+short_forms.tsv,No.,en,number,short form (abbr),none,before a number (No. 5) or after an ID word,corrected: removed nitrogen monoxide; 63% followed by a number | already in short_forms.tsv titles.tsv
+short_forms.tsv,NO,en,number,short form (abbr),none,before a number (No. 5) or after an ID word,corrected: removed nitrogen monoxide; 63% followed by a number | already in short_forms.tsv titles.tsv
+short_forms.tsv,ok,en,okay,short form (abbr),none,always,keep | already in acronym_caps.tsv
+short_forms.tsv,OK,en,okay,short form (abbr),none,always,keep | already in acronym_caps.tsv
+short_forms.tsv,Ok,en,okay,short form (abbr),none,always,keep | already in acronym_caps.tsv
+short_forms.tsv,Nov,en,november,short form (abbr),none,next to a day number,keep: 95% followed by a number
+short_forms.tsv,Nov.,en,november,short form (abbr),none,next to a day number,keep: 95% followed by a number
+short_forms.tsv,Oct,en,october,short form (abbr),none,next to a day number,keep: 96% followed by a number
+short_forms.tsv,Oct.,en,october,short form (abbr),none,next to a day number,keep: 96% followed by a number
+short_forms.tsv,Feb,en,february,short form (abbr),none,next to a day number,keep
+short_forms.tsv,Feb.,en,february,short form (abbr),none,next to a day number,keep
+short_forms.tsv,Dec,en,december,short form (abbr),none,next to a day number,corrected: removed decorated decrease declaration decrement decani; 89% followed by a number
+short_forms.tsv,Dec.,en,december,short form (abbr),none,next to a day number,corrected: removed decorated decrease declaration decrement decani; 89% followed by a number
+short_forms.tsv,dec.,en,december,short form (abbr),none,next to a day number,corrected: removed decorated decrease declaration decrement decani; 89% followed by a number
+short_forms.tsv,Aug,en,august,short form (abbr),none,next to a day number,corrected: removed augmented augustan augmentation
+short_forms.tsv,Aug.,en,august,short form (abbr),none,next to a day number,corrected: removed augmented augustan augmentation
+short_forms.tsv,sq,en,square,short form (abbr),none,before a unit (sq km sq ft),keep
+short_forms.tsv,Pvt.,en,private,short form (abbr),none,before Ltd (Pvt. Ltd.),keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,pvt.,en,private,short form (abbr),none,before Ltd (Pvt. Ltd.),keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,pvt,en,private,short form (abbr),none,before Ltd (Pvt. Ltd.),keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,Sep,en,september,short form (abbr),none,next to a day number,corrected: removed sepal
+short_forms.tsv,Sep.,en,september,short form (abbr),none,next to a day number,corrected: removed sepal
+short_forms.tsv,Corp.,en,corporation,short form (abbr),none,after a company name,corrected: removed corpus and corporal
+short_forms.tsv,corp.,en,corporation,short form (abbr),none,after a company name,corrected: removed corpus and corporal
+short_forms.tsv,e.g.,en,for example,short form (abbr),none,always,corrected: spacing in reading fixed
+short_forms.tsv,Apr,en,april,short form (abbr),none,next to a day number,keep | already in acronyms.tsv
+short_forms.tsv,Apr.,en,april,short form (abbr),none,next to a day number,keep | already in acronyms.tsv
+short_forms.tsv,Dept,en,department,short form (abbr),none,always,keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,dept.,en,department,short form (abbr),none,always,keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,dept,en,department,short form (abbr),none,always,keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,Sept,en,september,short form (abbr),none,next to a day number,corrected: reading fixed (was septuagint/sep)
+short_forms.tsv,Sept.,en,september,short form (abbr),none,next to a day number,corrected: reading fixed (was septuagint/sep)
+short_forms.tsv,art.,en,article,short form (abbr),none,before a number (Art. 370),keep: 93% followed by a number
+short_forms.tsv,Jun,en,june,short form (abbr),none,next to a day number,corrected: removed junior/juniors
+short_forms.tsv,ltd,en,limited,short form (abbr),none,after a company name,keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,LTD,en,limited,short form (abbr),none,after a company name,keep | already in short_forms.tsv titles.tsv
+short_forms.tsv,vol.,en,volume,short form (abbr),none,before a number,keep
+short_forms.tsv,Vol,en,volume,short form (abbr),none,before a number,keep
+short_forms.tsv,Jul,en,july,short form (abbr),none,next to a day number,keep
+short_forms.tsv,viz,en,namely,short form (abbr),none,always,corrected: viz. (videlicet) is read 'namely'; removed visibility visual etc. | already in short_forms.tsv
+short_forms.tsv,Rd.,en,road,short form (abbr),none,after a name in an address,keep | already in acronyms.tsv short_forms.tsv titles.tsv
+short_forms.tsv,rd.,en,road,short form (abbr),none,after a name in an address,keep | already in acronyms.tsv short_forms.tsv titles.tsv
+short_forms.tsv,fig.,en,figure,short form (abbr),none,before a number,keep: 95% followed by a number
+short_forms.tsv,incl.,en,including,short form (abbr),none,always,corrected | already in short_forms.tsv
+short_forms.tsv,incl,en,including,short form (abbr),none,always,corrected | already in short_forms.tsv
+short_forms.tsv,hp,en,horsepower,short form (abbr),none,after a number,corrected: HP (Himachal Pradesh) is spelled; removed haptoglobin
+short_forms.tsv,Sl.,en,serial,short form (abbr),none,before No. (Sl. No. = serial number),corrected: removed slang slavic; always 'Sl. No.' in tables | already in short_forms.tsv
+short_forms.tsv,sl.,en,serial,short form (abbr),none,before No. (Sl. No. = serial number),corrected: removed slang slavic; always 'Sl. No.' in tables | already in short_forms.tsv
+short_forms.tsv,approx.,en,approximately,short form (abbr),none,always,corrected | already in short_forms.tsv titles.tsv
+short_forms.tsv,u/s,en,under section,short form (abbr),none,before a section number (u/s 498A IPC),corrected: 94% followed by a number; removed ultrasound understudy unserviceable
+short_forms.tsv,conc.,en,concentrate,short form (abbr),none,after a metal name (copper conc.),corrected: mining reports; removed concession
+short_forms.tsv,Dist.,en,district,short form (abbr),none,before or after a place name (Dist. Ahmedabad),corrected: removed distributed distilled distance distal
+short_forms.tsv,dist.,en,district,short form (abbr),none,before or after a place name (Dist. Ahmedabad),corrected: removed distributed distilled distance distal
+short_forms.tsv,dist,en,district,short form (abbr),none,before or after a place name (Dist. Ahmedabad),corrected: removed distributed distilled distance distal
+short_forms.tsv,Ctrl,en,control,short form (abbr),none,before a key name (Ctrl + S),keep
+short_forms.tsv,bday,en,birthday,short form (abbr),none,always,keep: chat form | already in short_forms.tsv
+short_forms.tsv,wkt,en,wicket-keeper,short form (abbr),none,after a player's name,corrected: scorecards (Buttler (wkt))
+short_forms.tsv,ca.,en,circa,short form (abbr),none,before a year,keep: low confidence: few Indian examples
+short_forms.tsv,ph.,en,phone,short form (abbr),none,before a phone number (Ph. 044...),corrected: removed phonetic phot phenyl | already in titles.tsv
+short_forms.tsv,Guj,en,gujarat,short form (abbr),none,always,keep
+short_forms.tsv,Prod.,en,production,short form (abbr),none,always,corrected: ONGC/PSU reports (target prod.)
+short_forms.tsv,prod.,en,production,short form (abbr),none,always,corrected: ONGC/PSU reports (target prod.)
+short_forms.tsv,ppl,en,people,short form (abbr),none,always,keep: chat form | already in short_forms.tsv
+short_forms.tsv,dt,en,dated,short form (abbr),none,before a date (order dt 15.04.2020),corrected: removed detective
+short_forms.tsv,Bros,en,brothers,short form (abbr),none,after a name (Warner Bros),keep
+short_forms.tsv,Jn,en,junction,short form (abbr),none,after a station name,corrected: removed june; railway context | already in short_forms.tsv
+short_forms.tsv,edn.,en,edition,short form (abbr),none,after an ordinal (2nd edn.),keep
+short_forms.tsv,cantt.,en,cantonment,short form (abbr),none,after a city name (Ambala Cantt.),keep: Indian-specific
+short_forms.tsv,s/o,en,son of,short form (abbr),none,between two names (Ram s/o Shyam),corrected: removed chat senses; Indian legal usage | already in short_forms.tsv
+short_forms.tsv,Asst,en,assistant,short form (abbr),none,before a title,keep | already in short_forms.tsv
+short_forms.tsv,secy,en,secretary,short form (abbr),none,always,keep
+short_forms.tsv,thru,en,through,short form (abbr),none,always,keep: chat form | already in short_forms.tsv
+short_forms.tsv,Eg.,en,for example,short form (abbr),none,always,corrected: variant of e.g.; removed egyptian
+short_forms.tsv,prez,en,president,short form (abbr),none,always,keep
+short_forms.tsv,Addl,en,additional,short form (abbr),none,before a title (Addl. Secretary),added: Indian official usage
+short_forms.tsv,Addl.,en,additional,short form (abbr),none,before a title (Addl. Secretary),added: Indian official usage
+short_forms.tsv,Distt,en,district,short form (abbr),none,before or after a place name,added: Indian official spelling
+short_forms.tsv,Dy.,en,deputy,short form (abbr),none,before a title (Dy. Commissioner),added
+short_forms.tsv,Deptt.,en,department,short form (abbr),none,always,added: Indian official spelling
+name_titles.tsv,Mr,en,mister,title before a name (expand),none,before a name,keep: next words are names (Modi Shah Naidu) | already in name_titles.tsv titles.tsv
+name_titles.tsv,Mr.,en,mister,title before a name (expand),none,before a name,keep: next words are names (Modi Shah Naidu) | already in name_titles.tsv titles.tsv
+name_titles.tsv,MR,en,mister,title before a name (expand),none,before a name,keep: next words are names (Modi Shah Naidu) | already in name_titles.tsv titles.tsv
+name_titles.tsv,Prof.,en,professor,title before a name (expand),none,before a name,keep | already in name_titles.tsv titles.tsv
+name_titles.tsv,prof.,en,professor,title before a name (expand),none,before a name,keep | already in name_titles.tsv titles.tsv
+name_titles.tsv,Prof,en,professor,title before a name (expand),none,before a name,keep | already in name_titles.tsv titles.tsv
+name_titles.tsv,Ms.,en,ms (spoken 'miz'),title before a name (expand),none,before a name,corrected: title before women's names (Ms. Sitharaman); removed manuscript and mesyl | already in name_titles.tsv titles.tsv
+name_titles.tsv,ms.,en,ms (spoken 'miz'),title before a name (expand),none,before a name,corrected: title before women's names (Ms. Sitharaman); removed manuscript and mesyl | already in name_titles.tsv titles.tsv
+name_titles.tsv,Smt.,en,shrimati,title before a name (expand),none,before a name,corrected: removed chat sense 'something'; always before women's names (Smt. Nirmala Sitharaman) | already in name_titles.tsv titles_extra.tsv
+name_titles.tsv,Capt,en,captain,title before a name (expand),none,before a name,keep: Capt Amarinder; cricket captains | already in name_titles.tsv titles.tsv
+name_titles.tsv,capt,en,captain,title before a name (expand),none,before a name,keep: Capt Amarinder; cricket captains | already in name_titles.tsv titles.tsv
+name_titles.tsv,Capt.,en,captain,title before a name (expand),none,before a name,keep: Capt Amarinder; cricket captains | already in name_titles.tsv titles.tsv
+name_titles.tsv,Sh.,en,shri,title before a name (expand),none,before a name,corrected: removed shilling and sheikh; always before men's names (Sh. Piyush Goyal) | already in short_forms.tsv
+name_titles.tsv,Mrs.,en,missus,title before a name (expand),none,before a name,corrected: reading fixed | already in name_titles.tsv titles.tsv
+name_titles.tsv,Gen.,en,general,title before a name (expand),none,before a name (Gen. Bipin Rawat) or after Lt.,corrected: removed generation genitive genus etc. | already in name_titles.tsv titles.tsv
+name_titles.tsv,gen.,en,general,title before a name (expand),none,before a name (Gen. Bipin Rawat) or after Lt.,corrected: removed generation genitive genus etc. | already in name_titles.tsv titles.tsv
+name_titles.tsv,SR,en,senior,title before a name (expand),none,before a title or name (Sr. Secondary; Sr. Advocate),keep | already in name_titles.tsv short_forms.tsv titles.tsv
+name_titles.tsv,Sr.,en,senior,title before a name (expand),none,before a title or name (Sr. Secondary; Sr. Advocate),keep | already in name_titles.tsv short_forms.tsv titles.tsv
+name_titles.tsv,Sr,en,senior,title before a name (expand),none,before a title or name (Sr. Secondary; Sr. Advocate),keep | already in name_titles.tsv short_forms.tsv titles.tsv
+name_titles.tsv,Lt.,en,lieutenant,title before a name (expand),none,before Gen./Col./Governor or a name,corrected: removed light little left; context Lt. Governor Lt. Gen. | already in name_titles.tsv titles.tsv units.tsv
+name_titles.tsv,Jr,en,junior,title before a name (expand),none,after a name (Jr NTR),keep | already in name_titles.tsv titles.tsv
+name_titles.tsv,JR,en,junior,title before a name (expand),none,after a name (Jr NTR),keep | already in name_titles.tsv titles.tsv
+name_titles.tsv,Maj,en,major,title before a name (expand),none,before Gen. or a name,corrected: removed majesty | already in titles.tsv
+name_titles.tsv,Maj.,en,major,title before a name (expand),none,before Gen. or a name,corrected: removed majesty | already in titles.tsv
+name_titles.tsv,maj.,en,major,title before a name (expand),none,before Gen. or a name,corrected: removed majesty | already in titles.tsv
+name_titles.tsv,Fr.,en,father,title before a name (expand),none,before a name (Fr. Jerome),corrected: removed friday fragment; priests' titles
+name_titles.tsv,fr.,en,father,title before a name (expand),none,before a name (Fr. Jerome),corrected: removed friday fragment; priests' titles
+name_titles.tsv,Fr,en,father,title before a name (expand),none,before a name (Fr. Jerome),corrected: removed friday fragment; priests' titles
+name_titles.tsv,Hon.,en,honourable,title before a name (expand),none,before a title or name (Hon. Prime Minister; Hon. Justice),corrected: Indian/British spelling | already in titles.tsv
+name_titles.tsv,Md.,en,mohammad,title before a name (expand),none,before a name,corrected: Indian spelling of the name; MD (managing director) is spelled
+name_titles.tsv,Mohd,en,mohammad,title before a name (expand),none,before a name,"added: Mohd Shami, Mohd Azam"
+name_titles.tsv,Mohd.,en,mohammad,title before a name (expand),none,before a name,"added: Mohd Shami, Mohd Azam"
+name_titles.tsv,Hon'ble,en,honourable,title before a name (expand),none,before a title or name (Hon'ble Supreme Court),"added: needs_check: not measurable here (the sample strips apostrophes: Honble), but standard in Indian legal and official writing"
+units.tsv,tsp,en,en: teaspoon/teaspoons,unit,singular vs plural,after a quantity,keep: recipe context (1 tsp turmeric) | already in measure_units.tsv
+units.tsv,lb,en,en: pound/pounds,unit,singular vs plural,after a number,keep: plural 'pounds' when more than one | already in measure_units.tsv
+units.tsv,sqm,en,en: square metre/square metres,unit,singular vs plural,after a number,keep | already in measure_units.tsv
+units.tsv,hr,en,en: hour/hours,unit,singular vs plural,after a number,corrected: HR (human resources) is spelled | already in acronyms.tsv measure_units.tsv units.tsv
+units.tsv,mn,en,en: million/million,unit,singular vs plural,after a number,added: low confidence: some occurrences are initials
+planner/senses.py,Dr,en,doctor | debit | drive,ambiguous family,3 meanings; default=doctor,doctor before a name; debit in ledger/amount context (Dr/Cr); drive in an address,corrected: added debit (Indian banking ledgers); drive kept for addresses; Google: doctor 1251 vs drive 33 | already in name_titles.tsv titles.tsv
+planner/senses.py,Dr.,en,doctor | debit | drive,ambiguous family,3 meanings; default=doctor,doctor before a name; debit in ledger/amount context (Dr/Cr); drive in an address,corrected: added debit (Indian banking ledgers); drive kept for addresses; Google: doctor 1251 vs drive 33 | already in name_titles.tsv titles.tsv
+planner/senses.py,dr.,en,doctor | debit | drive,ambiguous family,3 meanings; default=doctor,doctor before a name; debit in ledger/amount context (Dr/Cr); drive in an address,corrected: added debit (Indian banking ledgers); drive kept for addresses; Google: doctor 1251 vs drive 33 | already in name_titles.tsv titles.tsv
+planner/senses.py,DR,en,doctor | debit | drive,ambiguous family,3 meanings; default=doctor,doctor before a name; debit in ledger/amount context (Dr/Cr); drive in an address,corrected: added debit (Indian banking ledgers); drive kept for addresses; Google: doctor 1251 vs drive 33 | already in name_titles.tsv titles.tsv
+planner/senses.py,St.,en,saint | street,ambiguous family,2 meanings; default=saint,saint before a name (St. Xavier's); street after a name in an address; lowercase 'st' after a number is an ordinal suffix (21 st) and is not expanded,"corrected: Indian context shows many '21 st century' splits: ordinal, not an abbreviation | already in name_titles.tsv titles.tsv"
+planner/senses.py,St,en,saint | street,ambiguous family,2 meanings; default=saint,saint before a name (St. Xavier's); street after a name in an address; lowercase 'st' after a number is an ordinal suffix (21 st) and is not expanded,"corrected: Indian context shows many '21 st century' splits: ordinal, not an abbreviation | already in name_titles.tsv titles.tsv"
+planner/senses.py,ST,en,saint | street,ambiguous family,2 meanings; default=saint,saint before a name (St. Xavier's); street after a name in an address; lowercase 'st' after a number is an ordinal suffix (21 st) and is not expanded,"corrected: Indian context shows many '21 st century' splits: ordinal, not an abbreviation | already in name_titles.tsv titles.tsv"
+planner/senses.py,st,en,saint | street,ambiguous family,2 meanings; default=saint,saint before a name (St. Xavier's); street after a name in an address; lowercase 'st' after a number is an ordinal suffix (21 st) and is not expanded,"corrected: Indian context shows many '21 st century' splits: ordinal, not an abbreviation | already in name_titles.tsv titles.tsv"
+planner/senses.py,Jan,en,january | (as written: Jan),ambiguous family,2 meanings; default=january,"january before or after a day number; as written in scheme names (Jan Dhan Yojana, Jan Aushadhi) where jan is Hindi 'people'",corrected: 43% followed by a number (dates); next words also dhan aushadhi andolan
+planner/senses.py,Jan.,en,january | (as written: Jan),ambiguous family,2 meanings; default=january,"january before or after a day number; as written in scheme names (Jan Dhan Yojana, Jan Aushadhi) where jan is Hindi 'people'",corrected: 43% followed by a number (dates); next words also dhan aushadhi andolan
+planner/senses.py,MT,en,metric tonne | mount,ambiguous family,2 meanings; default=metric tonne,metric tonne after a quantity (5 lakh MT); mount before a name (Mt. Everest),"corrected: Indian context: 'lakh tonnes MT', 'million MT'"
+planner/senses.py,mt,en,metric tonne | mount,ambiguous family,2 meanings; default=metric tonne,metric tonne after a quantity (5 lakh MT); mount before a name (Mt. Everest),"corrected: Indian context: 'lakh tonnes MT', 'million MT'"
+planner/senses.py,Mt,en,metric tonne | mount,ambiguous family,2 meanings; default=metric tonne,metric tonne after a quantity (5 lakh MT); mount before a name (Mt. Everest),"corrected: Indian context: 'lakh tonnes MT', 'million MT'"
+planner/senses.py,Mt.,en,metric tonne | mount,ambiguous family,2 meanings; default=metric tonne,metric tonne after a quantity (5 lakh MT); mount before a name (Mt. Everest),"corrected: Indian context: 'lakh tonnes MT', 'million MT'"
+planner/senses.py,Sec.,en,section | second | secretary,ambiguous family,3 meanings; default=section,section before a number (Sec. 144); second after a number (10 sec); secretary otherwise,corrected: 97% followed by a number; removed secundum securities security | already in measure_units.tsv units.tsv
+planner/senses.py,sec.,en,section | second | secretary,ambiguous family,3 meanings; default=section,section before a number (Sec. 144); second after a number (10 sec); secretary otherwise,corrected: 97% followed by a number; removed secundum securities security | already in measure_units.tsv units.tsv
+planner/senses.py,sec,en,section | second | secretary,ambiguous family,3 meanings; default=section,section before a number (Sec. 144); second after a number (10 sec); secretary otherwise,corrected: 97% followed by a number; removed secundum securities security | already in measure_units.tsv units.tsv
+planner/senses.py,wk,en,wicket-keeper | week,ambiguous family,2 meanings; default=wicket-keeper,wicket-keeper after a player's name (Pant (wk)); week after a number,corrected: cricket scorecards: previous words are keepers (Pant Carey Bairstow) | already in measure_units.tsv
+planner/senses.py,WK,en,wicket-keeper | week,ambiguous family,2 meanings; default=wicket-keeper,wicket-keeper after a player's name (Pant (wk)); week after a number,corrected: cricket scorecards: previous words are keepers (Pant Carey Bairstow) | already in measure_units.tsv
+planner/senses.py,Col,en,colonel | column,ambiguous family,2 meanings; default=colonel,colonel before a name; column in tables,corrected: removed colour/color | already in name_titles.tsv titles.tsv
+planner/senses.py,Col.,en,colonel | column,ambiguous family,2 meanings; default=colonel,colonel before a name; column in tables,corrected: removed colour/color | already in name_titles.tsv titles.tsv
+planner/senses.py,col.,en,colonel | column,ambiguous family,2 meanings; default=colonel,colonel before a name; column in tables,corrected: removed colour/color | already in name_titles.tsv titles.tsv
+planner/senses.py,Mar,en,march | (as written: Mar),ambiguous family,2 meanings; default=march,march next to a day number; as written in Mar Thoma (Kerala church title),corrected: removed master maritime; 77% followed by a number
+planner/senses.py,Mar.,en,march | (as written: Mar),ambiguous family,2 meanings; default=march,march next to a day number; as written in Mar Thoma (Kerala church title),corrected: removed master maritime; 77% followed by a number
+planner/senses.py,Ft.,en,feet | fort,ambiguous family,2 meanings; default=feet,feet after a number or sq; fort before a name,corrected: removed featuring | already in measure_units.tsv units.tsv
+planner/senses.py,ft.,en,feet | fort,ambiguous family,2 meanings; default=feet,feet after a number or sq; fort before a name,corrected: removed featuring | already in measure_units.tsv units.tsv
+planner/senses.py,pt.,en,pandit | point | part,ambiguous family,3 meanings; default=pandit,pandit before a name (Pt. Jawaharlal Nehru); point or part before a number,corrected: removed patient pint; context is Pt. Nehru Pt. Deendayal
+planner/senses.py,min,en,minute | minimum,ambiguous family,2 meanings; default=minute,minute after a number; minimum before a quantity,corrected | already in measure_units.tsv short_forms.tsv units.tsv
+planner/senses.py,Rev.,en,reverend | review,ambiguous family,2 meanings; default=reverend,reverend before a name; review in legal citations (Rev. Pet.),corrected: removed revolution revenue revised etc. | already in titles.tsv
+planner/senses.py,rev.,en,reverend | review,ambiguous family,2 meanings; default=reverend,reverend before a name; review in legal citations (Rev. Pet.),corrected: removed revolution revenue revised etc. | already in titles.tsv
+planner/senses.py,ch.,en,chapter | chaudhary,ambiguous family,2 meanings; default=chapter,chapter before a number (ch. IX); chaudhary before a name (Ch. Charan Singh),corrected: removed channel chain church chestnut
+planner/senses.py,Sch.,en,schedule | school,ambiguous family,2 meanings; default=schedule,schedule before a number or after an ordinal (Fourth Sch.),corrected: legal/tax context
+planner/senses.py,sch.,en,schedule | school,ambiguous family,2 meanings; default=schedule,schedule before a number or after an ordinal (Fourth Sch.),corrected: legal/tax context
+planner/senses.py,Rs,en,rupees | rupee,ambiguous family,2 meanings; default=rupees,before a number; rupee when the amount is 1,added: 98% of Rs followed by a number; about 100x more frequent in Indian English; missing from Wiktionary and Google PLAIN class
+planner/senses.py,Rs.,en,rupees | rupee,ambiguous family,2 meanings; default=rupees,before a number; rupee when the amount is 1,added: 98% of Rs followed by a number; about 100x more frequent in Indian English; missing from Wiktionary and Google PLAIN class
+planner/senses.py,Cr,en,crore | credit,ambiguous family,2 meanings; default=crore,crore after a number (500 Cr); credit in ledger context (Dr/Cr),added: previous words: lakh 000 100 500
+planner/senses.py,Cr.,en,crore | credit,ambiguous family,2 meanings; default=crore,crore after a number (500 Cr); credit in ledger context (Dr/Cr),added: previous words: lakh 000 100 500

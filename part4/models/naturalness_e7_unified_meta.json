@@ -1,0 +1,19 @@
+{
+  "method": "E7: NAP (noise+Tamil-shift+Hindi-shift) + noise-augmented ridge, + UTMOS SNR-gated (snr_lo=25, snr_range=15, w=0.5/0.5)",
+  "layer_idx": 1,
+  "nap_k": 2,
+  "ridge_alpha": 10000.0,
+  "pair_weight": 0.2,
+  "target_gap_ta": 17.9,
+  "target_gap_hi": 17.996873156342176,
+  "n_train_clips": 1400,
+  "n_hindi_native_sample": 100,
+  "head_mu_global": 66.40446654431534,
+  "head_sd_global": 14.392322756175167,
+  "utmos_mu_global": 3.4839156118631363,
+  "utmos_sd_global": 0.5810421398155053,
+  "snr_lo": 25.0,
+  "snr_range": 15.0,
+  "w_head": 0.5,
+  "w_utmos": 0.5
+}

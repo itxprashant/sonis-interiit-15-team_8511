@@ -1,0 +1,23 @@
+{
+ "args": {
+  "lora": 64,
+  "lora_alpha": 128.0,
+  "lora_train_norms": true
+ },
+ "encoder": "google/muril-large-cased",
+ "labels": [
+  "O",
+  "B-NUM",
+  "I-NUM",
+  "B-CODE",
+  "I-CODE",
+  "B-ABBR",
+  "I-ABBR",
+  "B-NAME",
+  "I-NAME"
+ ],
+ "max_words": 60,
+ "schema": "v7",
+ "source": "ckpt_adapter.pt",
+ "variant": "B"
+}

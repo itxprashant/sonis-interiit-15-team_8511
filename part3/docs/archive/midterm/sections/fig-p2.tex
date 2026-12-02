@@ -1,0 +1,54 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[fig, note/.append style={font=\sffamily\scriptsize}]
+% inputs
+\pic at (.6,.9) {wave=fblue};
+\node[note, anchor=south] at (.6,1.1) {enrollment, ${\le}$30\,s};
+\pic at (.6,-.7) {wave=fgreen};
+\node[note, anchor=north] at (.6,-.95) {native clip,\\target language};
+% prompt-side conversion
+\node[frz] (vc) at (2.75,-.7) {Seed-VC\\conversion};
+\pic at (4.45,-.7) {wave=fgreen!55!fblue};
+\node[note, anchor=south] (mid) at (4.45,-.45) {native speech,\\enrolled voice};
+\node[draw=fblue, fill=fblue!25, minimum width=15mm, minimum height=4.5mm, inner sep=0pt,
+  anchor=west] (s1) at (5.75,0) {enrollment};
+\node[draw=fgray, fill=gray!15, minimum width=3mm, minimum height=4.5mm, inner sep=0pt,
+  anchor=west] (s2) at (s1.east) {};
+\node[draw=fgreen, fill=fgreen!25, minimum width=15mm, minimum height=4.5mm, inner sep=0pt,
+  anchor=west] (s3) at (s2.east) {converted};
+\node[note, above=1pt of s2] (gap) {0.3\,s};
+\node[note, anchor=north west, font=\sffamily\scriptsize\bfseries, text=black]
+  at ([yshift=-2pt]s1.south west) {OmniVoice prompt};
+\coordinate (pbot) at (8,-1.3);
+\begin{scope}[on background layer]
+  \node[panel, fill=fblue!4, draw=fblue!35, fit=(vc)(mid)(gap)(s1)(s3)(pbot), inner xsep=6pt,
+    inner ysep=4pt] (pp) {};
+\end{scope}
+\node[ptitle, anchor=south east, text=fblue!70!black] at ([shift={(-2pt,2pt)}]pp.south east)
+  {prompt-side conversion (ours)};
+\draw[flow, draw=fblue] (.95,.9) -| (s1.north);
+\draw[flow, draw=fblue] (2.75,.9) -- node[note, right, pos=.45] {timbre} (vc.north);
+\draw[flow, draw=fgreen] (.95,-.7) -- (vc.west);
+\draw[flow, draw=fgreen] (vc.east) -- (4.1,-.7);
+\draw[flow, draw=fgreen] (4.8,-.7) -| ([xshift=3mm]s3.south);
+% generation and check
+\node[frz] (ov) at (10.45,0) {OmniVoice\\fixed seed $k$};
+\node[blk, minimum height=6mm] (txt) at (9.75,1.3) {target text};
+\node[plan, minimum height=6mm] (gd) at (12.65,1.3) {accent guidance from\\the speaker's own voice};
+\node[frz] (ver) at (13.25,0) {Verify transcript,\\length, language,\\voice};
+\pic at (15.3,0) {wave=fblue};
+\node[note, anchor=north] at (15.3,-.25) {output};
+\badge{vc}{snow}
+\badge{ov}{snow}
+\badge{ver}{snow}
+\draw[flow] (s3.east) -- (ov.west);
+\draw[flow] (txt.south) -- (txt.south |- ov.north);
+\draw[flow, dashed, draw=forange] (gd.west) -| ([xshift=3mm]ov.north);
+\draw[flow] (ov) -- (ver);
+\draw[flow] (ver.east) -- node[note, above] {pass} (14.95,0);
+\draw[flow] (ver.south) -- ++(0,-.45) -| node[note, below, pos=.25]
+  {fail: seed $k{+}1$, at most twice, then zero-shot} (ov.south);
+\end{tikzpicture}
+\caption{Part~2. The converter only builds the prompt; every output sample comes from OmniVoice. Orange dashed: planned.}
+\label{fig:p2}
+\end{figure*}

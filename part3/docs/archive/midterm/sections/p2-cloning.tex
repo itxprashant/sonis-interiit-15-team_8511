@@ -1,0 +1,87 @@
+% Part 2 (lead): framing, setup and results, failures and plan.
+\section{Part 2 (Lead): Cross-Lingual Voice Cloning}
+\label{sec:p2}
+
+\subsection{Prior work, gap and hypothesis}
+\label{sec:p2-prior}
+Cross-lingual cloning has been framed as separating speaker from language\citep{zhang2019crosslanguage,zhang2023vallex,ju2024naturalspeech3}; these models are closed or lack Hindi and Tamil. Open zero-shot systems covering Indian languages\citep{zhu2026omnivoice,varadhan2025indicf5} clone by continuing a prompt, so the prompt's accent continues too. Voice conversion\citep{liu2024seedvc,qin2023openvoice,joglekar2025ezvc} can put native speech into another voice, but on the output it re-synthesizes every frame, so its errors are heard as blurred words; native speech converted into a target voice has served accent conversion\citep{zhao2019fac} and, as TTS output, cross-lingual pronunciation\citep{ellinas2022crosslingual}. Accent analogy guidance\citep{cho2026aag} and steering\citep{yang2026steering} estimate the accent from voices other than the enrolled one.
+
+\paragraph{Gap.} No work uses conversion to build the \emph{prompt} of a zero-shot TTS rather than to change its output.
+\paragraph{Hypothesis.} A native speaker's clip converted into the enrolled voice, used as the prompt, removes the enrollment accent without replacing the voice or blurring words.
+\paragraph{Why.} Prompted with a native speaker, OmniVoice continues that voice (ECAPA 0.836) and, we expect, its native pronunciation, so a prompt in the enrolled voice with native pronunciation should yield both; the converter touches only the prompt, so its frame-level artefacts are not re-synthesized into the output.
+\paragraph{Test.} Blind A/B against zero-shot: Native Hindi and native Tamil listeners each judge 30 pairs (15 per target language, all six pilot enrollments; A/B order randomized), answering which clip sounds more native and which sounds more like the enrollment, with ``no difference'' allowed. Fixed before the run: the conversion is kept if it is judged more native in $\ge$60\% of non-tie judgements, pooled over listeners, without being judged less like the speaker in a majority; CER and similarity are reported with paired CIs.
+
+\subsection{Baseline, setup and early results}
+\label{sec:p2-res}
+\input{sections/fig-p2}
+% CUT (in Table 1): \paragraph{Baseline and data.} Zero-shot \id{k2-fsa/OmniVoice} is the declared baseline and also our starting checkpoint, so the comparison isolates our contribution. \emph{Benchmark:} 60 held-out speakers (Kathbath Hindi and Tamil, Svarah\citep{javed2023svarah} English), 480 cross-language items, one seed each. \emph{Pilot:} 3 speakers, 120 Hindi and Tamil targets.
+\paragraph{Baseline and data.} The baseline is also our starting checkpoint, so the comparison isolates our contribution. Benchmark speakers come from Kathbath (Hindi, Tamil) and Svarah\citep{javed2023svarah} (English), one seed per item; the pilot has 3 speakers.
+% CUT (space; goes with the phoneme-contrast paragraph): \emph{Minimal pairs:} 119 Hindi, Bhojpuri and Tamil word pairs, 48 voices, 1{,}327 real recordings.
+
+\paragraph{Measures.} The official WavLM-SV similarity and Whisper-large-v3 CER, with proxy references (other clips of the speaker; Whisper on the real sentence) and PS Appendix~A CIs. We develop on ECAPA (EER 3.4\% against 10.8\% for WavLM) and report CER in \%, with paired bootstrap\citep{efron1979bootstrap} CIs.
+\paragraph{Controlled comparisons.} Every system gets the same items, texts, transcripts and seeds; each step is compared, paired, with the row it replaces and stays only if its CER CI upper bound is $\le +0.5$\,pp, ECAPA drops $\le 0.01$ and it gives one clear gain. The conversion is admitted provisionally: on the pilot it fails this rule on ECAPA and CER with no measured gain yet, so it stays only if the listener test passes. Controls: zero-shot output passed through the converter, and a fine-tune with real instead of converted prompts.
+\paragraph{Error categories.} Garbled output (repeats, words from the prompt, wrong length); voice loss; enrollment accent carried over; merged contrasts; delivery copied from the prompt. All but accent and merged contrasts are measured below or in §\ref{sec:p2-plan}.
+
+\paragraph{Headline.} Prompt-side conversion trades some official score and voice for a still-untested nativeness gain (§\ref{sec:p2-plan}). On the 480 benchmark items it matches zero-shot on voice (ECAPA $-0.004$ [$-0.014$, $+0.007$]) with lower capped mean CER (0.9\,pp [0.2, 1.6]; each item capped at 100\%, our choice). It scores 3.25 of 3.5 official points against zero-shot's 3.47 (Table~\ref{tab:p2bench}): both get full similarity points, and one English digit string, transcribed as a 65-times-too-long loop, halves our English CER points (§\ref{sec:p2-plan}). On the pilot its CER is higher than zero-shot's in both runs (Table~\ref{tab:p2ladder}), so the 60-speaker benchmark and 3-speaker pilot disagree on the direction of CER. No native Bhojpuri donor exists yet; on the 120 Bhojpuri benchmark items (not scored) ours and zero-shot tie (CER $+1.8$\,pp [$-0.8$, $+4.6$], ECAPA $+0.001$)
+
+\paragraph{System.} An IndicTTS\citep{baby2016indictts} studio artist of the target language and speaker's gender reads a sentence, Seed-VC\citep{liu2024seedvc} converts it into the enrolled voice, and the result joins the enrollment as OmniVoice's prompt (Fig.~\ref{fig:p2}). Both models are used as released. The reseed chain regenerates a failing output with a new seed, at most twice, then falls back to zero-shot. Checks, on the IndicConformer transcript $\hat t$ of target $t$: $|\hat t|\le 1.08|t|$; no new repeats; no words from the prompt; $\mathrm{CER}(\hat t,t)\le 5.4\%$; duration within $0.6$--$1.6\times$ OmniVoice's estimate; MMS-LID and ECAPA to the enrollment both $\ge 0.5$. The checker is neither scorer: a Whisper checker lowered Whisper CER by fitting Whisper's errors, not the speech. The CER threshold (95th percentile of zero-shot on the pilot) makes pilot chain numbers in-sample; benchmark speakers are disjoint from the pilot. IndicConformer has no English, so English gets only audio checks.
+
+\begin{table}[t]
+\centering\footnotesize\tabstyle
+\setlength{\tabcolsep}{2.6pt}
+\caption{Part~2 on the benchmark (60 held-out speakers, 480 items, one seed each): official points with proxy references and PS Appendix~A CIs, and mean ECAPA. Ours: no reseed chain. One item's CER is 6{,}470\%, hence our wide CI.}
+% CUT (space; shorter caption above): \caption{Part~2 on the benchmark: 60 held-out speakers, 480 items, one seed per item. Official points with proxy references and Appendix~A CIs; mean ECAPA. Ours is the prompt-side cascade \emph{without} the reseed chain, which was built afterwards. Our CER CI is wide because one item's CER is 6{,}470\%. By the PS rule a system with no output in one target language scores 0 for the part; IndicF5 has no English. The benchmark has not been rerun with other seeds.}
+\todo{per-language scores}
+\label{tab:p2bench}
+\begin{tabular}{lcccc}
+\toprule
+\headrow \hd{System} & \hd{Sim./2} & \hd{CER/1.5} & \hd{Total/3.5} & \hd{ECAPA} \\
+\midrule
+Zero-shot (baseline) & 2.000 & 1.468 \ci{1.440, 1.489} & 3.468 & 0.746 \\
+\oursrow Ours (prompt-side) & 2.000 & 1.253 \ci{1.000, 1.487} & 3.253 & 0.742 \\
+% CUT (space; other open systems, not baselines): DhVaani-0.5\citep{dhvaani} & 1.987 & 1.471 \ci{1.461, 1.480} & 3.459 & 0.681 \\
+% CUT (space): MahaTTS\citep{mahatts} & 1.804 & 1.409 \ci{1.333, 1.458} & 3.213 & 0.249 \\
+% CUT (space; scores 0 by the PS rule, no English): IndicF5 & 1.333 & 0.725 \ci{0.659, 0.785} & 0 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\tabstyle
+\setlength{\tabcolsep}{2.8pt}
+\caption{Steps on the pilot (3 speakers, 120 Hindi and Tamil targets; Whisper CER, \%). ECAPA$_\text{nat}$: similarity to the native donor. Each block is one run (one seed per item), compared only within itself; across six seeds our mean CER has SD 0.45\,pp.}\todo{speaker-clustered CIs}
+\label{tab:p2ladder}
+\begin{tabular}{lcccc}
+\toprule
+\headrow \hd{System} & \hd{CER} & \hd{ECAPA} & \hd{ECAPA$_\text{nat}$} & \hd{WavLM} \\
+\midrule
+\grouprow{5}{First run}
+Zero-shot (baseline) & 4.9 & 0.799 & 0.313 & 0.971 \\
++ cross-lingual LoRA & 4.2 & 0.391 & 0.638 & 0.926 \\
+Zero-shot $\to$ VC (control) & 5.9 & 0.797 & 0.252 & 0.969 \\
+Output-side cascade & 7.0 & 0.753 & 0.298 & 0.959 \\
+\oursrow Prompt-side cascade (ours) & 5.6 & 0.765 & 0.349 & 0.965 \\
+\grouprow{5}{Rerun}
+Zero-shot (baseline) & 5.0 & 0.795 & 0.309 & 0.971 \\
+Prompt-side cascade (ours) & 6.0 & 0.764 & 0.339 & 0.966 \\
+\oursrow \quad + reseed chain & 4.9 & 0.763 & 0.344 & 0.965 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% CUT (folded into Headline): \paragraph{Official points.} The official similarity cannot separate the two OmniVoice systems: it gives full points to a clone closer to the enrollment than the speaker's own other clips, and both are. The official CER is averaged without a cap, so one Tamil-to-English item reading five digit groups, which Whisper transcribed as a 65-times-too-long loop, halves our English CER points; §\ref{sec:p2-plan} gives the fix.
+% CUT (space; English-check and cap already stated): The same can happen on the hidden test set, and the reseed chain would not catch it, since IndicConformer has no English. The capped CER shows the typical item and is reported only beside the official number.
+
+
+\paragraph{Steps.} In Table~\ref{tab:p2ladder}, the cross-lingual LoRA\citep{hu2021lora} keeps CER but swaps in the donors' voice. Converting the output loses less voice than the LoRA but adds 2.1\,pp CER, 1.0 from the converter alone (control row). Converting the prompt instead cuts CER by 1.4\,pp [0.2, 2.5] against output conversion and raises ECAPA by 0.012, but moves output slightly toward the donor (ECAPA$_\text{nat}$ 0.349 against 0.313 for zero-shot). In the rerun, the reseed chain cuts CER by 1.1\,pp [0.3, 2.0] at 1.18 generations per item, ECAPA unchanged; over all 720 generations from six seeds, the checks flag all 18 badly garbled outputs (Indic-Transcribe CER $>15\%$), with 54 false alarms. Against that run's zero-shot without the chain, it ties on CER with 0.033 less ECAPA [0.024, 0.041].\todo{zero-shot + chain row}
+
+% CUT (space; sanity check that cannot separate ours from zero-shot, Tamil judge weakness is in Table 7):
+% \paragraph{Phoneme contrasts.} For a word pair (A, B) read in one voice, $D$ is the share of (A clip, B clip) pairings in which an MMS-1b-all CTC judge finds the A clip more like A than the B clip (0.5: merged; 1: fully separable). Neither zero-shot OmniVoice nor our system merges any of 49 Hindi and 46 Bhojpuri pairs, even with English-enrolled voices (48 voices; $D$ 0.96--0.99, real speech 0.87--0.93). Tamil laterals, rhotics and nasals cannot be judged: on real native speech the judge prefers the wrong word of some pairs ($D$ as low as 0.18), so it hears those letters as their partners; Part~4 uses the same model for Tamil and shows the same weakness (Table~\ref{tab:p4err}). TTS scores above real speech here, so this is a sanity check, not evidence of native pronunciation.
+
+\subsection{Failure analysis and revised plan}
+\label{sec:p2-plan}
+\paragraph{Failures.} \emph{Digit strings:} all 3 outputs above CER 50\% in the Tamil-to-English cell, in both systems, read digit groups OmniVoice does not verbalize; one such item costs up to 0.2 points under uncapped CER. \emph{Training swaps the voice:} every arm that trained OmniVoice lost voice (the LoRA above; soft prompts $-0.023$ ECAPA).
+% CUT (space): Prompt norms grew from 16 to 134 and loss stopped falling at 15k of 40k steps.
+ \emph{Speaker similarity and CER cannot see accent:} keeping the enrollment accent is worth 6\% (WavLM) and 9\% (ECAPA) of a speaker change, so native pronunciation moves WavLM by $\le 0.005$ and shows only in listener scores; conversely, an ECAPA drop to the source-language enrollment may be removed accent as well as lost voice.\emph{Speaker similarity and CER cannot see accent:} keeping the enrollment accent is worth 6\% (WavLM) and 9\% (ECAPA) of a speaker change, so native pronunciation moves WavLM by $\le 0.005$ and shows only in listener scores. Conversely, changing only the accent of a fixed voice costs 0.044 ECAPA [0.036, 0.053] on the pilot, more than our 0.033 drop, so that drop may be removed accent rather than lost voice; the 120 same-language benchmark items, which have no accent to remove, separate the two \todo{run}. \emph{The prompt sets delivery:} zero-shot copies the prompt's rate (slope 0.96--0.99), half its pitch movement and the room, so crowd-sourced donors cost CER and spontaneous ones slow output by 9--28\%.
+
+\paragraph{Changes and experiments.} Numbers verbalized by the Part~3 frontend; an English length check when reseeding; frozen models, with accent handled by speaker-anchored guidance; clean read-speech donors; listeners decide nativeness. To freeze: (1)~blind A/B nativeness and same-speaker tests against zero-shot by native Hindi and Tamil listeners; (2)~the reseed chain on the whole benchmark, numbers verbalized; (3)~speaker-anchored guidance in all six directions within the keep rule; (4)~the clean donor bank against the studio artist; (5)~Bhojpuri, with OmniVoice trained on the Part~1 manifest as donor. \todo{Bhojpuri route; why output-side fallback; accent proxy} \emph{Risks:} if the organizers rule out the reseed chain, we ship without it (Indic-Transcribe CER 2.2\% instead of 1.1\%\todo{source?}); if Seed-VC's GPL-3.0 licence is refused, MIT-licensed X-VC\citep{zheng2026xvc} replaces it; if the blind test stays below 60\%, the output-side cascade becomes the base, as fixed before the run.

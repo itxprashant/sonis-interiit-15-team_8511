@@ -1,0 +1,20 @@
+# arm	head	train (FILE[:N] joined by ',', relative to W = flash/workdir/member_a; globs ok)	steps	lambda	extra args
+# Stage S (30k v5_train rows with attributes, seed 4, 6k steps; one change per row vs s_ind). Eval: runs/<arm>/eval and eval_attrs.
+s_flat16	flat16	tagger_v6/data/attrs_v5train_*.jsonl:30000	6000	1.0
+s_ind	ind	tagger_v6/data/attrs_v5train_*.jsonl:30000	6000	1.0
+s_mask	mask	tagger_v6/data/attrs_v5train_*.jsonl:30000	6000	1.0
+s_fact	fact	tagger_v6/data/attrs_v5train_*.jsonl:30000	6000	1.0
+s_flat16_s5	flat16	tagger_v6/data/attrs_v5train_*.jsonl:30000	6000	1.0	--seed 5
+# F3 guard: goal-1 best (flat v16 CRF) frozen, only the level-2 head on the leaf's own subclasses trains -> labels = e2_v5_plus_v1's
+s_v16attr	ind	tagger_v6/data/attrs_v5train_*.jsonl:30000	2000	1.0	--level1 v16 --init /path/to/workdir/member_a/tagger_v5/runs/e2_v5_plus_v1/model.pt --freeze
+s_v16attr_ft	ind	tagger_v6/data/attrs_v5train_*.jsonl:30000	6000	1.0	--level1 v16 --init /path/to/workdir/member_a/tagger_v5/runs/e2_v5_plus_v1/model.pt --lr-enc 1e-5
+s_ind_syn	ind	tagger_v6/data/attrs_v5train_*.jsonl:30000,tagger_v6/data/attrs_synth6_*.jsonl	6000	1.0
+s_flat16_syn	flat16	tagger_v6/data/attrs_v5train_*.jsonl:30000,tagger_v6/data/attrs_synth6_*.jsonl	6000	1.0
+# Stage-S fallback when the attribute pass is not ready: v5_train rows without spans (partial labels only: level-1 / leaf effect)
+s0_flat16	flat16	tagger_v5/data/v5_train.jsonl:30000	6000	1.0
+s0_ind	ind	tagger_v5/data/v5_train.jsonl:30000	6000	1.0
+# Stage M (all 115,634 v5_train rows with attributes + synth6 when present): the guard at M, the S head winner at M (filled in by FINAL.md)
+m_v16attr	ind	tagger_v6/data/attrs_v5train_*.jsonl,tagger_v6/data/attrs_synth6_*.jsonl	4000	1.0	--level1 v16 --init /path/to/workdir/member_a/tagger_v5/runs/e2_v5_plus_v1/model.pt --freeze
+m_ind	ind	tagger_v6/data/attrs_v5train_*.jsonl,tagger_v6/data/attrs_synth6_*.jsonl	10000	1.0
+# Stage L (pre-registered in FINAL.md; + the attribute pass on gemma_v1_rule16)
+L_final	ind	tagger_v6/data/attrs_v5train_*.jsonl,tagger_v6/data/attrs_synth6_*.jsonl,tagger_v6/data/attrs_rule16_*.jsonl	6000	1.0	--level1 v16 --init /path/to/workdir/member_a/tagger_v5/runs/e2_v5_plus_v1/model.pt --freeze

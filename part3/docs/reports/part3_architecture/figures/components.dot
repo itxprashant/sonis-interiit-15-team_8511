@@ -1,0 +1,12 @@
+digraph components {
+  rankdir=LR; nodesep=0.4; ranksep=0.5;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f6fb", color="#5b6b8c", fontname="Helvetica", fontsize=10, margin="0.14,0.06"];
+  edge [color="#5b6b8c", arrowsize=0.7];
+  shared [label="shared/\nclass set, tag schemas (v6, v7),\nseeds, paths, LID, jobs/ (cluster env, vLLM launcher)"];
+  tagger [label="tagger/\nv7.py (final_v7, the tagger),\nmind.py (m_ind, reference),\nrule_tagger.py (rules-only control), token gold, experiments"];
+  frontend [label="frontend/\nrenderer/ (span renderer + rule book), planner/ (P1),\nbridge/ (voice delivery study), settings.py, common/ (reading library,\ntransliteration, sanitizer), data/, fallback/, questionnaire/"];
+  evalc [label="eval/\neval sets (clean, dev-R, hand-written, hard),\ngenerator, curation, scorers, benchmark runner\n(systems.py, generate.py), release/"];
+  dg [label="dataset_generation/\nreal pool, synthetic replies,\nopen-model labels (v5, final_v7)"];
+  tagger -> shared; frontend -> shared; frontend -> tagger; evalc -> frontend; evalc -> tagger; evalc -> shared;
+  dg -> shared; dg -> frontend;
+}

@@ -1,0 +1,32 @@
+# Units after a slash or 'per' in a PRICE (₹500/kg, Rs 1,200 per month): written form -> spoken unit per language.
+# Tamil is read in the dative (ஒரு மாதத்துக்கு), formed in code.
+written	hi	en	ta
+annum	साल	year	வருடம்
+day	दिन	day	நாள்
+g	ग्राम	gram	கிராம்
+gm	ग्राम	gram	கிராம்
+head	व्यक्ति	person	நபர்
+hour	घंटा	hour	மணி நேரம்
+hr	घंटा	hour	மணி நேரம்
+kg	किलो	kilo	கிலோ
+kgs	किलो	kilo	கிலோ
+km	किलोमीटर	kilometre	கிலோமீட்டர்
+kms	किलोमीटर	kilometre	கிலோமீட்டர்
+l	लीटर	litre	லிட்டர்
+litre	लीटर	litre	லிட்டர்
+ltr	लीटर	litre	லிட்டர்
+min	मिनट	minute	நிமிடம்
+minute	मिनट	minute	நிமிடம்
+mo	महीना	month	மாதம்
+month	महीना	month	மாதம்
+night	रात	night	இரவு
+pc	पीस	piece	பீஸ்
+person	व्यक्ति	person	நபர்
+piece	पीस	piece	பீஸ்
+seat	सीट	seat	சீட்
+sqft	स्क्वायर फ़ीट	square foot	சதுர அடி
+ticket	टिकट	ticket	டிக்கெட்
+unit	यूनिट	unit	யூனிட்
+week	हफ़्ता	week	வாரம்
+year	साल	year	வருடம்
+yr	साल	year	வருடம்

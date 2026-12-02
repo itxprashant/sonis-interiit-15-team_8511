@@ -1,0 +1,105 @@
+% Part 4: framing, setup and results, failures and plan.
+\section{Part 4: Evaluator}
+\label{sec:p4}
+
+\subsection{Prior work, gap and hypothesis}
+\label{sec:p4-prior}
+Self-supervised MOS predictors such as UTMOS\citep{saeki2022utmos} generalize poorly across domains\citep{cooper2023voicemos,huang2024mosbench}, and IndicMOS\citep{udupa2024indicmos}, trained on Indian languages, agrees less with listeners on cloned speech in our test. MANGO\citep{varadhan2025mango} releases MUSHRA ratings of Hindi and Tamil TTS and real speech, and SpeechArenaBench\citep{anand2026arena} native preferences over seven modern systems. Goodness of pronunciation (GOP)\citep{witt2000gop} can be computed from CTC models without alignment\citep{cao2025segfreegop}, whereas in an ASR round trip the language model\citep{radford2023whisper} restores the intended word when a contrast is lost.\todo{forced-choice baseline} Speaker similarity uses verification embeddings\citep{chen2022wavlm,desplanques2020ecapa,wang2023campp}. Telling real from synthetic speech is anti-spoofing\citep{liu2023asvspoof}; countermeasures such as AASIST\citep{jung2022aasist,tak2022ssl} detect TTS but do not rate naturalness.
+
+\paragraph{Gap.}\todo{SSL-AASIST real-vs-TTS row} No naturalness predictor has been shown to rank phone-recorded Hindi or Tamil speech above modern TTS; no minimal-pair classifier has been evaluated for Hindi or Tamil on aspiration, retroflex versus dental or vowel length; and speaker encoders have not been tested on graded similarity of cloned Indian speech, which the PS scores.
+\paragraph{Hypothesis.} Each criterion needs a signal blind to the recording channel and to the intended text: multilingual features with channel directions projected out and real speech held above TTS; GOP against each sound's PS contrast partner with no language model; and fused verification encoders.
+\paragraph{Why.} Each baseline fails on that: MOS predictors rate phone recordings below TTS, a round trip restores the intended word, and WavLM-SV finds the speaker across recordings less than half the time.
+\paragraph{Test.} Agreement with listeners on MANGO systems held out of training and on SpeechArenaBench, real-versus-TTS AUC on corpora never used, word identification with known answers, and cross-recording retrieval.
+
+\subsection{Baseline, setup and early results}
+\label{sec:p4-res}
+\input{sections/fig-p4}
+% CUT (in Table 1): \paragraph{Baselines.} Naturalness: \id{SYSPIN/IndicMOS} (declared) and UTMOS22. Pronunciation: IndicConformer\citep{indicconformer} CTC round trip (declared, not yet run)\todo{one name per ASR model} and the \id{facebook/mms-1b-all} round trip. Speaker: \id{microsoft/wavlm-base-plus-sv} cosine.
+\paragraph{Baselines.} As in Table~\ref{tab:setup}: \id{SYSPIN/IndicMOS}, IndicConformer\citep{indicconformer} round trip, \id{microsoft/wavlm-base-plus-sv}.\todo{one name per ASR model}
+\paragraph{Data.} \emph{Naturalness:} MANGO plus raw real speech (300 Vaani Hindi speakers, 218 SLR127\citep{madhavaraj2022subword,madhavaraj2022grammar} clips); development on SpeechArenaBench training shards and speakers; test on unseen SpeechArenaBench shards (213 Hindi, 157 Tamil pairs), the other corpora of Table~\ref{tab:setup}\citep{javed2023indicsuperb,javed2024lahaja,blizzard2015}. \emph{Pronunciation:} 300 Kathbath clips per language with written-in errors, 2{,}101 Hindi word-ID items, 138 MMS-TTS clips. \emph{Speaker:} 749 clips of 296 speakers, 278 cross-session queries. \emph{Our contributed set:} 284 Hindi and Tamil clips from MMS-TTS\citep{pratap2023mms,kim2021vits}, Indic Parler-TTS\citep{indicparler,lyth2024parler}, Sarvam Bulbul~v3\citep{bulbul} (commercial API) and a human speaker.\todo{add clones of the speaker; fill reference audio}
+\paragraph{Measures.}\todo{add PS agreement and speaker ranking} Spearman with MUSHRA on MANGO systems held out of training; arena pair accuracy; real-vs-TTS AUC; Blizzard system $\rho$. A change is adopted only if \emph{GEN} (mean of both arena scores and the mean real-vs-TTS AUC) rises on development data and added noise does not raise TTS scores. One-error AUC and word-ID accuracy. Top-1 retrieval and EER. Bootstrap CIs.
+\paragraph{Controlled comparison.} Every MANGO number holds the scored system out: trained on all five systems, a head reached Spearman 0.71 (Hindi) and 0.88 (Tamil), but a score only identifying the system reached 0.70 and 0.86; with the system held out the head fell to $-0.06$ and $-0.17$.\todo{bridge to Table 6}
+
+\paragraph{Headline.} The evaluator wins on noisy MANGO, real-versus-TTS (a training target), Hindi word ID, speaker retrieval and the Tamil arena, and loses on ranking Hindi and Blizzard 2015 TTS systems (Table~\ref{tab:p4}; §\ref{sec:p4-plan}). Scoring a 10\,s clip takes 1.7--14.5\,s per criterion on a laptop CPU (no GPU).
+% CUT (space): Scoring a 10\,s clip takes 2.6\,s for naturalness, 14.5\,s for pronunciation and 1.7\,s for speaker similarity on a laptop CPU, so the frozen CLI needs no GPU.
+
+
+\begin{table}[t]
+\centering\footnotesize\tabstyle
+\setlength{\tabcolsep}{3pt}
+\caption{Part 4 on data never used for training or tuning, each row scored once. Baselines: UTMOS22 and MMS-1b-all stand in for IndicMOS and IndicConformer (Table~\ref{tab:setup}). $^{\S}$Anchor corpus, other speakers. $^\dagger$Hindi phoneme model (letters: word ID .876, one-error AUC .680). Bold: better.}
+% CUT (space; shorter caption above): \caption{Part 4 on data never used for training or choosing a setting; settings were chosen on development data and each row was scored once. UTMOS22 stands in for the declared IndicMOS, which is at chance on MANGO, and the MMS-1b-all round trip for the declared IndicConformer, not yet run. Our naturalness model is trained to hold raw Vaani and SLR127 speech above TTS, so real-vs-TTS AUC on other corpora tests whether that goal transfers. $^{\S}$Same corpus as an anchor, other speakers. $^\dagger$Hindi phoneme model (letters: word ID .876, one-error AUC .680). $^\ddagger$Favours the MMS family; not used for any decision. Bold: better.}
+
+\label{tab:p4}
+\begin{tabular}{lcc}
+\toprule
+\headrow \hd{Measure} & \hd{Baseline} & \hd{Ours} \\
+\midrule
+\grouprow{3}{Naturalness (baseline UTMOS22)}
+MANGO held-out $\rho$, Hi: clean, noisy & .351, .103 & \textbf{.382}, \textbf{.332} \\
+MANGO held-out $\rho$, Ta: clean, noisy & .508, .135 & \textbf{.520}, \textbf{.470} \\
+Arena pairs matching listener: Hi, Ta & \textbf{.667}, .417 & .574, \textbf{.642} \\
+Blizzard 2015 system ranking $\rho$ & $\boldsymbol{+}$\textbf{.43} & $-$.28 \\
+Blizzard 2015 natural $>$ TTS AUC & \textbf{.99} & .90 \\
+Real $>$ TTS AUC: Kathbath-Hi, LAHAJA, & .24, .13, & \textbf{.95}, \textbf{.93}, \\
+\quad Kathbath-Ta, Vaani$^{\S}$ & .20, .05 & \textbf{.82}, \textbf{.95} \\
+GEN (adoption score) & .412 & \textbf{.709} \\
+\grouprow{3}{Pronunciation (baseline MMS-1b-all round trip)}
+One-error AUC, Kathbath: Hi, Ta & .614, .571 & \textbf{.738}$^\dagger$, \textbf{.660} \\
+Three-error AUC, Kathbath: Hi, Ta & .794, .701 & \textbf{.957}$^\dagger$, \textbf{.890} \\
+% CUT (space; differences within noise): Paired one-error win rate: Hi, Ta & .960, .948 & \textbf{.968}$^\dagger$, \textbf{.953} \\
+Word ID, Kathbath Hindi (2{,}101 items) & .755 & \textbf{.895}$^\dagger$ \\
+Broken word among flags: Hi, Ta (chance .13, .16) & -- & \textbf{.90}, \textbf{.89} \\
+% CUT (space; favours MMS, not used for decisions): Word ID, MMS-TTS pairs$^\ddagger$: Hi, Ta & .59, .50 & \textbf{.77}$^\dagger$, \textbf{.79} \\
+\grouprow{3}{Speaker similarity (baseline WavLM-SV)}
+Cross-recording top-1, 296 speakers & 42.8\% & \textbf{85.6\%} \\
+Equal error rate & 7.2\% & \textbf{1.9\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Naturalness.}\todo{ablate system projection; channel-matched control} Ridge heads fit MANGO's MUSHRA ratings on time-pooled MMS-300m layers 2, 3, 4 and 6, after nuisance attribute projection\citep{solomonoff2005nap} removes noise, channel and TTS-system directions. Raw real clips (Vaani, SLR127) join at MANGO's studio rating, 18 points above TTS; speech-restored anchors were memorized. Off-the-shelf predictors (UTMOS, Distill-MOS\citep{stahl2025distillmos}, SQUIM\citep{kumar2023squim}, Audiobox\citep{tjandra2025audiobox}) rate phone speech below TTS (AUC 0.003--0.24); ours rates it above on every unseen corpus.
+% CUT (space; in-sample, and conflicts with the test-set description): On our test set (1--5 scale), Tamil humans average 4.60 against 3.80--3.88 for TTS (in-sample: they were training constraints); Hindi TTS averages 3.88--4.00, with no Hindi human recordings.
+
+
+\paragraph{Pronunciation.} Each written sound with a PS contrast partner is checked. GOP is the CTC log-likelihood of the intended text minus that with the sound swapped for its strongest partner, without a language model. Hindi uses an IPA phoneme model (xnpx, XLSR-53\citep{conneau2020xlsr}), with text converted by rules fitted to its output. Tamil uses MMS-1b-all letters, since Tamil script spells every tested contrast with distinct letters; it does not write voicing, so voicing is not tested. The clip score is the mean of the worst 10\% of $\sigma(\mathrm{GOP})$. The predicted word is whichever text fits better, so the scorer never abstains.\todo{choose on dev split; `unclear' output}
+% CUT (space; same numbers in Table 6 dagger note): On native Kathbath speech, the Hindi phoneme model raises one-error AUC from 0.680 to 0.738 and real-speech word ID from 0.876 to 0.895.
+ For Tamil, both phoneme models we could run (speech31, ZIPA\citep{zhu2025zipa}) reach 0.630 against 0.660 for letters, so Tamil stays on letters until a stronger phoneme model exists.
+% CUT (space; Table 6 row): Forced alignment includes the broken word among its flags in 89--90\% of one-error clips.
+% CUT (space; Failures: Simulated errors only): These errors are written into the text of correct speech; real TTS errors are untested.
+
+
+\paragraph{Speaker similarity.} No back-end we tried (PLDA\citep{ioffe2006plda}, whitening and others) lifts WavLM-SV or UniSpeech-SV\citep{chen2021unispeechsat} above 51\% top-1, so the encoder is the limit; back-ends chosen on same-session positives even lost across recordings. We sum CAM++\citep{wang2023campp} and ECAPA\citep{desplanques2020ecapa} cosines, each first AS-normalized (adaptive symmetric score normalization)\citep{matejka2017asnorm}; a logistic map fitted on development speakers turns the sum into a match probability (development EER 1.9\%). Hindi trails Tamil (79.5\% against 95.3\%)\todo{pool sizes; EER splits} mainly because of the test pools (93.8\% against 97.6\% on matched Kathbath speakers).
+% CUT (space): In per-corpus pools of unseen speakers top-1 is 93.8--99.5\%, including read against spontaneous speech.
+
+% CUT (space): Fine-tuning CAM++ on 8{,}657 Indic clips raised development but not test accuracy.
+
+% CUT (space; in Failures (No clones)): All of this is real speech; Part~2 clones and Part~2 speakers reading their other languages have not yet been scored.
+When Part~2 clones are scored, we also report CAM++ alone, since Part~2 tunes with ECAPA.\todo{third encoder (Seed-VC uses CAM++); single-encoder rows}
+
+\begin{table}[t]
+\centering\footnotesize\tabstyle
+\setlength{\tabcolsep}{3pt}
+\caption{Part~4 errors by category.}
+\label{tab:p4err}
+\begin{tabular}{p{0.27\columnwidth}p{0.66\columnwidth}}
+\toprule
+\headrow \hd{Category} & \hd{Evidence} \\
+\midrule
+Channel cues taken for quality & Adding 20--28\,dB noise raises our TTS scores by 0.34\,SD (Hi) and 0.17\,SD (Ta); an Audiobox add-on that raised GEN to .733 did so by 2.5\,SD and was dropped \\
+TTS systems ranked against listeners & Hindi arena: .623 on pairs with IndicF5, .529 on the 68 pairs among six commercial systems; a score knowing only each system's win rate reaches .667 (Hi), .758 (Ta) \\
+Word decided by the text, not the audio & Tamil, 24 new word pairs in four unseen voices: ra/\b{r}a .50 (same answer for both words), \b{n}a/\d{n}a .75, laterals .84; stops, length, gemination 1.00. Hindi: the phoneme model gains most on nasalization (+.065 word ID) \\
+% CUT (space; moved to speaker paragraph): Shared session taken for a shared speaker & Back-ends chosen on same-session positives lost on the cross-recording test (47.1\%, 43.5\% against 48.9\%, 51.4\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Failure analysis and revised plan}
+\label{sec:p4-plan}
+\paragraph{Failures.} Table~\ref{tab:p4err} gives evidence by category. \emph{Ranking TTS against TTS:} our naturalness model detects real speech but ranks TTS systems poorly (UTMOS 0.588 on the commercial Hindi pairs) and backwards on Blizzard, while a system's win rate alone reaches .667 (Hi) and .758 (Ta); fifteen experiments on this gap stayed within noise.
+% CUT (space; Table 7 row 1): \emph{Recording cues game the real-vs-TTS axis:} the Audiobox add-on failed the noise check, and our own model rewards noise slightly.
+
+% CUT (space): Variation between repeated words separates real from TTS (AUC 0.74, 0.77) yet picks the arena winner 40--42\% of the time.
+ \emph{Simulated errors only:} no test yet judges a real borderline mispronunciation, and one error per clip stays hard to spot (AUC 0.66--0.74). \emph{No clones:} speaker tests use real speech only.
+
+\paragraph{Changes and experiments.}\todo{plan IndicConformer and IndicMOS runs; Tamil r/R, n/N merge} Tiered naturalness: the current model decides real versus TTS and a ranker trained on many rated systems orders TTS clips, with the noise check mandatory; Hindi pronunciation moves to the phoneme model if listener word labels confirm it. To freeze: (1)~tiered naturalness on GEN and a within-TTS axis; (2)~a clean-studio reference term against the noise bias; (3)~the Hindi phoneme scorer; (4)~speaker similarity on IndicF5 clones and cross-lingual pairs; (5)~blend weights refit on the organizers' ratings of our set. \emph{Risks:} without a passing ranker, the current model stays default; cross-lingual similarity is tested on our Part~2 test set, where each speaker reads two other languages.

@@ -1,0 +1,29 @@
+{
+  "clips": 8983,
+  "source_sample_rates": [
+    16000
+  ],
+  "top1_counts": {
+    "Bhojpuri": 5791,
+    "Magahi": 584,
+    "Chhattisgarhi": 293,
+    "Urdu": 288,
+    "Hindi": 274,
+    "Surgujia": 254,
+    "Khariboli": 242,
+    "Sadri": 232,
+    "Khortha": 181,
+    "Bajjika": 161,
+    "Maithili": 104,
+    "Angika": 90,
+    "Malvani": 71,
+    "Garhwali": 67,
+    "Kannada": 51
+  },
+  "share_top1_hindi_or_bhojpuri": 0.6751641990426361,
+  "vaani_binary_counts": {
+    "bhojpuri": 7732,
+    "hindi": 1251
+  },
+  "median_p_bho_vs_hin": 0.9925980336077007
+}

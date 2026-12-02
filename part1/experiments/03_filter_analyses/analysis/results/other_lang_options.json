@@ -1,0 +1,47 @@
+{
+  "keep all other-language": {
+    "hours": 408.4,
+    "CER": 0.1273,
+    "with_conf_-0.28": {
+      "hours": 374.7,
+      "CER": 0.1192,
+      "clips": 202383
+    }
+  },
+  "drop other-language with top1_prob > 0.9": {
+    "hours": 406.3,
+    "CER": 0.1272,
+    "with_conf_-0.28": {
+      "hours": 373.2,
+      "CER": 0.1192,
+      "clips": 201454
+    }
+  },
+  "drop other-language with top1_prob > 0.7": {
+    "hours": 393.4,
+    "CER": 0.1263,
+    "with_conf_-0.28": {
+      "hours": 362.2,
+      "CER": 0.1186,
+      "clips": 194786
+    }
+  },
+  "drop other-language with top1_prob > 0.5": {
+    "hours": 371.3,
+    "CER": 0.1248,
+    "with_conf_-0.28": {
+      "hours": 343.4,
+      "CER": 0.1174,
+      "clips": 183150
+    }
+  },
+  "drop all other-language": {
+    "hours": 328.5,
+    "CER": 0.1222,
+    "with_conf_-0.28": {
+      "hours": 307.8,
+      "CER": 0.1159,
+      "clips": 160315
+    }
+  }
+}

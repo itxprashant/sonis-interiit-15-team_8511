@@ -1,0 +1,190 @@
+{
+ "listeners": [
+  {
+   "answered": 50,
+   "exported_at": "2026-11-12T16:00:47.992Z",
+   "name": "Member E",
+   "native": "English, Hindi, Marathi",
+   "pair": "hi-en",
+   "sped_up": 0
+  },
+  {
+   "answered": 50,
+   "exported_at": "2026-11-12T15:22:31.275Z",
+   "name": "Member A",
+   "native": "Hindi English",
+   "pair": "hi-en",
+   "sped_up": 48
+  },
+  {
+   "answered": 50,
+   "exported_at": "2026-11-12T15:53:17.538Z",
+   "name": "Member F",
+   "native": "Hindi, English",
+   "pair": "hi-en",
+   "sped_up": 0
+  },
+  {
+   "answered": 50,
+   "exported_at": "2026-11-12T15:17:46.236Z",
+   "name": "Member G",
+   "native": "Tamil",
+   "pair": "ta-en",
+   "sped_up": 2
+  },
+  {
+   "answered": 50,
+   "exported_at": "2026-11-12T16:45:26.509Z",
+   "name": "Member H",
+   "native": "Tamil",
+   "pair": "ta-en",
+   "sped_up": 27
+  },
+  {
+   "answered": 50,
+   "exported_at": "2026-11-12T16:14:42.130Z",
+   "name": "Member I",
+   "native": "Tamil",
+   "pair": "ta-en",
+   "sped_up": 48
+  }
+ ],
+ "measure": "mixed_language_reading",
+ "pairs": {
+  "all": {
+   "listeners_per_reply": [
+    3,
+    3
+   ],
+   "n_items": 50,
+   "questions": {
+    "baseline": {
+     "n": 150,
+     "q1": 0.4866666666666667,
+     "q2": 0.98,
+     "q3": 0.6866666666666666
+    },
+    "current": {
+     "n": 150,
+     "q1": 0.6866666666666666,
+     "q2": 0.9933333333333333,
+     "q3": 0.6866666666666666
+    }
+   },
+   "systems": {
+    "baseline": {
+     "ci": [
+      0.26666666666666666,
+      0.5
+     ],
+     "value": 0.38
+    },
+    "current": {
+     "ci": [
+      0.3933333333333333,
+      0.6
+     ],
+     "value": 0.4933333333333333
+    },
+    "current-baseline": {
+     "ci": [
+      -0.046666666666666676,
+      0.26666666666666666
+     ],
+     "value": 0.11333333333333333
+    }
+   }
+  },
+  "hi-en": {
+   "listeners_per_reply": [
+    3,
+    3
+   ],
+   "n_items": 25,
+   "questions": {
+    "baseline": {
+     "n": 75,
+     "q1": 0.48,
+     "q2": 0.96,
+     "q3": 0.6533333333333333
+    },
+    "current": {
+     "n": 75,
+     "q1": 0.7733333333333333,
+     "q2": 0.9866666666666667,
+     "q3": 0.7733333333333333
+    }
+   },
+   "systems": {
+    "baseline": {
+     "ci": [
+      0.22666666666666666,
+      0.5333333333333333
+     ],
+     "value": 0.37333333333333335
+    },
+    "current": {
+     "ci": [
+      0.4533333333333333,
+      0.7333333333333333
+     ],
+     "value": 0.6
+    },
+    "current-baseline": {
+     "ci": [
+      0.013333333333333334,
+      0.42666666666666664
+     ],
+     "value": 0.22666666666666666
+    }
+   }
+  },
+  "ta-en": {
+   "listeners_per_reply": [
+    3,
+    3
+   ],
+   "n_items": 25,
+   "questions": {
+    "baseline": {
+     "n": 75,
+     "q1": 0.49333333333333335,
+     "q2": 1.0,
+     "q3": 0.72
+    },
+    "current": {
+     "n": 75,
+     "q1": 0.6,
+     "q2": 1.0,
+     "q3": 0.6
+    }
+   },
+   "systems": {
+    "baseline": {
+     "ci": [
+      0.21333333333333332,
+      0.56
+     ],
+     "value": 0.38666666666666666
+    },
+    "current": {
+     "ci": [
+      0.2533333333333333,
+      0.5333333333333333
+     ],
+     "value": 0.38666666666666666
+    },
+    "current-baseline": {
+     "ci": [
+      -0.24000000000000005,
+      0.22666666666666666
+     ],
+     "value": -1.1102230246251566e-17
+    }
+   }
+  }
+ },
+ "seed": 4,
+ "skipped": [],
+ "version": "cc26d2ba"
+}

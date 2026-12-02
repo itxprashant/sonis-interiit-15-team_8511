@@ -1,0 +1,65 @@
+{
+  "_comment": "part2_codebook_indep (team decision 2026-11-28): CODEBOOK-INDEPENDENT OmniVoice. A-nn's recipe exactly (from BASE, LoRA r32/a64 + 4 soft prompts x 32, 30k steps, batch 16384, lr 1e-4 / prompts 1e-3, warmup 1000, prompt wd 0.01, seed 42; layouts nat 0.40 / xl 0.25 / real 0.20 / plain 0.15, script switch 0.5, English x4) except the donors: random native speakers from the whole filtered pool (UTMOSv2 floor + CER<=0.15; not a bank), converted with part2_codebook_train's B-ws ema-8000.",
+  "output_dir": "${P2_WORK_DIR}/codebook_indep/runs/a_indep",
+  "data_config": "${P2_WORK_DIR}/codebook_indep/cache/train_indep/pairs/a_rand/data_config.json",
+  "use_lora": true,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "use_prompts": true,
+  "prompt_langs": [
+    "hi",
+    "ta",
+    "en",
+    "bho"
+  ],
+  "prompt_tokens": 32,
+  "prompt_lr": 0.001,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_type": "steps",
+  "warmup_steps": 1000,
+  "lr_scheduler_type": "cosine",
+  "max_grad_norm": 1.0,
+  "steps": 30000,
+  "seed": 42,
+  "batch_tokens": 16384,
+  "num_workers": 3,
+  "attn_implementation": "flex_attention",
+  "mixed_precision": "bf16",
+  "audio_codebook_weights": [
+    8,
+    8,
+    6,
+    6,
+    4,
+    4,
+    2,
+    2
+  ],
+  "drop_cond_ratio": 0.1,
+  "prompt_ratio_range": [
+    0.0,
+    0.3
+  ],
+  "mask_ratio_range": [
+    0.0,
+    1.0
+  ],
+  "language_ratio": 0.8,
+  "use_pinyin_ratio": 0.3,
+  "instruct_ratio": 1.0,
+  "only_instruct_ratio": 0.5,
+  "log_every": 50,
+  "save_every": 2000,
+  "prompt_weight_decay": 0.01
+}

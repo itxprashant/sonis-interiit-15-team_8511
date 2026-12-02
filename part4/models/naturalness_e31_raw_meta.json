@@ -1,0 +1,53 @@
+{
+ "model": "e31_raw",
+ "mms_layers_hidden_states": [
+  2,
+  3,
+  4,
+  6
+ ],
+ "g_hindi": 0.5,
+ "beta_d": 0.1,
+ "z": {
+  "joint_hi": [
+   72.70904276156524,
+   7.258563580568266
+  ],
+  "joint_ta": [
+   61.501641521556586,
+   20.30060506202287
+  ],
+  "per_hi": [
+   69.97859731919216,
+   8.186447089507666
+  ],
+  "per_ta": [
+   57.28308769719752,
+   20.78562939812381
+  ],
+  "D_hi": [
+   70.80929806425588,
+   2.122017116138175
+  ],
+  "mos_hi": [
+   70.71231858407079,
+   8.134677372359931
+  ],
+  "mos_ta": [
+   61.46238,
+   22.244031616044786
+  ],
+  "comb": {
+   "hi": [
+    1.1368683772161603e-16,
+    1.5100637498737528
+   ],
+   "ta": [
+    0.0,
+    1.0000000009518897
+   ]
+  }
+ },
+ "trained_on": "MANGO (Hindi ANC dropped) + noise-aug copies + 300 raw Vaani Hindi clips (1 per speaker) + 218 raw SLR127 Tamil clips as real-speech anchors (rows + pairs) + own Tamil human pairs",
+ "seconds": 8.5
+}

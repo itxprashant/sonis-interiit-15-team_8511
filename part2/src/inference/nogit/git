@@ -1,0 +1,3 @@
+#!/bin/sh
+# stub: DeepFilterNet asks git for its own commit hash; exit != 0 = "not a git checkout" (handled by df.utils)
+exit 128

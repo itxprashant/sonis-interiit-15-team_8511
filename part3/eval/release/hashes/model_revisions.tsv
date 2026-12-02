@@ -1,0 +1,15 @@
+model	revision
+muril-base-cased	-
+indicxlit	-
+gemma-4-e4b-it	3555bddc93a623db8887dd2e52123facc45ade77
+sarvam-m	-
+whisper-large-v3	-
+wavlm-base-plus-sv	-
+muril-large-cased	-
+tagger_lora_large_ckpt	-
+tagger_lora_large_export	-
+muril-large-cased_shipped	ace319f0d17524297957e249aff028b0b7357ab5
+short_sense_lora_large_2	-
+short_sense_lora_large_2_shipped	-
+spell_freq_ckpt	-
+spell_freq_shipped	-

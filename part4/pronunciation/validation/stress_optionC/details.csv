@@ -1,0 +1,23 @@
+clip_id,language,engine,score,status,n_sounds,word_method,intended,margin,predicted_word
+normal_hi,Hindi,Hindi_ic,0.012167,ok,114,exact,target,16.0267,काला
+normal_ta,Tamil,Tamil_letters,0.073901,ok,104,exact,target,11.2084,கடை
+no_pair_hi,Hindi,Hindi_ic,0.383841,ok,126,,,,
+lang_codes_hi,Hindi,Hindi_ic,0.012167,ok,114,exact,target,16.0267,काला
+lang_upper_ta,Tamil,Tamil_letters,0.073901,ok,104,exact,target,11.2084,கடை
+lang_native_ta,Tamil,Tamil_letters,0.073901,ok,104,exact,target,11.2084,கடை
+swapped_pair_hi,Hindi,Hindi_ic,0.012167,ok,114,exact_c,contrast,-16.0267,काला
+word_absent_hi,Hindi,Hindi_ic,0.012167,ok,114,not_found,target,,कमल
+one_word_hi,Hindi,Hindi_ic,0.012167,ok,114,one_word_given,,,काला
+punct_target_hi,Hindi,Hindi_ic,0.012167,ok,114,exact,target,16.0267,काला।
+digits_latin_hi,Hindi,Hindi_ic,0.000000,ok,114,exact,target,16.0266,काला
+only_latin,Hindi,Hindi_ic,0.012167,fallback: no checkable sound in the text,0,,,,
+empty_text,Hindi,Hindi_ic,0.012167,fallback: no checkable sound in the text,0,,,,
+stereo_48k,Hindi,Hindi_ic,0.011748,ok,114,exact,target,16.0318,काला
+aac_m4a,Hindi,,0.012167,fallback: LibsndfileError: Error opening 'pronunciation/validation/stress_optionC/inputs/audio/hi.m4a': Format not recognised.,0,error,target,,काला
+flac,Hindi,Hindi_ic,0.012167,ok,114,exact,target,16.0267,काला
+tiny_audio,Hindi,,0.012167,fallback: ValueError: audio shorter than 0.1 s,0,error,target,,काला
+silence,Tamil,Tamil_letters,0.500000,ok,104,exact,target,0.0,கடை
+missing_file,Hindi,,0.012167,fallback: LibsndfileError: Error opening 'pronunciation/validation/stress_optionC/inputs/audio/nope.wav': System error.,0,error,target,,काला
+english,English,,0.500000,fallback: ValueError: unsupported language 'English',0,error,,,
+dup_id,Hindi,Hindi_ic,0.012167,ok,114,,,,
+dup_id,Tamil,Tamil_letters,0.073901,ok,104,,,,

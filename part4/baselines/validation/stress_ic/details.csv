@@ -1,0 +1,23 @@
+clip_id,language,score,predicted_word,status,n_sounds,margin,word_method
+normal_hi,Hindi,0.965535,काला,ok,114,16.0267,exact
+normal_ta,Tamil,0.997601,கடை,ok,104,18.1286,exact
+no_pair_hi,Hindi,0.993447,,ok,126,,
+lang_codes_hi,Hindi,0.965535,काला,ok,114,16.0267,exact
+lang_upper_ta,Tamil,0.997601,கடை,ok,104,18.1286,exact
+lang_native_ta,Tamil,0.997601,கடை,ok,104,18.1286,exact
+swapped_pair_hi,Hindi,0.965535,काला,ok,114,-16.0267,exact_c
+word_absent_hi,Hindi,0.965535,unclear,ok,114,,not_found
+one_word_hi,Hindi,0.965535,काला,ok,114,,
+punct_target_hi,Hindi,0.965535,काला।,ok,114,16.0267,exact
+digits_latin_hi,Hindi,0.961694,काला,ok,114,16.0266,exact
+only_latin,Hindi,0.965535,,fallback: no checkable sound,0,,
+empty_text,Hindi,0.965535,,fallback: no checkable sound,0,,
+stereo_48k,Hindi,0.965510,काला,ok,114,16.0318,exact
+aac_m4a,Hindi,0.965535,unclear,fallback: LibsndfileError: Error opening 'pronunciation/validation/stress/inputs/audio/hi.m4a': Format not recognised.,0,,
+flac,Hindi,0.965535,काला,ok,114,16.0267,exact
+tiny_audio,Hindi,0.965535,unclear,fallback: ValueError: audio shorter than 0.1 s,0,,
+silence,Tamil,0.500000,unclear,ok,104,0.0,exact
+missing_file,Hindi,0.965535,unclear,fallback: LibsndfileError: Error opening 'pronunciation/validation/stress/inputs/audio/nope.wav': System error.,0,,
+english,~,0.500000,,fallback: ValueError: unsupported language 'English',0,,
+dup_id,Hindi,0.965535,,ok,114,,
+dup_id,Tamil,0.997601,,ok,104,,

@@ -1,0 +1,49 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[fig,
+  data/.style={draw=black!55, line width=.5pt, fill=white, rounded corners=2pt, inner sep=3pt},
+  io/.style={font=\sffamily\tiny\bfseries, text=black!65, inner sep=1pt},
+  stepno/.style={circle, fill=black!75, text=white, font=\sffamily\tiny\bfseries, inner sep=0pt, minimum size=2.8mm}]
+% ---- input: the raw agent reply, as data
+\node[data, text width=51mm, align=left] (in) at (2.85,.9)
+  {\ttfamily refund: Rs 2,500 aapko kal tak milenge};
+\node[io, anchor=south west] at (in.north west) {INPUT\,\textperiodcentered\,agent reply};
+% ---- our frontend
+\node[our, text width=27mm, minimum height=5mm] (tag) at (6.85,0) {\mbox{MuRIL+CRF tagger}};
+\badge{tag}{flame}
+\draw[flow] (in.east) -| (tag.north);
+\node[chip, draw=fgray, fill=gray!12, anchor=west] (w1) at (.3,-.72) {refund};
+\node[chip, draw=forange, fill=forange!15, right=1.2mm of w1] (w2) {Rs 2,500};
+\node[chip, draw=fblue, fill=fblue!12, right=1.2mm of w2] (w3) {aapko};
+\node[chip, draw=fblue, fill=fblue!12, right=1.2mm of w3] (w4) {kal};
+\node[chip, draw=fblue, fill=fblue!12, right=1.2mm of w4] (w5) {tak};
+\node[chip, draw=fblue, fill=fblue!12, right=1.2mm of w5] (w6) {milenge};
+\foreach \w/\t/\c in {w1/en/fgray, w2/amount\,{\textperiodcentered}\,hi/forange, w3/hi/fblue, w4/hi/fblue, w5/hi/fblue, w6/hi/fblue}
+  \node[note, text=\c!80!black, anchor=north] at (\w.south) {\t};
+\draw[flow] ([xshift=-4mm]tag.south) |- (w6.east);
+\node[blk, draw=forange, fill=forange!8, text width=19mm, minimum height=5mm] (rul) at (1.55,-1.5) {Grammars};
+\node[frz, text width=19mm, minimum height=5mm] (xl) at (4.35,-1.5) {IndicXlit top 8};
+\node[plan, text width=17mm, minimum height=5mm] (fb) at (6.85,-1.5) {LLM fallback};
+\badge{xl}{snow}
+\draw[flow, draw=forange] ([yshift=-2.4mm]w2.south) -- (rul.north);
+\foreach \w in {w3,w4,w5,w6}
+  \draw[flow, draw=fblue] ([yshift=-2.4mm]\w.south) -- (xl.north);
+\draw[flow, dashed, draw=forange] ([xshift=4mm]tag.south) -- ([xshift=4mm]tag.south |- fb.north);
+\foreach \n/\k in {tag/1, rul/2, xl/3, fb/4} \node[stepno] at (\n.north west) {\k};   % steps named in the caption
+\begin{scope}[on background layer]
+  \node[panel, fit=(tag)(w1)(w6)(rul)(xl)(fb), inner xsep=5pt, inner ysep=6pt, yshift=1pt] (fe) {};
+\end{scope}
+\node[io, anchor=north west] at ([xshift=2pt,yshift=-2pt]fe.north west) {OUR FRONTEND};
+% ---- output: the spoken text it produces, as data (\dev: Devanagari under XeLaTeX, romanized under pdfLaTeX)
+\node[fill=gray!14, inner sep=1.6pt, anchor=west, font=\sffamily\scriptsize] (o1) at (1.15,-2.25) {\strut refund:};
+\node[fill=forange!16, inner sep=1.6pt, right=.8mm of o1, font=\sffamily\scriptsize] (o2) {\strut\dev{दो हज़ार पाँच सौ रुपये}{do hazaar paanch sau rupaye}};
+\node[fill=fblue!14, inner sep=1.6pt, right=.8mm of o2, font=\sffamily\scriptsize] (o3) {\strut\dev{आपको कल तक मिलेंगे}{aapko kal tak milenge}};
+\begin{scope}[on background layer]\node[data, fit=(o1)(o2)(o3), inner xsep=5pt, inner ysep=3pt] (out) {};\end{scope}
+\node[io, anchor=north west] at ([yshift=-1pt]out.south west) {OUTPUT\,\textperiodcentered\,spoken text, to the Part~2 voice};
+\draw[flow, draw=forange] (rul.south) -- (o2.north);
+\draw[flow, draw=fblue] (xl.south) -- (o3.north);
+\draw[flow, dashed, draw=forange] (fb.south) |- (out.east);
+\end{tikzpicture}
+\caption{Part~3 on an example reply: the agent's text goes in, the spoken text comes out. Steps: (1)~tag, (2)~read the facts, (3)~spell the romanized words, (4)~fallback.}
+\label{fig:p3}
+\end{figure}

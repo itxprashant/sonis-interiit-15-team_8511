@@ -1,0 +1,23 @@
+# Large or regenerable data: re-create with naturalness/download_mango.py and native_data/run.py
+data/
+outputs/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+*.pem
+.pytest_cache/
+
+# Isolated IndicF5 environment and per-run logs
+.venv_indicf5/
+logs/*.log
+
+# Part 2 text-emotion checkpoint (1 GB, copied from the cluster)
+models/emotion_text/*.pt
+
+# downloaded IndicConformer tokenizers (fetched and SHA-256-checked at first use)
+pronunciation/.cache/
+
+# team-specific identity patterns for tools/scan_for_identity.py: kept on each machine, never committed
+tools/identity_denylist.local.txt

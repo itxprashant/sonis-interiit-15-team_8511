@@ -1,0 +1,8 @@
+# Symbols left in a span after rendering, read as words in the span's language (final safety sweep).
+symbol	hi	en	ta
+#	नंबर	number	எண்
+%	प्रतिशत	percent	சதவீதம்
+&	और	and	மற்றும்
++	प्लस	plus	பிளஸ்
+=	बराबर	equals	சமம்
+@	एट	at	அட்

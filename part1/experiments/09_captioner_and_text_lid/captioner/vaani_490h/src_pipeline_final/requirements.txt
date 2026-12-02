@@ -1,0 +1,12 @@
+numpy
+pyarrow
+scipy
+soundfile
+torch
+transformers
+huggingface_hub
+sentencepiece
+joblib
+scikit-learn
+jiwer
+sentence-transformers

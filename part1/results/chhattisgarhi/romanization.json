@@ -1,0 +1,38 @@
+{
+  "language": "Chhattisgarhi",
+  "model": "google/gemma-4-31B-it @ 3548789868c5356dbf307c98e6f609007b82b3eb",
+  "lexicon": {
+    "vocab_words": 55663,
+    "pass1_english": 7192,
+    "pass2_targets": 7192,
+    "pass2_labelled": 7192,
+    "final_english": 6332
+  },
+  "eval_clips": 9436,
+  "before_romanization": {
+    "CER": 0.2793689556040817,
+    "WER": 0.5118219845974846,
+    "english_recall": 0.0,
+    "english_precision": 0.0,
+    "latin_words_out": 154,
+    "latin_words_human": 9804
+  },
+  "after_romanization": {
+    "CER": 0.21302602803069323,
+    "WER": 0.4651019447060779,
+    "english_recall": 0.7613219094247246,
+    "english_precision": 0.7502261533822495,
+    "latin_words_out": 9949,
+    "latin_words_human": 9804
+  },
+  "manifest": {
+    "rows": 200552,
+    "rows_changed": 126694
+  },
+  "asr_vs_vaani_devanagari": {
+    "clips": 9436,
+    "clips_left_out_empty": 0,
+    "CER": 0.20179562563885717,
+    "WER": 0.45910588561717475
+  }
+}

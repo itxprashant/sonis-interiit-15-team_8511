@@ -1,0 +1,2012 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=20mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\urlstyle{tt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Part 3 end-term: runs, ablations and rigour}
+\fancyhead[R]{\small 1 Dec 2026 (draft)}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{\footnote{Source: \path{#1}}}
+\setlength{\emergencystretch}{2em}
+% A number or result still waiting on a cluster job: shown in red so nothing pending reads as a result.
+\newcommand{\pend}[1][pending]{\textcolor{red!70!black}{\textit{#1}}}
+\newcommand{\ok}{\textcolor{green!45!black}{done}}
+\newcommand{\partly}{\textcolor{orange!80!black}{partly}}
+\newcommand{\todo}{\textcolor{red!70!black}{to do}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Part 3 end-term: every run and ablation, and the rigour behind them}\\[4pt]
+{\large Text frontend for voice agents (Hinglish and Tamil-English)}\\[6pt]
+{\small Team 8511 \quad branch \code{endterm} \quad draft of 1 December 2026, before the freeze}
+\end{center}
+
+\begin{abstract}\noindent
+\textbf{Historical draft (1 December 2026). It describes the system before the 2 December updates; the shipped system and its numbers are in \code{docs/results.md}.}
+
+This report records every run and ablation made for the Part 3 end-term submission. It also shows, item by item, how each one
+answers the rigour the end-term guidelines ask for. The final system tags each reply with a trained span tagger (final\_v7
+B\_s4). A rule planner settles ambiguous spans, a span renderer reads them out, and IndicXlit with a MuRIL rerank
+transliterates. A prompted Gemma 4 E4B fallback reads only the spans no rule can parse. Since 30 November, Part 2's final
+system speaks the text with our voice bridge off, for the end-term outputs and the bench alike (\S\ref{sec:voice}). Every audio
+run in this report was made before that switch, by base OmniVoice through our bridge; none has been spoken by Part 2's final
+system yet. Text-level results are in. On validation (1,187 replies, end-to-end text) the final system reads
+\textbf{96.6\%} of facts right, reply score 95.5 (95\% CI 94.6--96.4). With the trained tagger swapped for a rules-only tagger
+and everything else held fixed, it reads 92.3\% ($-4.8$ reply score, paired CI $-6.0$ to $-3.5$). The Appendix~C baseline reads
+62.7\% ($-31.4$, $-33.7$ to $-28.9$). Dev-R hold agrees ($-2.6$ and $-36.1$). On test, read once, the tagger's pick read
+\textbf{95.4\%}. The ablations cover the tagger's training size, the planner, the input sanitizer, the fallback, and a
+seven-switch text grid, each with paired CIs. Our frontend takes 25\,ms per reply (median, one A100), against 2.6\,s for
+Sarvam-M to finish its completion. By ear on test (R1: every system through base OmniVoice and our bridge), ours is heard at a reply
+score of \textbf{80.0} (77.4--82.7), $+17.3$ above the Appendix~C baseline ($+13.2$ to $+21.2$) and $+3.4$ above the rules-only
+control ($+0.7$ to $+5.9$); the gold text is heard at 90.0. Cells still waiting on a cluster job are marked \pend{} and are filled
+from the run folders named in each table.
+\end{abstract}
+
+\tableofcontents
+\vspace{4pt}
+
+%==============================================================================================================================
+\section{The system, its switches and how it is scored}
+%==============================================================================================================================
+
+\subsection{The final system}
+
+Table~\ref{tab:system} lists each stage in the order it runs. Each stage also has the switch that removes or replaces it for an
+ablation. Every switch is read once into a frozen \code{RenderConfig} (\code{frontend/settings.py}) and written into the meta file
+of every run, so a run folder states which arm made it.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+stage & what it does & model & ablation switch \\
+\midrule
+sanitizer & undo chat formatting (markdown, bullets, emoji, full-width or native digits, zero-width marks) & rules & \code{SANITIZE=0} \\
+tagger & span class + reading language per token (v7 tags: 15 leaves, 5 subheads) & final\_v7 B\_s4 (MuRIL + CRF + heads) & \code{tag rules}; \code{GOLD=v7} \\
+attributes & subhead values (ordinal gender, score relation, \dots) used by the rules & same tagger & \code{RIME_ATTRS=0} \\
+planner (P1) & decide ambiguous spans (short forms, clock-shaped durations, race distances) & rules & system \code{spans_noplan} \\
+span renderer & read each span in the reply's language (Starlark rule book) & rules & --- \\
+short forms & read plain short forms (Dr, min, No.) & rules & \code{RIME_PLAIN_SHORT=0} \\
+short-form meanings & a tagged Dr, St, Dt, Cr, Sec, Pt, Col, Sr or min: L12 picks a meaning; it replaces the rules' meaning only when it leads by 1.361 nats (shipped from 2 Dec) & L12: MuRIL + twelve LoRA adapters (trained by us) & \code{RIME_SENSE=l2r|0} \\
+transliteration & romanised Hindi/Tamil words to native script & IndicXlit + MuRIL rerank & \code{RIME_XLIT=top1|none} \\
+fallback & spans no rule could parse: a prompted parse-only reading & Gemma 4 E4B (no adapter) & \code{RIME_FALLBACK=off} \\
+voice & speak the text: Part 2's \code{long_generate}, our bridge off (\S\ref{sec:voice}) & Part 2's final system & --- \\
+\midrule
+voice bridge (R1--R7 only) & deliver the text to base OmniVoice (phrase calls, pauses) & OmniVoice & \code{RIME_BRIDGE=0} \\
+\bottomrule
+\end{tabularx}
+\caption{The final Part 3 system and the switch behind each ablation. The runs R1--R7 were made before two changes: the
+short-form meanings stage (1 Dec) and the switch of the voice to Part 2's final system with our bridge off (30 Nov). They were
+spoken by base OmniVoice through the bridge in the last row.}
+\label{tab:system}
+\end{table}
+
+\subsection{The voice: Part 2's final system, our bridge off}
+\label{sec:voice}
+
+On 30 November the team decided that Part 3 is spoken by Part 2's final system (its own
+\code{long_generate}) with our voice bridge off. This holds for both systems, ours and the Appendix~C baseline. The bench's
+\code{tts} stage runs it from Part 2's development folder (below); the end-term outputs (\code{eval/runner/generate.py}) run it
+through the inference Part 2 submits (1 December).
+\begin{itemize}
+\item \textbf{How the bench runs it.} \code{eval/jobs/part2_voice.sh} runs \code{eval/runner/part2_voice.py} in Part 2's own Python
+environment and imports Part 2's generation code from their folder, read only. None of their code is copied into ours; their
+checkpoint, prompt set and decoding are recorded in Part 2's section of \code{freeze.txt}.
+\item \textbf{The end-term outputs.} \code{generate} calls Part 2's submitted inference, \code{part2/scripts/run_inference.sh
+--batch items.csv --system final}, in Part 2's own environments (\code{eval/runner/part2_frozen.py}). Its input per clip is the pooled
+speaker's enrollment (\code{<lang>.wav}), its language, our spoken text or the baseline's completion exactly as written, and the
+reply's key; Part 2 transcribes the enrollment, converts donors with its Seed-VC and builds the anchor itself. One seed per reply,
+the same for both systems: the key \code{part3|<seed>|<pair>|<pooled id>} through Part 2's \code{seed_for}; chunk $i$ gets seed $+\,i$.
+\code{generate} keeps what Part 2 was asked (\code{part2/items.csv}, relative paths) and its return code, time and commit.
+\item \textbf{The bench.} Each reply gets one of Part 2's 16 development enrollees of its language (8 Hindi, 8 Tamil), rotated in
+a seeded order (\code{rng_for("part2_speaker", pair, seed=TTS_SEED)}); ours and the baseline share the speaker of a reply.
+Speaker similarity compares each clip with its own enrollment. \code{TTS_VOICE=omnivoice} keeps the old path (base OmniVoice,
+one prompt, our bridge), the path of every audio run below.
+\item \textbf{Status.} The Part 2 path has had no GPU run. It is tested with \code{FAKE=1} and a stubbed subprocess only; its
+first smoke (225404) was deleted before it started, when every evaluation job was stopped on 30 November while the code was
+still changing.
+\item \textbf{What this changes in the evidence.} R2 (\S\ref{sec:r2}) measured the bridge on base OmniVoice: it helped every
+text there (ours $+4.8$ reply heard on the hand-written 100). The submitted system does not use the bridge, so that gain is not
+part of it. How our text fares in Part 2's final system, and the headline gaps in it, are not measured yet.
+\end{itemize}
+
+\subsection{Sets}
+
+\begin{itemize}
+\item \textbf{Eval, clean} (\code{eval/data/clean}): 1,698 rows, checked by people: 1,312 written by Gemma 31B, 229 taken verbatim from public datasets (CuCom, Sangraha, COMI-LINGUA, Tanglish and others; licences in the data manifest) and 157 older replies written by LLM agents (a Claude brief). Gold fixes came from people and from Claude and Sonnet agents under the team's rulings. They are split 70/30 by class
+and pair into \textbf{validation} (614 hi-en + 573 ta-en = 1,187 replies, 1,994 facts) and \textbf{test} (264 + 247 = 511 replies,
+850 facts). The split is pinned in \code{splits.json}. Test is read once, for the final pick only. Nine rows of the pinned split
+are dropped by \code{patches.jsonl}: three for unusable gold at the build (5 Nov), and six by the test gold audit of 28 Nov
+(five duplicate templates of a kept row, one broken text), before the tagger's test read.
+\item \textbf{dev-R} (\code{eval/data/devr}): 1,312 hard replies written by Gemma, split into \textbf{tune} (923) and \textbf{hold} (389).
+The renderer and planner are tuned on tune only. Hold is the first read of any change.
+\item \textbf{Hand-written}: 100 rows (50 + 50; 292 facts, 57 names), the PS quota for the mid-term, revised after a native Tamil review and a row-by-row Gemini review.
+\item \textbf{End-term pooled inputs}: the other teams' replies, released the day after the freeze. Appendix~A selects 25 hi-en and 25 ta-en from
+them (\code{eval/runner/generate.py}).
+\end{itemize}
+
+\subsection{Measures and levels}
+
+\begin{itemize}
+\item \textbf{Facts} (the PS's Part 3 measure, ``facts and names heard correctly''). A strict verdict per fact span: the
+spoken form has to carry the value (amount, date, phone digits, \dots) in an accepted reading. \textbf{Names} are scored the same
+way. The \textbf{reply score} is the share of a reply's checks that pass, averaged over replies. \textbf{Others} covers the
+non-fact spans (measures, ordinals, short forms).
+\item \textbf{Levels.} \code{decode} uses gold tags and isolates the renderer. \code{e2e} uses our tagger and is the system as
+shipped. \code{oracle} speaks the gold spoken text, which sets the voice's ceiling. \textbf{Heard} passes the audio through ASR
+(IndicConformer core, Whisper-large-v3) and scores the transcript.
+\item \textbf{Where a fact is lost} (\code{lost_at}): tagger, normaliser, frontend (fallback included) or tts\_asr. Each run's
+\code{REPORT.md} gives the shares (\S\ref{sec:errors}).
+\item \textbf{PS automatic measures}: Whisper-large-v3 CER and WavLM-base-plus-sv speaker similarity.
+\item \textbf{Judge}: Gemma 31B with an xgrammar-constrained check of the strict verdict. Version v2 agrees with hand reading
+on 95\% of items.
+\item \textbf{Listening} (PS \S4.6): blind and in mixed order. Listeners type the facts they hear, and names are checked against a
+reference recording. Q1--Q3 are asked verbatim (\code{eval/experiments/endterm_listening/}).
+\end{itemize}
+
+\subsection{Confidence intervals: Appendix A, exactly}
+
+Every CI in this report comes from \code{eval/scoring/appendix_a.py}. The resampling follows the PS's Appendix A: SHA-256 of
+\code{seed|selection|item_id}, 1,000 replicates over items, and the 95\% interval taken at sorted positions 24 and 974. Item ids
+are sorted by UTF-8 bytes. A unit test checks the PS worked example (seed 123, $r=1$, $n=10$ gives draws 0, 8, 1). The
+difference between two systems uses the \emph{same} draws for both (a paired key), so its CI is the CI of the paired difference.
+Development runs use \code{CI_SEED=4}, the team seed. The locked outputs will use the seed released with the pooled inputs.
+
+%==============================================================================================================================
+\section{Runs, in the order they were made}
+%==============================================================================================================================
+
+The criterion of every study was written in its README before the run it judges. Every run has a LOGBOOK entry, newest first.
+Table~\ref{tab:jobs} in the appendix lists every cluster job of the end-term work.
+
+\subsection{The final tagger: A vs B pick, and test read once}
+
+\textbf{Question.} Is the reading language better predicted inside the level-1 CRF (variant A, 18 labels) or by a separate
+language head (variant B, a 9-label CRF + a 2-way head)?\src{tagger/experiments/final_v7/README.md}
+
+\textbf{Pre-registered rule.} For each run, take the checkpoint with the best v5dev macro-F1. Average each variant over seeds
+4, 5, 6. Keep B if its dev-R e2e fact accuracy is at least A's minus 0.3 points. Validation is reported but never used to choose.
+Test is read once, for the chosen variant's best seed.
+
+\textbf{Result.} Six runs of 30k steps each, all with v5dev macro-F1 between 0.964 and 0.967. dev-R pooled facts: A 92.46 / 92.37
+/ 91.99 (mean 92.27), B 92.32 / 91.90 / 91.90 (mean 92.04). B$-$A is $-0.23 \ge -0.3$, so \textbf{B is kept}, and its best seed is
+\textbf{B\_s4}. Test, read once, end-to-end: \textbf{facts 95.4} (hi-en 97.0, ta-en 93.6), names 91.2, reply score 94.6 (93.1--96.0),
+others 87.5, 0 errors. Facts by class: MONEY 91.7, DATETIME 93.7, PHONE 100, ID 99.0, EMAIL 96.8, RANGE 91.4. The weakest slice is
+\emph{real} (87.1). Per token, the tagger gets the span type right 95.2\% of the time and the reading language 97.8\%.
+
+\subsection{R0: data-size curve of the tagger}
+\label{sec:depth}
+
+\textbf{Question.} How much of \code{train_v7} (127,947 rows) does the tagger need? This is the size-and-compute axis of the Pareto
+the guidelines ask for.\src{tagger/experiments/depth_arms/RESULTS.md}
+
+\textbf{Design.} Variant B, seed 4, 30k steps, trained on nested subsets (1/8, 1/4, 1/2), so the 1/8 rows sit inside the 1/4 set.
+Rows are drawn with \code{rng_for("depth_arms", ...)}. The checkpoint is picked by the B\_s4 rule. All arms and a re-read of B\_s4
+ran from one code snapshot.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+arm & rows & dev-R pooled & validation & test & reply $-$ full, dev-R hold (CI) & reply $-$ full, test \\
+\midrule
+1/8 & 15,993 & 92.5 & 95.7 & 94.5 & $-1.2$ ($-2.5$ to $+0.2$) & $-0.5$ ($-1.2$ to $+0.2$) \\
+1/4 & 31,986 & 92.6 & 95.6 & 94.5 & $-1.3$ ($-2.8$ to $+0.2$) & $-0.5$ ($-1.3$ to $+0.1$) \\
+1/2 & 63,973 & 93.1 & 96.0 & 95.2 & $-0.3$ ($-1.7$ to $+1.0$) & $+0.1$ ($-0.5$ to $+0.7$) \\
+full (B\_s4) & 127,947 & 92.7 & 95.7 & 95.1 & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Facts at the e2e level (\%) by training-data size. Every paired reply-score CI against the full run contains 0.}
+\label{tab:depth}
+\end{table}
+
+\textbf{Reading.} The curve is flat from 16k rows. The tagger finds the right span for 96--98\% of facts at every size, while
+the read text gets 92--96\%. So most lost facts are lost after the tagger, in the renderer and the transliteration, which matches
+\code{lost_at}. Tamil stays 3--5 points behind Hindi in every arm, so more of the same data does not close that gap
+(\S\ref{sec:errors}). B\_s4 reads 95.1 on test with this snapshot, against 95.4 at its first read with the older code. We report
+both. The final code (fallback on, R1, \S\ref{sec:r1}) also reads 95.4 on test.
+
+\subsection{The P1 planner in front of the span renderer, and its leave-one-out}
+
+\textbf{Question.} Does the rule planner, written for the old regex renderer, still help in front of the span renderer with the
+final tagger?\src{frontend/experiments/plan_spans/README.md}
+
+\textbf{Pre-registered criterion}, written before the hold and validation reads:
+\begin{itemize}
+\item dev-R hold meaning, e2e, rises by at least 1.0;
+\item no family with $n\ge10$ drops by more than 5;
+\item validation facts are at least those without the planner minus 0.3, with no more replies losing a fact than gaining one;
+\item 0 errors.
+\end{itemize}
+
+\textbf{Result.} dev-R hold e2e meaning (522 checks) rises from 93.9 to \textbf{95.8} (hi-en 95.1 $\to$ 95.9, ta-en 92.8 $\to$
+95.7), and no family with $n\ge10$ drops. Validation facts stay at 95.2 = 95.2, with 0 lost and 0 gained. The planner was
+\textbf{promoted}, and \code{spans_noplan} keeps the old path as an ablation row.
+
+\textbf{Leave-one-out} on dev-R hold e2e meaning: full 95.8; without D7 (clock-shaped durations) 95.0; without D9 (slash
+relations) 95.8; without D12 (race distances) 95.6; without D13 (short forms) 94.8; with no decider 93.9. D9 changed only wording
+with B\_s4's tags and was removed. D12 was cut to race distances.
+
+\subsection{The input sanitizer (D1)}
+\label{sec:sanitizer}
+
+\textbf{Question.} Other teams' replies arrive formatted as a chat writer left them. Can one deterministic pass undo that without
+costing anything on clean replies?\src{eval/experiments/input_robustness/README.md}
+
+\textbf{Design.} 17 meaning-preserving perturbations of dev-R tune (bold facts, bullets, emoji, full-width and native digits,
+zero-width marks, smart quotes, CRLF, a chatbot style, \dots). The Appendix~C baseline never gets the sanitizer, because the PS feeds
+the reply to it unchanged.
+
+\textbf{Result.}
+\begin{itemize}
+\item On the 17 format changes, the sanitized system loses 0 facts and 0 values. Unsanitized, it loses 2,148 facts and 1,266
+values.
+\item Chat style: 46.43 $\to$ \textbf{92.72}, the same as on clean text (92.72).
+\item Clean text: 92.25 $\to$ 92.72.
+\item Validation: 96.09 $\to$ 96.19.
+\end{itemize}
+The sanitizer is on by default. \code{SANITIZE=0} is its ablation row in the grid (\S\ref{sec:grid}).
+
+\textbf{D2: the same study on the final system.} D1 ran on 29 Nov, before the fallback was wired in. D2 runs D1's four sets
+(dev-R tune, validation, dev-R hold, holdout3) through the end-term code twice, fallback on (the final system) and off, with the
+same items, tags and transliteration (\code{d2.sh}). Its rule, written before the run, is D1's: on dev-R tune, 0 values lost
+with the sanitizer over the non-case perturbations, and clean text with the sanitizer at least as good as without, on tune and on
+validation. Fallback on $-$ off per cell and the spans sent to the fallback are reported without a rule.
+
+The debug smoke (job 221850) ran holdout3 alone: 273 clean replies and 3,974 perturbed ones, each raw and sanitized.
+It is not the rule's evidence, which needs tune and validation, but it already shows the following.
+\begin{itemize}
+\item With the sanitizer, the final system loses 0 values over all 3,974 perturbed replies. It loses 2 facts (one each from
+\code{allcaps} and \code{caps_run}) and gains 2. Clean replies score 96.46 with and without it. No formatting residue
+reaches the voice in the sanitized arm (0, against 1,041 replies in the raw arm).
+\item The fallback works mostly on raw input. Facts lost over the perturbed raw replies fall from 709 with the fallback off to
+560 with it on: bold facts 49.5 to 62.5 and the chatbot frame 49.3 to 62.0 (text fact score). With the sanitizer, facts lost go
+from 4 to 2. Clean text is the same with the fallback on and off.
+\item The fallback read 747 of the 847 spans sent to it, 702 of them from raw replies. The median call took 172\,ms a span, the
+mean 531\,ms: five calls in the raw arm took over a second and hold 71\% of the fallback's time. The slowest took 155\,s, a
+Tamil reply with two long full-width digit runs (an ID and a card number), each read as a number instead of digit by digit. With the sanitizer
+the slowest call took 306\,ms. Its warm-up took 189\,s.
+\end{itemize}
+\textbf{Full run} (job 221964, 55\,min). \textbf{D2 passes.} On dev-R tune the sanitized final system loses 0 facts and 0
+values over the non-case perturbations, and clean text with the sanitizer scores 93.19 against 92.72 without (validation 96.64
+against 96.54).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l l r r r r@{}}
+\toprule
+set & fallback & clean & non-case lost, raw & case: values lost & chat style \\
+ & & raw $\to$ san & facts / values & raw $\to$ san & raw $\to$ san \\
+\midrule
+dev-R tune (923) & on & 92.72 $\to$ \textbf{93.19} & 1,797 / 1,208 & 103 $\to$ 23 & 55.85 $\to$ \textbf{93.19} \\
+ & off & 92.72 $\to$ 93.19 & 2,161 / 1,261 & 104 $\to$ 24 & 46.43 $\to$ 93.19 \\
+holdout3 & on & 96.46 $\to$ 96.46 & 528 / 352 & 12 $\to$ 0 & 61.95 $\to$ 96.46 \\
+ & off & 96.46 $\to$ 96.46 & 673 / 357 & 13 $\to$ 0 & 49.34 $\to$ 96.46 \\
+dev-R hold & on & 94.01 $\to$ 94.32 & 865 / 589 & 53 $\to$ 10 & 56.07 $\to$ 94.32 \\
+ & off & 93.86 $\to$ 94.16 & 1,001 / 616 & 53 $\to$ 10 & 46.70 $\to$ 94.16 \\
+validation (1,187) & on & 96.54 $\to$ \textbf{96.64} & --- & --- & --- \\
+ & off & 96.39 $\to$ 96.49 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{D2: text fact score and losses, raw and sanitized input. Sanitized, every set loses 0 facts and 0 values over the
+non-case perturbations (11,239 / 3,210 / 4,707 replies), with the fallback on or off.}
+\label{tab:d2}
+\end{table}
+
+What D2 adds to D1:
+\begin{itemize}
+\item \textbf{The sanitizer does most of the fallback's work on formatted text.} Unsanitized, the fallback lifts bold facts by
++9.6 / +13.1 / +10.1 (tune / holdout3 / hold), the chatbot frame by +9.4 / +12.6 / +9.4 and full-width digits by +6.2 / +7.5 /
++4.6. Sanitized, no cell moves by more than +0.5.
+\item \textbf{On the default path (both on)} the fallback adds +0.00 to the clean text score on tune and holdout3 and +0.15 on
+dev-R hold and validation. Its one loss is unsanitized native digits ($-0.66$ on holdout3, $-0.46$ on hold, 0 on tune); no
+sanitized cell falls.
+\item \textbf{Cost.} Spans sent (raw and sanitized arms together): tune 3,752 (3,091 read, 200\,ms a span), holdout3 847 (747,
+347\,ms), hold 1,667 (1,477, 80\,ms), validation 82 (68, 78\,ms). Warm-up took 170--184\,s a job.
+\item D2's fallback-off row is not D1's system. The rule book changed between them (the hard\_v1 readings and codes in the
+reply's language), which moves tune clean raw from 92.25 to 92.72.
+\end{itemize}
+
+\subsection{The rules-only control (A5)}
+
+\textbf{Why.} The guidelines require, for the lead part, a comparison with ``the same starting model and conditions and your
+contribution removed or replaced by a simple alternative.'' Our lead contribution is the trained tagger and what reads its spans.
+The control \code{tagger/rule_tagger.py} emits the \emph{same} v7 tags from declared shape rules (number, phone, email and ID
+shapes, all-caps letters, title tables, a short-form table, script and function words for the language). It feeds the same
+planner, renderer, transliteration, fallback and bridge. Only the tagger changes.
+
+\textbf{Tuning discipline.} Tuned on dev-R tune only, and tested on hand-made lines. It gets span F1 micro \textbf{0.900}, plain-word
+language 0.978, and the language of number spans 0.794 on dev-R tune.
+
+\textbf{Bench result} (system \code{rules}: \code{tag rules} $\to$ \code{xlit e2e rules} $\to$ \code{run rules e2e}). Both runs
+are the grid's \code{final} arm, on the same replies, with the same fallback and the same scorer.
+\begin{itemize}
+\item \textbf{Validation} (1,187 replies): facts \textbf{92.3} against 96.6 for B\_s4 (hi-en 94.5 / 97.9, ta-en 89.8 / 95.2).
+Reply score 90.7 (89.3--92.0) against 95.5 (94.6--96.4). Paired difference, rules minus B\_s4: $-4.8$ ($-6.0$ to $-3.5$).
+\item \textbf{dev-R hold} (389 replies): facts 91.4 against 94.3. Paired difference: $-2.6$ ($-4.6$ to $-0.7$).
+\item \textbf{Where the control loses} (\code{lost_at}, validation): the rules find a span of the right class almost as often
+as the tagger (0.5\% of facts lost at tagging against 0.6\%). But 7.2\% of facts then get no accepted reading, against 2.8\%:
+the rule spans have the wrong edges and no attributes, so the renderer reads them wrongly. Among the spans that are not facts,
+the gap is larger: 79.9 against 88.8 on dev-R hold.
+\end{itemize}
+The trained tagger is worth about 3--5 points of reply score over a careful rule set. The interval excludes zero on both sets.
+
+\subsection{The Appendix C baseline, exactly as written (A4)}
+
+\textbf{What changed for the end-term.} The mid-term baseline cleaned Sarvam-M's completion before the voice. That was a
+departure from Appendix~C. The baseline now outputs the decoded completion with the special tokens removed and nothing else.
+The request is pinned byte for byte (\code{eval/tests/test_baseline_request.py}): the prompt is the only user message, there is no
+system message, thinking is off, decoding is greedy with $n=1$, and \code{max_tokens} is 1024. The cleaned version is kept as an
+extra text-only row, \code{baseline_clean}. \code{check_baseline.py} stops a run before TTS if the completions look damaged (for
+example, Tamil replies the server returned in Devanagari).
+
+\textbf{Result on the final code} (text, e2e, same replies and scorer):
+\begin{itemize}
+\item \textbf{Validation:} baseline facts \textbf{62.7} (hi-en 76.6, ta-en 46.8), cleaned 62.5; ours 96.6. Reply score 64.1
+(61.9--66.4) against 95.5. Paired difference, ours minus baseline: \textbf{$+31.4$} ($+28.9$ to $+33.7$).
+\item \textbf{dev-R hold:} baseline 54.2, ours 94.3; paired difference $+36.1$ ($+32.1$ to $+40.7$).
+\item Cleaning the baseline's output changes nothing that matters ($-0.2$ facts). The gap is in the readings: 37\% of the
+baseline's facts on validation are read wrongly by the LLM itself (\code{lost_at=frontend}). Tamil suffers most (46.8).
+\end{itemize}
+For reference, the mid-term read the older system on test (519 replies then; heard, strict):
+ours 87.2 against Sarvam-M 60.3 facts, and 85.7 against 65.2 on heard reply score.
+
+\subsection{The fallback, on vs off}
+\label{sec:fallback}
+
+\textbf{What.} Gemma 4 E4B, prompted, with no adapter. It reads only the spans no rule could parse (one trigger, no confidence
+thresholds), using 14 of 26 invented few-shot examples, an output grammar, 64 new tokens and one greedy reading. The fallback
+is on by default, and the team decided this before measuring. The measurement is reported, not used as a gate.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+set & fallback & facts & hi-en & ta-en & names & reply score (CI) & ms / reply (decode) \\
+\midrule
+validation & off & 96.5 & 97.7 & 95.0 & 90.6 & 95.4 (94.5--96.2) & 2.5 \\
+validation & on  & 96.6 & 97.9 & 95.2 & 90.6 & 95.5 (94.6--96.4) & 13.0 \\
+dev-R hold & off & 94.2 & 96.1 & 92.4 & 97.2 & 94.5 (92.7--96.2) & 3.0 \\
+dev-R hold & on  & 94.3 & 96.1 & 92.7 & 97.2 & 94.8 (93.1--96.4) & 14.0 \\
+\bottomrule
+\end{tabular}
+\caption{Fallback on vs off, e2e level. Runs \code{holy_out/fb_{on,off}_{clean_validation,devr_hold}}. The
+\code{fbcmp.py} comparison adds the spans fixed and broken, and the ms per span sent.}
+\label{tab:fallback}
+\end{table}
+
+With the fallback off on validation, the decode level gets 97.1 facts and the tagger finds the right span for 98.0. By class
+(e2e): MONEY 94.1, DATETIME 93.7, PHONE 100, ID 99.2, EMAIL 96.8, RANGE 96.6.
+
+\textbf{Result.} The fallback changes very little, as expected: it only sees the spans no rule could parse. Paired on reply score
+(on minus off, Appendix~A, seed 4): validation $+0.1$ ($-0.1$ to $+0.3$), dev-R hold $+0.3$ ($0.0$ to $+0.8$). Both intervals
+include zero, so the measured gain is not significant on either split.
+\begin{itemize}
+\item \textbf{Spans fixed and broken} (every scored span, fact or not; fallback on vs off on the same tags):
+  \begin{itemize}
+  \item validation e2e: 11 fixed, 1 broken (fixed: 4 FRACTION, 4 MONEY, 3 CARDINAL; broken: 1 RANGE);
+  \item validation decode: 7 fixed, 3 broken (3 MEASURE);
+  \item dev-R hold e2e: 5 fixed, 0 broken; decode: 2 fixed, 0 broken.
+  \end{itemize}
+\item \textbf{Facts per pair:} Hindi unchanged on dev-R hold and $+0.2$ on validation; Tamil $+0.3$ and $+0.2$.
+\item \textbf{Cost:}
+  \begin{itemize}
+  \item spans sent: 39 of 1,187 validation replies at e2e (32 got a reading the grammar accepts), 19 of 389 on dev-R hold (15
+  read);
+  \item 76--87\,ms per span sent at e2e and 60--63\,ms at decode;
+  \item a one-off warm-up of 172--184\,s (compiling the reader), paid at start-up and not per reply;
+  \item mean cost per reply at e2e: 2.5 to 7.4\,ms on validation and 2.9 to 9.2\,ms on dev-R hold.
+  \end{itemize}
+\end{itemize}
+Breaking a RANGE and three MEASUREs is the risk of an LLM reader. The fallback stays on, as decided, and both readings are
+reported.
+
+\subsection{The text ablation grid}
+\label{sec:grid}
+
+\textbf{Design.} \code{eval/jobs/ablate.sh} runs each arm through the full bench with one switch changed and its own output
+folder, one arm after another on one A100. Every arm reads the same replies, the same B\_s4 tags (except \code{gold_v7}), and
+the same seed. It runs on validation and on dev-R hold. The \code{final} arm adds \code{spans_noplan}, \code{rules},
+\code{baseline} and \code{baseline_clean} to the final system's run folder. The switches are
+\code{RIME_FALLBACK=off}, \code{RIME_ATTRS=0}, \code{RIME_PLAIN_SHORT=0}, \code{RIME_XLIT=top1|none}, \code{SANITIZE=0} with \code{RIME_SANITIZE=0}, and
+\code{GOLD=v7}. Each run's meta records the settings it ran with. We read all 14 arm metas: each arm differs from the final
+system in its one switch and nothing else, and the decode metas name their gold set (\code{v14}: the eval set's tags, no
+attributes; \code{v7}: the v7 gold with attributes, in the form the final tagger gives).
+Table~\ref{tab:grid} gives, per arm, the facts read right, the spans it fixes and breaks against the final system at the same
+level (all span groups), the replies whose spoken text changes at all, and the paired difference in reply score.
+
+\begin{table}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r r r r r l@{}}
+\toprule
+arm & facts & hi-en & ta-en & names & others & fixed / broken & changed & $\Delta$ reply vs final [paired CI] \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{validation, 1,187 replies}} \\
+final & 96.6 & 97.9 & 95.2 & 90.6 & 89.7 & --- & --- & 95.5 (94.6--96.4) \\
+fallback off & 96.5 & 97.7 & 95.0 & 90.6 & 89.3 & 1 / 11 & 24 & $-$0.1 [$-$0.3, +0.1] \\
+planner off & 96.6 & 97.9 & 95.2 & 90.6 & 89.5 & 0 / 2 & 2 & 0.0 [0.0, 0.0] \\
+attributes off & 96.6 & 97.9 & 95.2 & 90.6 & 89.2 & 3 / 11 & 22 & 0.0 [0.0, 0.0] \\
+short forms off & 96.6 & 97.9 & 95.2 & 90.6 & 88.0 & 0 / 28 & 52 & 0.0 [0.0, 0.0] \\
+IndicXlit top-1 & 96.6 & 97.9 & 95.2 & 90.6 & 89.7 & 0 / 0 & 115 & 0.0 [0.0, 0.0] \\
+no transliteration & 96.3 & 97.4 & 95.2 & 78.2 & 89.7 & 1 / 81 & 680 & $-$2.4 [$-$3.0, $-$1.8] \\
+sanitizer off & 96.5 & 97.7 & 95.2 & 90.6 & 89.7 & 3 / 4 & 67 & $-$0.1 [$-$0.3, +0.1] \\
+codes in English digit words$^{a}$ & 96.6 & 97.9 & 95.0 & 90.6 & 89.7 & 6 / 7 & 519 & 0.0 [$-$0.2, 0.0] \\
+gold tags, no attributes (decode) & 97.2 & 98.0 & 96.2 & 90.8 & 90.0 & --- & --- & +0.5 [+0.1, +0.9] \\
+gold v7 tags + attributes (decode) & 97.2 & 98.0 & 96.2 & 90.6 & 90.7 & 35 / 24 & 248 & +0.4 [0.0, +0.8] \\
+rules-only tagger & 92.3 & 94.5 & 89.8 & 90.3 & 81.2 & 58 / 292 & 849 & $-$4.8 [$-$6.0, $-$3.5] \\
+Appendix~C baseline & 62.7 & 76.6 & 46.8 & 78.7 & 52.7 & 109 / 1488 & 1187 & $-$31.4 [$-$33.7, $-$28.9] \\
+baseline, cleaned & 62.5 & 76.6 & 46.3 & 78.7 & 52.0 & 107 / 1502 & 1186 & $-$31.5 [$-$34.0, $-$29.2] \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{dev-R hold, 389 replies}} \\
+final & 94.3 & 96.1 & 92.7 & 97.2 & 88.8 & --- & --- & 94.8 (93.1--96.4) \\
+fallback off & 94.2 & 96.1 & 92.4 & 97.2 & 87.8 & 0 / 5 & 14 & $-$0.3 [$-$0.8, 0.0] \\
+planner off & 93.7 & 96.1 & 91.5 & 97.2 & 88.5 & 5 / 10 & 27 & $-$0.4 [$-$1.1, 0.0] \\
+attributes off & 94.3 & 96.1 & 92.7 & 97.2 & 88.5 & 3 / 4 & 13 & 0.0 [0.0, 0.0] \\
+short forms off & 94.3 & 96.1 & 92.7 & 97.2 & 88.8 & 0 / 0 & 4 & 0.0 [0.0, 0.0] \\
+IndicXlit top-1 & 94.3 & 96.1 & 92.7 & 97.2 & 88.8 & 0 / 0 & 34 & 0.0 [0.0, 0.0] \\
+no transliteration & 94.3 & 96.1 & 92.7 & 86.4 & 88.8 & 0 / 19 & 205 & $-$2.0 [$-$2.9, $-$1.1] \\
+sanitizer off & 94.0 & 95.8 & 92.4 & 97.2 & 88.3 & 0 / 4 & 22 & $-$0.4 [$-$1.0, 0.0] \\
+codes in English digit words$^{a}$ & 94.3 & 96.1 & 92.7 & 97.2 & 88.0 & 0 / 3 & 181 & 0.0 [0.0, 0.0] \\
+gold tags, no attributes (decode) & 94.6 & 97.1 & 92.4 & 97.2 & 88.5 & --- & --- & $-$0.2 [$-$1.2, +0.6] \\
+gold v7 tags + attributes (decode) & 95.2 & 97.1 & 93.5 & 97.2 & 88.0 & 11 / 9 & 90 & +0.3 [$-$0.6, +0.9] \\
+rules-only tagger & 91.4 & 92.6 & 90.3 & 96.6 & 79.9 & 26 / 80 & 219 & $-$2.6 [$-$4.6, $-$0.7] \\
+Appendix~C baseline & 54.2 & 65.2 & 44.3 & 73.9 & 44.5 & 23 / 495 & 389 & $-$36.1 [$-$40.7, $-$32.1] \\
+baseline, cleaned & 53.9 & 65.2 & 43.7 & 73.9 & 43.8 & 22 / 499 & 389 & $-$36.4 [$-$40.7, $-$32.5] \\
+\bottomrule
+\end{tabular}
+\caption{Text ablations at e2e (B\_s4 tags) unless marked decode (gold tags). Facts, names and others: \% of spans read right
+(strict). Fixed / broken: spans of every group the arm reads right and the final system does not, and the reverse. Changed:
+replies whose spoken text differs from the final system's. Decode rows are compared in these two columns with the final system at
+decode (the row ``gold tags, no attributes'', which is that system). Last column: arm minus the final system at e2e in reply score,
+Appendix~A paired draws (seed 4), so for the decode rows it is what perfect tags would add. The final row gives its own reply
+score and CI instead. $^{a}$Every span it breaks is a scorer artefact (see below). Source:
+\code{holy_out/{fb_on,fb_off,abl_*}_{clean_validation,devr_hold}}, table by \code{gridtab.py}.}
+\label{tab:grid}
+\end{table}
+
+\textbf{What the grid shows.}
+\begin{itemize}
+\item \textbf{Three rows move the reply score beyond noise, all downward:} the Appendix~C baseline ($-31.4$ / $-36.1$), the
+rules-only tagger ($-4.8$ / $-2.6$) and no transliteration ($-2.4$ / $-2.0$). Every other interval touches zero.
+\item \textbf{Transliteration is about names.} Without it, Roman-script Hindi and Tamil words and names stay as written: names
+drop from 90.6 to 78.2 on validation and from 97.2 to 86.4 on dev-R hold, because a name in text counts only in native script.
+Facts barely move. The 680 changed replies are mostly other words respelled, which the scorer does not judge.
+\item \textbf{The tagger is no longer the bottleneck in text.} Gold tags add $+0.5$ ($+0.1$ to $+0.9$) on validation and nothing
+measurable on dev-R hold. What remains is lost after tagging (Section~\ref{sec:errors}). Gold v7 tags with attributes change
+248 replies against gold tags without them and give the same facts.
+\item \textbf{The fallback, the planner, the sanitizer and the attributes each change 2--67 replies and a handful of spans.} No
+interval excludes zero. The planner works where dev-R's contrast replies need it (27 changed replies on hold, 2 on validation).
+The sanitizer has little to undo in clean replies; its own study on formatted input is where it earns
+(\S\ref{sec:sanitizer}).
+\item \textbf{Some switches change only what the strict scorer folds away.} IndicXlit top-1 instead of the MuRIL rerank respells
+115 validation replies and changes no verdict. Short forms off changes 52 replies and breaks 28 ``other'' spans, which the reply
+score leaves out. Whether these spellings matter is a question for the ear: R3 below runs the largest of them (no
+transliteration) through the voice, and the listening test decides the rest.
+\item \textbf{Cleaning the baseline's output does not help it} ($-31.5$ against $-31.4$).
+\item \textbf{Codes in English digit words changes many replies and no real verdict in text.} It respells every code and phone
+number of a Hindi or Tamil reply (519 replies on validation, 181 on dev-R hold). On the code and phone spans, paired by span, it
+fixes 6 ta-en identifiers on validation (\code{WF-1000XM3}, \code{A320neo}, \code{IPC 302}, \dots, whose accepted readings are
+English) and changes nothing on dev-R hold. The 7 and 3 spans it ``breaks'' are ordinals and a fraction read the same in both
+runs (\emph{second} for ``2nd''). The strict scorer matches a forbidden reading anywhere in the reply, so once a phone number
+in the same reply says ``two'' in English, the ordinal ``2nd'' fails on its forbidden cardinal. This is a limit of the strict
+scorer: a reading in English digit words elsewhere in a reply can fail a correct span. Whether codes are heard better in
+English is a question for the ear (R3).
+\end{itemize}
+
+\subsection{Audio: smokes, a bug found by them, and the headline run}
+
+\begin{itemize}
+\item \textbf{218213} (benchmark smoke, one reply per slice, debug queue). It tagged, rendered, ran the fallback, and ran rules and
+the baseline, then stopped before TTS at \code{check_baseline}. The Tamil-kept share was tested on 12 replies, and 4 of 6 kept
+Tamil by chance. Fix 1633ffbb: the share applies from 20 Tamil replies on (Sarvam-M keeps about 87\%).
+\item \textbf{218214} (\code{generate} smoke). 8 wavs, 2 replies per pair, ours and the baseline, in the Part 2 voice prompt.
+Exit 0.
+\item \textbf{218329} (benchmark smoke, from TTS on). It made the clips, then crashed writing \code{tts.json}. The voice prepared
+once for the bridge had taken over the name of the voice-info dict. FAKE mode returns before that code, so the tests missed
+it. Fix 80033e15, with a regression test that drives the model path with a stub voice, bridge on and off.
+\item \textbf{218381} (the same smoke, after the fix). 36 clips, 0 failed, RTF 0.153, bridge on; first audio
+1.06\,s, 3.27\,s generation per clip. ASR (core + flex), Whisper-large-v3, speaker similarity and scoring all ran, exit 0. On its
+12 replies (2 per slice, too few to read as a result): heard facts 92.6 ours, 70.4 baseline, 96.3 oracle text.
+
+\textbf{What the smoke showed about Whisper CER.} CER is about 50\% even for the oracle text (hi-en 46.3, ta-en 51.9). The
+transcripts show why. Whisper writes numbers as digits (``4413543055'') and English words in Roman script (``Good News! PNR''),
+while the text sent to the voice and the gold spoken text spell the same things out in native-script words. Most of the CER is
+therefore this mismatch of written form, not mis-heard speech, and it hides the differences between systems. We report CER as the
+PS asks, but heard facts (Indic ASR, strict) remain the measure we read. Speaker similarity (WavLM-SV against the enrollment
+clip) is 97--99 for every system, so the frontend does not move the voice away from the speaker.
+\item \textbf{218206} (hash job). SHA-256 of all nine model folders (Table~\ref{tab:weights}).
+\end{itemize}
+
+\subsection{R1: the headline audio run}
+\label{sec:r1}
+
+\textbf{Design.} Every system reads the same replies and is spoken by the same voice. The same scorer then scores it.
+\begin{itemize}
+\item \textbf{Systems.}
+  \begin{itemize}
+  \item Ours: \code{spans@e2e}, the final system.
+  \item The rules-only control: \code{rules@e2e}, the same frontend fed by the rule tagger.
+  \item The Appendix~C baseline.
+  \item The cleaned baseline (\code{baseline_clean}): the same completion with the LLM's chatter cut and the ends trimmed,
+  spoken in its own job (221971).
+  \item The oracle: the gold spoken text, which sets the voice's ceiling.
+  \end{itemize}
+\item \textbf{Voice and seeds.} Base OmniVoice with the development prompt pvc\_mix (\code{TTS_VOICE=omnivoice}; the locked
+outputs are spoken by Part 2's final system instead, \S\ref{sec:voice}). OmniVoice makes one clip per text, seeded from the text (\code{rng_for("tts", clip key, seed=4)}). Identical texts therefore give
+identical audio in every run.
+\item \textbf{Delivery is held fixed: R1 speaks every system through our bridge, the baseline included.} The differences in
+Table~\ref{tab:r1} therefore come from the text alone. The comparison the PS asks for, the baseline's text through Part 2's
+plain \code{generate}, is R2 (\S\ref{sec:r2}).
+\item \textbf{Heard} = the IndicConformer core transcript, scored by the strict text scorer.
+  \begin{itemize}
+  \item A fact is heard right only if its value survives in an accepted reading.
+  \item A name is heard right if the transcript holds a sound-alike of it in either script. Names heard therefore sit near the
+  ceiling for every system.
+  \item In text, a name counts only in native script.
+  \end{itemize}
+\item \textbf{Jobs.} Hand-written: 220848, 1\,h\,18\,min on one A100. Test: 220847, 5\,h\,12\,min (1,863 clips, the
+baseline's vLLM server included).
+\end{itemize}
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r r l l r r@{}}
+\toprule
+system & \multicolumn{4}{c}{facts} & names & reply heard & $\Delta$ heard & CER & SV \\
+\cmidrule(lr){2-5}
+ & text & heard & hi-en & ta-en & heard & (CI) & [paired CI] & hi / ta & \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{hand-written, 100 replies (292 facts, 57 names)}} \\
+ours (final) & 86.3 & 76.0 & 85.5 & 66.7 & 100 & 80.4 (75.5--85.1) & --- & 47.1 / 52.4 & 98.1 \\
+rules-only tagger & 77.1 & 67.5 & 77.2 & 57.8 & 100 & 73.5 (68.0--78.5) & +6.9 [+2.8, +11.3] & 49.5 / 54.5 & 98.2 \\
+Appendix~C baseline & 56.2 & 54.1 & 64.8 & 43.5 & 98.2 & 63.0 (56.7--68.5) & +17.3 [+11.6, +23.7] & 42.9 / 74.8 & 98.2 \\
+baseline, cleaned & 56.2 & 53.8 & 66.2 & 41.5 & 93.0 & 61.9 (56.0--68.2) & +18.5 [+12.9, +24.6] & 43.1 / 65.8 & 98.2 \\
+oracle (gold text) & 100 & 87.3 & 94.5 & 80.3 & 96.5 & 89.8 (86.5--93.1) & $-$9.5 [$-$14.3, $-$4.6] & 51.3 / 53.4 & 97.9 \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{test, 511 replies (850 facts, 260 names)}} \\
+ours (final) & 95.4 & 76.2 & 84.8 & 66.0 & 93.5 & 80.0 (77.4--82.7) & --- & 43.9 / 51.2 & 98.0 \\
+rules-only tagger & 92.5 & 73.1 & 82.7 & 61.6 & 92.3 & 76.6 (73.6--79.6) & +3.4 [+0.7, +5.9] & 45.6 / 51.0 & 98.0 \\
+Appendix~C baseline & 64.4 & 56.7 & 74.0 & 36.1 & 93.1 & 62.7 (59.4--66.2) & +17.3 [+13.2, +21.2] & 41.0 / 71.5 & 98.2 \\
+baseline, cleaned & 64.2 & 56.0 & 72.9 & 35.8 & 93.8 & 62.6 (58.9--66.3) & +17.4 [+13.3, +21.4] & 41.4 / 70.2 & 98.1 \\
+oracle (gold text) & 100 & 90.0 & 95.0 & 84.0 & 92.3 & 90.0 (87.9--92.0) & $-$10.0 [$-$13.2, $-$7.0] & 45.3 / 50.6 & 98.0 \\
+\bottomrule
+\end{tabular}
+\caption{R1, every system through the bridge in the same voice. Facts: \% of fact spans read right in text and heard right
+(IndicConformer core). Reply heard: the reply score on the transcript, Appendix~A CI (seed 4). $\Delta$: ours minus the system,
+paired by reply. CER: Whisper-large-v3 against the text sent to the voice, mostly a mismatch of written form (\S\ref{sec:r1}).
+SV: WavLM-SV cosine $\times 100$ against the prompt. In text, the reply score is 86.4 for ours, 77.2 for the rules-only tagger and
+58.1 for the baseline. Ours minus the system in text: +9.2 [+4.9, +13.7] for the rules-only tagger and +28.4 [+21.5, +35.2] for the
+baseline. On test the text reply scores are 94.6, 91.4 and 66.3, and ours minus the system in text is $+3.3$ [$+1.5$, $+5.1$]
+for the rules-only tagger and $+28.3$ [$+25.0$, $+32.1$] for the baseline. Source: \code{holy_out/r1_{hand,test}}, table by
+\code{r1full.py}.}
+\label{tab:r1}
+\end{table}
+
+\textbf{What R1 shows.}
+\begin{itemize}
+\item \textbf{Ours against the Appendix~C baseline: +17.3 reply heard on both sets} (hand-written $+11.6$ to $+23.7$; test
+$+13.2$ to $+21.2$). Facts heard are 76.0 against 54.1 (hand-written) and 76.2 against 56.7 (test). The gap is larger in text
+($+28.4$ and $+28.3$): the baseline's errors are spoken, and some of its wrong readings still sound right.
+\item \textbf{Cleaning the baseline's output does not help it} ($-1.2$ reply heard against the baseline as written, $-3.2$
+to $+0.7$; text unchanged). It changes the words of one reply (ta-en:50, where Sarvam-M wrapped its answer in an English
+preamble and notes). In the other 99 it only drops a leading space, which gives each a new clip key and so a new voice sample:
+7 of those 99 are heard differently (mean $-0.9$), the voice's own sampling noise, the size R5's second seed measures. Test agrees (job 222987):
+cleaning removes Sarvam-M's English preamble (``Here's the rewritten reply \ldots'') from 48 of 511 replies and only a leading
+space from the other 463. Reply heard moves by $-0.1$ ($-2.0$ to $+1.9$), text by $-0.1$. 67 replies are heard differently,
+58 of them among the 463 whose words did not change: the voice's sampling noise again.
+\item \textbf{Ours against the rules-only control: +6.9 reply heard on hand-written} ($+2.8$ to $+11.3$), \textbf{+3.4 on test}
+($+0.7$ to $+5.9$). The trained tagger's gain in text ($+9.2$ and $+3.3$) survives the voice. Test replies are easier for the
+rules than the hand-written ones (92.5 facts in text against 77.1). The gap holds with codes in English digit words for
+both (the shipped reading, \code{r3_hand_codes_en} against \code{r3_hand_rules_codes_en}, job 223756): $+7.4$ heard ($+3.5$
+to $+11.8$) and $+9.2$ in text ($+4.9$ to $+13.7$) on hand-written; the control there reads 77.1 facts in text and 70.9 by
+ear. On test (\code{r3_test_codes_en} against \code{r3_test_rules_codes_en}, job 223757): $+3.1$ heard ($+0.5$ to $+5.4$) and
+$+3.4$ in text ($+1.8$ to $+5.3$); the control reads 92.7 facts in text and 81.6 by ear, ours 95.6 and 84.8.
+\item \textbf{The voice costs about 10 points of facts for every system.} The oracle's gold text is heard at 87.3 facts
+(hand-written) and 90.0 (test); ours is 9.5 and 10.0 points of reply score below it. By stage (\code{lost_at}, share of facts,
+hand-written / test):
+  \begin{itemize}
+  \item ours: tagger 1.7 / 1.2, renderer 12.0 / 3.4, voice 9.2 / 17.6; 77.1 / 77.8 survive;
+  \item rules-only: tagger 1.4 / 1.2, renderer 21.6 / 6.4, voice 8.6 / 17.5; 68.5 / 74.9 survive;
+  \item baseline: its LLM reading 43.8 / 35.6, voice 3.4 / 6.8; 52.7 / 57.5 survive (the voice has fewer correct facts left to lose);
+  \item oracle: voice 9.9 / 8.2; 90.1 / 91.8 survive.
+  \end{itemize}
+\item \textbf{On test the voice loses twice as many of our facts as of the gold text's (17.6 against 8.2), and codes are most
+of it.} IDs are heard at 56.0 for ours against 88.5 for the gold text, phone numbers at 72.9 against 89.6; in text both read
+98.6 and 97.9. Since 29 Nov a Hindi or Tamil reply says a code's digits in its own digit words (the rule book's
+\code{reads_codes}), while the gold says them in English digit words. The text scorer accepts both, but the voice drops or
+blurs long runs of Hindi and Tamil digit words, and 60 of the 92 IDs lost by ear are in ta-en replies. The rules-only control
+shares the reading and loses the same IDs (56.0). The switch \code{RIME_CODES=en} restores the English reading; it is an R3
+arm (\S\ref{sec:r3}) and a text-grid arm. The default was decided on dev-R hold (\code{r1_devrhold} against
+\code{r3_devrhold_codes_en}), never on test: \textbf{since 30 Nov (6f462821) codes are said in English digit words by default},
+and the reply's own digit words are the ablation (\code{RIME_CODES=native}). The R1 numbers above were measured before that
+change; the headline is spoken again on the shipped code (\S\ref{sec:merged}).
+\item \textbf{Tamil is heard worse than Hindi for every system}, the gold text included (80.3 against 94.5 hand-written, 84.0
+against 95.0 on test). Part of the Tamil gap is the voice and the ASR, not the frontend.
+\item \textbf{The baseline often leaves Tamil script.} Of its 50 hand-written ta-en replies, 9 are mostly Devanagari and 3 are
+Roman only; on test, 80 of 247 are mostly Devanagari and 3 Roman only. Ours writes every ta-en reply in Tamil script. Whisper's
+Tamil CER for the baseline is 74.8 and 71.5, against 52.4 and 51.2 for ours.
+\item \textbf{Speaker similarity} is 97.9--98.2 for every system on both sets, so the frontend does not move the voice away from
+the speaker.
+\end{itemize}
+
+\subsection{R3: the ablations by ear}
+\label{sec:r3}
+
+\textbf{Design.} The text grid cannot see spelling (\S\ref{sec:grid}), so each switch is also spoken. Each arm runs the bench with
+one switch changed (\code{ablate.sh SPEAK=1}). It speaks only the system that switch changes, with R1's voice and per-text
+seeds. A reply whose spoken text does not change therefore gets the very same clip, and every arm pairs by reply with R1's
+\code{spans@e2e}.
+\begin{itemize}
+\item The arms: all seven switches of the grid, plus planner off, the voice guard (\code{VOICE_GUARD=1}, which acts on the text
+sent to the voice) and both gold-tag rows.
+\item An eighth switch came out of R1 on test: \code{RIME_CODES=en} says codes and phone numbers in English digit words, the
+reading before 29 Nov (\S\ref{sec:r1}). It is spoken on the hand-written 100, test and dev-R hold, where the final system is
+spoken once more (\code{r1_devrhold}) to pair with it, and it joins the text grid on validation and dev-R hold. Debug smoke
+222376 first.
+\item Sets: the hand-written 100 and test.
+\item Jobs: 220864--220866 (fallback off, no transliteration, planner off), then the rest
+(Table~\ref{tab:jobs}).
+\end{itemize}
+The determinism check holds: in every arm, each reply whose text did not change got the same heard verdicts as in R1 (fallback off 90 of 90,
+no transliteration 32 of 32, planner off 99 of 99, short forms off 99 of 99, IndicXlit top-1 87 of 87,
+sanitizer off 98 of 98, voice guard 98 of 98, codes in English 48 of 48; on test, fallback off 501 of 501, planner off 509 of 509, attributes off 502 of 502, short forms off 497 of 497, IndicXlit top-1
+455 of 455, no transliteration 207 of 207, sanitizer off 476 of 476, voice guard 506 of 506, gold tags 302 of 302 and 300 of 300).
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r r r r r l l@{}}
+\toprule
+arm & changed & \multicolumn{2}{c}{facts} & \multicolumn{2}{c}{names} & reply heard & $\Delta$ heard vs final \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & text & heard & text & heard & (CI) & [paired CI] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{hand-written, 100 replies}} \\
+final (R1) & --- & 86.3 & 76.0 & 82.5 & 100 & 80.4 (75.5--85.1) & --- \\
+fallback off & 10 & 86.0 & 76.0 & 82.5 & 100 & 80.5 (75.6--85.2) & +0.1 [$-$0.7, +1.0] \\
+planner off & 1 & 86.3 & 76.0 & 82.5 & 100 & 80.4 (75.5--84.7) & 0.0 [0.0, 0.0] \\
+no transliteration & 68 & 85.6 & 75.0 & 47.4 & 91.2 & 78.4 (73.5--83.2) & $-$2.0 [$-$4.3, +0.1] \\
+attributes off & 2 & 86.3 & 76.0 & 82.5 & 100 & 80.4 (75.5--85.1) & 0.0 [0.0, 0.0] \\
+short forms off & 1 & 86.3 & 76.0 & 82.5 & 100 & 80.4 (75.5--85.1) & 0.0 [0.0, 0.0] \\
+IndicXlit top-1 & 13 & 86.0 & 75.7 & 82.5 & 100 & 80.0 (75.2--84.7) & $-$0.3 [$-$1.0, 0.0] \\
+sanitizer off & 2 & 86.3 & 76.0 & 82.5 & 100 & 80.4 (75.5--85.1) & 0.0 [0.0, 0.0] \\
+voice guard on & 2 & 86.3 & 76.0 & 82.5 & 100 & 80.4 (75.5--85.1) & 0.0 [0.0, 0.0] \\
+codes in English digit words & 52 & 86.3 & 79.5 & 82.5 & 100 & 83.7 (79.7--87.6) & +3.4 [+0.6, +6.7] \\
+gold tags, no attributes (decode) & 88 & 89.4 & 74.7 & 84.2 & 98.2 & 79.5 (75.0--84.2) & $-$0.8 [$-$4.8, +3.0] \\
+gold v7 tags + attributes (decode) & 87 & 88.0 & 74.0 & 84.2 & 94.7 & 78.6 (74.0--83.3) & $-$1.8 [$-$5.0, +1.4] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{test, 511 replies}} \\
+final (R1) & --- & 95.4 & 76.2 & 91.2 & 93.5 & 80.0 (77.4--82.7) & --- \\
+fallback off & 10 & 95.1 & 76.0 & 91.2 & 93.5 & 79.8 (77.2--82.5) & $-$0.2 [$-$0.6, 0.0] \\
+planner off & 2 & 95.6 & 76.4 & 91.2 & 93.5 & 80.1 (77.2--82.8) & 0.0 [0.0, +0.1] \\
+attributes off & 9 & 95.4 & 76.2 & 91.2 & 93.5 & 80.1 (77.5--82.9) & +0.1 [$-$0.3, +0.6] \\
+IndicXlit top-1 & 56 & 95.4 & 76.4 & 91.9 & 93.5 & 80.1 (77.4--82.8) & +0.1 [$-$0.3, +0.4] \\
+sanitizer off & 35 & 95.5 & 76.5 & 91.2 & 93.5 & 80.2 (77.7--83.0) & +0.2 [$-$0.5, +1.0] \\
+short forms off & 14 & 95.4 & 76.5 & 91.2 & 93.8 & 80.3 (77.6--83.1) & +0.3 [$-$0.2, +0.9] \\
+no transliteration & 304 & 95.4 & 76.0 & 78.5 & 89.6 & 79.6 (77.0--82.3) & $-$0.4 [$-$2.1, +1.2] \\
+voice guard on & 5 & 95.4 & 76.1 & 91.2 & 93.5 & 79.9 (77.3--82.6) & $-$0.1 [$-$0.3, 0.0] \\
+codes in English digit words & 228 & 95.6 & 84.8 & 91.2 & 93.1 & 86.1 (83.7--88.6) & +6.1 [+3.9, +8.3] \\
+gold tags, no attributes (decode) & 209 & 96.8 & 77.1 & 91.9 & 93.8 & 81.2 (78.5--83.8) & +1.2 [$-$0.9, +3.3] \\
+gold v7 tags + attributes (decode) & 211 & 96.6 & 77.2 & 92.3 & 92.3 & 80.9 (77.9--83.4) & +0.9 [$-$1.2, +2.9] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{dev-R hold, 389 replies (651 facts, 176 names): the set that decides the codes default}} \\
+final (spoken again) & --- & 94.3 & 77.1 & 97.2 & 96.0 & 81.4 (78.3--84.2) & --- \\
+codes in English digit words & 181 & 94.3 & 85.1 & 97.2 & 94.3 & 87.3 (84.7--90.0) & +5.9 [+3.4, +8.5] \\
+\bottomrule
+\end{tabular}
+\caption{R3, each switch through the voice, paired by reply with R1's final system. Changed: replies whose text sent to the voice
+differs from the final system's. Source: \code{holy_out/r3_{hand,test}_*}; dev-R hold \code{holy_out/r1_devrhold} and
+\code{holy_out/r3_devrhold_codes_en} (jobs 222719, 222723); table by \code{r3tab.py}.}
+\label{tab:r3}
+\end{table}
+
+\textbf{What R3 shows so far.}
+\begin{itemize}
+\item \textbf{The fallback and the planner do not move what is heard} on hand-written replies. The fallback changes 10 replies,
+and on those 10 the heard reply score is 90.2 with it off against 89.2 with it on. The planner changes one reply.
+\item \textbf{Transliteration matters for names, and the ear agrees with the text, more weakly.} Without it, names in text drop
+from 82.5 to 47.4 and names heard from 100 to 91.2. Over the 68 changed replies the heard reply score is 84.7 against 87.6.
+The text difference is significant ($-6.8$, $-10.5$ to $-3.6$); the heard one is not quite ($-2.0$, $-4.3$ to $+0.1$), because
+heard names are matched by sound.
+\item \textbf{Gold tags without attributes gain in text and nothing by ear.} They change 88 replies. Facts in text rise from
+86.3 to 89.4 (reply text $+2.3$, $-0.6$ to $+5.5$), but facts heard fall from 76.0 to 74.7 and names heard from 100 to 98.2
+(reply heard $-0.8$, $-4.8$ to $+3.0$). Gold v7 tags with their attributes do the same: facts in text 88.0 (reply text
+$+1.5$, $-0.9$ to $+4.1$), facts heard 74.0 and names heard 94.7 (reply heard $-1.8$, $-5.0$ to $+1.4$). The two gold rows differ
+by $-0.9$ ($-3.1$ to $+1.2$) heard, so the attributes are not what costs. Every interval crosses zero: on the hand-written 100, a
+better tag sequence buys about two points of text and nothing measurable by ear. A changed text is also a new voice sample, so
+the heard difference on changed replies carries the voice's own sampling noise (R5's second seed measures it).
+\item \textbf{Attributes off changes 2 replies and no verdict.} Both are identifiers inside an English phrase: with attributes
+``room number 3B'' is read ``three B'' and ``section 234F'' ``two hundred thirty four F''; without them the number is read in
+Tamil (\textit{moondru} B) and digit by digit in Hindi (\textit{do teen chaar} F). The heard verdicts on both replies are the same either way.
+\item \textbf{IndicXlit's top-1 spelling instead of the MuRIL rerank changes 13 replies and costs one fact in text.} Romanised
+Hindi \textit{sawa} (quarter past) becomes \textit{saavaa} instead of \textit{savaa}, so ``sawa 3 baje'' is no longer read as
+3:15 (hi-en:14). Over the 13 changed replies the heard reply score is 85.9 against 88.5, and heard facts 82.9 against 85.4;
+reply heard $-0.3$ ($-1.0$ to $0.0$) over all 100. The rerank's gain is small and one-sided.
+\item \textbf{Short forms off changes 1 reply and no verdict.} ``COD'' stays ``COD'' instead of ``Cash on delivery''; the reply
+is heard the same.
+\item \textbf{The voice guard changes 2 replies and no verdict.} In both (the hi-en and ta-en versions of one reply) it removes
+the asterisk in ``Zomato*Order''. Both replies score 50.0 heard either way. Both also carry a stray quote after the merchant ID
+read digit by digit, which the guard leaves in place (a renderer miss, WC-61 in \code{docs/wrong_cases.md}).
+\item \textbf{The sanitizer changes 2 replies and no verdict.} The hand-written replies are clean text, so it has little to do:
+without it, lowercase ``sms block'' is spelled letter by letter (\emph{S M S B L O C K}) and ``aadhaar'' stays in Roman script
+instead of \emph{aadhaar} in Devanagari. Both replies score 100 heard either way. Its job is formatted and noisy input (D2,
+\S\ref{sec:sanitizer}).
+\item \textbf{Codes in English digit words is the one switch that moves the ear on the hand-written 100.} It changes 52 replies.
+Facts heard rise from 76.0 to 79.5, all of it in ta-en (66.7 to 73.5; hi-en 85.5 either way), and the reply heard score by
+$+3.4$ ($+0.6$ to $+6.7$). No span's strict text verdict changes (facts in text 86.3 either way), and judge v2 agrees (facts
+$+0.1$, $-0.6$ to $+1.1$, Table~\ref{tab:r7r3}). On the 92 code and phone spans heard, paired by span: ta-en $+11.3$ ($+2.7$ to
+$+22.5$; 51.9 to 65.4 of 52 spans), hi-en $-1.9$ ($-11.1$ to $+5.6$). The other spans of the 52 changed replies move both
+ways (a changed text is a new voice sample). The hand-written replies are an eval set, so the default is not chosen here: it
+was chosen on dev-R hold (\code{r1_devrhold} against \code{r3_devrhold_codes_en}, below).
+\item \textbf{On test, ten of the eleven arms move nothing by ear.} Every paired interval contains zero.
+  \begin{itemize}
+  \item Fallback off changes 10 replies. It is the one arm with a text loss that clears zero: reply text $-0.3$ ($-0.7$ to
+  $-0.0$). On the 10 changed replies the heard reply score is 55.0 with it off against 66.7 with it on.
+  \item Planner off changes 2 replies: reply text $+0.1$ ($0.0$ to $+0.3$), heard $0.0$ ($0.0$ to $+0.1$). On test the planner
+  has almost nothing to do.
+  \item Attributes off changes 9 replies; IndicXlit top-1 changes 56, with names in text 91.9 against 91.2.
+  \item Sanitizer off changes 35 replies; heard $+0.2$ ($-0.5$ to $+1.0$). The test replies are agent text, not formatted
+  input, so this arm cannot show what the sanitizer is for (D2).
+  \item No transliteration changes 304 replies. In text it is the clearest loss of any arm: reply text $-2.3$ ($-3.1$ to
+  $-1.5$), names 91.2 to 78.5. By ear names fall from 93.5 to 89.6 heard, and the reply heard score by $-0.4$ ($-2.1$ to
+  $+1.2$): as on the hand-written 100, names heard are matched by sound, so a Roman-script name the voice says well still counts.
+  \item Short forms off changes 14 replies, voice guard 5; neither moves a heard interval off zero.
+  \item Gold tags change about 210 replies and gain in text, not by ear. Without attributes: facts in text 95.4 to 96.8,
+  reply text $+1.4$ ($+0.6$ to $+2.4$), reply heard $+1.2$ ($-0.9$ to $+3.3$). Gold v7 tags with attributes: facts in text
+  96.6, reply text $+1.3$ ($+0.5$ to $+2.4$), reply heard $+0.9$ ($-1.2$ to $+2.9$). The two gold rows differ by $-0.4$
+  ($-2.2$ to $+1.6$) heard. Perfect tags are worth about 1.4 points of text on test, the gap the tagger leaves; the voice
+  does not carry it to a measurable heard gain.
+  \end{itemize}
+\item \textbf{Codes in English digit words moves the ear on test far more than on the hand-written 100} (job 222965). It changes
+228 of 511 replies. Facts heard rise from 76.2 to 84.8, in both pairs this time (hi-en 84.8 to 92.0, ta-en 66.0 to 76.3); the
+reply heard score by $+6.1$ ($+3.9$ to $+8.3$). Facts in text barely move (95.4 to 95.6; reply text $+0.3$, $0.0$ to $+0.8$).
+On the 355 code and phone spans heard, paired by span: hi-en $+17.4$ ($+10.5$ to $+24.1$; 73.8 to 91.4 of 187), ta-en $+23.4$
+($+13.3$ to $+32.7$; 44.0 to 67.3 of 168). All three ASR readings of the clips agree (core, flex native, flex mixed: $+20.2$,
+$+20.4$, $+20.4$ on the code and phone spans), so this is not one recogniser's taste. ``Heard'' is still a recogniser's match,
+and Whisper's CER against the text sent to the voice rises slightly (47.4 to 49.6); the blind listening test is the check by a
+person. Test cannot choose the default either; it shows the size of what is at stake on the dev-R hold decision.
+\item \textbf{Dev-R hold, the set the default is chosen on, gives the same answer} (jobs 222719, 222723). The switch changes 181
+of 389 replies. Facts heard rise from 77.1 to 85.1 (hi-en 83.2 to 92.9, ta-en 71.6 to 78.0); paired by reply, $+7.4$ ($+4.5$ to
+$+10.3$). The reply heard score rises by $+5.9$ ($+3.4$ to $+8.5$); facts in text do not move (94.3 either way). On the 238 code
+and phone spans heard: $+21.8$ ($+14.7$ to $+29.2$; hi-en 68.9 to 91.8, ta-en 56.9 to 79.3), and the three ASR readings agree
+($+21.8$, $+22.3$, $+25.3$). Names heard dip from 96.0 to 94.3 ($-1.2$ per reply, $-3.3$ to $+0.9$, within noise); Whisper's CER
+against the text sent to the voice rises from 44.8 to 46.2. The judge and Part 4 on dev-R hold do not disagree: judge v2
+facts 94.3 (strict) and 94.8 (judge) for the final system, 94.3 and 94.5 with codes in English; Part 4, codes minus final,
+naturalness $-0.009$ ($-0.047$ to $+0.025$) and pronunciation $-0.009$ ($-0.031$ to $+0.011$) (jobs 223027, 223034, 223035).
+\textbf{Decision (Member A, 30 Nov): codes and phone numbers are said in English digit words by default} (commit 6f462821);
+\code{RIME_CODES=native} is the ablation. Everything measured before that commit, R1 to R7 included, used the native reading.
+\end{itemize}
+
+\subsection{R2: the delivery 2$\times$2}
+\label{sec:r2}
+
+\textbf{Design.} R1's texts, unchanged, are spoken again with the bridge off (\code{RIME_BRIDGE=0}): one plain OmniVoice
+\code{generate} per clip, seeded per text like the bridge. Together with R1 this makes the 2$\times$2 of text (ours or the
+baseline) by delivery (bridge or plain), paired by reply. Six contrasts are read:
+\begin{itemize}
+\item ours + bridge against the baseline + plain: the comparison the PS asks for;
+\item the text effect under each delivery;
+\item the delivery effect on ours, on the baseline and on the gold text.
+\end{itemize}
+The plain path was the call our \code{generate} then made for the baseline, on base OmniVoice; it was \textbf{provisional}
+until Part 2's frozen call arrived. On 30 November the team chose Part 2's final system with our bridge off for both systems
+(\S\ref{sec:voice}), so the submitted comparison is plain against plain in Part 2's system, and R2 stays a measurement of the
+bridge on base OmniVoice.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r r l l r@{}}
+\toprule
+system & delivery & facts heard & hi-en & ta-en & names heard & reply heard (CI) & $\Delta$ plain $-$ bridge [paired CI] & CER hi/ta \\
+\midrule
+ours & bridge & 76.0 & 85.5 & 66.7 & 100 & 80.4 (75.5--85.1) & --- & 47.1/52.4 \\
+ours & plain & 71.6 & 82.1 & 61.2 & 86.0 & 75.5 (70.2--80.7) & $-$4.8 [$-$9.0, $-$1.0] & 51.8/61.0 \\
+rules-only & bridge & 67.5 & 77.2 & 57.8 & 100 & 73.5 (68.0--78.5) & --- & 49.5/54.5 \\
+rules-only & plain & 64.0 & 74.5 & 53.7 & 86.0 & 67.0 (61.9--72.2) & $-$6.5 [$-$11.2, $-$2.2] & 53.1/63.0 \\
+baseline & bridge & 54.1 & 64.8 & 43.5 & 98.2 & 63.0 (56.7--68.5) & --- & 42.9/74.8 \\
+baseline & plain & 49.0 & 59.3 & 38.8 & 77.2 & 54.3 (47.8--60.8) & $-$8.7 [$-$13.0, $-$5.2] & 47.1/72.3 \\
+oracle & bridge & 87.3 & 94.5 & 80.3 & 96.5 & 89.8 (86.5--93.1) & --- & 51.3/53.4 \\
+oracle & plain & 80.8 & 88.3 & 73.5 & 93.0 & 83.6 (79.5--87.8) & $-$6.3 [$-$10.5, $-$2.2] & 52.1/56.6 \\
+\bottomrule
+\end{tabular}
+\caption{R2 on the hand-written 100: R1's texts with the bridge (R1) and with one plain \code{generate} per clip (provisional
+call), paired by reply. Synthesis time per clip: 3.60\,s with the bridge, 1.37\,s plain. Source: \code{holy_out/r1_hand},
+\code{holy_out/r2_hand_plain}, table by \code{delivery.py}.}
+\label{tab:r2}
+\end{table}
+
+\textbf{The 2$\times$2 on hand-written replies} (reply heard, paired by reply):
+\begin{itemize}
+\item \textbf{Ours + bridge against the baseline + plain, the comparison the PS asks for: $+26.1$ ($+19.5$ to $+33.4$).}
+\item The text effect holds under both deliveries: ours $-$ baseline is $+21.2$ ($+13.8$ to $+28.9$) with the plain call and
+$+17.3$ ($+11.6$ to $+23.7$) with the bridge (R1's own contrast).
+\item The bridge helps every text: $+4.8$ ($+1.2$ to $+9.0$) on ours, $+8.7$ ($+5.0$ to $+12.9$) on the baseline, $+6.3$ ($+2.3$
+to $+10.2$) on the gold text. Names lose the most: with the plain call names heard fall from 100 to 86.0 for ours and from 98.2
+to 77.2 for the baseline, against 4--5 points of facts.
+\item The bridge costs synthesis time: 3.60\,s per clip against 1.37\,s on the same A100. The first phrase still comes sooner with the bridge (0.89\,s against 1.29\,s, \S\ref{sec:latency}).
+\end{itemize}
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r r l l r@{}}
+\toprule
+system & delivery & facts heard & hi-en & ta-en & names heard & reply heard (CI) & $\Delta$ plain $-$ bridge [paired CI] & CER hi/ta \\
+\midrule
+ours & bridge & 76.2 & 84.8 & 66.0 & 93.5 & 80.0 (77.4--82.7) & --- & 43.9/51.2 \\
+ours & plain & 72.9 & 80.5 & 63.9 & 80.4 & 74.9 (72.1--77.9) & $-$5.1 [$-$7.7, $-$2.3] & 46.9/53.4 \\
+rules-only & bridge & 73.1 & 82.7 & 61.6 & 92.3 & 76.6 (73.6--79.6) & --- & 45.6/51.0 \\
+rules-only & plain & 71.8 & 80.5 & 61.3 & 85.0 & 73.2 (70.3--76.1) & $-$3.4 [$-$6.0, $-$0.6] & 46.9/56.5 \\
+baseline & bridge & 56.7 & 74.0 & 36.1 & 93.1 & 62.7 (59.4--66.2) & --- & 41.0/71.5 \\
+baseline & plain & 48.7 & 63.9 & 30.7 & 81.2 & 53.9 (50.4--57.2) & $-$8.8 [$-$11.4, $-$6.3] & 45.1/76.8 \\
+oracle & bridge & 90.0 & 95.0 & 84.0 & 92.3 & 90.0 (87.9--92.0) & --- & 45.3/50.6 \\
+oracle & plain & 85.2 & 92.9 & 76.0 & 83.1 & 85.2 (82.4--87.5) & $-$4.8 [$-$7.4, $-$2.1] & 46.5/52.8 \\
+\bottomrule
+\end{tabular}
+\caption{R2 on test (511 replies): R1's texts with the bridge (R1, job 220847) and with one plain \code{generate} per clip
+(provisional call, job 221579; 1,863 clips, none failed), paired by reply. Synthesis time per clip: 3.28\,s with the bridge,
+1.36\,s plain. Source: \code{holy_out/r1_test}, \code{holy_out/r2_test_plain}, table by \code{delivery.py}.}
+\label{tab:r2test}
+\end{table}
+
+\textbf{The 2$\times$2 on test} (reply heard, paired by reply) repeats the hand-written picture:
+\begin{itemize}
+\item \textbf{Ours + bridge against the baseline + plain: $+26.1$ ($+22.3$ to $+30.0$)}, the same gap as on hand-written replies.
+\item Text effect: ours $-$ baseline $+21.0$ ($+17.1$ to $+25.2$) with the plain call, $+17.3$ ($+13.2$ to $+21.2$) with the bridge.
+\item The bridge helps every text: $+5.1$ ($+2.2$ to $+8.3$) on ours, $+3.4$ on the rules-only text, $+8.8$ ($+6.5$ to $+11.4$) on the
+baseline, $+4.8$ ($+2.4$ to $+7.4$) on the gold text. Names again lose the most with the plain call (93.5 to 80.4 for ours, 93.1 to
+81.2 for the baseline).
+\item Speaker similarity does not move (98.0--98.2 in every cell).
+\end{itemize}
+
+\subsection{R5: speakers and TTS seeds}
+\label{sec:r5}
+
+\textbf{Design.} R1 uses one voice and one seed. To see whether the gap between ours and the baseline depends on them, R1's
+hand-written texts are spoken again in two ways:
+\begin{itemize}
+\item in three more pvc speaker prompts (a Bengali male, a Gujarati female and a Gujarati male speaker of English, each with
+its Hindi and Tamil mix);
+\item in the R1 voice with TTS seed 5 instead of 4.
+\end{itemize}
+The bridge is on, and ours, the baseline and the oracle are spoken. The texts are R1's own, so every difference below is
+made by the voice or the seed. Reply heard as in R1. Each run is paired by reply, against R1 and between its own systems.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+voice, TTS seed & ours & baseline & oracle & ours $-$ baseline & ours $-$ R1 & facts, ours \\
+ & (CI) & (CI) & (CI) & [paired CI] & [paired CI] & hi-en / ta-en \\
+\midrule
+R1: pvc mix, seed 4 & 80.4 (75.5--85.1) & 63.0 (56.7--68.5) & 89.8 (86.5--93.1) & +17.3 [+11.6, +23.7] & --- & 85.5 / 66.7 \\
+pvc mix, seed 5 & 81.2 (76.5--85.5) & 61.6 (55.6--67.4) & 90.3 (87.0--93.7) & +19.6 [+13.8, +26.1] & +0.9 [$-$2.1, +3.9] & 85.5 / 68.7 \\
+Bengali male, seed 4 & 86.4 (82.3--90.4) & 63.5 (58.0--69.2) & 92.8 (90.1--95.5) & +22.9 [+16.6, +29.5] & +6.0 [+2.9, +9.8] & 87.6 / 78.9 \\
+Gujarati female, seed 4 & 83.9 (79.4--88.2) & 64.3 (58.2--70.2) & 92.7 (89.5--95.5) & +19.5 [+12.9, +26.4] & +3.5 [+0.1, +7.4] & 84.1 / 77.6 \\
+Gujarati male, seed 4 & 82.8 (77.8--87.2) & 63.6 (57.9--69.1) & 90.9 (87.4--94.2) & +19.2 [+12.8, +26.2] & +2.5 [$-$1.0, +6.0] & 86.2 / 72.1 \\
+\bottomrule
+\end{tabular}
+\caption{R5 on the hand-written 100 (jobs 221514--221517). Reply heard, Appendix~A CIs. Source: \code{delivery.py} on the
+five run folders.}
+\label{tab:r5}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The gap between ours and the baseline holds in every voice and with both seeds}: $+17.3$ to $+22.9$, every
+paired CI above $+11$. R1's voice and seed give the smallest gap of the five.
+\item \textbf{The voice moves our text, not the baseline's.} The three other speakers raise ours by 2.5 to 6.0 points, most of
+it in ta-en (66.7 in R1, 72.1 to 78.9 here). The baseline moves by at most 1.3 points (61.6 to 64.3, every paired CI includes
+0). The oracle rises by 1.0 to 3.0. Of the four voices, R1's reads our text the worst.
+\item \textbf{The TTS seed is noise of about one point.} Seed 5 against seed 4 in the same voice: ours $+0.9$ [$-2.1$, $+3.9$],
+the baseline $-1.4$ [$-3.9$, $+0.7$], the oracle $+0.4$ [$-2.1$, $+2.8$]. A difference between two systems of a few points on
+the hand-written set is within this noise. That is why the gold-tags rows of R3 (\S\ref{sec:r3}) are read as no change.
+\item Names heard stay at 94.7 to 100 for ours and 96.5 to 98.2 for the baseline with the bridge in every voice. Speaker
+similarity is .980 to .991 for every system in every run. Synthesis takes 3.55 to 3.69\,s per clip, and 4.86\,s in the Gujarati
+male voice, whose prompts are the longest (27 and 31\,s, against 22 to 27\,s).
+\end{itemize}
+
+\subsection{R6: the Part 4 evaluator}
+\label{sec:r6}
+
+\textbf{Design.} The team's frozen Part 4 evaluator (\code{judge.py}) scores every clip of R1, R2, R3, R5 and the seed-5 run for naturalness, pronunciation
+(a text-grounded proxy, not phoneme level) and speaker similarity (WavLM-SV against the prompt wav).
+\code{eval/experiments/endterm_eval/part4.py} writes its manifest from the bench's own clip keys. A clip two systems share is
+scored once and joined back to both. Each clip is judged against the text its voice was given, the way Part 4 judges a voice
+against its input; whether that text is right is what the facts and names columns of R1 measure. Per system: the mean of each
+criterion with its Appendix~A CI, and ours minus each system paired by reply. Against R1, paired by reply: bridge off minus
+bridge on per system (R2), each other speaker or seed minus R1's (R5), and each R3 arm's system minus R1's \code{spans@e2e}; plus
+ours with the bridge against the baseline with the plain call.
+
+A second pass (\code{--text gold}, folder \code{part4_gold/}) judges every clip against the reply's gold spoken text instead,
+so all systems share one reference. It was added after the first result below, and both are reported.
+
+One fix to the hook during the runs: for the voice-guard arm it keys each clip by the guarded text, and it read that switch from
+the wrong field of the run's meta. Its first Part 4 passes on the hand-written arm therefore found 98 of 100 clips (the two
+replies whose \code{Zomato*Order} the guard turns into \code{Zomato Order}). Both passes are rerun on the full 100; the test
+arm's passes run with the fix.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l l c l l c c@{}}
+\toprule
+ & naturalness & pronunciation & SV & \multicolumn{2}{c}{ours $-$ system [paired CI]} & Roman & CTC CER \\
+\cmidrule(lr){5-6}
+system & (CI) & (CI) & & naturalness & pronunciation & hi / ta & hi / ta \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{hand-written 100, each clip against the text its voice was given (job 221576)}} \\
+ours (final) & $-$.52 ($-$.61, $-$.44) & $-$.35 ($-$.41, $-$.29) & .981 & --- & --- & .31 / .40 & .55 / .54 \\
+rules-only & $-$.58 ($-$.67, $-$.49) & $-$.39 ($-$.45, $-$.34) & .982 & +.06 [$-$.02, +.14] & +.04 [$-$.01, +.09] & .37 / .41 & .56 / .52 \\
+App.~C baseline & $-$.43 ($-$.52, $-$.35) & $-$.26 ($-$.32, $-$.21) & .982 & $-$.09 [$-$.19, +.00] & $-$.09 [$-$.14, $-$.03] & .00 / .08 & .32 / .43 \\
+baseline, cleaned$^{b}$ & $-$.39 ($-$.48, $-$.31) & $-$.25 ($-$.31, $-$.20) & .982 & $-$.13 [$-$.23, $-$.03] & $-$.10 [$-$.15, $-$.04] & .00 / .07 & .32 / .48 \\
+oracle & $-$.64 ($-$.74, $-$.55) & $-$.45 ($-$.51, $-$.40) & .980 & +.12 [+.02, +.23] & +.10 [+.05, +.16] & .53 / .61 & .63 / .60 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{hand-written 100, every clip against the gold spoken text (job 221893)}} \\
+ours (final) & $-$.57 ($-$.66, $-$.48) & $-$.39 ($-$.45, $-$.33) & .981 & --- & --- & .53 / .61 & .63 / .64 \\
+rules-only & $-$.62 ($-$.71, $-$.51) & $-$.42 ($-$.47, $-$.37) & .982 & +.05 [$-$.03, +.13] & +.03 [$-$.02, +.08] & .53 / .61 & .65 / .63 \\
+App.~C baseline & $-$.48 ($-$.57, $-$.40) & $-$.37 ($-$.42, $-$.31) & .982 & $-$.09 [$-$.19, +.01] & $-$.02 [$-$.09, +.04] & .53 / .61 & .65 / .66 \\
+baseline, cleaned$^{b}$ & $-$.47 ($-$.56, $-$.38) & $-$.37 ($-$.43, $-$.32) & .982 & $-$.10 [$-$.20, $-$.01] & $-$.02 [$-$.08, +.04] & .53 / .61 & .64 / .67 \\
+oracle & $-$.64 ($-$.74, $-$.55) & $-$.45 ($-$.51, $-$.40) & .980 & +.07 [$-$.04, +.18] & +.06 [+.01, +.12] & .53 / .61 & .63 / .60 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{test 511, each clip against the text its voice was given (job 221577)}} \\
+ours (final) & $-$.56 ($-$.61, $-$.52) & $-$.38 ($-$.41, $-$.35) & .981 & --- & --- & .36 / .39 & .54 / .50 \\
+rules-only & $-$.62 ($-$.67, $-$.57) & $-$.41 ($-$.44, $-$.38) & .981 & +.06 [+.02, +.09] & +.03 [+.01, +.04] & .39 / .44 & .55 / .53 \\
+App.~C baseline & $-$.47 ($-$.51, $-$.42) & $-$.27 ($-$.30, $-$.24) & .982 & $-$.09 [$-$.16, $-$.04] & $-$.11 [$-$.14, $-$.08] & .07 / .10 & .29 / .42 \\
+baseline, cleaned$^{b}$ & $-$.46 ($-$.50, $-$.41) & $-$.25 ($-$.28, $-$.23) & .982 & $-$.11 [$-$.16, $-$.05] & $-$.13 [$-$.16, $-$.10] & .04 / .05 & .29 / .38 \\
+oracle & $-$.59 ($-$.64, $-$.54) & $-$.37 ($-$.40, $-$.35) & .980 & +.03 [$-$.02, +.07] & $-$.00 [$-$.03, +.02] & .49 / .56 & .57 / .55 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{test 511, every clip against the gold spoken text: dropped on 30 Nov; the merged headline has its own (\S\ref{sec:merged})}} \\
+\bottomrule
+\end{tabular}
+\caption{R6: Part 4's evaluator on R1's clips (bridge on, one voice, TTS seed 4). Scores are \code{judge.py}'s, higher is
+better. SV: speaker similarity; its CIs are all within $\pm$.002. Roman: the share of whitespace words in the text the voice was
+given that hold a Latin letter (in the gold pass, of the gold text). CTC CER: the median MMS-1b-all CTC character error rate
+of that text. $^{b}$\code{baseline_clean}'s clips (its own audio run, \code{r1_{hand,test}_bclean}; Part 4 jobs 223003, 223009 and 222998). Source:
+\code{holy_out/r1_{hand,test}/part4{,_gold}/}, \code{holy_out/r1_{hand,test}_bclean/part4{,_gold}/}; script columns by \code{p4bias.py}.}
+\label{tab:r6}
+\end{table}
+
+\textbf{What the first pass shows, and why it cannot rank the systems.}
+\begin{itemize}[nosep]
+\item Ours scores below the Appendix~C baseline on pronunciation ($-0.09$, CI $-0.14$ to $-0.03$) and, within noise, on
+naturalness. The gold spoken text, which the bench hears best (Table~\ref{tab:r1}), scores lowest of all.
+\item The order is the reverse of how much Roman script the voice was given. In hi-en the baseline's texts hold no Latin
+words, ours 31\%, the rules control 37\% and the gold text 53\%; pronunciation runs $-0.08$, $-0.26$, $-0.32$, $-0.41$. Ta-en
+follows the same order with smaller gaps.
+\item The link is the evaluator's text features. It decodes each clip with MMS-1b-all under the Hindi or Tamil adapter and
+compares that transcript with the text. The CTC CER of the text climbs with its Latin share (hi-en medians 0.32, 0.55, 0.56,
+0.63 in the order above), and clip by clip pronunciation falls with it (Spearman $-0.58$ hi, $-0.41$ ta), as does naturalness
+($-0.46$, $-0.31$).
+\item So, fed the text each voice was given, Part 4 measures the script of that text, not whether the reply was read right. A
+system that writes English words in Devanagari or Tamil script scores higher without saying anything more correctly. The gold
+spoken form keeps English words in Latin script (53\% of hi-en words), and ours follows it.
+\item Speaker similarity does not separate the systems (0.980 to 0.982).
+\item \textbf{Test (511 replies) repeats it.} The baseline is ahead of ours on pronunciation ($-0.11$, $-0.14$ to $-0.08$) and
+naturalness ($-0.09$, $-0.16$ to $-0.04$), and its voice was given almost no Latin script (7\% of hi-en words, 10\% of ta-en).
+Among the three texts that keep English in Latin script (ours 36\%, rules 39\%, gold 49\% in hi-en) the gaps are small and the
+order does not follow the share: in hi-en the gold text scores $-0.36$, ours $-0.37$, rules $-0.40$. Pronunciation against
+CTC CER, clip by clip: Spearman $-0.57$ hi, $-0.30$ ta. Ours is ahead of the rules control on both criteria (naturalness
+$+0.06$, $+0.02$ to $+0.09$; pronunciation $+0.03$, $+0.01$ to $+0.04$), with near-equal Latin shares. The cleaned baseline
+scores a little higher still than the baseline as written (ours minus it: $-0.13$ pronunciation, $-0.11$ naturalness): dropping
+the English preamble from 48 replies lowers its Latin share from 7\% to 4\% (hi-en) and from 10\% to 5\% (ta-en).
+\end{itemize}
+The gold-text pass removes the script difference between systems, because every clip is held to the same text. If the order
+still follows the script there, the bias sits in the audio features as well, and Part 4 stays a reported measure, not a ranking
+one.
+
+\textbf{What the gold-text pass shows: the bias is in the audio as well.}
+\begin{itemize}[nosep]
+\item Held to one text, the systems' CTC CERs in hi-en are nearly equal (0.63 to 0.65; the baseline's is the highest). Yet the
+hi-en order is unchanged: pronunciation $-0.22$ for the baseline, $-0.33$ ours, $-0.39$ rules, $-0.41$ the gold text. The clip
+that says the gold text scores below every clip that deviates from it.
+\item So in hi-en the evaluator rewards speech that sounds like Hindi, whatever was said. The baseline's voice was given
+Devanagari only, its English words included.
+\item In ta-en the order moves. The baseline, which leaves Tamil script in 12 of 50 replies, falls to last ($-0.51$) and has the
+highest CTC CER (0.66). Ours is first ($-0.45$).
+\item Ours against the baseline: pronunciation $-0.02$ ($-0.09$ to $+0.04$), naturalness $-0.09$ ($-0.19$ to $+0.01$); neither
+separates. Ours against the gold text: pronunciation $+0.06$ ($+0.01$ to $+0.12$).
+\end{itemize}
+Part 4 is therefore reported, not used to rank the frontends. Its delivery contrasts (the same text spoken two ways) do not carry
+the script confound and are read below. Facts heard (R1) remain this report's measure of the frontend.
+
+\textbf{The bridge by Part 4} (R2 against R1, the same texts, paired by reply; first pass). Plain minus bridge, ours:
+naturalness $-0.18$ ($-0.28$ to $-0.10$), pronunciation $-0.14$ ($-0.19$ to $-0.08$). The other systems lose less: the gold
+text $-0.09$ ($-0.18$ to $+0.00$) and $-0.06$ ($-0.11$ to $-0.01$), the baseline $-0.03$ ($-0.10$ to $+0.04$) and $-0.04$
+($-0.08$ to $-0.01$). Speaker similarity does not move (within 0.001). The gold pass (job 221893) gives the same picture: ours $-0.20$ ($-0.30$ to
+$-0.11$) and $-0.14$ ($-0.19$ to $-0.08$), the gold text unchanged (its text is the gold one in both passes), the baseline
+$-0.06$ ($-0.15$ to $+0.01$) and $-0.04$ ($-0.08$ to $-0.00$), rules-only $-0.05$ ($-0.17$ to $+0.06$) and $-0.07$ ($-0.13$
+to $-0.00$). Ours with the bridge against the baseline with the plain call: naturalness $-0.07$ ($-0.17$ to $+0.04$) and pronunciation
+$-0.04$ ($-0.11$ to $+0.02$) in the first pass, $-0.03$ ($-0.14$ to $+0.09$) and $+0.01$ ($-0.06$ to $+0.08$) in the gold pass;
+Part 4 does not separate the two.
+
+\textbf{The speakers by Part 4} (R5 and the second seed, gold-text pass, job 221906; Table~\ref{tab:r6r5}).
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l l c c c c l@{}}
+\toprule
+ & \multicolumn{2}{c}{ours $-$ baseline [paired CI]} & \multicolumn{4}{c}{naturalness, ours / baseline} & ours $-$ gold text \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+voice & naturalness & pronunciation & \multicolumn{2}{c}{hi-en} & \multicolumn{2}{c}{ta-en} & pronunciation \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{gold-text pass (job 221906; R1's row from job 221893)}} \\
+R1 pvc mix, seed 4 & $-$.09 [$-$.19, +.01] & $-$.02 [$-$.09, +.04] & $-$.52 & $-$.34 & $-$.62 & $-$.62 & +.06 [+.01, +.12] \\
+pvc mix, seed 5 & $-$.14 [$-$.26, $-$.02] & $-$.07 [$-$.13, $-$.01] & $-$.58 & $-$.28 & $-$.59 & $-$.60 & +.06 [$-$.00, +.12] \\
+Bengali male & $-$.01 [$-$.09, +.07] & +.04 [$-$.00, +.08] & $-$.11 & +.02 & $-$.35 & $-$.46 & +.05 [+.01, +.09] \\
+Gujarati female & +.12 [+.01, +.23] & +.09 [+.03, +.15] & $-$.25 & $-$.14 & $-$.42 & $-$.78 & +.08 [+.03, +.12] \\
+Gujarati male & +.22 [+.10, +.33] & +.09 [+.04, +.14] & $-$.39 & $-$.39 & $-$.90 & $-$1.34 & +.11 [+.07, +.15] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{first pass, each clip against its own text (jobs 221576, 222160, 221997, 222017, 222107)}} \\
+R1 pvc mix, seed 4 & $-$.09 [$-$.19, +.00] & $-$.09 [$-$.14, $-$.03] & $-$.44 & $-$.26 & $-$.61 & $-$.61 & +.10 [+.05, +.16] \\
+pvc mix, seed 5 & $-$.15 [$-$.26, $-$.04] & $-$.13 [$-$.19, $-$.07] & $-$.48 & $-$.19 & $-$.56 & $-$.54 & +.10 [+.04, +.17] \\
+Bengali male & $-$.02 [$-$.10, +.06] & $-$.04 [$-$.08, +.01] & $-$.07 & +.07 & $-$.32 & $-$.42 & +.10 [+.06, +.14] \\
+Gujarati female & +.04 [$-$.06, +.14] & $-$.02 [$-$.07, +.04] & $-$.21 & $-$.08 & $-$.42 & $-$.63 & +.12 [+.08, +.16] \\
+Gujarati male & +.09 [$-$.02, +.20] & $-$.02 [$-$.08, +.03] & $-$.35 & $-$.27 & $-$.84 & $-$1.10 & +.16 [+.11, +.20] \\
+\bottomrule
+\end{tabular}
+\caption{R6 on R5: Part 4's evaluator in each voice and seed of R5, hand-written 100, bridge on. Higher is better. Speaker
+similarity does not separate ours from the baseline in any voice (within 0.002). Source:
+\code{holy_out/{r1_hand,r5_hand_*,r1_hand_seed5}/part4{,_gold}/REPORT.md}.}
+\label{tab:r6r5}
+\end{table}
+\begin{itemize}[nosep]
+\item \textbf{Part 4's verdict on ours against the baseline depends on the voice.} In the pvc-mix voice the baseline is ahead
+(significantly so on the second seed); in the Bengali male voice the two are level; in both Gujarati voices ours is ahead on
+both criteria, with intervals clear of zero. By ear the gap favours ours in all five, by 17 to 23 points of reply heard
+(Table~\ref{tab:r5}).
+\item \textbf{The split is by pair, and the voice sets its size.} In hi-en the baseline's naturalness is level with or above
+ours in every voice: the evaluator's pull to Hindi-sounding speech from R1. In ta-en ours is level with or above the baseline
+in every voice, and the gap is largest where the voice handles the baseline's ta-en text worst (Gujarati male, $-1.34$). The
+pooled sign follows whichever pair moves more.
+\item \textbf{Ours scores above the gold text on pronunciation in every voice} ($+0.05$ to $+0.11$), as in R1: the clip that
+says the gold text is never the evaluator's best.
+\item \textbf{The first pass, each clip judged against its own text, tells the same story with the pronunciation edge
+removed.} Its naturalness gap follows the gold pass (baseline ahead in pvc mix, level in Bengali male, ours ahead in both
+Gujarati voices, every interval but seed 5's crossing zero there), but on pronunciation the baseline is level or ahead in every
+voice ($-0.02$ to $-0.13$): its text is judged against itself, so a misread number costs it nothing. The ``ours $-$ gold text''
+column is the oracle clip in this pass and favours ours by $+0.10$ to $+0.16$.
+\item The seed moves one system by little (ours $-0.02$, $-0.11$ to $+0.07$; the baseline $+0.04$, $-0.04$ to $+0.12$, seed 5 minus
+seed 4), but enough to carry the paired difference across zero.
+\end{itemize}
+This strengthens the reading above: Part 4 is reported, not used to rank.
+
+\textbf{The R3 arms by Part 4} (hand-written 100, both passes, jobs 222275 and 221915; test, first pass, jobs 221916 and 221917; Table~\ref{tab:r6r3}). Each arm's
+system minus R1's \code{spans@e2e}, paired by reply. A reply whose text did not change has the very same clip and adds zero,
+so a small arm's difference comes from its few changed replies.
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r l l l l@{}}
+\toprule
+ & & \multicolumn{2}{c}{against its own text} & \multicolumn{2}{c}{against the gold text} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+arm & changed & $\Delta$ naturalness & $\Delta$ pronunciation & $\Delta$ naturalness & $\Delta$ pronunciation \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{hand-written 100 (jobs 222275, 221915)}} \\
+fallback off & 10 & +.010 [$-$.005, +.027] & +.013 [+.001, +.026] & +.008 [$-$.005, +.024] & +.010 [+.001, +.022] \\
+planner off & 1 & +.003 [.000, +.008] & +.002 [$-$.001, +.006] & +.003 [$-$.000, +.009] & +.002 [$-$.001, +.006] \\
+no transliteration & 68 & $-$.475 [$-$.618, $-$.335] & $-$.276 [$-$.346, $-$.204] & $-$.444 [$-$.590, $-$.306] & $-$.229 [$-$.293, $-$.163] \\
+attributes off & 2 & +.005 [.000, +.013] & +.002 [$-$.001, +.005] & +.006 [$-$.000, +.015] & +.002 [$-$.000, +.005] \\
+short forms off & 1 & $-$.003 [$-$.008, .000] & $-$.003 [$-$.008, .000] & $-$.003 [$-$.009, .000] & $-$.002 [$-$.007, .000] \\
+IndicXlit top-1 & 13 & $-$.002 [$-$.019, +.015] & $-$.009 [$-$.033, +.006] & $-$.004 [$-$.023, +.015] & $-$.009 [$-$.033, +.005] \\
+sanitizer off & 2 & +.002 [$-$.000, +.005] & $-$.002 [$-$.007, $-$.000] & +.005 [$-$.000, +.012] & $-$.000 [$-$.003, +.002] \\
+voice guard on & 2 & +.010 [$-$.001, +.031] & $-$.000 [$-$.001, +.001] & +.010 [$-$.001, +.032] & +.000 [$-$.001, +.002] \\
+codes in English digit words & 52 & $-$.088 [$-$.175, +.002] & $-$.040 [$-$.085, +.002] & $-$.083 [$-$.169, +.013] & $-$.029 [$-$.075, +.015] \\
+gold tags, no attributes & 88 & $-$.228 [$-$.326, $-$.137] & $-$.170 [$-$.232, $-$.110] & $-$.203 [$-$.307, $-$.106] & $-$.136 [$-$.191, $-$.081] \\
+gold v7 tags + attributes & 87 & $-$.194 [$-$.292, $-$.104] & $-$.130 [$-$.195, $-$.069] & $-$.169 [$-$.272, $-$.074] & $-$.100 [$-$.159, $-$.042] \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{test, 511 replies (jobs 221916, 221917, codes 223054; no gold-text pass: ablations paused on 30 Nov)}} \\
+fallback off & 10 & $-$.000 [$-$.002, +.002] & $-$.001 [$-$.004, +.002] & --- & --- \\
+planner off & 2 & $-$.000 [$-$.001, +.001] & .000 [$-$.000, +.001] & --- & --- \\
+no transliteration & 304 & $-$.534 [$-$.601, $-$.466] & $-$.319 [$-$.358, $-$.282] & --- & --- \\
+attributes off & 9 & +.001 [$-$.004, +.005] & +.001 [$-$.002, +.006] & --- & --- \\
+short forms off & 14 & +.002 [$-$.001, +.005] & $-$.001 [$-$.004, +.001] & --- & --- \\
+IndicXlit top-1 & 56 & +.003 [$-$.008, +.013] & $-$.001 [$-$.007, +.004] & --- & --- \\
+sanitizer off & 35 & +.003 [$-$.006, +.013] & $-$.002 [$-$.008, +.003] & --- & --- \\
+voice guard on & 5 & +.003 [$-$.001, +.008] & +.002 [$-$.000, +.005] & --- & --- \\
+codes in English digit words & 228 & $-$.026 [$-$.065, +.006] & $-$.004 [$-$.022, +.013] & --- & --- \\
+gold tags, no attributes & 209 & +.016 [$-$.006, +.040] & +.011 [$-$.004, +.026] & --- & --- \\
+gold v7 tags + attributes & 211 & $-$.003 [$-$.024, +.020] & +.007 [$-$.005, +.021] & --- & --- \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{dev-R hold, 389 replies (job 223027)}} \\
+codes in English digit words & 181 & $-$.009 [$-$.047, +.025] & $-$.009 [$-$.031, +.011] & +.001 [$-$.039, +.037] & +.006 [$-$.016, +.026] \\
+\bottomrule
+\end{tabular}
+\caption{R6 on R3, hand-written 100, test and dev-R hold: each arm's system minus R1's final system, paired by reply, Appendix~A CIs (seed 4). The
+gold-text pass on test was dropped (ablations paused on 30 Nov). The gold-tag rows speak \code{spans@decode}. Speaker similarity moves by at most 0.002 in every arm. Source:
+\code{holy_out/r3_{hand,test}_*/part4{,_gold}/REPORT.md}.}
+\label{tab:r6r3}
+\end{table}
+\begin{itemize}[nosep]
+\item \textbf{Three arms move a lot, all downward, and all three give the voice more Latin script.} In hi-en, 31\% of the words
+ours gives the voice hold a Latin letter; the gold-tag rows give 52\% and 50\%, no transliteration 67\%. Gold tags mark more
+words English, which the renderer keeps in Latin script; without transliteration, romanised Hindi stays Roman.
+\item For the gold-tag rows this is R1's script pull again: by ear they are level with ours (Table~\ref{tab:r3}). For no
+transliteration Part 4 agrees with the ear in direction (names heard 100 to 91.2) but by far more.
+\item \textbf{Fallback off scores slightly higher on pronunciation} in both passes ($+0.013$, $+0.001$ to $+0.026$, and $+0.010$,
+$+0.001$ to $+0.022$), from its 10 changed replies. By ear the arm is level ($+0.1$, $-0.7$ to $+1.0$).
+\item The other arms change one or two replies (IndicXlit top-1: 13) and stay within $\pm0.01$, every interval touching zero.
+The voice-guard row is the rerun on all 100 clips (jobs 222971 and 222978, after the hook fix). The codes row: jobs 223015 and
+223016.
+\item \textbf{Codes in English digit words leans down in both passes} ($-0.09$ naturalness, $-0.03$ to $-0.04$
+pronunciation), every interval touching zero. It gives the voice more Latin script (hi-en 31\% to 40\% of words, ta-en 40\% to
+52\%), the direction Part 4 penalises; by ear the same arm gains $+3.4$ (Table~\ref{tab:r3}).
+\item \textbf{On test the gold-tag rows no longer drop, and they no longer add Latin script.} Gold tags change 209 and 211 of the
+511 replies, yet Part 4 moves by $+0.016$ ($-0.006$ to $+0.040$) and $-0.003$ ($-0.024$ to $+0.020$) in naturalness. In hi-en
+36.3\% of the words ours gives the voice hold a Latin letter; the gold rows give 35.7\% and 36.4\%. On the hand-written 100 the
+same rows rose to 52\% and 50\% and lost about 0.2. Two sets, one pattern: Part 4 follows the Latin-script share, not the tags.
+\item No transliteration again loses most ($-0.53$ naturalness, $-0.32$ pronunciation; hi-en 36\% to 72\% Latin). Every other
+test arm stays within $\pm0.003$ and every interval contains zero, except the codes arm (next).
+\item \textbf{The codes arm on test is the exception to the script pattern.} It raises the Latin share more than the gold rows
+did on the hand-written 100 (hi-en 36\% to 50\%, ta-en 39\% to 52\%) and the median CTC CER of the text (hi-en .54 to .57,
+ta-en .50 to .54), yet Part 4 stays level: $-0.026$ ($-0.065$ to $+0.006$) naturalness, $-0.004$ ($-0.022$ to $+0.013$)
+pronunciation, over 228 changed replies. So the Latin share alone does not set Part 4's score: English digit words in Latin
+script cost it little, where the Latin words that the gold rows and no transliteration add cost it a lot. By ear the same arm gains $+6.1$ (Table~\ref{tab:r3}).
+\end{itemize}
+
+\subsection{R7: the LLM judge}
+\label{sec:r7}
+
+Judge v2 (Gemma 31B, xgrammar-constrained; 95\% agreement with hand reading) checks every strict text verdict of R1, of the two
+text grids' final folders and of every R3 arm. Its disagreements with the strict scorer are the cases a person should read. An
+arm's judge starts from R1's cache: calls are keyed by their request, so a text the arm did not change gets R1's answer and only
+the changed texts are new calls. R2 and R5 speak R1's texts, so their text verdicts are R1's.
+
+\textbf{Hand-written (job 221495).} 778 calls, none malformed. The controls behave: the gold text is judged 100, the raw input
+1.0, and the gold text with its last sentence cut is never judged ``same'' (0 of 78). \textbf{Test (job 221572).} 3{,}936 calls, none
+malformed; gold text 100, raw input 0.2, the cut gold text judged ``same'' 0 of 359 times.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r c l l l@{}}
+\toprule
+system & \multicolumn{2}{c}{facts \%} & agree & $\kappa$ & replies & judge per & \multicolumn{2}{c}{ours $-$ system, paired by reply} \\
+\cmidrule(lr){2-3}\cmidrule(lr){8-9}
+ & strict & judge & \% & & same/misr./rewr. & reply (CI) & strict [CI] & judge [CI] \\
+\midrule
+ours (final) & 86.3 & 88.7 & 87.3 & 0.4 & 92 / 4 / 4 & 89.9 (84.4--94.5) & --- & --- \\
+rules-only tagger & 77.1 & 79.8 & 93.2 & 0.8 & 85 / 14 / 1 & 80.2 (74.4--85.5) & +9.7 [+5.3, +14.3] & +9.7 [+3.0, +16.3] \\
+Appendix~C baseline & 56.2 & 53.4 & 67.8 & 0.4 & 60 / 4 / 36 & 51.5 (43.2--60.2) & +30.8 [+23.3, +38.2] & +38.5 [+29.0, +47.9] \\
+baseline, cleaned & 56.2 & 53.8 & 68.8 & 0.4 & 60 / 6 / 34 & 51.9 (43.0--60.6) & +30.8 [+22.9, +38.0] & +38.0 [+28.5, +47.5] \\
+gold tags (decode) & 89.4 & 87.3 & 88.4 & 0.4 & 90 / 5 / 5 & 88.2 (82.2--93.2) & $-$2.6 [$-$6.5, +0.9] & +1.7 [$-$4.0, +7.6] \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{test, 511 replies, 850 facts}} \\
+ours (final) & 95.4 & 92.2 & 92.4 & 0.3 & 453 / 27 / 31 & 91.4 (89.1--93.7) & --- & --- \\
+rules-only tagger & 92.5 & 92.4 & 92.1 & 0.4 & 465 / 27 / 19 & 92.4 (90.0--94.3) & +4.0 [+2.2, +6.1] & $-$1.0 [$-$3.4, +1.5] \\
+Appendix~C baseline & 64.4 & 47.6 & 66.4 & 0.3 & 261 / 37 / 213 & 48.4 (44.6--52.8) & +33.8 [+30.0, +37.6] & +43.0 [+37.9, +47.6] \\
+baseline, cleaned & 64.2 & 52.6 & 69.1 & 0.4 & 286 / 42 / 183 & 53.4 (49.2--57.5) & +33.9 [+29.7, +37.6] & +38.1 [+33.5, +42.5] \\
+gold tags (decode) & 96.8 & 93.9 & 93.1 & 0.2 & 462 / 24 / 25 & 93.9 (91.8--95.7) & $-$1.3 [$-$2.3, $-$0.5] & $-$2.4 [$-$4.4, $-$0.5] \\
+\bottomrule
+\end{tabular}
+\caption{R7 on R1, text level: the hand-written 100 (292 facts) and test (850 facts). Strict: the accepted-reading scorer. Judge: judge v2's span verdict
+gated by its reply verdict (a \emph{rewritten} reply fails its spans; \emph{misread}, a garbled non-item word, does not). Agree and
+$\kappa$: span-level agreement of the two. Per reply: the mean over a reply's facts, Appendix~A CI (seed 4). Source:
+\code{holy_out/r1_{hand,test}_judge_v2}, \code{REPORT.md} section 10; per-reply columns by \code{judgetab.py}.}
+\label{tab:r7}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The judge keeps the order and widens the baseline gap.} Ours against the baseline is $+38.5$ on the judge's facts
+($+29.0$ to $+47.9$) against $+30.8$ strict. The judge calls 36 of the baseline's 100 replies rewritten (changed beyond the items),
+and it finds 18 of its facts and 38 of its other spans read in a language outside the pair. Ours has no out-of-pair span.
+\item \textbf{Ours against the rules-only control is $+9.7$ either way}, and the two scorers agree most on the control
+($\kappa$ 0.8): its errors are plain misreadings that both catch.
+\item \textbf{Where the judge and the strict scorer part on ours}, 22 facts are accepted only by the judge and 15 only by the
+strict list. The judge-only ones are mostly readings the accepted list lacks (Tamil clock times ending in
+\emph{nimidattukku}, crore and lakh amounts, \emph{saade} for \emph{saadhe}), plus a few IDs spelled letter by letter that the
+judge lets through. Of the strict-only ones, 14 are right readings inside the 4 replies the judge calls rewritten. Read by hand,
+two of those add words (\emph{taariikh} after a bare day, \emph{rupaye} after a note's value), and two hold real misreadings outside
+the facts the scorer checks: a Tamil time range that drops \emph{madhiyam} (``afternoon'') from its second end, and a platform
+number read as a date. Both are now open cases (WC-59, WC-60). This 13\% is what a person reads before trusting either number.
+\item \textbf{On test the judge keeps the baseline gap and removes the lead over the rules-only control.}
+  \begin{itemize}
+  \item Against the baseline: $+43.0$ ($+37.9$ to $+47.6$) on the judge's facts against $+33.8$ strict, as on the hand-written
+  100. The judge calls 213 of the baseline's 511 replies rewritten and finds 130 of its facts read outside the pair.
+  \item Against the rules-only control: strict $+4.0$ ($+2.2$ to $+6.1$), the judge's span verdict alone $+1.3$ ($+0.3$ to
+  $+2.5$), the judge with its reply gate $-1.0$ ($-3.4$ to $+1.5$). The gate decides it. The judge calls 23 of ours rewritten
+  where the control's are not (11 the other way). In those 23, ours says the writer's English units and quantities in the
+  reply's language (``1\textonehalf{} hours'' as \emph{onrarai mani neram}, ``2000 ki'' as \emph{do hazaar rupaye ki}), and the
+  control keeps them in English (\emph{one and a half hours}), which the judge reads as unchanged. Whether a unit word said
+  natively is a rewrite is the reading of Appendix~B the judge makes, and it is the open \code{units_said} policy. On some of the
+  23 the control is the one that misreads (\emph{irandu arai} for 2\textonehalf, \emph{one by three} for a third), and those
+  replies fail for ours anyway. The hand-written lead ($+9.7$ either way) does not repeat on test under the judge.
+  \item Gold tags: $-1.3$ strict and $-2.4$ ($-4.4$ to $-0.5$) judge, the gap the tagger leaves on test.
+  \item Ours against the strict scorer: 46 facts accepted only by the strict list and 19 only by the judge. Of the 46, 40 sit
+  in the 31 replies the judge calls rewritten; read by hand, the other 6 are IDs read right that the judge marks wrong
+  (\emph{A W B D L} then the digits, \emph{U H I D M R N} then the digits). The 19 judge-only are readings the list lacks
+  (\emph{saadhe athaarah laakh rupaye} for an 18.5L amount, Tamil dates said month first with the year). One rewritten reply holds a
+  real misreading: ``Sun liya?'' (did you hear?) read as \emph{ravivaar liya}, Sunday, by the plain short-form rule (WC-62).
+  \end{itemize}
+\end{itemize}
+
+\textbf{The R3 arms, hand-written (job 222263).} Each arm's judge started from R1's cache: 378 texts, none malformed. Planner
+off and the two gold-tag arms speak a system other than \code{spans@e2e}; the job rescored their copies with the default list of
+spoken systems and stopped on them. The bench now records the spoken systems in \code{tts.json}, and those three were rescored
+(debug jobs 222896--222898).
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r c c l l@{}}
+\toprule
+arm & \multicolumn{2}{c}{facts \%} & judge only / & replies & \multicolumn{2}{c}{arm $-$ final, paired by reply} \\
+\cmidrule(lr){2-3}\cmidrule(lr){6-7}
+ & strict & judge & strict only & same/misr./rewr. & strict [CI] & judge [CI] \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{hand-written 100, 292 facts (jobs 222263, 222275)}} \\
+final (R1) & 86.3 & 88.7 & 22 / 15 & 92 / 4 / 4 & --- & --- \\
+fallback off & 86.0 & 89.0 & 23 / 14 & 91 / 5 / 4 & $-$0.2 [$-$1.0, +0.6] & +0.3 [0.0, +0.8] \\
+no transliteration & 85.6 & 87.7 & 24 / 18 & 90 / 5 / 5 & $-$0.5 [$-$1.6, 0.0] & $-$1.1 [$-$3.2, 0.0] \\
+IndicXlit top-1 & 86.0 & 88.7 & 23 / 15 & 92 / 4 / 4 & $-$0.3 [$-$0.8, 0.0] & 0.0 [0.0, 0.0] \\
+codes in English digit words & 86.3 & 88.7 & 22 / 15 & 92 / 4 / 4 & 0.0 [0.0, 0.0] & +0.1 [$-$0.6, +1.1] \\
+five arms$^{a}$ & 86.3 & 88.7 & 22 / 15 & 92 / 4 / 4 & 0.0 & 0.0 \\
+gold tags, no attributes (decode) & 89.4 & 87.3 & 14 / 20 & 90 / 5 / 5 & +2.6 [$-$1.2, +6.4] & $-$1.7 [$-$7.7, +4.1] \\
+gold v7 tags + attributes (decode) & 88.0 & 90.1 & 19 / 13 & 90 / 7 / 3 & +1.5 [$-$1.5, +4.4] & +1.1 [$-$2.7, +4.7] \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{test, 511 replies, 850 facts (job 221731)}} \\
+final (R1) & 95.4 & 92.2 & 19 / 46 & 453 / 27 / 31 & --- & --- \\
+fallback off & 95.1 & 92.0 & 21 / 47 & 450 / 29 / 32 & $-$0.4 [$-$1.0, 0.0] & $-$0.2 [$-$0.7, 0.0] \\
+attributes off & 95.4 & 92.1 & 19 / 47 & 450 / 29 / 32 & 0.0 [0.0, 0.0] & $-$0.2 [$-$0.6, 0.0] \\
+IndicXlit top-1 & 95.4 & 91.6 & 19 / 51 & 453 / 25 / 33 & 0.0 [0.0, 0.0] & $-$0.3 [$-$0.8, 0.0] \\
+no transliteration & 95.4 & 91.9 & 20 / 50 & 462 / 18 / 31 & 0.0 [0.0, 0.0] & $-$0.4 [$-$1.4, +0.8] \\
+short forms off & 95.4 & 92.0 & 19 / 48 & 454 / 24 / 32 & 0.0 [0.0, 0.0] & $-$0.3 [$-$0.8, 0.0] \\
+sanitizer off & 95.5 & 92.7 & 19 / 43 & 455 / 28 / 28 & +0.2 [$-$0.2, +0.7] & +0.8 [0.0, +1.6] \\
+planner off & 95.6 & 92.5 & 19 / 46 & 453 / 27 / 31 & +0.1 [0.0, +0.3] & +0.1 [0.0, +0.3] \\
+voice guard on & 95.4 & 92.2 & 19 / 46 & 453 / 27 / 31 & 0.0 & 0.0 \\
+codes in English digit words & 95.6 & 92.4 & 18 / 46 & 450 / 27 / 34 & +0.3 [0.0, +0.8] & $-$0.2 [$-$1.2, +0.7] \\
+gold tags, no attributes (decode) & 96.8 & 93.9 & 17 / 42 & 462 / 24 / 25 & +1.3 [+0.5, +2.3] & +2.4 [+0.5, +4.5] \\
+gold v7 tags + attributes (decode) & 96.6 & 93.1 & 18 / 48 & 463 / 16 / 32 & +1.1 [+0.3, +2.1] & +1.0 [$-$0.5, +2.5] \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{dev-R hold, 389 replies, 651 facts (jobs 223034, 223035)}} \\
+final (spoken again) & 94.3 & 94.8 & 26 / 23 & 361 / 18 / 10 & --- & --- \\
+codes in English digit words & 94.3 & 94.5 & 26 / 25 & 360 / 17 / 12 & 0.0 [0.0, 0.0] & $-$0.2 [$-$1.5, +0.8] \\
+\bottomrule
+\end{tabular}
+\caption{R7 on the R3 arms, text level, each arm's spoken system: the hand-written 100 (292 facts), test (850 facts) and dev-R hold (651 facts). Per-reply facts, Appendix~A CIs
+(seed 4). $^{a}$Planner off, attributes off, short forms off, sanitizer off, voice guard on: identical verdicts, so the CI is a point. On test only the voice guard is identical. Source: \code{holy_out/r3_{hand,test,devrhold}_*_judge_v2} and \code{r1_devrhold_judge_v2}, table by \code{r3judge.py}.}
+\label{tab:r7r3}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The judge confirms that no switch moves the facts.} On the hand-written 100, five arms give the very same fact verdicts as the final
+system under both scorers: the one or two replies they change hold no fact that reads differently. Every other interval
+contains zero.
+\item \textbf{Test agrees (jobs 221731 and 223041: 1,892 judge answers per arm, one malformed in all eleven).} No switch moves the judge's facts by more than
+0.4 points either way, and only one interval leaves zero: turning the sanitizer off gains $+0.8$ ($0.0$ to $+1.6$), from four fewer
+rewritten replies. Two of them are one shape: a lone ``\texttt{\~{}}'' meaning ``about'' (``se \texttt{\~{}} ek ghante pehle''). The sanitizer drops it as a stray
+markdown mark, so the final system says \emph{se ek ghante pehle} and the judge reads the lost ``about'' as a rewrite; with the sanitizer off the renderer reads it as
+\emph{lagbhag}, about. This is wrong case WC-63, found on test rows, so it is not fixed here: dev-R has no reply of the shape to fix it from.
+\item \textbf{Gold tags gain a little on test under both scorers.} Gold tags without attributes gain $+1.3$ strict ($+0.5$ to $+2.3$) and $+2.4$ by the
+judge ($+0.5$ to $+4.5$); gold v7 tags with attributes gain $+1.1$ strict ($+0.3$ to $+2.1$) and $+1.0$ by the judge ($-0.5$ to $+2.5$). On test the
+tagger's errors cost one to two points of facts.
+\item \textbf{Gold tags gain only under the strict scorer.} Without attributes they gain $+2.6$ strict and lose $-1.7$ by the
+judge, with 20 facts accepted only by the strict list. Gold v7 tags with attributes are positive under both scorers but within
+noise. So the tagger costs at most a few points of facts on hand-written replies, and neither scorer can say how many.
+\end{itemize}
+
+\textbf{The grid's final folders (jobs 221496, 221497).} The judge reads the text grid's \code{final} folder of dev-R hold
+(3,803 calls, none malformed) and of validation (11,522 calls, none malformed). Every system of the folder is judged: ours at both levels, ours
+without the planner, the rules control, both baselines, the gold text and the raw input.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l r r r r r r c l l@{}}
+\toprule
+system & \multicolumn{4}{c}{facts \%} & agree & $\kappa$ & replies & \multicolumn{2}{c}{ours $-$ system, paired by reply} \\
+\cmidrule(lr){2-5}\cmidrule(lr){9-10}
+ & strict & judge & hi & ta & \% & & s/m/r & strict [CI] & judge [CI] \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{dev-R hold, 389 replies, 651 facts (job 221497)}} \\
+ours (final) & 94.3 & 94.8 & 95.2 & 94.4 & 92.5 & 0.3 & 361/18/10 & --- & --- \\
+gold tags (decode) & 94.6 & 95.9 & 95.5 & 96.2 & 92.0 & 0.1 & 361/19/9 & $-$0.1 [$-$1.3, +1.0] & $-$1.1 [$-$2.5, +0.3] \\
+no planner & 93.7 & 94.8 & 95.2 & 94.4 & 92.8 & 0.3 & 359/22/8 & +0.4 [+0.0, +1.0] & $-$0.2 [$-$0.9, +0.4] \\
+rules-only & 91.4 & 90.6 & 90.3 & 90.9 & 91.9 & 0.5 & 338/35/16 & +3.0 [+0.9, +5.2] & +4.1 [+1.7, +6.8] \\
+App.~C baseline & 54.2 & 43.3 & 61.0 & 27.3 & 70.7 & 0.4 & 205/22/162 & +38.9 [+34.3, +43.1] & +51.5 [+46.7, +56.4] \\
+baseline, cleaned & 53.9 & 49.9 & 64.2 & 37.0 & 73.3 & 0.5 & 226/34/129 & +39.2 [+34.6, +43.3] & +44.0 [+38.9, +49.1] \\
+oracle & 98.9 & 99.4 & 99.7 & 99.1 & 99.2 & 0.5 & 387/1/1 & $-$4.7 [$-$6.7, $-$2.8] & $-$4.2 [$-$6.4, $-$2.2] \\
+raw input & 0.0 & 0.5 & 1.0 & 0.0 & 99.5 & 0.0 & 384/5/0 & & \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{validation, 1,187 replies, 1,994 facts (job 221496)}} \\
+ours (final) & 96.6 & 93.7 & 95.6 & 91.5 & 92.1 & 0.1 & 1068/49/70 & --- & --- \\
+gold tags (decode) & 97.2 & 94.6 & 95.4 & 93.6 & 92.6 & 0.1 & 1082/48/57 & $-$0.6 [$-$1.2, $-$0.1] & $-$1.8 [$-$3.0, $-$0.5] \\
+no planner & 96.6 & 93.7 & 95.6 & 91.5 & 92.1 & 0.1 & 1066/51/70 & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+rules-only & 92.3 & 92.1 & 91.9 & 92.2 & 91.3 & 0.4 & 1073/60/54 & +5.0 [+3.7, +6.4] & +0.4 [$-$1.0, +2.0] \\
+App.~C baseline & 62.7 & 49.9 & 63.1 & 34.8 & 69.3 & 0.4 & 636/87/464 & +35.0 [+32.5, +37.3] & +41.8 [+38.7, +44.7] \\
+baseline, cleaned & 62.5 & 53.9 & 67.1 & 38.7 & 71.7 & 0.4 & 691/90/406 & +35.2 [+32.7, +37.8] & +37.8 [+35.1, +40.7] \\
+oracle & 99.9 & 100.0 & 100.0 & 100.0 & 99.9 & 0.0 & 1187/0/0 & $-$3.1 [$-$4.0, $-$2.3] & $-$7.7 [$-$9.1, $-$6.3] \\
+raw input & 0.0 & 1.2 & 2.0 & 0.3 & 98.8 & 0.0 & 1155/32/0 & & \\
+\bottomrule
+\end{tabular}
+\caption{R7 on the text grid's final folders. Columns as in Table~\ref{tab:r7}; hi and ta are the judge's facts per pair; s/m/r: replies judged same, misread, rewritten.
+Source: \code{holy_out/fb_on_devr_hold_judge_v2}, \code{fb_on_clean_validation_judge_v2}, \code{REPORT.md} section 10.}
+\label{tab:r7grid}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The judge confirms the order on dev-R hold.} Ours leads the rules control by $+4.1$ on the judge's facts
+($+1.7$ to $+6.8$; strict $+3.0$) and the baseline by $+51.5$ ($+46.7$ to $+56.4$; strict $+38.9$).
+\item \textbf{The baseline loses most in Tamil.} The judge gives its ta-en facts 27.3\% against 44.3\% strict: it calls 162 of
+its 389 replies rewritten, and it reads 98 facts and 55 other spans in a language outside the pair. Cleaning its output (the
+extra row) wins back 33 replies from \emph{rewritten} and lifts ta-en to 37.0, still far below ours.
+\item \textbf{The planner and gold tags stay within noise by the judge.} Ours without the planner is $-0.2$ ($-0.9$ to $+0.4$);
+on the strict list it is $+0.4$ ($0.0$ to $+1.0$), the same small edge the grid reports. Perfect tags would add about one fact in a hundred by the judge ($+1.1$, $-0.3$ to $+2.5$).
+\item On ours, 26 facts are accepted only by the judge and 23 only by the strict list (7.5\%). These are dev-R rows, so they can
+be read and fixed without touching eval data.
+\item \textbf{On validation the judge narrows ours against the rules control to $+0.4$ ($-1.0$ to $+2.0$; strict $+5.0$).} The
+gap is in the reply gate, not the facts: span by span ours leads (hi-en 98.8 against 97.2, ta-en 96.9 against 94.5), but the
+judge calls 70 of our replies rewritten against 54 of the control's. Of the 36 replies rewritten for ours and kept for the
+control, 25 are an English unit word said in the reply's language (\emph{1 1/2 hours} said \emph{onRarai maNi neeram},
+\emph{days} said \emph{naaTkaL}, \emph{hours} said \emph{ghaNTe}); the control does not tag those spans and leaves the English
+word, often after misreading the number (\emph{one half hours}). Whether a unit word follows the reply's language or the
+written word is a language policy of the renderer (\code{units_said}); it is reported here, not changed. Three more were a bug:
+the fallback reads a span's words as written, a glued Tamil ending included, and the renderer added the ending again
+(\emph{two days-la} said \emph{iraNDu naaTkaL lala}; a glued \emph{ruu.} was doubled the same way). Four validation replies
+had it (three ours, one the control's), none of the hand-written 100. It is fixed in the frozen code
+(\code{frontend/renderer/render.py}, test in \code{frontend/fallback/tests/test_escalate.py}); the runs in this report used the
+code before the fix.
+\item \textbf{Gold tags help more by the judge on validation} ($+1.8$, $+0.5$ to $+3.0$; strict $+0.6$), and the planner changes
+two replies there (approximate bounds, one per pair): the judge calls both misread without it and the same with it, and no
+fact moves. The two baselines keep the dev-R picture: the judge calls 464 of the Appendix~C
+baseline's 1,187 replies rewritten (406 once cleaned), and its ta-en facts fall to 34.8.
+\end{itemize}
+
+\subsection{Efficiency: latency on one A100}
+\label{sec:latency}
+
+\code{eval/experiments/latency/measure.py} was ported to the final system (commit ef4d867e). It measures our frontend per stage
+(B\_s4, fallback, planner, renderer); Sarvam-M streamed with the Appendix~C request, for time to first token and the full
+completion; and OmniVoice time to first audio, plain vs bridge. \code{eval/jobs/latency.sh} runs the three modes on one A100.
+Each mode measures the same 50 test replies (25 per pair, after 5 warm-up replies per pair), one reply at a time, with the
+transliterator's per-word caches cleared before each reply.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+stage (one reply, one A100) & median & p90 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{our frontend}} \\
+sanitizer & 0.6\,ms & 0.7\,ms \\
+B\_s4 tagger & 18.6\,ms & 20.9\,ms \\
+transliteration (IndicXlit n-best + MuRIL rerank) & 0.1\,ms & 42.0\,ms \\
+planner + renderer & 3.8\,ms & 6.5\,ms \\
+fallback (1 span in 50 replies) & 0.0\,ms & 0.0\,ms \\
+\textbf{whole frontend} & \textbf{24.6\,ms} & \textbf{68.5\,ms} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Appendix~C baseline: Sarvam-M under vLLM, streamed}} \\
+first token & 62\,ms & 65\,ms \\
+\textbf{whole completion} (median 86.5 tokens) & \textbf{2{,}564\,ms} & \textbf{5{,}063\,ms} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{voice (OmniVoice, the Part 2 prompt)}} \\
+plain \code{generate}: first audio = whole reply & 1.29\,s & 1.59\,s \\
+bridge: first audio & 0.89\,s & 1.07\,s \\
+bridge: whole reply & 2.98\,s & 4.62\,s \\
+\bottomrule
+\end{tabular}
+\caption{Single-reply latency, run 220861 on the 50 test replies, reading the render traces of the test text run 220860 so the
+bridge splits each reply as it does in the benchmark. 49 of the 50 spoken texts equal the scored run's. The one that differs
+reads a Tamil ``12,000'' in English: the benchmark tags 64 replies per batch and this run tags one at a time, the only difference
+between the two. The median reply is 10.9\,s of audio. The fallback sent 1 span in the 50 replies (82\,ms); its warm-up (168\,s)
+is paid once at start-up. The earlier debug run 220849 agrees within 3\% on every median.}
+\label{tab:latency}
+\end{table}
+
+\textbf{What it shows.}
+\begin{itemize}
+\item \textbf{The frontend is 100 times faster than the LLM it replaces.} 25\,ms against 2.6\,s per reply (median). The voice
+needs the whole text before it starts, so time to first audio is frontend + voice; adding the medians gives about \textbf{0.9\,s} for ours (with the
+bridge) against about \textbf{3.9\,s} for the Appendix~C baseline (Sarvam-M + plain \code{generate}).
+\item \textbf{The tagger is most of our cost} (19\,ms). Transliteration is cheap except when a reply has Roman-script Hindi
+words, where the n-best and rerank take up to 54\,ms (p90 42\,ms, hi-en only).
+\item \textbf{The bridge trades total time for first audio.} It speaks the first phrase after 0.89\,s instead of 1.29\,s, but the
+whole reply takes 3.0\,s instead of 1.3\,s (real-time factor 0.29 against 0.13). Both stay well under the audio's own length.
+\item \textbf{The voice prompt is long.} The dev prompt (pvc\_mix) is 21.3\,s, above the 3--10\,s OmniVoice recommends. This slows
+every system's synthesis equally.
+\end{itemize}
+
+\subsection{Quality against size and compute}
+\label{sec:pareto}
+
+The guidelines ask for a Pareto of quality against size and compute. Figure~\ref{fig:pareto} plots validation facts (e2e text)
+against the weights each system loads. The voice (OmniVoice, 3.3\,GB) is the same for every system and is left out. Sizes are
+measured on disk:
+\begin{itemize}
+\item B\_s4: 0.98\,GB (fp32, the MuRIL-base encoder and the tagging heads);
+\item MuRIL for the spelling rerank: 0.96\,GB;
+\item IndicXlit: 0.27\,GB;
+\item Gemma 4 E4B: 8.0\,B parameters, 16.0\,GB;
+\item Sarvam-M: 23.6\,B parameters, 47.1\,GB (bf16).
+\end{itemize}
+Parameter counts come from the safetensors headers.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth, height=5.6cm, xmode=log, xlabel={weights loaded (GB, log)}, ylabel={validation facts (\%)},
+  ymin=55, ymax=102, xmin=1, xmax=90, grid=both, grid style={gray!20}, title={\small size}, title style={yshift=-4pt},
+  xtick={1,2,5,10,20,50}, xticklabels={1,2,5,10,20,50}, minor xtick={}]
+\addplot[blue!70!black, dashed, no marks] coordinates {(2.21,96.5) (90,96.5)};
+\addplot[only marks, mark=*, blue!70!black] coordinates {(2.21,96.5) (18.20,96.6)};
+\addplot[only marks, mark=square*, orange!80!black] coordinates {(17.22,92.3)};
+\addplot[only marks, mark=triangle*, red!70!black] coordinates {(47.14,62.7)};
+\node[font=\scriptsize, blue!70!black, anchor=north west] at (axis cs:2.3,95.6) {B\_s4, fallback off};
+\node[font=\scriptsize, blue!70!black, anchor=south] at (axis cs:18.2,97.4) {final};
+\node[font=\scriptsize, orange!80!black, anchor=north] at (axis cs:17.22,91.2) {rules + fallback};
+\node[font=\scriptsize, red!70!black, anchor=south east] at (axis cs:47.14,64) {Appendix C};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth, height=5.6cm, xmode=log, log basis x=2, xlabel={tagger training rows (log)},
+  ylabel={facts (\%)}, ymin=89.5, ymax=96.5, grid=both, grid style={gray!20}, title={\small training data (R0)},
+  title style={yshift=-4pt}, legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east},
+  xtick={15993,31986,63973,127947}, xticklabels={16k,32k,64k,128k}]
+\addplot[mark=*, blue!70!black] coordinates {(15993,95.7) (31986,95.6) (63973,96.0) (127947,95.7)};
+\addplot[mark=square*, teal!70!black] coordinates {(15993,94.5) (31986,94.5) (63973,95.2) (127947,95.1)};
+\addplot[mark=triangle*, gray!70!black] coordinates {(15993,92.5) (31986,92.6) (63973,93.1) (127947,92.7)};
+\legend{validation, test, dev-R pooled}
+\end{axis}
+\end{tikzpicture}
+\caption{Left: quality against the weights each frontend loads; the dashed line marks the frontier. Right: e2e facts by tagger
+training size (Table~\ref{tab:depth}); no paired difference from the full run is significant.}
+\label{fig:pareto}
+\end{figure}
+
+\textbf{What it shows.}
+\begin{itemize}
+\item \textbf{The frontier is the trained tagger without the fallback:} 2.2\,GB for 96.5 facts. The Appendix~C baseline loads
+21 times as much for 62.7.
+\item \textbf{The fallback is off the frontier.} It adds 16\,GB for $+0.1$ facts. The team kept it on because it is the only
+component that reads shapes no rule covers; Table~\ref{tab:fallback} reports what it fixes and breaks. A deployment short on
+memory can drop it (\code{RIME_FALLBACK=off}) and lose almost nothing on these sets.
+\item \textbf{Training data:} 1/8 of \code{train_v7} (16k rows) is within the noise of the full 128k on every set. Quality
+is limited by the renderer and the scorer's strictness, not by tagger data.
+\item \textbf{Compute per reply} (bench, one A100, batched): ours 7.4\,ms per reply at e2e on validation, against 117--230\,ms
+for Sarvam-M under vLLM. One reply at a time: 25\,ms against 2.6\,s (Table~\ref{tab:latency}).
+\end{itemize}
+
+\subsection{The shipped code: the fix branch merged, the gold rescored, the headline spoken again}
+\label{sec:merged}
+
+On 30 Nov two things changed the shipped system after R1--R7 were spoken. Codes and phone numbers are now said in English digit
+words by default (\S\ref{sec:r3}, Member A's decision on dev-R hold). And the fix branch (\code{fix/endterm-tagger-renderer}) was
+merged into \code{endterm} (a1776c9e). It brings the planner's D14 rule (product, model and medicine numbers read as
+\code{ID.model}), renderer and planner fixes, and a wider eval gold: more accepted readings (numbers in the reply's language,
+mixed-code readings, Latin letters with native digits for IDs, ``Ms.''\ read \emph{Miz}). Member A chose to merge it and measure
+the headline again on the merged code.
+
+\textbf{What the merge changes in text.} On the 1,698 clean replies with gold tags (\code{FAKE=1}, \code{spans@decode}, codes in
+English, against the code before the merge), 96 replies read differently, 58 of them only in punctuation (brackets, quotes).
+\begin{itemize}
+\item Fixed: ``Tab tak'' no longer reads as \emph{Tablet tak} (6 replies); ``Sun liya'' no longer reads as Sunday; Tamil ``two by
+three'' reads ``two thirds'' (11); ``Ms.'' reads \emph{Miz}; D14 medicine strengths are read in English; an initialism that was read
+as a word is spelled out.
+\item The merge check first found four regressions: ``Khasra No.'' lost its dot to a sentence end, ``REF'' was spelled out, and two
+Tamil endings glued to a number or the percent word took the wrong join. All four were fixed on the branch before the merge, each
+with a golden test (\code{frontend/renderer/tests/test_merge_regressions.py}); the four replies read as before.
+\item pytest on the merged code: 1,829 passed, 50 skipped, 3 xfailed.
+\end{itemize}
+
+\textbf{Every finished run rescored against the merged gold} (\code{eval/experiments/gold_rescore/}, jobs 223801 and 223806; the
+runs with audio again in 223848 and 223849). The runs' outputs and audio stay as they are; only the gold they are scored against
+changes. Each of the 51 run folders this report reads is copied, its item list is rebuilt from the merged eval set, and the bench's
+\code{score} stage runs again on the systems the run spoke; the judge is not rerun. The first pass scored by ear only the bench's
+default systems and read the oracle from the new gold text, which was never spoken; its text columns stand, and the second pass
+fixes the heard ones (the oracle keeps the text its clips were made from).
+\begin{itemize}
+\item \textbf{Ours does not move} on any run or set, in text or by ear: the merged gold only adds readings, and ours already said
+one the old gold accepted.
+\item \textbf{Test, validation and dev-R hold: no system moves} by more than 0.1. The test headline stands as printed in
+Table~\ref{tab:r1}.
+\item \textbf{Hand-written: the rules-only control and the baseline gain a little.} Rules: facts 77.1 to 77.7 in text, 67.5 to
+68.2 heard; reply heard 73.5 to 74.0. Baseline: facts 56.2 to 56.5 in text, 54.1 to 54.5 heard; reply heard 63.0 to 63.4. The
+gold changed on 99 of the 100 replies, mostly by accepting digits in the reply's script.
+\item \textbf{The gaps after rescoring} (reply score, paired, Appendix~A, seed 4), hand-written: ours minus rules $+8.7$ in text
+($+4.5$ to $+13.3$) and $+6.4$ heard ($+2.1$ to $+10.9$); ours minus the baseline $+28.0$ ($+21.1$ to $+35.0$) and $+17.0$ heard
+($+11.2$ to $+23.6$). With codes in English for both systems, ours minus rules is $+8.7$ in text ($+4.5$ to $+13.1$) and $+6.9$
+heard ($+2.5$ to $+11.2$). Every interval stays above zero.
+\item The voice-guard arm has two hand-written replies without a clip (98 of 100 spoken); the rescore leaves them unscored, where
+the first scoring had read a transcript for them. Its row in Table~\ref{tab:r3} keeps the original numbers.
+\end{itemize}
+
+\textbf{The headline spoken again on the merged code} (jobs 223802 smoke, 223803 test, 223804 hand-written; code 8496fd0f, which
+also carries main's guard on short forms: a plain word reads as a short form only where the table marks it so, a weekday is a day
+only inside a date, and ``No.''\ is ``number'' only before a number; WC-58 and WC-62): the shipped system
+(fallback on, bridge, codes in English), the rules-only control, the Appendix~C baseline as written and cleaned, and the oracle,
+in the same voice and with the same per-text seeds as R1. \textbf{Not run:} the two jobs, and the Part 4 and judge jobs queued
+behind them (223812--223817), were deleted on 30 November with no results, when every evaluation job was stopped while the code
+was still changing. The test headline in Table~\ref{tab:r1} is therefore the one measured on the code before the merge. The
+ablations (R2, R3, R5, R6, R7) keep the numbers measured on that code too (44c26ca3, codes in the reply's own digit words except
+the codes arm): each of their deltas compares two arms of one code version.
+
+\textbf{Merged on 1 December, not yet measured on the eval sets.}
+\begin{itemize}
+\item \textbf{Short-form meanings} (\code{53af8cf7}, on by default, \code{RIME_SENSE=0} turns it off). A tagged Dr, St, Dt, Cr,
+Sec, Pt, Col, Sr or min that the rules left as written goes to MuRIL, which scores each meaning in the sentence (no training) and
+rewrites the form when one meaning leads by 2 nats. On dev-S (the short-form development set, 9 families) the rules read 73.4
+and rules-then-MuRIL 79.6 ($+6.2$, $+5.1$ to $+7.3$). MuRIL first reads 89.4 there, but on dev-R it overrode about 65 right
+readings (``Dr.\ \emph{name}'' as \emph{Dear}, ``Dt.'' as \emph{District}), so the rules go first; with that order no dev-R reply
+changes. It costs about 0.5\,s per form on a CPU.
+\item \textbf{Short-form meanings by L12} (shipped from 2 Dec, \code{RIME_SENSE=lora}; \code{frontend/experiments/short_sense_pair/}).
+One frozen MuRIL with twelve LoRA adapters (six read the form in its sentence, six compare the sentence with each meaning written
+in), trained by us on human text whose short forms were put in by code and on Gemma 4 31B-written replies (train labels of the
+span adapters: Gemma 4 31B's choice); the mean of the twelve replaces the rules' meaning only when it leads by 1.361 nats, and
+gives a meaning to a form the rules left as written. dev-R tune 290/294, dev-S 95.27, dev-R hold 111/113, eval validation 97/99
+(the rules alone: 289, 73.4, 107, 92; the MuRIL masked-LM reader above, on dev-S: 79.6); 35.6\,ms per form on an A100. It
+replaces the masked-LM reader (\code{RIME_SENSE=l2r}); no eval-set number of this report includes it.
+\item \textbf{More short forms behind the tagger guard} (\code{1d30341c}): rows from a proposed-abbreviations list go into the
+tables only where the tagger tagged the form (17 always, 6 before a number, month forms next to a number, 8 titles, 10 sense
+families); a family with no cue around it is said as written. On 311 short-form keys in plain-word contexts, the only readings that
+change are \emph{incl} (9 new rewrites) and ``etc'', now \emph{et cetera} (9).
+\item \textbf{The fix branch again} (\code{898b5488}): a data salvage step for the next tagger mix and a job that runs the text bench
+on every eval set. Neither touches the shipped runtime.
+\end{itemize}
+
+%==============================================================================================================================
+\section{Code organisation: what the end-term clean-up changed}
+\label{sec:code}
+%==============================================================================================================================
+
+Before the freeze the Part 3 code was cleaned up in two passes. The rule for both: the scored text must not move.
+\begin{itemize}
+\item \textbf{29 November, the systems that lost were discontinued} (branch \code{tagger-interim}): the WFST frontend, the regex
+renderer that composed the old system, the sense resolver, the phrase-by-phrase handoff, the synthetic v4 markup tools and the old
+tagger experiments. The regex renderer's reading library stayed, moved to \code{frontend/common/reading/}. All removed code is on
+branch \code{docs/audit} at \code{b88b2bc}.
+\item \textbf{29--30 November, the end-term clean-up} (branch \code{endterm}, this section): dead code out, each duplicated piece
+merged into one home, and the fallback wired in. It follows a code review of every component. Every removed path is listed in
+\code{docs/archive/README.md} with the last commit that has it (\code{58a95763}); the LOGBOOK names each batch.
+\end{itemize}
+
+\subsection{One home for each job}
+
+Table~\ref{tab:homes} lists where each piece of the shipped path now lives. The first eight rows are the eight merges of the
+clean-up; each was its own commit with its own guard.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+home & what it holds now (and what it replaced) \\
+\midrule
+\code{frontend/renderer/pipeline.py} \code{SpanFrontend} & The one frontend module; the bench, \code{generate} and the tests call it.
+Its seams: the tagger (live \code{V7Tagger}, or stored tags), transliteration (live or stored), the fallback
+reader (E4B or none) and, since 1 Dec, the short-form meanings. It replaced the bench's own copies of transliteration and of the
+label and attribute merge. \code{build_frontend} composes the shipped system from it. \\
+\code{eval/runner/systems.py} & Each bench system declared once: name, levels, audio default, report group, baseline flag. The
+report, the CSV tables and the audio stage read it instead of four hand-kept lists. \\
+\code{frontend/settings.py}, \code{eval/runner/config.py} & Every \code{RIME_*} switch read once into a frozen \code{RenderConfig}
+and written into each run's meta; the bench's own settings (judge version, tagger, encoder, MLM, reviewed set, fallback model) read
+once in \code{config.py}. They replaced scattered \code{os.environ} reads. \\
+\code{cluster.env} + \code{shared/jobs/common.sh} & Site values (login, sandbox, shared folder, environments, model folders) in
+one ignored file; the CUDA-index block (eight copies before), the cache folders and the vLLM wait in one script. Every live job
+sources both and runs the code it was submitted from; the submit and sync scripts stop when the login is unset. \\
+\code{frontend/renderer/spans.py}, \code{codes.py} & The renderer reads the v7 tag schema directly (\code{SUBHEADS},
+\code{PARENT}); it no longer maps through the v6 names, so a below-threshold guess no longer names a v6 value in the trace. \\
+\code{tagger/v7.py}, \code{tagger/crf.py} & One tagger home: \code{Net}, \code{label_set}, \code{batchify} and \code{predict} in
+\code{v7.py}, which the trainer imports; one CRF in place of two copies. \\
+\code{shared/jsonl.py}, \code{shared/llm.py} & The repo's JSONL rule in one writer; one OpenAI-compatible chat client for the
+baseline, the eval generator and the judge, with the baseline's request pinned byte for byte. \\
+\code{eval/scoring/p3_score.py} & The value scorer as a plain module. It used to be loaded by \code{exec}. \\
+\midrule
+\code{frontend/fallback/} & Reduced to the parse-only path: one trigger (no rule could parse the span), \code{FastProposer}
+on Gemma 4 E4B, the grammar and the prompt. \code{build_frontend} loads and warms it once; on by default. \\
+\code{tagger/rule_tagger.py} & New: the rules-only control, the same v7 tags as B\_s4 from shape rules and tables. \\
+\code{eval/scoring/appendix_a.py}, \code{cer.py}, \code{ps_tools.py} & New: Appendix~A selection and bootstrap; the PS's CER and
+its two named tools (Whisper-large-v3, WavLM-base-plus-sv). \\
+\code{eval/runner/generate.py}, \code{part2_voice.py} & New: the end-term outputs, and our side of the interface to Part 2's
+voice (\S\ref{sec:voice}). \\
+\code{eval/release/}, \code{requirements/} & New: the code.zip subset, its builder and scrub scan, the model hash job, the
+weights table; pinned requirements of the three cluster environments. \\
+\bottomrule
+\end{tabularx}
+\caption{Where each piece of the shipped path lives after the clean-up.}
+\label{tab:homes}
+\end{table}
+
+\subsection{What was removed}
+
+115 files and about 19,000 lines, in ten commits:
+\begin{itemize}
+\item \textbf{The fallback outside the parse-only path:} the confidence, plain-word and abbreviation triggers, the thresholds
+tuned on the old V2 tagger, the vLLM, recording and caching proposers, the renderer's ``unsure: ask the LLM first'' branch, the
+LoRA adapter route and three studies of them.
+\item \textbf{The reading library's unused parts:} six tag modules the span renderer never called (range, score, letters, name,
+plain, abbreviation), dead readers, and 53 names nothing read; the third-party table imports and \code{titles_extra.tsv}.
+\item \textbf{Dead eval code:} the scorer's unused tails, unused settings and controls, the old tagger branch in \code{prep.py},
+the bench's own OmniVoice tool, the broken latency stages, and the studies that ran removed frontends.
+\item \textbf{Training-data code that fed nothing we train on:} the Claude-written synthetic generators (their rows are dropped
+from every training set), the v4a labelling prompt (never run at scale), the senses tooling and the writer bake-off.
+\item \textbf{\code{shared/}:} the old language-ID module, the verbaliser attributes of \code{semiotic.py} (it keeps the class
+set), the package's eager re-exports, dead paths and a second copy of the vLLM launcher.
+\end{itemize}
+
+\subsection{Left for after the end-term}
+
+Four merges would change the text or bring nothing to the freeze, so they wait: one Starlark engine instead of two, a split of the
+reading library, one punctuation splitter (the renderer and the planner differ on ``Rs.''), and one script detector and digit
+folder.
+
+\subsection{Guards}
+
+Each merge had to leave the scored output unchanged:
+\begin{itemize}
+\item \textbf{Text and score identity} (fallback off): 147,860 outputs (validation, dev-R, hand-written; stored B\_s4 tags at
+e2e and gold tags at decode; every scored \code{rows/*.csv} line, so the scorer's verdicts too) are identical before and after,
+with 0 differences.
+\item \textbf{Tagger identity:} the live B\_s4 labels, attributes and confidences on the 1,187 validation replies are identical
+after the tagger code moved into one module.
+\item \textbf{Job scripts:} each live job, old and new script run under stubs, exports the same environment and runs the same
+command lines.
+\item \textbf{Import scan:} of 766 modules, 0 that imported before fail now.
+\item \textbf{pytest:} 1,027--1,082 passed across the merges. The same 6 known failures remain throughout, all in teammates'
+research packages.
+\end{itemize}
+
+%==============================================================================================================================
+\section{Errors by category}
+\label{sec:errors}
+%==============================================================================================================================
+
+\begin{itemize}
+\item \textbf{By class} (validation, e2e, fallback off): PHONE 100, ID 99.2, EMAIL 96.8, RANGE 96.6, MONEY 94.1, DATETIME 93.7.
+Among the other spans, measures (84.5) and ordinals (87.7) are the weakest.
+\item \textbf{By pair.} Tamil trails Hindi in every run: 95.0 against 97.7 on validation and 93.6 against 97.0 on test. The red-team
+audit of B\_s4 (\code{tagger/experiments/audit_v7/}) breaks down Tamil's 60 lost validation facts: \textbf{13 are tag errors} and
+\textbf{47 are readings}. About 20 of the 47 are valid sandhi spellings that the strict scorer rejects. Tamil names score 83.9,
+and 27 of their 38 losses are an email's person part read in Roman script while the tagger was right.
+\item \textbf{By stage} (\code{lost_at}). The tagger finds the right span for 96--98\% of facts at every training size
+(Table~\ref{tab:depth}). Most losses are therefore in the frontend (renderer, transliteration) and in the voice. Per-stage
+shares for the final system (share of all facts, e2e text):
+  \begin{itemize}
+  \item validation: tagger 0.6\%, renderer 2.8\%, LLM fallback 0.0\%; 96.6\% survive;
+  \item dev-R hold: tagger 0.8\%, renderer 4.9\%, LLM fallback 0.0\%; 94.3\% survive;
+  \item the Appendix~C baseline loses 37.3\% (validation) and 45.8\% (dev-R hold), all in its LLM reading;
+  \item the voice's share (\code{tts_asr}) comes from the R1 audio run.
+  \end{itemize}
+\item \textbf{By slice.} Test: real 87.1 (lowest), trap 91.5, legacy 96.0.
+\item \textbf{Tagger failure types} (audit\_v7):
+  \begin{itemize}
+  \item the language of number spans in Tamil (95 wrong on validation);
+  \item short forms tagged as letters (46);
+  \item unit and class confusions (LPA, hrs, BP $x/y$);
+  \item a Tamil month left out of a date span;
+  \item a name followed by a caste word;
+  \item digit UPI handles tagged as phones (none in training).
+  \end{itemize}
+\item \textbf{Open spoken-form misses} are kept in \code{docs/wrong_cases.md} with an id, the input, the output, what we wanted
+and the cause. Examples: model numbers next to brand names read as Hindi cardinals (WC-49--57), Tamil month + day ordinals
+and clock times with a case ending (WC-45--48). A sentence-initial \emph{No.}\ read ``number'' (WC-58) is fixed on the
+shipped code (\S\ref{sec:merged}).
+\end{itemize}
+
+%==============================================================================================================================
+\section{Rigour, item by item against the guidelines}
+%==============================================================================================================================
+
+The guidelines score rigour (10 points) on ``controlled comparisons for every part, ablations, errors by category, confidence
+intervals, honest limits.'' Without a controlled comparison for the lead part, the judge score is capped at 1. The report must also
+state compute and data, and for Part 3, the comparison against Appendix~C with efficiency numbers. Table~\ref{tab:rigour} maps
+each requirement to what we did.
+
+\begin{longtable}{@{}p{0.24\linewidth} p{0.56\linewidth} p{0.13\linewidth}@{}}
+\toprule
+guideline asks for & what we did, and where & status \\
+\midrule
+\endhead
+\textbf{Controlled comparison for the lead part}: same starting model and conditions, our contribution removed or replaced by a
+simple alternative &
+\begin{itemize}[leftmargin=*,nosep]
+\item The rules-only tagger emits the same v7 tags into the same planner, renderer, transliteration, fallback and bridge; only
+the trained tagger is swapped.
+\item Each later stage is also swapped out on its own, holding the rest fixed: \code{spans_noplan}, fallback off, xlit
+top-1 or none, attributes off.
+\item The \code{decode} level (gold tags) and the \code{oracle} level (gold spoken text) bound the system from above.
+\end{itemize}
+& \ok{} (rules: $-4.8$ reply score on validation, $-2.6$ on dev-R hold, CIs exclude 0; audio in R1) \\
+\addlinespace
+\textbf{Comparison against the Appendix~C prompted-LLM baseline} &
+\begin{itemize}[leftmargin=*,nosep]
+\item The baseline is Appendix~C exactly: the decoded completion with special tokens removed, and a request pinned byte for byte
+by a test.
+\item The same replies, the same voice and the same scorer are used for both systems.
+\item The cleaned variant is reported separately, so the result cannot be credited to the cleaning.
+\end{itemize}
+& \ok{} text ($+31.4$ and $+36.1$); audio in R1 \\
+\addlinespace
+\textbf{Every measure with a 95\% bootstrap CI over items, next to its baseline} &
+\begin{itemize}[leftmargin=*,nosep]
+\item One implementation of Appendix~A (\code{eval/scoring/appendix_a.py}), tested on the PS worked example.
+\item Paired keys give CIs of differences, not just of levels.
+\item \code{report.py} and \code{results_csv.py} take their CIs from it and print the baseline row in the same table.
+\item Seed 4 is used in development; the released seed will be used on the locked outputs.
+\end{itemize}
+& \ok{} (code); final numbers \pend \\
+\addlinespace
+\textbf{Ablations} &
+\begin{itemize}[leftmargin=*,nosep]
+\item Data size (R0, 4 arms $\times$ 3 sets).
+\item Planner promotion and leave-one-out over its 4 deciders.
+\item Sanitizer on 17 perturbations, then again with the fallback on and off (D1, D2).
+\item Fallback on/off on 2 sets.
+\item A 7-switch text grid on 2 sets.
+\item Every switch by ear (R3, 10 arms on hand-written and test).
+\item Delivery 2$\times$2 (text $\times$ bridge).
+\item Three more speakers and a second TTS seed (R5).
+\end{itemize}
+& \partly{} (all run on hand-written and test, spoken by base OmniVoice; none yet in Part 2's final system, \S\ref{sec:voice}) \\
+\addlinespace
+\textbf{Errors by category} &
+\begin{itemize}[leftmargin=*,nosep]
+\item Per class, per pair, per slice, and per stage (\code{lost_at}) in every \code{REPORT.md}.
+\item A red-team audit of the tagger with causes.
+\item An open, dated wrong-case list (\S\ref{sec:errors}).
+\end{itemize}
+& \ok \\
+\addlinespace
+\textbf{Honest limits and remaining failures} & \S\ref{sec:limits}, including the cases where our own numbers moved and the provenance of every prompt. & \ok \\
+\addlinespace
+\textbf{No tuning on the evaluation items} &
+\begin{itemize}[leftmargin=*,nosep]
+\item Renderer and planner rules are tuned on dev-R tune only.
+\item Criteria are written before each read (final\_v7, plan\_spans, depth\_arms, input\_robustness).
+\item Validation is never used to choose; test was read once for the pick.
+\end{itemize}
+& \ok \\
+\addlinespace
+\textbf{Compute and data}: GPU type, GPU-hours (failed runs and baselines included), audio hours, Pareto of quality vs size and
+compute &
+\begin{itemize}[leftmargin=*,nosep]
+\item GPU: NVIDIA A100, one per job.
+\item \code{eval/experiments/compute_ledger/} sums GPU-hours from \code{jobstatus -x -f} per job, failed ones included, and marks
+estimates.
+\item Pareto of quality against weights loaded and training rows: Figure~\ref{fig:pareto} (\S\ref{sec:pareto}).
+\item \code{data_manifest_part3.csv} lists 40 sources with their licences.
+\end{itemize}
+& \partly{} (ledger totals \pend) \\
+\addlinespace
+\textbf{Part 3 efficiency} (model sizes, inference settings, time to first audio) &
+\begin{itemize}[leftmargin=*,nosep]
+\item Single-reply latency on one A100 (Table~\ref{tab:latency}): our frontend 25\,ms (median) against 2.6\,s for Sarvam-M;
+time to first audio about 0.9\,s (ours, bridge) against 3.9\,s (baseline, plain).
+\item Sizes (\S\ref{sec:pareto}): 2.2\,GB of weights without the fallback, 18.2\,GB with it, against 47.1\,GB for Sarvam-M.
+\item Fallback cost, measured: 60--87\,ms per span sent, and +4.9\,ms per reply at e2e on validation (2.5 to 7.4\,ms). Its
+one-off warm-up of about 3 minutes is paid at start-up.
+\end{itemize}
+& \ok{} \\
+\addlinespace
+\textbf{Outputs: one per input, no picking} &
+\begin{itemize}[leftmargin=*,nosep]
+\item \code{generate} never overwrites a finished wav.
+\item A rerun makes only the missing wavs, with the same seeds.
+\item The bridge makes one reading per phrase and never chooses between generations.
+\end{itemize}
+& \ok \\
+\addlinespace
+\textbf{Reproducibility} &
+\begin{itemize}[leftmargin=*,nosep]
+\item SHA-256 of every model folder.
+\item Pinned requirements for the three cluster environments.
+\item Seed 4 throughout, with new random generators drawn through \code{rng_for}.
+\item One command per stage.
+\item code.zip built from the freeze tag by \code{git archive}, with a scrub test.
+\end{itemize}
+& \partly{} (tag at freeze) \\
+\addlinespace
+\textbf{Data provenance} (PS \S9) & No training sentence or label was written by a closed model at our request. \code{claude_synth} rows are dropped in every loader on the shipped tagger's training path, and none is in \code{train_v7},
+\code{v5dev} or \code{synth_dev}. Four loaders of the spelling-ranker studies, which do not ship, read \code{gemma_v1} without the
+filter (found 30 Nov, open). The tagger and fallback adapters trained on such text (V2\_s1234, out4\_1b\_r4) do not ship. CuCom (18,472 rows, 14\% of \code{train_v7}) is an open dataset (Apache-2.0) released on 31 January 2025, before the PS; its README calls the conversations synthetic but names no model, so they may have been written by a closed model. We use it as a released open dataset that predates the PS, and every label on it is ours (Gemma~4~31B, Qwen3.8-27B). & \ok \\
+\bottomrule
+\caption{Rigour requirements of the end-term guidelines and the evidence for each.}
+\label{tab:rigour}
+\end{longtable}
+
+%==============================================================================================================================
+\section{Honest limits}
+\label{sec:limits}
+%==============================================================================================================================
+
+\begin{itemize}
+\item \textbf{Tamil is behind.} 3--5 points on facts in every run, and more data of the same kind does not help (R0). About half
+of the Tamil losses are valid spellings the strict scorer rejects. We report the strict number and do not widen the scorer on
+eval rows.
+\item \textbf{The test number moved with the code.} B\_s4 read 95.4 at its first read and 95.1 on the R0 snapshot. Both are
+reported. Test was not read again to choose anything.
+\item \textbf{The fallback is on without a gate.} The team set it on before the measurement. If Table~\ref{tab:fallback} shows a loss,
+it ships anyway, and the loss is reported.
+\item \textbf{Fallback prompt provenance.} Its rules were first written after reading misses from an early eval run (before
+5 November). The 26 shots are invented, none taken from an eval row. They are prompt text, not training text.
+\item \textbf{The audio evidence is on another voice.} Every audio run here (R1--R7) was spoken by base OmniVoice, mostly through our
+bridge. The submitted outputs are spoken by Part 2's final system with the bridge off (\S\ref{sec:voice}), and that path has had no
+GPU run yet. The bridge's gain in R2 is therefore not part of the submitted system, and the heard gaps of R1 are not yet confirmed
+in Part 2's voice.
+\item \textbf{The voice prompt.} The development prompt (pvc\_mix) of R1--R7 is 21--22 s long, while OmniVoice recommends
+3--10 s. The end-term outputs give Part 2 the pooled speaker's enrollment; Part 2's inference builds its own anchor (\S\ref{sec:voice}).
+\item \textbf{Licences to settle} (\code{data_manifest_part3.md}):
+  \begin{itemize}
+  \item an NC-licensed source of 142 mined rows;
+  \item a scraped comment corpus;
+  \item OmniVoice is CC-BY-NC;
+  \item the WavLM-SV card has no licence field; it points to the UniSpeech repository's LICENSE, CC BY-SA 3.0 (checked 30 Nov);
+  \item the hand-written slice was edited with an LLM's help, which we disclose.
+  \end{itemize}
+\item \textbf{The hard set is Claude-written} (\code{hard_v1}, 26 rows). It is used only to probe failures and is never reported
+as human hand-written or used to train.
+\item \textbf{One seed for the ablations.} The arms share seed 4. The variance across seeds is known only for the tagger (A/B
+$\times$ s4/s5/s6: a spread of 0.42 points on dev-R pooled).
+\end{itemize}
+
+%==============================================================================================================================
+\section{What is still pending before the report numbers are final}
+%==============================================================================================================================
+
+\begin{enumerate}
+\item Ablations are paused (30 Nov, the code is still changing): Part 4's gold-text pass on test (R1, the R3 arms, the codes arm,
+\code{baseline_clean}) and Part 4 on R2 test were dropped. The ablations keep the numbers measured on 44c26ca3.
+\item WC-63 (the sanitizer drops a lone ``\texttt{\~{}}'' meaning ``about''). Decided 30 Nov: markdown marks in pairs are
+stripped, a lone ``\texttt{\~{}}'' before a quantity reads ``approximately'', in the planner. To do.
+\item A GPU smoke of the Part 2 voice path, the bench's \code{tts} stage and \code{generate} (\S\ref{sec:voice}).
+\item The headline again on the current code, spoken by Part 2's final system (the merged-code jobs were stopped,
+\S\ref{sec:merged}), then its Part 4 (both passes) and judge v2.
+\item The 1 December merges (short-form meanings, the new short-form rows) measured on the eval sets in text.
+\item The \code{units_said} policy (\S\ref{sec:r7}: the judge reads a native unit word as a rewrite). Decided 30 Nov: a unit
+word follows the language around it. To do.
+\item The compute-ledger totals.
+\item Freeze (2 Dec 23:59 IST, two days later than first planned): tag, frozen copy, hashes into \code{freeze_part3.txt}. After the
+freeze only jobs run, from the frozen copy, with environment switches.
+\end{enumerate}
+
+\appendix
+%==============================================================================================================================
+\section{Cluster jobs of the end-term work}
+%==============================================================================================================================
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+job & queue & what & outcome \\
+\midrule
+217899--217901 & standard & R0 reads: 3 arms + B\_s4 re-read on dev-R, validation, test & done (Table~\ref{tab:depth}) \\
+--- & standard & R0 training: 1/8, 1/4, 1/2 (30k steps each) + picks & done \\
+218206 & debug & SHA-256 of 9 model folders & done \\
+218213 & debug & bench smoke, final system & stopped at \code{check_baseline}; fixed (1633ffbb) \\
+218214 & debug & \code{generate} smoke, 8 wavs & done \\
+218329 & debug & bench smoke from TTS & crashed in \code{stage_tts}; fixed (80033e15) \\
+218381 & debug & bench smoke from TTS, after the fix & exit 0; 36 clips, ASR, Whisper, SV, score \\
+\code{fb_off_*} & standard & fallback off, validation + dev-R hold, text & done \\
+218330, 218332 & standard & fallback on, dev-R hold + validation, text & exit 0 (Table~\ref{tab:fallback}) \\
+218401 & debug & ablation-grid smoke (2 replies per slice) & exit 0; every arm and extra row, 0 errors \\
+220743, 220744 & standard & ablation grid, validation + dev-R hold, 7 arms each & done (Table~\ref{tab:grid}) \\
+220848 & standard & R1 headline audio, hand-written & exit 0, 1\,h\,18\,min (Table~\ref{tab:r1}) \\
+220847 & standard & R1 headline audio, test & exit 0, 5\,h\,12\,min (Table~\ref{tab:r1}) \\
+220849 & debug & latency, the three modes on one A100 (\code{RUN} = a validation run: nothing to compare, bridge on plain text) & exit 0, 13\,min (Table~\ref{tab:latency}) \\
+220864--220866 & standard & R3 audio arms, hand-written: fallback off, no xlit, planner off & exit 0, about 20\,min each (Table~\ref{tab:r3}) \\
+220867 & debug & smoke of the planner-off audio path (2 replies per slice) & exit 0, 7\,min \\
+220860, 220861 & debug & test text run (no scoring), then latency reading its render traces & exit 0, 4 and 12\,min (Table~\ref{tab:latency}) \\
+221490, 221491 & debug & smokes: two speaking arms (gold v14, voice guard); bridge off at TTS seed 5 & exit 0 \\
+221495, 221497 & standard & judge v2 on R1 hand-written and dev-R hold's final folder & exit 0, 16 and 26\,min (\S\ref{sec:r7}) \\
+221496 & standard & judge v2 on validation's final folder & exit 0, 1\,h\,32\,min (Table~\ref{tab:r7grid}) \\
+221511, 221512 & standard & R3 audio arms, hand-written: the other seven & exit 0, 1\,h\,31\,min and 1\,h\,9\,min (Table~\ref{tab:r3}) \\
+221513 & standard & R2 bridge off, hand-written, 4 systems & exit 0, 47\,min (Table~\ref{tab:r2}) \\
+221514, 221515 & standard & R5, Bengali male and Gujarati female voices, hand-written & exit 0, 53 and 51\,min (\S\ref{sec:r5}) \\
+221516 & standard & R5, Gujarati male voice, hand-written & exit 0, 59\,min (\S\ref{sec:r5}) \\
+221517 & standard & R5, TTS seed 5, hand-written & exit 0, 51\,min (\S\ref{sec:r5}) \\
+221540 & debug & smoke of the Part 4 evaluator hook & exit 0 \\
+221572 & standard & judge v2 on R1 test & exit 0, 40\,min (\S\ref{sec:r7}) \\
+221576, 221578 & standard & Part 4 on R1 hand-written and R2 hand-written & exit 0, 5\,min each (Table~\ref{tab:r6}) \\
+221577 & standard & Part 4 on R1 test & done \\
+221579 & standard & R2 bridge off, test, 4 systems & exit 0 (Table~\ref{tab:r2test}) \\
+221580 & standard & R3 audio arms, test: fallback off + planner off & exit 0, 2\,h\,36\,min (Table~\ref{tab:r3}) \\
+221581 & standard & R3 audio arms, test: attributes off + short forms off & exit 0, 2\,h\,44\,min (Table~\ref{tab:r3}) \\
+221707, 221715 & standard & R3 audio arms, test: transliteration top-1 + none; sanitizer off + voice guard & exit 0, 2\,h\,43\,min and 2\,h\,41\,min (Table~\ref{tab:r3}) \\
+221730 & standard & R3 audio arms, test: gold tags (v14, v7) & exit 0, 2\,h\,36\,min (Table~\ref{tab:r3}) \\
+221731 & standard & judge v2 on the R3 test arms & exit 0, 15\,min (Table~\ref{tab:r7r3}) \\
+221850 & debug & D2 smoke: holdout3, fallback on then off & exit 0, 16\,min (\S\ref{sec:sanitizer}) \\
+221893 & standard & Part 4 gold-text pass on R1 and R2 hand-written & exit 0, 9\,min (Table~\ref{tab:r6}) \\
+221906 & standard & Part 4 gold-text pass on R5 + seed 5 & exit 0, 15\,min (Table~\ref{tab:r6r5}) \\
+221915 & standard & Part 4 gold-text pass on the R3 hand-written arms & done \\
+221916, 221917 & standard & Part 4 on the R3 test arms (two halves) & exit 0, 30 and 29\,min (Table~\ref{tab:r6r3}) \\
+221964 & standard & D2 full run: four sets, fallback on then off & done (55\,min) \\
+221971 & standard & \code{baseline_clean} audio, hand-written 100 (R1's other clips reused) & exit 0, 21\,min (Table~\ref{tab:r1}) \\
+221981 & standard & Part 4 on R2 test & dropped (ablations paused, 30 Nov) \\
+221997, 222017, 222107, 222160 & standard & Part 4 first pass on R5 Bengali male, Gujarati female, Gujarati male; on seed 5 & exit 0, 4--5\,min each (Table~\ref{tab:r6r5}) \\
+222263, 222275 & standard & judge v2 and Part 4 on the R3 hand-written arms & exit 1 on 3 arms (rescored), Table~\ref{tab:r7r3}; done \\
+222896--222898 & debug & rescore of planner off and the two gold-tag arms' judge copies with their spoken system & exit 0, under 1\,min each \\
+222376 & debug & smoke of the codes switch (\code{RIME_CODES=en}), 2 replies per slice & done \\
+222739 & standard & codes arm, hand-written 100 (audio) & exit 0, 21\,min (Table~\ref{tab:r3}) \\
+222719, 222723 & standard & dev-R hold audio: final system (\code{r1_devrhold}) and codes arm & exit 0, 2\,h\,02 and 1\,h\,04\,min (Table~\ref{tab:r3}) \\
+222788, 222834 & standard & codes arm, text: validation and dev-R hold & exit 0, 10 and 9\,min (Table~\ref{tab:grid}) \\
+222965 & standard & codes arm, test (audio) & exit 0, 1\,h\,20\,min (Table~\ref{tab:r3}) \\
+222971, 222978 & standard & Part 4, both passes, on the voice-guard arm (hand-written, rerun after the hook fix) & exit 0, 3 and 2\,min (Table~\ref{tab:r6r3}) \\
+222987 & standard & \code{baseline_clean} audio, test & exit 0, 1\,h\,25\,min (Table~\ref{tab:r1}) \\
+222998 & standard & Part 4 first pass on \code{baseline_clean} test & exit 0, 6\,min (Table~\ref{tab:r6}) \\
+223010 & standard & Part 4 gold-text pass on \code{baseline_clean} test & dropped (ablations paused, 30 Nov) \\
+223003, 223009 & standard & Part 4, both passes, on \code{baseline_clean} hand-written & exit 0, 2 and 3\,min (Table~\ref{tab:r6}) \\
+223004, 223005 & standard & Part 4 gold-text pass on R1 test and on the R3 test arms & dropped (ablations paused, 30 Nov) \\
+223011 & standard & judge v2 on the codes arm, hand-written & exit 0, 5\,min (Table~\ref{tab:r7r3}) \\
+223015, 223016 & standard & Part 4, both passes, on the codes arm, hand-written & exit 0, 2\,min each (Table~\ref{tab:r6r3}) \\
+223027, 223034, 223035 & standard & Part 4 (both passes) and judge v2 on dev-R hold, final system and codes arm & exit 0 (Tables~\ref{tab:r6r3}, \ref{tab:r7r3}) \\
+223041 & standard & judge v2 on the codes arm, test & exit 0, 6\,min (Table~\ref{tab:r7r3}) \\
+223054 & standard & Part 4 first pass on the codes arm, test & exit 0, 8\,min (Table~\ref{tab:r6r3}) \\
+223055 & standard & Part 4 gold-text pass on the codes arm, test & dropped (ablations paused, 30 Nov) \\
+223755 & debug & smoke of the rules-only control with codes in English & exit 0 \\
+223756 & standard & rules-only control with codes in English (audio), hand-written & exit 0 (\S\ref{sec:r1}) \\
+223757 & standard & rules-only control with codes in English (audio), test & exit 0, 1\,h\,21\,min (\S\ref{sec:r1}) \\
+223801, 223806 & debug & gold rescore of 51 finished runs against the merged eval gold (two jobs from both ends of the list) & exit 0 (text only, \S\ref{sec:merged}) \\
+223848, 223849 & debug & gold rescore again, the 34 runs with audio: heard scores on the systems each run spoke, oracle on its spoken text & exit 0 (\S\ref{sec:merged}) \\
+223802 & debug & smoke of the headline on the merged code & exit 0 \\
+223803, 223804 & standard & headline on the merged code, test and hand-written (5 systems, audio) & deleted 30 Nov, no results \\
+223812--223815 & standard & Part 4 (first and gold-text passes) on the merged headline, test and hand-written & deleted 30 Nov \\
+223816, 223817 & standard & judge v2 on the merged headline, test and hand-written & deleted 30 Nov \\
+225404 & debug & smoke of the Part 2 voice path (bench \code{tts} stage) & deleted 30 Nov before it started \\
+\bottomrule
+\end{tabularx}
+\caption{Cluster jobs. GPU-hours per job come from the compute ledger.}
+\label{tab:jobs}
+\end{table}
+
+\section{Model weights and digests}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+model & role & ours? & SHA-256 (first 8) \\
+\midrule
+final\_v7 C3 (checkpoint, \code{runs/C3/ckpt_8000.pt}) & tagger, shipped since 1 Dec & yes & 197cf93b \\
+final\_v7 C3 (weights-only export) & tagger, shipped & yes & fc88b86d \\
+final\_v7 B\_s4 (checkpoint) & tagger of this report's runs & yes & 635f3ccc \\
+final\_v7 B\_s4 (weights-only export) & tagger of this report's runs & yes & 11b0c762 \\
+MuRIL base cased & tagger encoder, xlit rerank & no & c36f9191 \\
+IndicXlit v1.0 & transliteration & no & de1588c1 \\
+Gemma 4 E4B it & parse-only fallback & no & f5ad18ac \\
+L12: MuRIL + twelve LoRA adapters (shipped copy) & short-form meanings, shipped & yes & ee6a415f \\
+OmniVoice (+ audio tokenizer) & voice of R1--R7 (base model) & no & 66c15f9d \\
+OmniVoice LoRA adapter, Part 2's final system & voice of the end-term outputs & no & e8ab681e \\
+Seed-VC \code{ema-8000.pth}, Part 2's final system & Part 2 voice conversion & no & 76f16007 \\
+Sarvam-M @ \code{01534a53} & Appendix~C baseline & no & 557d0efa \\
+Whisper-large-v3 & CER & no & f5bd5dff \\
+WavLM-base-plus-sv & speaker similarity & no & e67f7f50 \\
+\bottomrule
+\end{tabular}
+\caption{Folder digests from job 218206 (digest of the sorted \code{relpath<TAB>sha256} lines). The export's \code{SHA256SUMS}:
+\code{tagger_v7_B_s4.pt} e4e2dc34, \code{meta.json} a07d6500. C3 (B\_s4 warm-started, the shipped tagger since 1 Dec), job 234738: \code{tagger_v7_C3.pt} fc88b86d, \code{meta.json} 10c656f7, checkpoint 197cf93b. The voice of the end-term outputs, Part 2's final system, is base
+OmniVoice (\code{c5fdb5cc}) with Part 2's LoRA adapter and prompts and Part 2's Seed-VC: file SHA-256s from Part 2's \code{large\_files.tsv}, recorded in
+Part 2's section of \code{freeze.txt}; job 225900 (1 Dec) gave the same digests for every other model. L12 (jobs 237095, 237162,
+2 Dec): the trained folder a2d5d1ee; the shipped copy (\code{weights/sense_lora}) differs only in the MuRIL path the twelve
+\code{adapter_config.json} and \code{heads.pt} carry, now the public id.}
+\label{tab:weights}
+\end{table}
+
+\end{document}

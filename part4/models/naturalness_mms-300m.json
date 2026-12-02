@@ -1,0 +1,7 @@
+{
+  "encoder": "facebook/mms-300m",
+  "revision": "4ee317ce793c53dbc041fc4376c7558292dd38dc",
+  "layer": 3,
+  "alpha": 1000.0,
+  "trained_on": "ai4bharat/MANGO@4626e0c7 hindi+tamil MUSHRA, all 1000 clips"
+}

@@ -1,0 +1,9 @@
+track,part,language,system,measure,value,n_items
+1,3,hi-en,baseline,facts_and_names,0.8043,269
+1,3,ta-en,baseline,facts_and_names,0.5383,250
+1,3,hi-en,current,facts_and_names,0.9437,269
+1,3,ta-en,current,facts_and_names,0.8769,250
+1,3,hi-en,baseline,mixed_language_reading,0.3733,25
+1,3,hi-en,current,mixed_language_reading,0.6000,25
+1,3,ta-en,baseline,mixed_language_reading,0.3867,25
+1,3,ta-en,current,mixed_language_reading,0.3867,25

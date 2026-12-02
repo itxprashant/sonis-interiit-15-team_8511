@@ -1,0 +1,18 @@
+\begin{tikzpicture}[every node/.style={font=\small}, node distance=6mm]
+  \node[box, minimum width=48mm] (w) {words $w_1 \dots w_n$ (whitespace tokens)};
+  \node[box, below=of w, minimum width=48mm, fill=gray!20] (enc) {MuRIL encoder\\[-1pt]{\scriptsize first sub-word of each word $\to$ $h_i$ (768)}\\[-1pt]{\scriptsize \textit{frozen} in L\_final}};
+  \node[box, below left=7mm and 6mm of enc, minimum width=44mm, fill=gray!20] (lin) {Linear $768 \to 93$};
+  \node[box, below=of lin, minimum width=44mm, fill=gray!20] (crf) {CRF (Viterbi)};
+  \node[box, below=of crf, minimum width=44mm] (sp) {v16 spans: class + language};
+  \node[box, below right=7mm and 6mm of enc, minimum width=50mm, fill=blue!8, text width=48mm, align=center] (vec) {span vector\\[-1pt]{\scriptsize [first, last, mean of span, mean of $\pm 3$ words] ($4\times768$)}};
+  \node[box, below=of vec, minimum width=50mm, fill=blue!8, text width=48mm, align=center] (mlp) {one MLP per leaf with a context value\\[-1pt]{\scriptsize $3072 \to 256$, GELU, dropout 0.1, $\to$ 2}\\[-1pt]{\scriptsize ORDINAL, ID, SCORE}};
+  \node[box, below=of mlp, minimum width=50mm, fill=blue!8] (at) {subclass: \texttt{ORDINAL.fem}, \dots};
+  \draw[arr] (w) -- (enc);
+  \draw[arr] (enc) -| (lin);
+  \draw[arr] (lin) -- (crf);
+  \draw[arr] (crf) -- (sp);
+  \draw[arr] (enc) -| (vec);
+  \draw[arr] (vec) -- (mlp);
+  \draw[arr] (mlp) -- (at);
+  \draw[arr, dashed] (sp.east) -- ++(0.5,0) |- node[pos=0.25, right, font=\scriptsize]{span extents} (vec.south west) ;
+\end{tikzpicture}

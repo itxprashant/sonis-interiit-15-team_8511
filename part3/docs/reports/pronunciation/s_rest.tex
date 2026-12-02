@@ -1,0 +1,161 @@
+%----------------------------------------------------------------------------------------------------------------------
+\section{Data provenance (PS \S9)}\label{sec:provenance}
+
+The rule (\path{AGENTS.md}): every Part 3 training sentence and label comes from an open model (Gemma, Qwen, Sarvam-M), a licensed
+human-written source or deterministic code. Claude may write code, rules, briefs and audits, never training text. The name tables are
+not training data in the strict sense (they are looked up, not learned from), but they are held to the same rule.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Where every row and label of the three parts comes from.}
+\label{tab:provenance}
+\begin{tabularx}{\linewidth}{@{}p{30mm}Xp{36mm}@{}}
+\toprule
+Part & Source & Licence or status \\
+\midrule
+\code{names.tsv} & written by the team & team-written, release manifest row 36 \\
+name lexicon and phrases, reference rows & Wikidata labels; Wikipedia titles through interlanguage links & CC0; CC BY-SA 4.0 \\
+name lexicon and phrases, gap rows & Gemma 4 31B-it, temperature 0, seed 4, prompt and few-shot logged in the fill's \code{SOURCES.md} & open weights (Apache 2.0) \\
+vote, guards, rescue & deterministic code (IndicXlit used as a sound check) & \\
+\code{en_common.txt} & Webster's Second (\code{english-words}) and wordfreq & public domain; CC BY-SA 4.0 \\
+\code{name_audit_drop.tsv} & 7 Claude Sonnet auditors flagged Gemma rows; flagged rows are dropped, none is rewritten & an audit, allowed \\
+meaning ranker, H & real human text from the tagging pool (CuCom, Naamapadam, Tanglish, Comi-Lingua, MuCS, MASSIVE, Setu, CivicDex), contracted by code & per-row licence; CuCom allowed (Member A) \\
+meaning ranker, G & Gemma 4 31B-it replies from code-built briefs & open model \\
+meaning ranker, labels & the contracted word (code) or Gemma 4 31B-it's choice & open model \\
+spelling head & native text (tagging pool, OPUS-100, Samanantar, IndicInstruct, IndicSentiment, Sangraha) with Dakshina and Aksharantar romanisations & licensed; the pack holds model-written chat turns (PS \S9 open) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Points to know before the release:
+
+\begin{itemize}
+\item \textbf{No Claude-written spelling or sentence} is in any table or training set. Claude wrote code, the Gemma briefs and
+  prompts, and the audit flags. The audit only removed rows.
+\item \textbf{The G briefs saw dev-S.} The phase 2 briefs were written after reading 3 dev-S rows for each of 10 meanings, so dev-S is
+  not fully unseen for the Gemma-written data (disclosed in the study README).
+\item \textbf{The teacher wrote dev-R.} Gemma 4 31B labels the span adapters' data and also wrote dev-R, so dev-R partly measures
+  agreement with the teacher.
+\item \textbf{Retired models.} The V2 tagger (\code{V2_s1234}) and the fallback adapter \code{out4_1b_r4} were trained on
+  Claude-written text and must not ship. The first spelling head was trained on V2's encoder; the shipped options (\code{spell_rawL}
+  and the rerank) have no V2 lineage.
+\item \textbf{Scrub hits (resolved).} 433 rows of the shipped name tables (437 on the round 10 g2 build) match a term on the release
+  scrub list under the scrub test's rule (case-insensitive substring): \code{name_phrases.tsv} 375, \code{name_lexicon.tsv} 51,
+  \code{en_common.txt} 4, \code{names.tsv} 3. Only 54 match a whole word; the rest are inside longer public words and names.
+  Member A, 2 Dec: the list is fine and not a concern; the rows stay. The list is in
+  \path{outputs/scrub/name_table_scrub_hits.txt} (not committed).
+\item \textbf{Never publish.} The tables, the Gemma fill, the adapters and this report stay inside the team (\path{AGENTS.md}); the
+  fill's output folders are not world-readable on the cluster.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Open decisions and loose ends}\label{sec:open}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{42mm}Xp{36mm}@{}}
+\toprule
+Item & State & Suggestion \\
+\midrule
+\code{RIME_XLIT} default & decided 2 Dec: \code{rerank} stays (Member A) & \code{head} stays opt-in \\
+433 name-table scrub hits & resolved 2 Dec: kept, not a concern (Member A) & \\
+Meaning ranker on MuRIL-large & two adapters since 17:40 (Member A); one validation form behind the twelve & the Dt.\ guard below \\
+Dt. read as district (WC-N28, WC-65) & open & a guard for Dt. before a document word, tuned on dev-R \\
+Tamil rescue spellings (Delhi \ta{தில்லி}) & open (WC-N19) & a Tamil audit of the rescue rows \\
+Names tagged \code{NAME.en} (WC-N16) & open & a tagger fix; no table can help \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Stale text found while writing this report.} These disagree with the code and should be fixed in a docs pass:
+\begin{itemize}
+\item \path{eval/runner/README.md} (lines 41--43) lists \code{RIME_XLIT} without \code{head} and calls B the default meaning ranker;
+  the default is \code{lora} (two adapters on MuRIL-large).
+\item \path{docs/part3_overview.md} (line 72) lists only the l2r ranker as the short-form meanings component.
+\item \path{frontend/planner/tests/test_sense_pair.py} (line 1) calls it "the six-scorer chooser".
+\item \path{spelling_ranker/README.md} says nothing in \path{frontend/} uses the ranker; \code{RIME_XLIT=head} does.
+\item \path{docs/wrong_cases.md}: WC-N21 says \code{names.tsv} has 833 rows (it has 694 keys and 835 spellings); WC-N29's cause
+  (Hospital translated) is probably gone with the proper-nouns rule (not re-run).
+\item \path{frontend/experiments/name_path/README.md} lists \say{Rahul/Rohit} as staying Latin; the reader splits on a slash.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------------------------------------
+\appendix
+\section{Switches}\label{app:switches}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{36mm}p{22mm}X@{}}
+\toprule
+Variable & Default & Values \\
+\midrule
+\code{RIME_NAMES} & \code{reader} & \code{reader}: the name reader and tables; \code{table}: \code{names.tsv} then IndicXlit top 1 (the 1 Dec path) \\
+\code{RIME_XLIT} & \code{rerank} & \code{rerank}, \code{head}, \code{top1}, \code{none} (Table~\ref{tab:xlit-modes}) \\
+\code{RIME_SENSE} & \code{lora} & \code{lora} (\code{on}, \code{1}), \code{pair}, \code{l2r}, \code{off} (\code{0}) (Table~\ref{tab:sense-modes}) \\
+\code{SENSE_LORA} & \path{models/sense_lora} & LoRA weights folder (cluster default \path{$W/models/sense_lora_large_2}, two adapters; the twelve \path{$W/models/sense_lora_large_a}; the MuRIL-base L12 \path{$W/short_sense_pair/weights_lora}) \\
+\code{SENSE_PAIR} & \path{models/sense_pair} & B weights folder \\
+\code{SPELL_HEAD} & \path{models/spell_head} & spelling head folder (\code{config.json}, \code{head.pt}, \code{adapter/}) \\
+\code{RIME_SHARED_ENCODER} & unset & a folder that replaces every component's base encoder path, so all adapters meet on one copy \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\code{words_said} (paise $\to$ \hi{पैसे}, paisa $\to$ \hi{पैसा}) has no switch: it is a language policy in
+\path{frontend/renderer/rules/en/language.star}.
+
+All switches are read in \path{frontend/settings.py}; \code{build_frontend} arguments beat the environment.
+
+\section{Files and rebuild commands}\label{app:files}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{62mm}X@{}}
+\toprule
+Path & What \\
+\midrule
+\path{frontend/common/name_reader.py} & the name reader \\
+\path{frontend/renderer/pipeline.py} & \code{build_frontend}, \code{LiveXlit} (runs, stems, endings), the render-twice for meanings \\
+\path{frontend/renderer/render.py} & \code{say_words}, \code{tidy} \\
+\path{frontend/planner/sense_pair.py}, \path{sense_mlm.py} & meaning rankers (LoRA adapters / B; l2r, targets, apply) \\
+\path{frontend/common/xlit_rerank.py}, \path{spell_head.py}, \path{indicxlit.py} & spelling: rerank, head, IndicXlit \\
+\path{frontend/data/*.tsv}, \path{en_common.txt} & the tables (Table~\ref{tab:files}) \\
+\path{frontend/data/build_name_lexicon.py} & writes the two large tables with the guards \\
+\path{frontend/experiments/name_path/} & the name study (rounds 1--11, \code{lexicon.py} vote) \\
+\path{dataset_generation/data/final_v7/spell_names.py} & the Gemma fill \\
+\path{frontend/experiments/short_sense_pair/} & the meaning study (data, trainer, reports) \\
+\path{spelling_ranker/} & the spelling head's data and trainer \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Rebuilding the name tables (the vote needs IndicXlit and runs on the cluster):
+
+{\small\begin{verbatim}
+python -m frontend.experiments.name_path.lexicon --xlit-dir $XLIT_MODEL_DIR --device cuda --world hi
+python -m frontend.data.build_name_lexicon --src outputs/name_path --gemma
+python -m frontend.data.build_en_words --common     # needs wordfreq and english-words
+\end{verbatim}}
+
+The Gemma fill: \code{python -m dataset_generation.data.final_v7.spell_names run --in IN --out OUT --url URL --model NAME} behind a
+vLLM server (\path{jobs/spell_names.sh}).
+
+\section{Tests that pin this behaviour}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{62mm}X@{}}
+\toprule
+Test file & What it pins \\
+\midrule
+\path{frontend/common/tests/test_name_reader.py} & every step (Rahul, Nagar, Salai, Dr, Pvt, ICICI, MG, initials), own dot, letter guard, runs, English endings, the chat-word and common-word guards, the audit drop, table shape \\
+\path{frontend/renderer/tests/test_name_lang.py} & \code{NAME.en} stays Latin, company endings, runs and stems \\
+\path{frontend/renderer/tests/test_words_said.py} & paise and paisa in English spans and readings, whole words only, case and punctuation \\
+\path{frontend/planner/tests/test_sense_pair.py} & the mean mix, \code{first_rf}, spelling and shape, the stacked engine equals each adapter alone \\
+\path{frontend/planner/tests/test_sense_mlm.py} & targets, apply, rules first, l2r margin \\
+\path{frontend/renderer/tests/test_tagger_guard.py} & which forms reach any ranker \\
+\path{frontend/common/tests/test_spell_head.py} & head scores equal the trainer's math, the base is untouched, wrong folders fail \\
+\path{frontend/renderer/tests/test_settings.py}, \path{test_xlit_modes.py} & switch values and errors \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+On 2 Dec, with the paise change: \code{pytest frontend shared} gives 1,545 passed, 74 skipped. The real weights (L12, the spelling
+head) are not on the laptop; their checks ran on the cluster (\code{check_sense_view}: 217 decisions, 0 differ; \code{check_spell_head}:
+dev 98.34 / 98.45 / 96.93).

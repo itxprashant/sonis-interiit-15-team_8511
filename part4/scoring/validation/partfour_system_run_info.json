@@ -1,0 +1,116 @@
+{
+  "system": "Part 4 combined run",
+  "code": {
+    "commit": "54cbe640073eb14513472775600180a0530c6361",
+    "note": "given with $P4_CODE_COMMIT, not read from git"
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "Linux-5.14.0-570.12.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.0",
+    "soundfile": "0.14.0",
+    "librosa": "1.0.0",
+    "onnxruntime": "1.31.1",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2",
+    "av": "19.0.2"
+  },
+  "model_revisions": {
+    "pronunciation": {
+      "Hindi": "ai4bharat/indic-conformer-600m-multilingual@2a77d305038dfc502fd9464e7d028b90381976cb (tokenizer IndicVoices@1d4c3cf3842760e6a03c7f8bac5de30a2740a956)",
+      "Tamil": "P6 ensemble (p6_tamil.py): facebook/mms-1b-all@3d33597edbdaaba14a8e858e2c8caa76e3cec0cd (tam) + cdactvm/w2v-bert-tamil_new@e21e77a7dd38161a2bb90be07dcaeabb1767bb28 + ai4bharat/indic-conformer-600m-multilingual CTC head (revision of the local snapshot: fd8f3422/2a77d305)"
+    },
+    "files": {
+      "naturalness_e52_weights": {
+        "path": "models/naturalness_e52.npz",
+        "sha256": "dd9cb2058fa22801dac8bcbf7ae744b9106cd3c16212aa6ab32adf0e8afc6cd4"
+      },
+      "naturalness_e31_raw_weights": {
+        "path": "models/naturalness_e31_raw.npz",
+        "sha256": "e39c1204bb7f72629806456b8925a1abaf24c1dd8e838e50f0002f4133bf4ee4"
+      },
+      "speaker_params": {
+        "path": "speaker_similarity/params.json",
+        "sha256": "8491717dc3f622cf2c0627eccf8a0a8aa7d56ed9ebdff8fed313735ec105a2e6"
+      },
+      "pronunciation_freeze": {
+        "path": "pronunciation/freeze.txt",
+        "sha256": "1d3ca5b15fc791e338566547895d53c1bce00a4005643b7911f511995f176757"
+      }
+    },
+    "naturalness_model": "e31_raw",
+    "speaker_method": "campp_ecapa"
+  },
+  "seed": 0,
+  "command": [
+    "scoring/make_part4_outputs.py",
+    "--input_manifest",
+    "PART_FOUR_DATASET/inputs/manifest.csv",
+    "--seed",
+    "0",
+    "--python",
+    "python3.14",
+    "--device",
+    "cpu",
+    "--pron_python",
+    "python3.11",
+    "--no_lock",
+    "--output_dir",
+    "system"
+  ],
+  "lock": "none",
+  "rows": 300,
+  "criteria": [
+    "naturalness",
+    "pronunciation",
+    "speaker_similarity"
+  ],
+  "stage_exit_codes": {
+    "naturalness": 0,
+    "speaker_similarity": 0,
+    "pronunciation": 0
+  },
+  "input_manifest_sha256": "a47409156cd825e546706ec99d2876bb33cb382e910d0e8e48ecdadc235a9bcf",
+  "output_csv": "part4_scores.csv",
+  "output_csv_sha256": "114b1ede1157e5ce8f98b368c942a9a754cdcdfa43793f20968ac9b26a29e48f",
+  "fallback_rows": {
+    "naturalness_log_lines": [],
+    "speaker_similarity_log_lines": [],
+    "pronunciation": []
+  },
+  "neutral_fallback_counts": {
+    "naturalness": {
+      "tamil": {
+        "neutral": 0,
+        "scorable": 150
+      },
+      "hindi": {
+        "neutral": 0,
+        "scorable": 150
+      }
+    },
+    "pronunciation": {
+      "tamil": {
+        "neutral": 0,
+        "scorable": 150
+      },
+      "hindi": {
+        "neutral": 0,
+        "scorable": 150
+      }
+    },
+    "speaker_similarity": {
+      "tamil": {
+        "neutral": 0,
+        "scorable": 150
+      },
+      "hindi": {
+        "neutral": 0,
+        "scorable": 150
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+% Overview: registration, what each part does and its main result (Table 1).
+\section{Overview}
+\label{sec:overview}
+Track~1, Part~1 language Bhojpuri, lead part Part~2 (cross-lingual voice cloning); baselines as declared at registration (Table~\ref{tab:setup}).
+\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{Bhojpuri pairs without references (§\ref{sec:p1}):} a Hindi-versus-Bhojpuri classifier, per-token ASR confidence over 10 beams and a learned spelling corrector replace checks Vaani Bhojpuri cannot support. Spelling correction cuts test WER from 34.1 to 30.1\%; confidence predicts CER $>20\%$ with AUC 0.84.
+  \item \textbf{Native prompt in the enrolled voice (§\ref{sec:p2}):} a native speaker's clip converted into the enrolled voice prompts a frozen zero-shot TTS, instead of converting its output. On the 60-speaker benchmark voice is kept (ECAPA $-0.004$; $-0.03$ on the 3-speaker pilot) at official score 3.25 of 3.5 against 3.47; nativeness awaits listeners.
+  \item \textbf{Tag, then read (§\ref{sec:p3}):} a 237M tagger labels each token's type and language and rules read the spans, so no digit or name is generated; heard reply score 91.2 against 67.6 for Sarvam-M (24B).
+  \item \textbf{Real-speech-anchored evaluator (§\ref{sec:p4}):} channel-projected naturalness, GOP against each sound's contrast partner, and fused speaker encoders. It ranks phone-recorded real speech above TTS where UTMOS fails and doubles cross-recording speaker top-1, but ranks Hindi and Blizzard TTS systems worse than UTMOS.
+\end{enumerate}
+
+\begin{table*}[t]
+\centering\footnotesize\tabstyle
+\setlength{\tabcolsep}{4pt}
+\caption{Declared baselines and evaluation data; details in each part's section.}
+\label{tab:setup}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\headrow \hd{Part} & \hd{Declared baseline (status)} & \hd{Evaluation data} \\
+\midrule
+\hd{1} Bhojpuri data, §\ref{sec:p1} & PS manifest (14{,}249 Vaani clips) and voice gain: not yet run & Vaani transcribed clips, speaker-disjoint splits; plain ASR as development reference \\
+\rowcolor{fpanel!60}\hd{2} Cloning (lead), §\ref{sec:p2} & Zero-shot OmniVoice: run & 60 held-out speakers, 480 items; 120-item pilot \\
+\hd{3} Replies, §\ref{sec:p3} & Sarvam-M (24B), PS prompt: run & 1{,}706 synthetic replies; 519 test \\
+\rowcolor{fpanel!60}\hd{4} Evaluator, §\ref{sec:p4} & IndicMOS (at chance; UTMOS22 shown), IndicConformer round trip (not yet run; MMS shown), WavLM-SV: run & MANGO, SpeechArenaBench, Kathbath, LAHAJA, Vaani, Blizzard 2015 \\
+\bottomrule
+\end{tabularx}
+\end{table*}

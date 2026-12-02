@@ -1,0 +1,109 @@
+{
+  "input": "src_final/runs/beam10_rawprob_2000/results.csv",
+  "scored_clips": 1866,
+  "selection": "min light-normalized word errors, then character errors, then beam rank",
+  "normalizations": {
+    "raw": {
+      "rank1_wer": 0.4370869467100809,
+      "oracle_wer": 0.37976723943389534,
+      "wer_gain_pp": 5.731970727618557,
+      "rank1_cer": 0.1494486997234658,
+      "oracle_cer": 0.12576294441733324,
+      "cer_gain_pp": 2.3685755306132568
+    },
+    "light": {
+      "rank1_wer": 0.35708574535452714,
+      "oracle_wer": 0.29283269901173764,
+      "wer_gain_pp": 6.42530463427895,
+      "rank1_cer": 0.13110487811930718,
+      "oracle_cer": 0.10618656565364486,
+      "cer_gain_pp": 2.4918312465662327
+    },
+    "nukta": {
+      "rank1_wer": 0.3485144081619599,
+      "oracle_wer": 0.2855726484792273,
+      "wer_gain_pp": 6.294175968273258,
+      "rank1_cer": 0.12864276718507453,
+      "oracle_cer": 0.10409893682453211,
+      "cer_gain_pp": 2.454383036054242
+    },
+    "fold": {
+      "rank1_wer": 0.2980458630505005,
+      "oracle_wer": 0.24537051843796975,
+      "wer_gain_pp": 5.267534461253076,
+      "rank1_cer": 0.11103419528679678,
+      "oracle_cer": 0.0906614264659908,
+      "cer_gain_pp": 2.0372768820805978
+    }
+  },
+  "edit_breakdown": {
+    "word": {
+      "substitutions": {
+        "rank1": 9119,
+        "oracle": 7537,
+        "reduction": 1582
+      },
+      "deletions": {
+        "rank1": 1105,
+        "oracle": 907,
+        "reduction": 198
+      },
+      "insertions": {
+        "rank1": 941,
+        "oracle": 712,
+        "reduction": 229
+      }
+    },
+    "character": {
+      "substitutions": {
+        "rank1": 8153,
+        "oracle": 6464,
+        "reduction": 1689
+      },
+      "deletions": {
+        "rank1": 4993,
+        "oracle": 4230,
+        "reduction": 763
+      },
+      "insertions": {
+        "rank1": 4990,
+        "oracle": 3995,
+        "reduction": 995
+      }
+    }
+  },
+  "word_errors_reduced_total": 2009,
+  "char_errors_reduced_total": 3447,
+  "word_improved_clips": 1292,
+  "word_tied_clips": 574,
+  "char_improved_clips": 1486,
+  "char_tied_clips": 368,
+  "char_worse_clips": 12,
+  "oracle_rank_counts": {
+    "1": 344,
+    "2": 253,
+    "3": 218,
+    "4": 198,
+    "5": 182,
+    "6": 161,
+    "7": 163,
+    "8": 129,
+    "9": 121,
+    "10": 97
+  },
+  "word_error_reduction_distribution": {
+    "0": 574,
+    "1": 790,
+    "2": 371,
+    "3": 81,
+    "4": 34,
+    "5": 8,
+    "6": 4,
+    "7": 1,
+    "8": 2,
+    "11": 1
+  },
+  "oracle_shorter_words": 240,
+  "oracle_equal_words": 1393,
+  "oracle_longer_words": 233
+}

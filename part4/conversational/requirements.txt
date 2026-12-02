@@ -1,0 +1,13 @@
+# Conversational-naturalness metric (Python 3.11, CPU or GPU). Versions that reproduce the trained models' scores (30 Nov 2026).
+joblib==1.6.0
+librosa==0.11.0
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.17.1
+soundfile==0.14.0
+tokenizers==0.20.3
+torch==2.8.0
+torchaudio==2.8.0
+transformers==4.46.1

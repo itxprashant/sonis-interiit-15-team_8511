@@ -1,0 +1,805 @@
+[
+ {
+  "arm": "A",
+  "case": "ta05",
+  "cases": "ta_v1",
+  "clip": "ta05.A.member_k_pvcmix_ta.r0",
+  "facts": 3,
+  "frames": 243,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "₹54,999"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 0,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    25,
+    107,
+    124
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta05",
+  "cases": "ta_v1",
+  "clip": "ta05.A.member_k_pvcmix_ta.r2",
+  "facts": 3,
+  "frames": 243,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "₹54,999"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    48,
+    133,
+    97
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    6,
+    10
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta11",
+  "cases": "ta_v1",
+  "clip": "ta11.A.member_k_pvcmix_ta.r1",
+  "facts": 2,
+  "frames": 165,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "₹3,450"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 1,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    165,
+    165
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    20
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta11",
+  "cases": "ta_v1",
+  "clip": "ta11.A.member_k_pvcmix_ta.r2",
+  "facts": 2,
+  "frames": 165,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "₹3,450"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    165,
+    165
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    20
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid1",
+  "cases": "ta_v1",
+  "clip": "ta_mid1.A.member_k_pvcmix_ta.r0",
+  "facts": 4,
+  "frames": 388,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹1,25,000"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 0,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    89,
+    127,
+    95
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    9,
+    16
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid2",
+  "cases": "ta_v1",
+  "clip": "ta_mid2.A.member_k_pvcmix_ta.r0",
+  "facts": 5,
+  "frames": 467,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "14/03/2026",
+   "₹850"
+  ],
+  "phrases": [
+   0,
+   5
+  ],
+  "rep": 0,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    141,
+    152
+   ],
+   [
+    422,
+    467,
+    49
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    11
+   ],
+   [
+    32,
+    36
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid2",
+  "cases": "ta_v1",
+  "clip": "ta_mid2.A.member_k_pvcmix_ta.r1",
+  "facts": 5,
+  "frames": 467,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹1,200"
+  ],
+  "phrases": [
+   4
+  ],
+  "rep": 1,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    297,
+    404,
+    132
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    24,
+    31
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid2",
+  "cases": "ta_v1",
+  "clip": "ta_mid2.A.member_k_pvcmix_ta.r2",
+  "facts": 5,
+  "frames": 467,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "10:30"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    175,
+    175
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    11
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid3",
+  "cases": "ta_v1",
+  "clip": "ta_mid3.A.member_k_pvcmix_ta.r0",
+  "facts": 6,
+  "frames": 612,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹2.5 crore",
+   "98401 23456"
+  ],
+  "phrases": [
+   0,
+   3
+  ],
+  "rep": 0,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    122,
+    181
+   ],
+   [
+    195,
+    348,
+    153
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    16
+   ],
+   [
+    27,
+    44
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid3",
+  "cases": "ta_v1",
+  "clip": "ta_mid3.A.member_k_pvcmix_ta.r1",
+  "facts": 6,
+  "frames": 612,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹2.5 crore",
+   "98401 23456"
+  ],
+  "phrases": [
+   0,
+   3
+  ],
+  "rep": 1,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    78,
+    162
+   ],
+   [
+    163,
+    353,
+    190
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    14
+   ],
+   [
+    27,
+    44
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "ta_mid3",
+  "cases": "ta_v1",
+  "clip": "ta_mid3.A.member_k_pvcmix_ta.r2",
+  "facts": 6,
+  "frames": 612,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹2.5 crore"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    45,
+    115
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    11
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "hi04s",
+  "cases": "hi_v1",
+  "clip": "hi04s.A.member_k_pvcmix_hi.r0",
+  "facts": 1,
+  "frames": 69,
+  "kind": "fact",
+  "lang": "hi",
+  "missed": [
+   "4:30"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 0,
+  "run": "prosody_hi_grid_01",
+  "spans": [
+   [
+    0,
+    69,
+    69
+   ]
+  ],
+  "voice": "member_k_pvcmix_hi",
+  "words": [
+   [
+    0,
+    10
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "hi05",
+  "cases": "hi_v1",
+  "clip": "hi05.A.member_k_pvcmix_hi.r0",
+  "facts": 3,
+  "frames": 175,
+  "kind": "fact",
+  "lang": "hi",
+  "missed": [
+   "₹54,999"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 0,
+  "run": "prosody_hi_grid_01",
+  "spans": [
+   [
+    47,
+    100,
+    56
+   ]
+  ],
+  "voice": "member_k_pvcmix_hi",
+  "words": [
+   [
+    6,
+    12
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "hi11",
+  "cases": "hi_v1",
+  "clip": "hi11.A.member_k_pvcmix_hi.r1",
+  "facts": 2,
+  "frames": 150,
+  "kind": "fact",
+  "lang": "hi",
+  "missed": [
+   "DL 09 BX 4521"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 1,
+  "run": "prosody_hi_grid_01",
+  "spans": [
+   [
+    0,
+    150,
+    150
+   ]
+  ],
+  "voice": "member_k_pvcmix_hi",
+  "words": [
+   [
+    0,
+    25
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "hi_mid3",
+  "cases": "hi_v1",
+  "clip": "hi_mid3.A.member_k_pvcmix_hi.r0",
+  "facts": 6,
+  "frames": 524,
+  "kind": "medium",
+  "lang": "hi",
+  "missed": [
+   "98401 23456"
+  ],
+  "phrases": [
+   3
+  ],
+  "rep": 0,
+  "run": "prosody_hi_grid_01",
+  "spans": [
+   [
+    250,
+    350,
+    131
+   ]
+  ],
+  "voice": "member_k_pvcmix_hi",
+  "words": [
+   [
+    32,
+    49
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "hi_mid3",
+  "cases": "hi_v1",
+  "clip": "hi_mid3.A.member_k_pvcmix_hi.r1",
+  "facts": 6,
+  "frames": 524,
+  "kind": "medium",
+  "lang": "hi",
+  "missed": [
+   "₹1,25,000"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 1,
+  "run": "prosody_hi_grid_01",
+  "spans": [
+   [
+    82,
+    109,
+    73
+   ]
+  ],
+  "voice": "member_k_pvcmix_hi",
+  "words": [
+   [
+    12,
+    20
+   ]
+  ]
+ },
+ {
+  "arm": "A",
+  "case": "hi_mid3",
+  "cases": "hi_v1",
+  "clip": "hi_mid3.A.member_k_pvcmix_hi.r2",
+  "facts": 6,
+  "frames": 524,
+  "kind": "medium",
+  "lang": "hi",
+  "missed": [
+   "₹1,25,000"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 2,
+  "run": "prosody_hi_grid_01",
+  "spans": [
+   [
+    77,
+    141,
+    82
+   ]
+  ],
+  "voice": "member_k_pvcmix_hi",
+  "words": [
+   [
+    12,
+    21
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta05",
+  "cases": "ta_v1",
+  "clip": "ta05.H3.member_k_pvcmix_ta.r1",
+  "facts": 3,
+  "frames": 267,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "₹54,999"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 1,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    44,
+    176,
+    132
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    6,
+    11
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta05",
+  "cases": "ta_v1",
+  "clip": "ta05.H3.member_k_pvcmix_ta.r2",
+  "facts": 3,
+  "frames": 267,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "₹54,999"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    74,
+    161,
+    97
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    6,
+    10
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta07",
+  "cases": "ta_v1",
+  "clip": "ta07.H3.member_k_pvcmix_ta.r2",
+  "facts": 2,
+  "frames": 218,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "4521876390"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    114,
+    114
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    13
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta08",
+  "cases": "ta_v1",
+  "clip": "ta08.H3.member_k_pvcmix_ta.r1",
+  "facts": 2,
+  "frames": 261,
+  "kind": "fact",
+  "lang": "ta",
+  "missed": [
+   "3 முதல் 5"
+  ],
+  "phrases": [
+   4
+  ],
+  "rep": 1,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    183,
+    261,
+    78
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    9,
+    16
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta_mid2",
+  "cases": "ta_v1",
+  "clip": "ta_mid2.H3.member_k_pvcmix_ta.r2",
+  "facts": 5,
+  "frames": 510,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "10:30"
+  ],
+  "phrases": [
+   0
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    161,
+    161
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    11
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta_mid3",
+  "cases": "ta_v1",
+  "clip": "ta_mid3.H3.member_k_pvcmix_ta.r0",
+  "facts": 6,
+  "frames": 656,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹1,25,000"
+  ],
+  "phrases": [
+   1
+  ],
+  "rep": 0,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    84,
+    227,
+    143
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    9,
+    18
+   ]
+  ]
+ },
+ {
+  "arm": "H3",
+  "case": "ta_mid3",
+  "cases": "ta_v1",
+  "clip": "ta_mid3.H3.member_k_pvcmix_ta.r2",
+  "facts": 6,
+  "frames": 656,
+  "kind": "medium",
+  "lang": "ta",
+  "missed": [
+   "₹2.5 crore",
+   "₹1,25,000"
+  ],
+  "phrases": [
+   0,
+   1
+  ],
+  "rep": 2,
+  "run": "prosody_ta_grid_01",
+  "spans": [
+   [
+    0,
+    205,
+    243
+   ]
+  ],
+  "voice": "member_k_pvcmix_ta",
+  "words": [
+   [
+    0,
+    26
+   ]
+  ]
+ }
+]

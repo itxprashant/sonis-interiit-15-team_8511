@@ -1,0 +1,61 @@
+{
+  "system": "Part 4 pronunciation scorer",
+  "models": {
+    "Hindi": "xnpx/wav2vec2-large-xlsr-ipa-phonemes@b49467edc29244a0deb63afeca52f137f88ecc90",
+    "Tamil": "facebook/mms-1b-all@3d33597edbdaaba14a8e858e2c8caa76e3cec0cd (tam)"
+  },
+  "settings": {
+    "hindi_model": "phoneme",
+    "aggregate": "worst10",
+    "device": "cpu",
+    "score": "mean of the lowest 10% of sigmoid(GOP), at least 3",
+    "unclear": "never output (tau = 0)",
+    "neutral_score": "median of the language in this run, else 0.5"
+  },
+  "manifest": "pronunciation/validation/stress/inputs/manifest.csv",
+  "manifest_sha256": "d0bf905c32b25c44432cea832b98f26a0176276d963bfc78398675d3e6074cb1",
+  "rows": 22,
+  "fallbacks": [
+    {
+      "clip_id": "only_latin",
+      "reason": "fallback: no checkable sound in the text",
+      "neutral_score": 0.79061
+    },
+    {
+      "clip_id": "empty_text",
+      "reason": "fallback: no checkable sound in the text",
+      "neutral_score": 0.79061
+    },
+    {
+      "clip_id": "aac_m4a",
+      "reason": "fallback: LibsndfileError: Error opening 'pronunciation/validation/stress/inputs/audio/hi.m4a': Format not recognised.",
+      "neutral_score": 0.79061
+    },
+    {
+      "clip_id": "tiny_audio",
+      "reason": "fallback: ValueError: audio shorter than 0.1 s",
+      "neutral_score": 0.79061
+    },
+    {
+      "clip_id": "missing_file",
+      "reason": "fallback: LibsndfileError: Error opening 'pronunciation/validation/stress/inputs/audio/nope.wav': System error.",
+      "neutral_score": 0.79061
+    },
+    {
+      "clip_id": "english",
+      "reason": "fallback: ValueError: unsupported language 'English'",
+      "neutral_score": 0.5
+    }
+  ],
+  "neutral_by_language": {
+    "Hindi": 0.7906103191711894,
+    "Tamil": 0.8487089500810597
+  },
+  "command": "python -m pronunciation.score --input_manifest pronunciation/validation/stress/inputs/manifest.csv --output_scores pronunciation/validation/stress/scores.csv --details pronunciation/validation/stress/details.csv --explanations pronunciation/validation/stress/explanations.csv",
+  "date_utc": "2026-11-27T10:08:16+00:00",
+  "python": "3.11.17",
+  "torch": "2.15.0",
+  "transformers": "4.46.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "seconds": 21.3
+}

@@ -1,0 +1,4635 @@
+{
+ "format": "questionnaire-pack/1",
+ "meta": {
+  "pair": "hi-en",
+  "source": "approved answers of loop outputs/questionnaire/runs/a5b_sarvam/out/loop/sarvam",
+  "compile": {
+   "require": [
+    "parsed",
+    "kind_ok",
+    "fact_ok",
+    "digits_ok",
+    "aligned",
+    "script_ok"
+   ],
+   "min_precision": 0.7,
+   "min_support": 2,
+   "faithful": true
+  }
+ },
+ "how_to_read": {
+  "normalise": "NFC; Devanagari and Tamil digits to ASCII; zero-width characters removed; en/em dashes to '-'; whitespace collapsed; lowercase",
+  "match": "full-match every recogniser regex on the normalised span. Slot groups: h, m -> int; v -> the number without grouping commas (decimal). Table groups: look the matched text up in the table; its 'values' set fields (ap, scale, cur). Unset word fields take 'defaults'; time minutes default to 0",
+  "commit": "no regex matches -> miss; matches give different facts -> ambiguous; otherwise read the fact. A miss or ambiguous span goes to the fallback",
+  "read": "cases for (family, reading language), in order: the first whose 'when' holds and whose fact categories are inside 'seen' (null = no limit) speaks its template; none -> reader_gap (fallback)",
+  "when": "atomic conditions joined by ' & ', optional ' @h12 in a,b'. Fields: h, m, ap, h12 (12-hour hour), h24, nh (next hour), hm (h12 + m/60 for m in 0/15/30/45); v, scale, cur, full (v x scale), vint, fullint; nw (number of written words). See frontend/questionnaire/core.py PREDICATES",
+  "seen": "categories of the answers behind a case: time (ap, mclass 0/q/other, clock 12/24); amount (scale, cur, vclass int/frac). A case never applies outside them",
+  "template": "items: ['lit', word] | ['copy', k] (the k-th written word) | ['atom', name, field]. Atoms (number words of the reading language): card (cardinal), qty (idiomatic quantity: dhai, saade ...), dec (decimal reading), hourw / halfw (Tamil attributive hour forms)"
+ },
+ "stats": {
+  "answers": 235,
+  "rejected": 45,
+  "recognisers": 14,
+  "cases": 15
+ },
+ "families": {
+  "time": {
+   "defaults": {},
+   "tables": {
+    "c0": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "sarvam:q00199",
+       "sarvam:q00313",
+       "sarvam:q00352"
+      ]
+     },
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "sarvam:q00001",
+       "sarvam:q00003",
+       "sarvam:q00005",
+       "sarvam:q00007",
+       "sarvam:q00009",
+       "sarvam:q00010",
+       "sarvam:q00011",
+       "sarvam:q00012",
+       "sarvam:q00014",
+       "sarvam:q00015",
+       "sarvam:q00016",
+       "sarvam:q00018",
+       "sarvam:q00019",
+       "sarvam:q00020",
+       "sarvam:q00021",
+       "sarvam:q00022",
+       "sarvam:q00023",
+       "sarvam:q00024",
+       "sarvam:q00025",
+       "sarvam:q00026",
+       "sarvam:q00027",
+       "sarvam:q00028",
+       "sarvam:q00029",
+       "sarvam:q00030",
+       "sarvam:q00032",
+       "sarvam:q00034",
+       "sarvam:q00035",
+       "sarvam:q00036",
+       "sarvam:q00071",
+       "sarvam:q00073",
+       "sarvam:q00074",
+       "sarvam:q00076",
+       "sarvam:q00139",
+       "sarvam:q00149",
+       "sarvam:q00172",
+       "sarvam:q00176",
+       "sarvam:q00177",
+       "sarvam:q00178",
+       "sarvam:q00180",
+       "sarvam:q00181",
+       "sarvam:q00182",
+       "sarvam:q00183",
+       "sarvam:q00184",
+       "sarvam:q00191",
+       "sarvam:q00193",
+       "sarvam:q00198",
+       "sarvam:q00214",
+       "sarvam:q00217",
+       "sarvam:q00218",
+       "sarvam:q00220",
+       "sarvam:q00221",
+       "sarvam:q00230",
+       "sarvam:q00231",
+       "sarvam:q00232",
+       "sarvam:q00236",
+       "sarvam:q00253",
+       "sarvam:q00269",
+       "sarvam:q00270",
+       "sarvam:q00271",
+       "sarvam:q00273",
+       "sarvam:q00297",
+       "sarvam:q00298",
+       "sarvam:q00299",
+       "sarvam:q00302",
+       "sarvam:q00316",
+       "sarvam:q00318",
+       "sarvam:q00333",
+       "sarvam:q00338",
+       "sarvam:q00339",
+       "sarvam:q00349",
+       "sarvam:q00374",
+       "sarvam:q00375",
+       "sarvam:q00377",
+       "sarvam:q00390"
+      ]
+     }
+    ],
+    "c1": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "sarvam:q00237",
+       "sarvam:q00384"
+      ]
+     },
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "sarvam:q00059",
+       "sarvam:q00060",
+       "sarvam:q00062",
+       "sarvam:q00063",
+       "sarvam:q00065",
+       "sarvam:q00066",
+       "sarvam:q00070",
+       "sarvam:q00140",
+       "sarvam:q00150",
+       "sarvam:q00173",
+       "sarvam:q00192",
+       "sarvam:q00213",
+       "sarvam:q00216",
+       "sarvam:q00224",
+       "sarvam:q00241",
+       "sarvam:q00254",
+       "sarvam:q00255",
+       "sarvam:q00256",
+       "sarvam:q00257",
+       "sarvam:q00261",
+       "sarvam:q00262",
+       "sarvam:q00263",
+       "sarvam:q00264",
+       "sarvam:q00267",
+       "sarvam:q00268",
+       "sarvam:q00295",
+       "sarvam:q00314",
+       "sarvam:q00317",
+       "sarvam:q00345",
+       "sarvam:q00348",
+       "sarvam:q00351",
+       "sarvam:q00372",
+       "sarvam:q00385",
+       "sarvam:q00386",
+       "sarvam:q00388",
+       "sarvam:q00389"
+      ]
+     }
+    ],
+    "c2": [
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "sarvam:q00284",
+       "sarvam:q00294",
+       "sarvam:q00296",
+       "sarvam:q00311",
+       "sarvam:q00346"
+      ]
+     }
+    ],
+    "c3": [
+     {
+      "surface": "am",
+      "values": {
+       "ap": "am"
+      },
+      "answers": [
+       "sarvam:q00037",
+       "sarvam:q00038",
+       "sarvam:q00039",
+       "sarvam:q00040",
+       "sarvam:q00041",
+       "sarvam:q00042",
+       "sarvam:q00055",
+       "sarvam:q00056",
+       "sarvam:q00057",
+       "sarvam:q00058",
+       "sarvam:q00059",
+       "sarvam:q00060",
+       "sarvam:q00065",
+       "sarvam:q00066",
+       "sarvam:q00148",
+       "sarvam:q00150",
+       "sarvam:q00196",
+       "sarvam:q00234",
+       "sarvam:q00256",
+       "sarvam:q00274",
+       "sarvam:q00295",
+       "sarvam:q00296"
+      ]
+     },
+     {
+      "surface": "baj",
+      "values": {},
+      "answers": [
+       "sarvam:q00306",
+       "sarvam:q00363"
+      ]
+     },
+     {
+      "surface": "baje",
+      "values": {},
+      "answers": [
+       "sarvam:q00131",
+       "sarvam:q00140",
+       "sarvam:q00192",
+       "sarvam:q00197",
+       "sarvam:q00216",
+       "sarvam:q00235",
+       "sarvam:q00237",
+       "sarvam:q00255",
+       "sarvam:q00257",
+       "sarvam:q00267",
+       "sarvam:q00311",
+       "sarvam:q00317",
+       "sarvam:q00345",
+       "sarvam:q00346",
+       "sarvam:q00348",
+       "sarvam:q00351",
+       "sarvam:q00372",
+       "sarvam:q00384",
+       "sarvam:q00385",
+       "sarvam:q00387",
+       "sarvam:q00389"
+      ]
+     },
+     {
+      "surface": "bajhe",
+      "values": {},
+      "answers": [
+       "sarvam:q00142"
+      ]
+     },
+     {
+      "surface": "bje",
+      "values": {},
+      "answers": [
+       "sarvam:q00410"
+      ]
+     },
+     {
+      "surface": "hrs",
+      "values": {},
+      "answers": [
+       "sarvam:q00241"
+      ]
+     },
+     {
+      "surface": "pm",
+      "values": {
+       "ap": "pm"
+      },
+      "answers": [
+       "sarvam:q00043",
+       "sarvam:q00044",
+       "sarvam:q00045",
+       "sarvam:q00047",
+       "sarvam:q00048",
+       "sarvam:q00049",
+       "sarvam:q00050",
+       "sarvam:q00051",
+       "sarvam:q00052",
+       "sarvam:q00053",
+       "sarvam:q00054",
+       "sarvam:q00062",
+       "sarvam:q00063",
+       "sarvam:q00070",
+       "sarvam:q00147",
+       "sarvam:q00173",
+       "sarvam:q00195",
+       "sarvam:q00213",
+       "sarvam:q00223",
+       "sarvam:q00224",
+       "sarvam:q00233",
+       "sarvam:q00254",
+       "sarvam:q00259",
+       "sarvam:q00260",
+       "sarvam:q00261",
+       "sarvam:q00262",
+       "sarvam:q00263",
+       "sarvam:q00264",
+       "sarvam:q00268",
+       "sarvam:q00272",
+       "sarvam:q00284",
+       "sarvam:q00294",
+       "sarvam:q00300",
+       "sarvam:q00306",
+       "sarvam:q00311",
+       "sarvam:q00346",
+       "sarvam:q00387"
+      ]
+     },
+     {
+      "surface": "बजे",
+      "values": {},
+      "answers": [
+       "sarvam:q00134",
+       "sarvam:q00284",
+       "sarvam:q00294",
+       "sarvam:q00296",
+       "sarvam:q00314",
+       "sarvam:q00386",
+       "sarvam:q00388"
+      ]
+     }
+    ]
+   },
+   "recognisers": [
+    {
+     "id": "rec.time.0",
+     "pattern": "{h}~@c0~{m}",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:|\\.)\\s*(?P<g2>\\d{2})",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c0"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      }
+     ],
+     "answers": [
+      "sarvam:q00001",
+      "sarvam:q00003",
+      "sarvam:q00005",
+      "sarvam:q00007",
+      "sarvam:q00009",
+      "sarvam:q00010",
+      "sarvam:q00011",
+      "sarvam:q00012",
+      "sarvam:q00014",
+      "sarvam:q00015",
+      "sarvam:q00016",
+      "sarvam:q00018",
+      "sarvam:q00019",
+      "sarvam:q00020",
+      "sarvam:q00021",
+      "sarvam:q00022",
+      "sarvam:q00023",
+      "sarvam:q00024",
+      "sarvam:q00025",
+      "sarvam:q00026",
+      "sarvam:q00027",
+      "sarvam:q00028",
+      "sarvam:q00029",
+      "sarvam:q00030",
+      "sarvam:q00032",
+      "sarvam:q00034",
+      "sarvam:q00035",
+      "sarvam:q00036",
+      "sarvam:q00071",
+      "sarvam:q00073",
+      "sarvam:q00074",
+      "sarvam:q00076",
+      "sarvam:q00139",
+      "sarvam:q00149",
+      "sarvam:q00172",
+      "sarvam:q00176",
+      "sarvam:q00177",
+      "sarvam:q00178",
+      "sarvam:q00180",
+      "sarvam:q00181",
+      "sarvam:q00182",
+      "sarvam:q00183",
+      "sarvam:q00184",
+      "sarvam:q00191",
+      "sarvam:q00193",
+      "sarvam:q00198",
+      "sarvam:q00199",
+      "sarvam:q00214",
+      "sarvam:q00217",
+      "sarvam:q00218",
+      "sarvam:q00220",
+      "sarvam:q00221",
+      "sarvam:q00230",
+      "sarvam:q00231",
+      "sarvam:q00232",
+      "sarvam:q00236",
+      "sarvam:q00253",
+      "sarvam:q00269",
+      "sarvam:q00270",
+      "sarvam:q00271",
+      "sarvam:q00273",
+      "sarvam:q00297",
+      "sarvam:q00298",
+      "sarvam:q00299",
+      "sarvam:q00302",
+      "sarvam:q00313",
+      "sarvam:q00316",
+      "sarvam:q00318",
+      "sarvam:q00333",
+      "sarvam:q00338",
+      "sarvam:q00339",
+      "sarvam:q00349",
+      "sarvam:q00352",
+      "sarvam:q00374",
+      "sarvam:q00375",
+      "sarvam:q00377",
+      "sarvam:q00390"
+     ]
+    },
+    {
+     "id": "rec.time.1",
+     "pattern": "{h}~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>bajhe|baje|बजे|hrs|baj|bje|am|pm)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "sarvam:q00037",
+      "sarvam:q00038",
+      "sarvam:q00039",
+      "sarvam:q00040",
+      "sarvam:q00041",
+      "sarvam:q00042",
+      "sarvam:q00043",
+      "sarvam:q00044",
+      "sarvam:q00045",
+      "sarvam:q00047",
+      "sarvam:q00048",
+      "sarvam:q00049",
+      "sarvam:q00050",
+      "sarvam:q00051",
+      "sarvam:q00052",
+      "sarvam:q00053",
+      "sarvam:q00054",
+      "sarvam:q00055",
+      "sarvam:q00056",
+      "sarvam:q00057",
+      "sarvam:q00058",
+      "sarvam:q00131",
+      "sarvam:q00134",
+      "sarvam:q00142",
+      "sarvam:q00147",
+      "sarvam:q00148",
+      "sarvam:q00195",
+      "sarvam:q00196",
+      "sarvam:q00197",
+      "sarvam:q00223",
+      "sarvam:q00233",
+      "sarvam:q00234",
+      "sarvam:q00235",
+      "sarvam:q00259",
+      "sarvam:q00260",
+      "sarvam:q00272",
+      "sarvam:q00274",
+      "sarvam:q00300",
+      "sarvam:q00363",
+      "sarvam:q00410"
+     ]
+    },
+    {
+     "id": "rec.time.2",
+     "pattern": "{h}~@c1~{m}~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:|\\.)\\s*(?P<g2>\\d{2})\\s*(?P<g3>bajhe|baje|बजे|hrs|baj|bje|am|pm)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c1"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "sarvam:q00059",
+      "sarvam:q00060",
+      "sarvam:q00062",
+      "sarvam:q00063",
+      "sarvam:q00065",
+      "sarvam:q00066",
+      "sarvam:q00070",
+      "sarvam:q00140",
+      "sarvam:q00150",
+      "sarvam:q00173",
+      "sarvam:q00192",
+      "sarvam:q00213",
+      "sarvam:q00216",
+      "sarvam:q00224",
+      "sarvam:q00237",
+      "sarvam:q00241",
+      "sarvam:q00254",
+      "sarvam:q00255",
+      "sarvam:q00256",
+      "sarvam:q00257",
+      "sarvam:q00261",
+      "sarvam:q00262",
+      "sarvam:q00263",
+      "sarvam:q00264",
+      "sarvam:q00267",
+      "sarvam:q00268",
+      "sarvam:q00295",
+      "sarvam:q00314",
+      "sarvam:q00317",
+      "sarvam:q00345",
+      "sarvam:q00348",
+      "sarvam:q00351",
+      "sarvam:q00372",
+      "sarvam:q00384",
+      "sarvam:q00385",
+      "sarvam:q00386",
+      "sarvam:q00388",
+      "sarvam:q00389"
+     ]
+    },
+    {
+     "id": "rec.time.3",
+     "pattern": "{h}~:~{m}~@c3~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:)\\s*(?P<g2>\\d{2})\\s*(?P<g3>bajhe|baje|बजे|hrs|baj|bje|am|pm)\\s+(?P<g4>bajhe|baje|बजे|hrs|baj|bje|am|pm)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c2"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c3"
+      },
+      {
+       "group": "g4",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "sarvam:q00284",
+      "sarvam:q00294",
+      "sarvam:q00296",
+      "sarvam:q00311",
+      "sarvam:q00346"
+     ]
+    },
+    {
+     "id": "rec.time.4",
+     "pattern": "{h}~@c3~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>bajhe|baje|बजे|hrs|baj|bje|am|pm)\\s+(?P<g2>bajhe|baje|बजे|hrs|baj|bje|am|pm)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "word",
+       "table": "c3"
+      },
+      {
+       "group": "g2",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "sarvam:q00306",
+      "sarvam:q00387"
+     ]
+    }
+   ],
+   "dropped_words": []
+  },
+  "amount": {
+   "defaults": {
+    "cur": "INR"
+   },
+   "tables": {
+    "c0": [
+     {
+      "surface": "₹",
+      "values": {
+       "cur": "INR"
+      },
+      "answers": [
+       "sarvam:q00083",
+       "sarvam:q00084",
+       "sarvam:q00085",
+       "sarvam:q00086",
+       "sarvam:q00087",
+       "sarvam:q00088",
+       "sarvam:q00089",
+       "sarvam:q00090",
+       "sarvam:q00091",
+       "sarvam:q00092",
+       "sarvam:q00127",
+       "sarvam:q00130",
+       "sarvam:q00151",
+       "sarvam:q00154",
+       "sarvam:q00291"
+      ]
+     }
+    ],
+    "c1": [
+     {
+      "surface": "₹",
+      "values": {
+       "cur": "INR"
+      },
+      "answers": [
+       "sarvam:q00096",
+       "sarvam:q00098",
+       "sarvam:q00099",
+       "sarvam:q00100",
+       "sarvam:q00101",
+       "sarvam:q00102",
+       "sarvam:q00200",
+       "sarvam:q00242",
+       "sarvam:q00265",
+       "sarvam:q00332",
+       "sarvam:q00373"
+      ]
+     }
+    ],
+    "c2": [
+     {
+      "surface": "cr",
+      "values": {
+       "scale": "crore"
+      },
+      "answers": [
+       "sarvam:q00200",
+       "sarvam:q00204",
+       "sarvam:q00290",
+       "sarvam:q00332",
+       "sarvam:q00373"
+      ]
+     },
+     {
+      "surface": "crore",
+      "values": {
+       "scale": "crore"
+      },
+      "answers": [
+       "sarvam:q00098",
+       "sarvam:q00099",
+       "sarvam:q00100",
+       "sarvam:q00111",
+       "sarvam:q00112",
+       "sarvam:q00164",
+       "sarvam:q00310"
+      ]
+     },
+     {
+      "surface": "inr",
+      "values": {},
+      "answers": [
+       "sarvam:q00109",
+       "sarvam:q00111",
+       "sarvam:q00112"
+      ]
+     },
+     {
+      "surface": "l",
+      "values": {},
+      "answers": [
+       "sarvam:q00265"
+      ]
+     },
+     {
+      "surface": "lakh",
+      "values": {
+       "scale": "lakh"
+      },
+      "answers": [
+       "sarvam:q00096",
+       "sarvam:q00101",
+       "sarvam:q00102",
+       "sarvam:q00107",
+       "sarvam:q00126",
+       "sarvam:q00160"
+      ]
+     },
+     {
+      "surface": "lakhs",
+      "values": {
+       "scale": "lakh"
+      },
+      "answers": [
+       "sarvam:q00165",
+       "sarvam:q00170"
+      ]
+     },
+     {
+      "surface": "roopaye",
+      "values": {},
+      "answers": [
+       "sarvam:q00190"
+      ]
+     },
+     {
+      "surface": "rs",
+      "values": {},
+      "answers": [
+       "sarvam:q00103",
+       "sarvam:q00104",
+       "sarvam:q00105",
+       "sarvam:q00106",
+       "sarvam:q00107",
+       "sarvam:q00126",
+       "sarvam:q00155",
+       "sarvam:q00159",
+       "sarvam:q00167",
+       "sarvam:q00168",
+       "sarvam:q00169",
+       "sarvam:q00171",
+       "sarvam:q00204",
+       "sarvam:q00211",
+       "sarvam:q00251",
+       "sarvam:q00290",
+       "sarvam:q00350"
+      ]
+     },
+     {
+      "surface": "rupay",
+      "values": {},
+      "answers": [
+       "sarvam:q00162"
+      ]
+     },
+     {
+      "surface": "rupaye",
+      "values": {},
+      "answers": [
+       "sarvam:q00244"
+      ]
+     },
+     {
+      "surface": "rupayee",
+      "values": {},
+      "answers": [
+       "sarvam:q00393"
+      ]
+     },
+     {
+      "surface": "rupayees",
+      "values": {},
+      "answers": [
+       "sarvam:q00320"
+      ]
+     },
+     {
+      "surface": "rupayes",
+      "values": {},
+      "answers": [
+       "sarvam:q00276"
+      ]
+     },
+     {
+      "surface": "rupe",
+      "values": {},
+      "answers": [
+       "sarvam:q00354"
+      ]
+     },
+     {
+      "surface": "rupees",
+      "values": {},
+      "answers": [
+       "sarvam:q00152",
+       "sarvam:q00157",
+       "sarvam:q00391"
+      ]
+     },
+     {
+      "surface": "rupess",
+      "values": {},
+      "answers": [
+       "sarvam:q00239"
+      ]
+     },
+     {
+      "surface": "rupey",
+      "values": {},
+      "answers": [
+       "sarvam:q00205"
+      ]
+     },
+     {
+      "surface": "rupya",
+      "values": {},
+      "answers": [
+       "sarvam:q00362"
+      ]
+     }
+    ],
+    "c3": [
+     {
+      "surface": "/",
+      "values": {},
+      "answers": [
+       "sarvam:q00228",
+       "sarvam:q00243"
+      ]
+     }
+    ],
+    "c4": [
+     {
+      "surface": "-",
+      "values": {},
+      "answers": [
+       "sarvam:q00228",
+       "sarvam:q00243"
+      ]
+     }
+    ],
+    "c5": [],
+    "c6": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "sarvam:q00105",
+       "sarvam:q00106",
+       "sarvam:q00169",
+       "sarvam:q00171",
+       "sarvam:q00350"
+      ]
+     }
+    ],
+    "c7": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "sarvam:q00290"
+      ]
+     }
+    ]
+   },
+   "recognisers": [
+    {
+     "id": "rec.amount.0",
+     "pattern": "{v}~@c2",
+     "regex": "(?P<g0>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g1>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "v"
+      },
+      {
+       "group": "g1",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "sarvam:q00152",
+      "sarvam:q00155",
+      "sarvam:q00156",
+      "sarvam:q00157",
+      "sarvam:q00160",
+      "sarvam:q00161",
+      "sarvam:q00162",
+      "sarvam:q00164",
+      "sarvam:q00165",
+      "sarvam:q00168",
+      "sarvam:q00170",
+      "sarvam:q00190",
+      "sarvam:q00205",
+      "sarvam:q00239",
+      "sarvam:q00244",
+      "sarvam:q00276",
+      "sarvam:q00310",
+      "sarvam:q00320",
+      "sarvam:q00354",
+      "sarvam:q00362",
+      "sarvam:q00391",
+      "sarvam:q00393"
+     ]
+    },
+    {
+     "id": "rec.amount.1",
+     "pattern": "₹~{v}",
+     "regex": "(?P<g0>₹)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "punct",
+       "table": "c0"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "sarvam:q00083",
+      "sarvam:q00084",
+      "sarvam:q00085",
+      "sarvam:q00086",
+      "sarvam:q00087",
+      "sarvam:q00088",
+      "sarvam:q00089",
+      "sarvam:q00090",
+      "sarvam:q00091",
+      "sarvam:q00092",
+      "sarvam:q00127",
+      "sarvam:q00130",
+      "sarvam:q00151",
+      "sarvam:q00154",
+      "sarvam:q00291"
+     ]
+    },
+    {
+     "id": "rec.amount.2",
+     "pattern": "₹~{v}~@c2",
+     "regex": "(?P<g0>₹)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g2>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "punct",
+       "table": "c1"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      },
+      {
+       "group": "g2",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "sarvam:q00096",
+      "sarvam:q00098",
+      "sarvam:q00099",
+      "sarvam:q00100",
+      "sarvam:q00101",
+      "sarvam:q00102",
+      "sarvam:q00200",
+      "sarvam:q00242",
+      "sarvam:q00265",
+      "sarvam:q00332",
+      "sarvam:q00373"
+     ]
+    },
+    {
+     "id": "rec.amount.3",
+     "pattern": "@c2~{v}",
+     "regex": "(?P<g0>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "sarvam:q00103",
+      "sarvam:q00104",
+      "sarvam:q00109",
+      "sarvam:q00159",
+      "sarvam:q00167",
+      "sarvam:q00211",
+      "sarvam:q00251"
+     ]
+    },
+    {
+     "id": "rec.amount.4",
+     "pattern": "@c2~.~{v}",
+     "regex": "(?P<g0>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)\\s*(?P<g1>\\.)\\s*(?P<g2>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c6"
+      },
+      {
+       "group": "g2",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "sarvam:q00105",
+      "sarvam:q00106",
+      "sarvam:q00169",
+      "sarvam:q00171",
+      "sarvam:q00350"
+     ]
+    },
+    {
+     "id": "rec.amount.5",
+     "pattern": "@c2~{v}~@c2",
+     "regex": "(?P<g0>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g2>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      },
+      {
+       "group": "g2",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "sarvam:q00107",
+      "sarvam:q00111",
+      "sarvam:q00112",
+      "sarvam:q00126",
+      "sarvam:q00204"
+     ]
+    },
+    {
+     "id": "rec.amount.6",
+     "pattern": "{v}~/~-",
+     "regex": "(?P<g0>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g1>/)\\s*(?P<g2>\\-)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "v"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c3"
+      },
+      {
+       "group": "g2",
+       "kind": "punct",
+       "table": "c4"
+      }
+     ],
+     "answers": [
+      "sarvam:q00228",
+      "sarvam:q00243"
+     ]
+    },
+    {
+     "id": "rec.amount.7",
+     "pattern": "{v}",
+     "regex": "(?P<g0>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "sarvam:q00153",
+      "sarvam:q00163"
+     ]
+    },
+    {
+     "id": "rec.amount.9",
+     "pattern": "@c2~.~{v}~@c2",
+     "regex": "(?P<g0>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)\\s*(?P<g1>\\.)\\s*(?P<g2>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g3>rupayees|roopaye|rupayes|rupayee|rupees|rupess|rupaye|crore|rupay|lakhs|rupey|rupya|lakh|rupe|inr|rs|cr|l)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c7"
+      },
+      {
+       "group": "g2",
+       "slot": "v"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "sarvam:q00290"
+     ]
+    }
+   ],
+   "dropped_words": [
+    {
+     "table": "c2",
+     "surface": "रुपये",
+     "answers": 3,
+     "agree": 0.333,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "5000 रुपये",
+       "meaning": {
+        "v": "5000",
+        "scale": "None",
+        "cur": "INR"
+       }
+      },
+      {
+       "written": "50,000 रुपये",
+       "meaning": {
+        "v": "50000",
+        "scale": "thousand",
+        "cur": "INR"
+       }
+      },
+      {
+       "written": "100 करोड़ रुपये",
+       "meaning": {
+        "v": "100",
+        "scale": "crore",
+        "cur": "INR"
+       }
+      }
+     ]
+    },
+    {
+     "table": "c5",
+     "surface": "करोड़",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "100 करोड़ रुपये",
+       "meaning": {
+        "v": "100",
+        "scale": "crore",
+        "cur": "INR"
+       }
+      }
+     ]
+    },
+    {
+     "table": "c2",
+     "surface": "crores",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "₹35 crores",
+       "meaning": {
+        "v": "35",
+        "scale": "crore",
+        "cur": "INR"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cases": {
+  "time/hi": [
+   {
+    "when": "nw==0",
+    "say": "card(h) card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00019",
+     "sarvam:q00021",
+     "sarvam:q00023",
+     "sarvam:q00025",
+     "sarvam:q00027",
+     "sarvam:q00029",
+     "sarvam:q00035",
+     "sarvam:q00071",
+     "sarvam:q00172",
+     "sarvam:q00178",
+     "sarvam:q00180",
+     "sarvam:q00184",
+     "sarvam:q00191",
+     "sarvam:q00199",
+     "sarvam:q00217",
+     "sarvam:q00218",
+     "sarvam:q00220",
+     "sarvam:q00230",
+     "sarvam:q00231",
+     "sarvam:q00232",
+     "sarvam:q00269",
+     "sarvam:q00270",
+     "sarvam:q00271",
+     "sarvam:q00273",
+     "sarvam:q00298",
+     "sarvam:q00299",
+     "sarvam:q00302",
+     "sarvam:q00313",
+     "sarvam:q00318",
+     "sarvam:q00333",
+     "sarvam:q00374",
+     "sarvam:q00377"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "m==0 & ap none",
+    "say": "card(h) बजे",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "बजे"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00131",
+     "sarvam:q00134",
+     "sarvam:q00142",
+     "sarvam:q00197",
+     "sarvam:q00235",
+     "sarvam:q00363",
+     "sarvam:q00410"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h24 6-7",
+    "say": "card(h) card(m) बजे",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "बजे"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00140",
+     "sarvam:q00216",
+     "sarvam:q00257",
+     "sarvam:q00388"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "m==30 & ap none",
+    "say": "card(h) बजकर card(m) मिनट",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "बजकर"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "मिनट"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00267",
+     "sarvam:q00314",
+     "sarvam:q00348",
+     "sarvam:q00351",
+     "sarvam:q00384",
+     "sarvam:q00386"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "m in q & ap none",
+    "say": "card(h) card(m) बजे",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "बजे"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00192",
+     "sarvam:q00385",
+     "sarvam:q00389"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h24 15-18",
+    "say": "शाम के card(h) बजे",
+    "template": [
+     [
+      "lit",
+      "शाम"
+     ],
+     [
+      "lit",
+      "के"
+     ],
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "बजे"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00047",
+     "sarvam:q00260",
+     "sarvam:q00300"
+    ],
+    "seen": {
+     "ap": [
+      "pm"
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   }
+  ],
+  "time/en": [
+   {
+    "when": "m in q & ap none",
+    "say": "card(h) card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00012",
+     "sarvam:q00014",
+     "sarvam:q00016",
+     "sarvam:q00018",
+     "sarvam:q00020",
+     "sarvam:q00022",
+     "sarvam:q00024",
+     "sarvam:q00026",
+     "sarvam:q00028",
+     "sarvam:q00076",
+     "sarvam:q00149",
+     "sarvam:q00198",
+     "sarvam:q00375"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "m==0 & ap==am",
+    "say": "card(h) copy(0)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "copy",
+      0
+     ]
+    ],
+    "answers": [
+     "sarvam:q00038",
+     "sarvam:q00040",
+     "sarvam:q00042",
+     "sarvam:q00056",
+     "sarvam:q00058",
+     "sarvam:q00148",
+     "sarvam:q00150",
+     "sarvam:q00196",
+     "sarvam:q00234",
+     "sarvam:q00274"
+    ],
+    "seen": {
+     "ap": [
+      "am"
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "m==0 & ap==pm",
+    "say": "card(h) p m",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "p"
+     ],
+     [
+      "lit",
+      "m"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00044",
+     "sarvam:q00048",
+     "sarvam:q00050",
+     "sarvam:q00052",
+     "sarvam:q00054",
+     "sarvam:q00147",
+     "sarvam:q00195",
+     "sarvam:q00223",
+     "sarvam:q00233"
+    ],
+    "seen": {
+     "ap": [
+      "pm"
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "ap set",
+    "say": "card(h) card(m) copy(0)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "copy",
+      0
+     ]
+    ],
+    "answers": [
+     "sarvam:q00060",
+     "sarvam:q00066",
+     "sarvam:q00070",
+     "sarvam:q00173",
+     "sarvam:q00213",
+     "sarvam:q00256",
+     "sarvam:q00261",
+     "sarvam:q00263",
+     "sarvam:q00294",
+     "sarvam:q00295",
+     "sarvam:q00296"
+    ],
+    "seen": {
+     "ap": [
+      "am",
+      "pm"
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "m not in q0",
+    "say": "card(h12) card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h12"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00030",
+     "sarvam:q00034",
+     "sarvam:q00036",
+     "sarvam:q00236",
+     "sarvam:q00241",
+     "sarvam:q00316",
+     "sarvam:q00349",
+     "sarvam:q00390"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "other"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "true",
+    "say": "card(h) o clock",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "o"
+     ],
+     [
+      "lit",
+      "clock"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00010",
+     "sarvam:q00176",
+     "sarvam:q00181",
+     "sarvam:q00182",
+     "sarvam:q00183",
+     "sarvam:q00214",
+     "sarvam:q00253",
+     "sarvam:q00352"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   }
+  ],
+  "amount/hi": [
+   {
+    "when": "true",
+    "say": "card(full) रुपये",
+    "template": [
+     [
+      "atom",
+      "card",
+      "full"
+     ],
+     [
+      "lit",
+      "रुपये"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00083",
+     "sarvam:q00085",
+     "sarvam:q00099",
+     "sarvam:q00103",
+     "sarvam:q00107",
+     "sarvam:q00109",
+     "sarvam:q00111",
+     "sarvam:q00127",
+     "sarvam:q00151",
+     "sarvam:q00153",
+     "sarvam:q00154",
+     "sarvam:q00155",
+     "sarvam:q00159",
+     "sarvam:q00160",
+     "sarvam:q00162",
+     "sarvam:q00164",
+     "sarvam:q00190",
+     "sarvam:q00200",
+     "sarvam:q00204",
+     "sarvam:q00205",
+     "sarvam:q00228",
+     "sarvam:q00239",
+     "sarvam:q00243",
+     "sarvam:q00244",
+     "sarvam:q00276",
+     "sarvam:q00290",
+     "sarvam:q00310",
+     "sarvam:q00320",
+     "sarvam:q00354",
+     "sarvam:q00362",
+     "sarvam:q00393"
+    ],
+    "seen": {
+     "scale": [
+      null,
+      "crore",
+      "lakh"
+     ],
+     "cur": [
+      "INR"
+     ],
+     "vclass": [
+      "frac",
+      "int"
+     ]
+    }
+   }
+  ],
+  "amount/en": [
+   {
+    "when": "scale==None",
+    "say": "card(full) rupees",
+    "template": [
+     [
+      "atom",
+      "card",
+      "full"
+     ],
+     [
+      "lit",
+      "rupees"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00084",
+     "sarvam:q00086",
+     "sarvam:q00168",
+     "sarvam:q00171",
+     "sarvam:q00211",
+     "sarvam:q00251",
+     "sarvam:q00291",
+     "sarvam:q00350",
+     "sarvam:q00391"
+    ],
+    "seen": {
+     "scale": [
+      null
+     ],
+     "cur": [
+      "INR"
+     ],
+     "vclass": [
+      "int"
+     ]
+    }
+   },
+   {
+    "when": "scale==crore & v int",
+    "say": "card(full) rupees",
+    "template": [
+     [
+      "atom",
+      "card",
+      "full"
+     ],
+     [
+      "lit",
+      "rupees"
+     ]
+    ],
+    "answers": [
+     "sarvam:q00100",
+     "sarvam:q00332",
+     "sarvam:q00373"
+    ],
+    "seen": {
+     "scale": [
+      "crore"
+     ],
+     "cur": [
+      "INR"
+     ],
+     "vclass": [
+      "int"
+     ]
+    }
+   }
+  ]
+ },
+ "rejected_answers": [
+  {
+   "id": "sarvam:q00073",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00074",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00224",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00264",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00306",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00346",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00387",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00037",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00039",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00041",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00043",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00045",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00049",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00051",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00053",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00055",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00057",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00059",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00065",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00255",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00259",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00262",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00311",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00117",
+   "reason": "currency symbol contradicts the stated currency"
+  },
+  {
+   "id": "sarvam:q00120",
+   "reason": "currency symbol contradicts the stated currency"
+  },
+  {
+   "id": "sarvam:q00087",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00088",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00089",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00090",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00091",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00092",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00105",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00106",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00130",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00156",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00157",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00161",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00163",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00207",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00242",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "sarvam:q00096",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00098",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00102",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00126",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "sarvam:q00170",
+   "reason": "no consistent case"
+  }
+ ],
+ "answers": {
+  "sarvam:q00001": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:00",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "चार बजे"
+  },
+  "sarvam:q00003": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7:00",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "सात बजे"
+  },
+  "sarvam:q00005": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11:00",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ग्यारह बजे"
+  },
+  "sarvam:q00007": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:00",
+   "meaning": {
+    "h": "1",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "एक बजे"
+  },
+  "sarvam:q00009": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12:00",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "बारह बजे"
+  },
+  "sarvam:q00010": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:00",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "twelve o'clock"
+  },
+  "sarvam:q00011": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:30",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "चार बजकर तीस मिनट"
+  },
+  "sarvam:q00012": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:30",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "four thirty"
+  },
+  "sarvam:q00014": {
+   "family": "time",
+   "lang": "en",
+   "written": "9:30",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "nine thirty"
+  },
+  "sarvam:q00015": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:30",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "एक बजकर तीस मिनट"
+  },
+  "sarvam:q00016": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:30",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "one thirty"
+  },
+  "sarvam:q00018": {
+   "family": "time",
+   "lang": "en",
+   "written": "2:30",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "two thirty"
+  },
+  "sarvam:q00019": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12:30",
+   "meaning": {
+    "h": "12",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "बारह तीस"
+  },
+  "sarvam:q00020": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:30",
+   "meaning": {
+    "h": "12",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "twelve thirty"
+  },
+  "sarvam:q00021": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:15",
+   "meaning": {
+    "h": "6",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "छह पंद्रह"
+  },
+  "sarvam:q00022": {
+   "family": "time",
+   "lang": "en",
+   "written": "6:15",
+   "meaning": {
+    "h": "6",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "six fifteen"
+  },
+  "sarvam:q00023": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:15",
+   "meaning": {
+    "h": "1",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "एक पंद्रह"
+  },
+  "sarvam:q00024": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:15",
+   "meaning": {
+    "h": "1",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "one fifteen"
+  },
+  "sarvam:q00025": {
+   "family": "time",
+   "lang": "hi",
+   "written": "8:45",
+   "meaning": {
+    "h": "8",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "आठ पैंतालीस"
+  },
+  "sarvam:q00026": {
+   "family": "time",
+   "lang": "en",
+   "written": "8:45",
+   "meaning": {
+    "h": "8",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "eight forty five"
+  },
+  "sarvam:q00027": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12:45",
+   "meaning": {
+    "h": "12",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "बारह पैंतालीस"
+  },
+  "sarvam:q00028": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:45",
+   "meaning": {
+    "h": "12",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "twelve forty five"
+  },
+  "sarvam:q00029": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:20",
+   "meaning": {
+    "h": "4",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "चार बीस"
+  },
+  "sarvam:q00030": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:20",
+   "meaning": {
+    "h": "4",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "four twenty"
+  },
+  "sarvam:q00032": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:05",
+   "meaning": {
+    "h": "10",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "ten oh five"
+  },
+  "sarvam:q00034": {
+   "family": "time",
+   "lang": "en",
+   "written": "3:50",
+   "meaning": {
+    "h": "3",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "three fifty"
+  },
+  "sarvam:q00035": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11:10",
+   "meaning": {
+    "h": "11",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "ग्यारह दस"
+  },
+  "sarvam:q00036": {
+   "family": "time",
+   "lang": "en",
+   "written": "11:10",
+   "meaning": {
+    "h": "11",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "eleven ten"
+  },
+  "sarvam:q00037": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5 am",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "पाँच बजे"
+  },
+  "sarvam:q00038": {
+   "family": "time",
+   "lang": "en",
+   "written": "5 am",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "five am"
+  },
+  "sarvam:q00039": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9 am",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "नौ ऐ एम"
+  },
+  "sarvam:q00040": {
+   "family": "time",
+   "lang": "en",
+   "written": "9 am",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "nine am"
+  },
+  "sarvam:q00041": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11 am",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "ग्यारह ऐ एम"
+  },
+  "sarvam:q00042": {
+   "family": "time",
+   "lang": "en",
+   "written": "11 am",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "eleven am"
+  },
+  "sarvam:q00043": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12 pm",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "बारह पी एम"
+  },
+  "sarvam:q00044": {
+   "family": "time",
+   "lang": "en",
+   "written": "12 pm",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "twelve p m"
+  },
+  "sarvam:q00045": {
+   "family": "time",
+   "lang": "hi",
+   "written": "2 pm",
+   "meaning": {
+    "h": "2",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "दो पी एम"
+  },
+  "sarvam:q00047": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5 pm",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "शाम के पाँच बजे"
+  },
+  "sarvam:q00048": {
+   "family": "time",
+   "lang": "en",
+   "written": "5 pm",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "five p m"
+  },
+  "sarvam:q00049": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7 pm",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "शाम सात बजे"
+  },
+  "sarvam:q00050": {
+   "family": "time",
+   "lang": "en",
+   "written": "7 pm",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "seven p m"
+  },
+  "sarvam:q00051": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9 pm",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "नौ पी एम"
+  },
+  "sarvam:q00052": {
+   "family": "time",
+   "lang": "en",
+   "written": "9 pm",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "nine p m"
+  },
+  "sarvam:q00053": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11 pm",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "ग्यारह पी एम"
+  },
+  "sarvam:q00054": {
+   "family": "time",
+   "lang": "en",
+   "written": "11 pm",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "eleven p m"
+  },
+  "sarvam:q00055": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12 am",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "बारह बजे"
+  },
+  "sarvam:q00056": {
+   "family": "time",
+   "lang": "en",
+   "written": "12 am",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "twelve am"
+  },
+  "sarvam:q00057": {
+   "family": "time",
+   "lang": "hi",
+   "written": "3 am",
+   "meaning": {
+    "h": "3",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "तीन ए एम"
+  },
+  "sarvam:q00058": {
+   "family": "time",
+   "lang": "en",
+   "written": "3 am",
+   "meaning": {
+    "h": "3",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "three am"
+  },
+  "sarvam:q00059": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9:30 AM",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "नौ तीस ए एम"
+  },
+  "sarvam:q00060": {
+   "family": "time",
+   "lang": "en",
+   "written": "9:30 AM",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "nine thirty AM"
+  },
+  "sarvam:q00062": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:15 PM",
+   "meaning": {
+    "h": "4",
+    "m": "15",
+    "ap": "pm"
+   },
+   "spoken": "four fifteen p m"
+  },
+  "sarvam:q00063": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:45 PM",
+   "meaning": {
+    "h": "6",
+    "m": "45",
+    "ap": "pm"
+   },
+   "spoken": "छह पैंतालीस पी एम"
+  },
+  "sarvam:q00065": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10:20 AM",
+   "meaning": {
+    "h": "10",
+    "m": "20",
+    "ap": "am"
+   },
+   "spoken": "दस बीस ए एम"
+  },
+  "sarvam:q00066": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:20 AM",
+   "meaning": {
+    "h": "10",
+    "m": "20",
+    "ap": "am"
+   },
+   "spoken": "ten twenty AM"
+  },
+  "sarvam:q00070": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:30 PM",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "one thirty PM"
+  },
+  "sarvam:q00071": {
+   "family": "time",
+   "lang": "hi",
+   "written": "16:30",
+   "meaning": {
+    "h": "16",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "सोलह तीस"
+  },
+  "sarvam:q00073": {
+   "family": "time",
+   "lang": "hi",
+   "written": "21:00",
+   "meaning": {
+    "h": "21",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "इक्कीस बजे"
+  },
+  "sarvam:q00074": {
+   "family": "time",
+   "lang": "en",
+   "written": "21:00",
+   "meaning": {
+    "h": "21",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "nine p m"
+  },
+  "sarvam:q00076": {
+   "family": "time",
+   "lang": "en",
+   "written": "09:15",
+   "meaning": {
+    "h": "9",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "nine fifteen"
+  },
+  "sarvam:q00083": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच सौ रुपये"
+  },
+  "sarvam:q00084": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "five hundred rupees"
+  },
+  "sarvam:q00085": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹1,200",
+   "meaning": {
+    "v": "1200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "एक हज़ार दो सौ रुपये"
+  },
+  "sarvam:q00086": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1,200",
+   "meaning": {
+    "v": "1200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "one thousand two hundred rupees"
+  },
+  "sarvam:q00087": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹45,000",
+   "meaning": {
+    "v": "45000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "पैंतालीस हज़ार रुपये"
+  },
+  "sarvam:q00088": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹45,000",
+   "meaning": {
+    "v": "45000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "forty five thousand rupees"
+  },
+  "sarvam:q00089": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹1,20,000",
+   "meaning": {
+    "v": "120000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "एक लाख बीस हज़ार रुपये"
+  },
+  "sarvam:q00090": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1,20,000",
+   "meaning": {
+    "v": "120000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "one lakh twenty thousand rupees"
+  },
+  "sarvam:q00091": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹12,50,000",
+   "meaning": {
+    "v": "1250000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "बारह लाख पचास हज़ार रुपये"
+  },
+  "sarvam:q00092": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹12,50,000",
+   "meaning": {
+    "v": "1250000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "twelve lakh fifty thousand rupees"
+  },
+  "sarvam:q00096": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹2.5 lakh",
+   "meaning": {
+    "v": "2.5",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "rupees two point five lakh"
+  },
+  "sarvam:q00098": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1.5 crore",
+   "meaning": {
+    "v": "1.5",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "one point five crore rupees"
+  },
+  "sarvam:q00099": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹3 crore",
+   "meaning": {
+    "v": "3",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "तीन करोड़ रुपये"
+  },
+  "sarvam:q00100": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹3 crore",
+   "meaning": {
+    "v": "3",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "three crore rupees"
+  },
+  "sarvam:q00101": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹75 lakh",
+   "meaning": {
+    "v": "75",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "पचहत्तर लाख रुपीज़"
+  },
+  "sarvam:q00102": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹75 lakh",
+   "meaning": {
+    "v": "75",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "seventy five lakh rupees"
+  },
+  "sarvam:q00103": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "Rs 800",
+   "meaning": {
+    "v": "800",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "आठ सौ रुपये"
+  },
+  "sarvam:q00104": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 800",
+   "meaning": {
+    "v": "800",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "Rupees eight hundred"
+  },
+  "sarvam:q00105": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "Rs. 15,000",
+   "meaning": {
+    "v": "15000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "पंद्रह हज़ार रुपये"
+  },
+  "sarvam:q00106": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs. 15,000",
+   "meaning": {
+    "v": "15000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "Rupees fifteen thousand"
+  },
+  "sarvam:q00107": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "Rs 4.75 lakh",
+   "meaning": {
+    "v": "4.75",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "चार लाख पचहत्तर हज़ार रुपये"
+  },
+  "sarvam:q00109": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "INR 2,999",
+   "meaning": {
+    "v": "2999",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "दो हज़ार नौ सौ निन्यानवे रुपये"
+  },
+  "sarvam:q00111": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "INR 50 crore",
+   "meaning": {
+    "v": "50",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "पचास करोड़ रुपये"
+  },
+  "sarvam:q00112": {
+   "family": "amount",
+   "lang": "en",
+   "written": "INR 50 crore",
+   "meaning": {
+    "v": "50",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "Indian Rupees fifty crore"
+  },
+  "sarvam:q00117": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "$120",
+   "meaning": {
+    "v": "120",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "एक सौ बीस रुपये"
+  },
+  "sarvam:q00120": {
+   "family": "amount",
+   "lang": "en",
+   "written": "$1.5 million",
+   "meaning": {
+    "v": "1.5",
+    "scale": "million",
+    "cur": "INR"
+   },
+   "spoken": "one point five million rupees"
+  },
+  "sarvam:q00126": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 2 lakh",
+   "meaning": {
+    "v": "2",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "Rupees two lakh"
+  },
+  "sarvam:q00127": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹350",
+   "meaning": {
+    "v": "350",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "तीन सौ पचास रुपये"
+  },
+  "sarvam:q00130": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹7,25,000",
+   "meaning": {
+    "v": "725000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "seven lakh twenty five thousand rupees"
+  },
+  "sarvam:q00131": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6 baje",
+   "meaning": {
+    "h": "6",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "छह बजे"
+  },
+  "sarvam:q00134": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10 बजे",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "दस बजे"
+  },
+  "sarvam:q00139": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:30",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "चार बजकर तीस मिनट"
+  },
+  "sarvam:q00140": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:30 baje",
+   "meaning": {
+    "h": "6",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "छह तीस बजे"
+  },
+  "sarvam:q00142": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7 bajhe",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "सात बजे"
+  },
+  "sarvam:q00147": {
+   "family": "time",
+   "lang": "en",
+   "written": "2 pm",
+   "meaning": {
+    "h": "2",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "two p m"
+  },
+  "sarvam:q00148": {
+   "family": "time",
+   "lang": "en",
+   "written": "10 am",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "ten am"
+  },
+  "sarvam:q00149": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:30",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "one thirty"
+  },
+  "sarvam:q00150": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:00 AM",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "ten am"
+  },
+  "sarvam:q00151": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच सौ रुपये"
+  },
+  "sarvam:q00152": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000 rupees",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपीज़"
+  },
+  "sarvam:q00153": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00154": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹10,000",
+   "meaning": {
+    "v": "10000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "दस हज़ार रुपये"
+  },
+  "sarvam:q00155": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000 rs",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00156": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000 रुपये",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00157": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "10,000 rupees",
+   "meaning": {
+    "v": "10000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "दस हज़ार रुपीज़"
+  },
+  "sarvam:q00159": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "Rs 5000",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00160": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "50 lakh",
+   "meaning": {
+    "v": "50",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "पचास लाख रुपये"
+  },
+  "sarvam:q00161": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "50,000 रुपये",
+   "meaning": {
+    "v": "50000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "पचास हज़ार रुपये"
+  },
+  "sarvam:q00162": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "500 rupay",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच सौ रुपये"
+  },
+  "sarvam:q00163": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "50,000",
+   "meaning": {
+    "v": "50000",
+    "scale": "thousand",
+    "cur": "INR"
+   },
+   "spoken": "पचास हज़ार रुपीज़"
+  },
+  "sarvam:q00164": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "1 crore",
+   "meaning": {
+    "v": "1",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "एक करोड़ रुपये"
+  },
+  "sarvam:q00165": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "50 lakhs",
+   "meaning": {
+    "v": "50",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "पचास लाख रुपीज़"
+  },
+  "sarvam:q00167": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "rupees five hundred"
+  },
+  "sarvam:q00168": {
+   "family": "amount",
+   "lang": "en",
+   "written": "500rs",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "five hundred rupees"
+  },
+  "sarvam:q00169": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs. 500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "rupees five hundred"
+  },
+  "sarvam:q00170": {
+   "family": "amount",
+   "lang": "en",
+   "written": "5 lakhs",
+   "meaning": {
+    "v": "5",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "five lakhs rupees"
+  },
+  "sarvam:q00171": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs. 5000",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "five thousand rupees"
+  },
+  "sarvam:q00172": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10:30",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "दस तीस"
+  },
+  "sarvam:q00173": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:30 pm",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "ten thirty pm"
+  },
+  "sarvam:q00176": {
+   "family": "time",
+   "lang": "en",
+   "written": "6:00",
+   "meaning": {
+    "h": "6",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "six o'clock"
+  },
+  "sarvam:q00177": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7:15",
+   "meaning": {
+    "h": "7",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "सात पंद्रह बजे"
+  },
+  "sarvam:q00178": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11:15",
+   "meaning": {
+    "h": "11",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ग्यारह पंद्रह"
+  },
+  "sarvam:q00180": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:45",
+   "meaning": {
+    "h": "1",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "एक पैंतालीस"
+  },
+  "sarvam:q00181": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:00",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "four o'clock"
+  },
+  "sarvam:q00182": {
+   "family": "time",
+   "lang": "en",
+   "written": "7:00",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "seven o'clock"
+  },
+  "sarvam:q00183": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:00",
+   "meaning": {
+    "h": "1",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "one o'clock"
+  },
+  "sarvam:q00184": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9:30",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "नौ तीस"
+  },
+  "sarvam:q00190": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "10,000 roopaye",
+   "meaning": {
+    "v": "10000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "दस हज़ार रुपये"
+  },
+  "sarvam:q00191": {
+   "family": "time",
+   "lang": "hi",
+   "written": "2:10",
+   "meaning": {
+    "h": "2",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "दो दस"
+  },
+  "sarvam:q00192": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9:45 baje",
+   "meaning": {
+    "h": "9",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "नौ पैंतालीस बजे"
+  },
+  "sarvam:q00193": {
+   "family": "time",
+   "lang": "hi",
+   "written": "2:15",
+   "meaning": {
+    "h": "2",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "दो पंद्रह बजे"
+  },
+  "sarvam:q00195": {
+   "family": "time",
+   "lang": "en",
+   "written": "3 pm",
+   "meaning": {
+    "h": "3",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "three p m"
+  },
+  "sarvam:q00196": {
+   "family": "time",
+   "lang": "en",
+   "written": "8 am",
+   "meaning": {
+    "h": "8",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "eight am"
+  },
+  "sarvam:q00197": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10 baje",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "दस बजे"
+  },
+  "sarvam:q00198": {
+   "family": "time",
+   "lang": "en",
+   "written": "6:30",
+   "meaning": {
+    "h": "6",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "six thirty"
+  },
+  "sarvam:q00199": {
+   "family": "time",
+   "lang": "hi",
+   "written": "3.30",
+   "meaning": {
+    "h": "3",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "तीन तीस"
+  },
+  "sarvam:q00200": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹66 cr",
+   "meaning": {
+    "v": "66",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "छियासठ करोड़ रुपये"
+  },
+  "sarvam:q00204": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "Rs 73 cr",
+   "meaning": {
+    "v": "73",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "तिहत्तर करोड़ रुपये"
+  },
+  "sarvam:q00205": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "500 rupey",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच सौ रुपये"
+  },
+  "sarvam:q00207": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "100 करोड़ रुपये",
+   "meaning": {
+    "v": "100",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "एक सौ करोड़ रुपये"
+  },
+  "sarvam:q00211": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 2000",
+   "meaning": {
+    "v": "2000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "two thousand rupees"
+  },
+  "sarvam:q00213": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:30 PM",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "four thirty pm"
+  },
+  "sarvam:q00214": {
+   "family": "time",
+   "lang": "en",
+   "written": "9:00",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "nine o'clock"
+  },
+  "sarvam:q00216": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7:15 baje",
+   "meaning": {
+    "h": "7",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "सात पंद्रह बजे"
+  },
+  "sarvam:q00217": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5:20",
+   "meaning": {
+    "h": "5",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "पाँच बीस"
+  },
+  "sarvam:q00218": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9:20",
+   "meaning": {
+    "h": "9",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "नौ बीस"
+  },
+  "sarvam:q00220": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5:30",
+   "meaning": {
+    "h": "5",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "पाँच तीस"
+  },
+  "sarvam:q00221": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10:05",
+   "meaning": {
+    "h": "10",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "दस बजकर पाँच मिनट"
+  },
+  "sarvam:q00223": {
+   "family": "time",
+   "lang": "en",
+   "written": "2 pm",
+   "meaning": {
+    "h": "2",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "two p m"
+  },
+  "sarvam:q00224": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:15 PM",
+   "meaning": {
+    "h": "4",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "चार पंद्रह बजे"
+  },
+  "sarvam:q00228": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "49,750/-",
+   "meaning": {
+    "v": "49750",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "उनचास हज़ार सात सौ पचास रुपये"
+  },
+  "sarvam:q00230": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:05",
+   "meaning": {
+    "h": "6",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "छह पाँच"
+  },
+  "sarvam:q00231": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:45",
+   "meaning": {
+    "h": "6",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "छह पैंतालीस"
+  },
+  "sarvam:q00232": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5:30",
+   "meaning": {
+    "h": "5",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "पाँच तीस"
+  },
+  "sarvam:q00233": {
+   "family": "time",
+   "lang": "en",
+   "written": "10 pm",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "ten p m"
+  },
+  "sarvam:q00234": {
+   "family": "time",
+   "lang": "en",
+   "written": "6 am",
+   "meaning": {
+    "h": "6",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "six am"
+  },
+  "sarvam:q00235": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7 baje",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "सात बजे"
+  },
+  "sarvam:q00236": {
+   "family": "time",
+   "lang": "en",
+   "written": "11:25",
+   "meaning": {
+    "h": "11",
+    "m": "25",
+    "ap": null
+   },
+   "spoken": "eleven twenty five"
+  },
+  "sarvam:q00237": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12.30 baje",
+   "meaning": {
+    "h": "12",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "बारह तीस बजे"
+  },
+  "sarvam:q00239": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "500 rupess",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच सौ रुपये"
+  },
+  "sarvam:q00241": {
+   "family": "time",
+   "lang": "en",
+   "written": "16:50 hrs",
+   "meaning": {
+    "h": "16",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "four fifty"
+  },
+  "sarvam:q00242": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹35 crores",
+   "meaning": {
+    "v": "35",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "पैंतीस करोड़ रुपये"
+  },
+  "sarvam:q00243": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "49,750/-",
+   "meaning": {
+    "v": "49750",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "उनचास हज़ार सात सौ पचास रुपये"
+  },
+  "sarvam:q00244": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "10,000 rupaye",
+   "meaning": {
+    "v": "10000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "दस हज़ार रुपये"
+  },
+  "sarvam:q00251": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 200",
+   "meaning": {
+    "v": "200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "two hundred rupees"
+  },
+  "sarvam:q00253": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:00",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ten o'clock"
+  },
+  "sarvam:q00254": {
+   "family": "time",
+   "lang": "en",
+   "written": "8:50pm",
+   "meaning": {
+    "h": "8",
+    "m": "50",
+    "ap": "pm"
+   },
+   "spoken": "eight fifty p m"
+  },
+  "sarvam:q00255": {
+   "family": "time",
+   "lang": "hi",
+   "written": "14:20 baje",
+   "meaning": {
+    "h": "14",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "दोपहर दो बजकर बीस मिनट"
+  },
+  "sarvam:q00256": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:30 am",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "ten thirty am"
+  },
+  "sarvam:q00257": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7:30 baje",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "सात तीस बजे"
+  },
+  "sarvam:q00259": {
+   "family": "time",
+   "lang": "hi",
+   "written": "01 pm",
+   "meaning": {
+    "h": "1",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "एक बजे"
+  },
+  "sarvam:q00260": {
+   "family": "time",
+   "lang": "hi",
+   "written": "05 pm",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "शाम के पाँच बजे"
+  },
+  "sarvam:q00261": {
+   "family": "time",
+   "lang": "en",
+   "written": "6:45 PM",
+   "meaning": {
+    "h": "6",
+    "m": "45",
+    "ap": "pm"
+   },
+   "spoken": "six forty five PM"
+  },
+  "sarvam:q00262": {
+   "family": "time",
+   "lang": "hi",
+   "written": "8:30 PM",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "आठ तीस पी एम"
+  },
+  "sarvam:q00263": {
+   "family": "time",
+   "lang": "en",
+   "written": "8:30 PM",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "eight thirty PM"
+  },
+  "sarvam:q00264": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:30 PM",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "एक बजकर तीस मिनट"
+  },
+  "sarvam:q00265": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "₹17.5 L",
+   "meaning": {
+    "v": "17.5",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "सत्रह दशमलव पाँच रुपये"
+  },
+  "sarvam:q00267": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:30 baje",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "चार बजकर तीस मिनट"
+  },
+  "sarvam:q00268": {
+   "family": "time",
+   "lang": "en",
+   "written": "7:30 pm",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "seven thirty p m"
+  },
+  "sarvam:q00269": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7:30",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "सात तीस"
+  },
+  "sarvam:q00270": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5:45",
+   "meaning": {
+    "h": "5",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "पाँच पैंतालीस"
+  },
+  "sarvam:q00271": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11:40",
+   "meaning": {
+    "h": "11",
+    "m": "40",
+    "ap": null
+   },
+   "spoken": "ग्यारह चालीस"
+  },
+  "sarvam:q00272": {
+   "family": "time",
+   "lang": "en",
+   "written": "4 pm",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "four pm"
+  },
+  "sarvam:q00273": {
+   "family": "time",
+   "lang": "hi",
+   "written": "11:30",
+   "meaning": {
+    "h": "11",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ग्यारह तीस"
+  },
+  "sarvam:q00274": {
+   "family": "time",
+   "lang": "en",
+   "written": "7 am",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "seven am"
+  },
+  "sarvam:q00276": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000 rupayes",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00284": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:45PM बजे",
+   "meaning": {
+    "h": "10",
+    "m": "45",
+    "ap": "pm"
+   },
+   "spoken": "ten forty five p m"
+  },
+  "sarvam:q00290": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "Rs. 62 cr",
+   "meaning": {
+    "v": "62",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "बासठ करोड़ रुपये"
+  },
+  "sarvam:q00291": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹25",
+   "meaning": {
+    "v": "25",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "twenty five rupees"
+  },
+  "sarvam:q00294": {
+   "family": "time",
+   "lang": "en",
+   "written": "04:40PM बजे",
+   "meaning": {
+    "h": "4",
+    "m": "40",
+    "ap": "pm"
+   },
+   "spoken": "four forty pm"
+  },
+  "sarvam:q00295": {
+   "family": "time",
+   "lang": "en",
+   "written": "11:30 AM",
+   "meaning": {
+    "h": "11",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "eleven thirty am"
+  },
+  "sarvam:q00296": {
+   "family": "time",
+   "lang": "en",
+   "written": "05:55AM बजे",
+   "meaning": {
+    "h": "5",
+    "m": "55",
+    "ap": "am"
+   },
+   "spoken": "five fifty five am"
+  },
+  "sarvam:q00297": {
+   "family": "time",
+   "lang": "hi",
+   "written": "03:30",
+   "meaning": {
+    "h": "3",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "तीन बजकर तीस मिनट"
+  },
+  "sarvam:q00298": {
+   "family": "time",
+   "lang": "hi",
+   "written": "8:15",
+   "meaning": {
+    "h": "8",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "आठ पंद्रह"
+  },
+  "sarvam:q00299": {
+   "family": "time",
+   "lang": "hi",
+   "written": "12:15",
+   "meaning": {
+    "h": "12",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "बारह पंद्रह"
+  },
+  "sarvam:q00300": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6 pm",
+   "meaning": {
+    "h": "6",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "शाम के छह बजे"
+  },
+  "sarvam:q00302": {
+   "family": "time",
+   "lang": "hi",
+   "written": "09:15",
+   "meaning": {
+    "h": "9",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "नौ पंद्रह"
+  },
+  "sarvam:q00306": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5pm baj",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "पाँच बज"
+  },
+  "sarvam:q00310": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "2 crore",
+   "meaning": {
+    "v": "2",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "दो करोड़ रुपये"
+  },
+  "sarvam:q00311": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9:00pm baje",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "नौ बजे"
+  },
+  "sarvam:q00313": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7.30",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "सात तीस"
+  },
+  "sarvam:q00314": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:30 बजे",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "चार बजकर तीस मिनट"
+  },
+  "sarvam:q00316": {
+   "family": "time",
+   "lang": "en",
+   "written": "3:55",
+   "meaning": {
+    "h": "3",
+    "m": "55",
+    "ap": null
+   },
+   "spoken": "three fifty five"
+  },
+  "sarvam:q00317": {
+   "family": "time",
+   "lang": "hi",
+   "written": "8:45 baje",
+   "meaning": {
+    "h": "8",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "आठ बजकर पैंतालीस मिनट"
+  },
+  "sarvam:q00318": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:40",
+   "meaning": {
+    "h": "1",
+    "m": "40",
+    "ap": null
+   },
+   "spoken": "एक चालीस"
+  },
+  "sarvam:q00320": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000 rupayees",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00332": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹21 Cr",
+   "meaning": {
+    "v": "21",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "twenty one crore rupees"
+  },
+  "sarvam:q00333": {
+   "family": "time",
+   "lang": "hi",
+   "written": "15:20",
+   "meaning": {
+    "h": "15",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "पंद्रह बीस"
+  },
+  "sarvam:q00338": {
+   "family": "time",
+   "lang": "hi",
+   "written": "00:30",
+   "meaning": {
+    "h": "0",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "आधे बजे"
+  },
+  "sarvam:q00339": {
+   "family": "time",
+   "lang": "en",
+   "written": "00:30",
+   "meaning": {
+    "h": "0",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "thirty minutes"
+  },
+  "sarvam:q00345": {
+   "family": "time",
+   "lang": "hi",
+   "written": "7:45 baje",
+   "meaning": {
+    "h": "7",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "सात बजकर पैंतालीस मिनट"
+  },
+  "sarvam:q00346": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:00pm baje",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "चार बजे"
+  },
+  "sarvam:q00348": {
+   "family": "time",
+   "lang": "hi",
+   "written": "3:30 baje",
+   "meaning": {
+    "h": "3",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "तीन बजकर तीस मिनट"
+  },
+  "sarvam:q00349": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:10",
+   "meaning": {
+    "h": "1",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "one ten"
+  },
+  "sarvam:q00350": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs. 200",
+   "meaning": {
+    "v": "200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "two hundred rupees"
+  },
+  "sarvam:q00351": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:30 baje",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "एक बजकर तीस मिनट"
+  },
+  "sarvam:q00352": {
+   "family": "time",
+   "lang": "en",
+   "written": "4.00",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "four o'clock"
+  },
+  "sarvam:q00354": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "200 rupe",
+   "meaning": {
+    "v": "200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "दो सौ रुपये"
+  },
+  "sarvam:q00362": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "200 rupya",
+   "meaning": {
+    "v": "200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "दो सौ रुपये"
+  },
+  "sarvam:q00363": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4 baj",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "चार बजे"
+  },
+  "sarvam:q00372": {
+   "family": "time",
+   "lang": "hi",
+   "written": "9:30 baje",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "नौ तीस बजे"
+  },
+  "sarvam:q00373": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹38 cr",
+   "meaning": {
+    "v": "38",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "thirty eight crore rupees"
+  },
+  "sarvam:q00374": {
+   "family": "time",
+   "lang": "hi",
+   "written": "15:15",
+   "meaning": {
+    "h": "15",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "पंद्रह पंद्रह"
+  },
+  "sarvam:q00375": {
+   "family": "time",
+   "lang": "en",
+   "written": "23:15",
+   "meaning": {
+    "h": "23",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "twenty three fifteen"
+  },
+  "sarvam:q00377": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:30",
+   "meaning": {
+    "h": "6",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "छह तीस"
+  },
+  "sarvam:q00384": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1.30 baje",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "एक बजकर तीस मिनट"
+  },
+  "sarvam:q00385": {
+   "family": "time",
+   "lang": "hi",
+   "written": "1:15 baje",
+   "meaning": {
+    "h": "1",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "एक पंद्रह बजे"
+  },
+  "sarvam:q00386": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10:30 बजे",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "दस बजकर तीस मिनट"
+  },
+  "sarvam:q00387": {
+   "family": "time",
+   "lang": "hi",
+   "written": "5 pm baje",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "पाँच बजे"
+  },
+  "sarvam:q00388": {
+   "family": "time",
+   "lang": "hi",
+   "written": "6:30 बजे",
+   "meaning": {
+    "h": "6",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "छह तीस बजे"
+  },
+  "sarvam:q00389": {
+   "family": "time",
+   "lang": "hi",
+   "written": "4:45 baje",
+   "meaning": {
+    "h": "4",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "चार पैंतालीस बजे"
+  },
+  "sarvam:q00390": {
+   "family": "time",
+   "lang": "en",
+   "written": "3:40",
+   "meaning": {
+    "h": "3",
+    "m": "40",
+    "ap": null
+   },
+   "spoken": "three forty"
+  },
+  "sarvam:q00391": {
+   "family": "amount",
+   "lang": "en",
+   "written": "50 rupees",
+   "meaning": {
+    "v": "50",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "fifty rupees"
+  },
+  "sarvam:q00393": {
+   "family": "amount",
+   "lang": "hi",
+   "written": "5000 rupayee",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "पाँच हज़ार रुपये"
+  },
+  "sarvam:q00410": {
+   "family": "time",
+   "lang": "hi",
+   "written": "10 bje",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "दस बजे"
+  }
+ }
+}

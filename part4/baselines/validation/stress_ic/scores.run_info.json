@@ -1,0 +1,56 @@
+{
+  "system": "Part 4 pronunciation baseline: IndicConformer CTC GOP (declared baseline)",
+  "model": "ai4bharat/indic-conformer-600m-multilingual@2a77d305038dfc502fd9464e7d028b90381976cb",
+  "tokenizers": {
+    "hi": "IndicVoices@1d4c3cf3842760e6a03c7f8bac5de30a2740a956 sha256 e6b66ffd63ffdf4700680297aea6d477f33f59e78354c4b7c72d3337396c8efd",
+    "ta": "IndicVoices@1d4c3cf3842760e6a03c7f8bac5de30a2740a956 sha256 aa3d0faad52f823fbde45f10be5104dd96cf42670d27bbadefb9d64638c6dddf"
+  },
+  "score": "mean of sigmoid(GOP) over PS-contrast sounds",
+  "unclear": "margin == 0 (tau = 0) or word not found",
+  "manifest": "pronunciation/validation/stress/inputs/manifest.csv",
+  "manifest_sha256": "d0bf905c32b25c44432cea832b98f26a0176276d963bfc78398675d3e6074cb1",
+  "rows": 22,
+  "fallbacks": [
+    {
+      "clip_id": "only_latin",
+      "reason": "fallback: no checkable sound",
+      "neutral_score": 0.965535
+    },
+    {
+      "clip_id": "empty_text",
+      "reason": "fallback: no checkable sound",
+      "neutral_score": 0.965535
+    },
+    {
+      "clip_id": "aac_m4a",
+      "reason": "fallback: LibsndfileError: Error opening 'pronunciation/validation/stress/inputs/audio/hi.m4a': Format not recognised.",
+      "neutral_score": 0.965535
+    },
+    {
+      "clip_id": "tiny_audio",
+      "reason": "fallback: ValueError: audio shorter than 0.1 s",
+      "neutral_score": 0.965535
+    },
+    {
+      "clip_id": "missing_file",
+      "reason": "fallback: LibsndfileError: Error opening 'pronunciation/validation/stress/inputs/audio/nope.wav': System error.",
+      "neutral_score": 0.965535
+    },
+    {
+      "clip_id": "english",
+      "reason": "fallback: ValueError: unsupported language 'English'",
+      "neutral_score": 0.5
+    }
+  ],
+  "neutral_by_language": {
+    "Hindi": 0.9655352056004662,
+    "Tamil": 0.9976014461822007
+  },
+  "command": "python -m baselines.pron_indicconformer_gop --input_manifest pronunciation/validation/stress/inputs/manifest.csv --output_scores baselines/validation/stress_ic/scores.csv --details baselines/validation/stress_ic/details.csv",
+  "date_utc": "2026-11-27T10:30:03+00:00",
+  "python": "3.11.17",
+  "torch": "2.15.0",
+  "onnxruntime": "1.20.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "seconds": 24.0
+}

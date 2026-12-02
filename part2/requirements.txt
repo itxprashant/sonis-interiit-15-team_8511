@@ -1,0 +1,25 @@
+# Main environment (Python 3.13): steps 1, 2, 4, 5, 6 of inference (and evaluation). Versions as used for the results.
+torch==2.11.0
+torchaudio==2.11.0
+torchvision==0.26.0          # timm needs it; the build matching torch 2.11.0 (CUDA 12.8 build: 0.26.0+cu128)
+transformers==5.16.1
+accelerate==1.14.0
+peft==0.20.0
+safetensors==0.8.0
+huggingface_hub==1.29.0
+omnivoice==0.2.1
+speechbrain==1.1.2
+hyperpyyaml==1.2.3
+silero-vad==5.1.2
+numpy==2.4.6
+scipy==1.18.1
+pandas==3.0.5
+pyarrow==25.0.1
+librosa==0.11.0
+soundfile==0.14.0
+pyloudnorm==0.1.1
+pyyaml==6.0.3
+sentencepiece==0.2.2         # indic-transcribe-flex tokenizer (step 4 and the zero-shot baseline)
+# training (donor-bank k-means) and evaluation (UTMOSv2 backbones)
+scikit-learn==1.9.0
+timm==1.0.29

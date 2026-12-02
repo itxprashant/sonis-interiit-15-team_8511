@@ -1,0 +1,53 @@
+{
+ "cells": [
+  {
+   "arm": "F",
+   "difference": {
+    "excludes_zero": true,
+    "hi": 0.4655,
+    "lo": 0.1897,
+    "mean": 0.3276,
+    "n": 29,
+    "negative": 0,
+    "positive": 14
+   },
+   "language": "ta",
+   "rate_high": 0.3276,
+   "rate_zero": 0.0,
+   "replies": 29,
+   "verdict": "fail",
+   "voice": "member_k_pvcmix_ta"
+  },
+  {
+   "arm": "S",
+   "difference": {
+    "excludes_zero": true,
+    "hi": 0.3966,
+    "lo": 0.0862,
+    "mean": 0.2414,
+    "n": 29,
+    "negative": 1,
+    "positive": 9
+   },
+   "language": "ta",
+   "rate_high": 0.2586,
+   "rate_zero": 0.0172,
+   "replies": 29,
+   "verdict": "fail",
+   "voice": "member_k_pvcmix_ta"
+  }
+ ],
+ "gate": [
+  {
+   "arm": "S",
+   "language": "ta",
+   "lower": 0.0862,
+   "point": 0.2414,
+   "replies": 29,
+   "verdict": "fail",
+   "voice": "member_k_pvcmix_ta"
+  }
+ ],
+ "passed": false,
+ "rule": "arm S: pause rate at bnd_3/bnd_4 minus at bnd_0, point >= 0.5 and paired lower bound >= 0.3 over >= 25 measurable replies (README L3-2 c)"
+}

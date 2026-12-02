@@ -1,0 +1,193 @@
+%----------------------------------------------------------------------------------------------------------------------
+\section{Name results}\label{sec:name-results}
+
+Three test sets measure the name path, and each sees a different part of it.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Set & What it measures & Sees the tables? \\
+\midrule
+held-out gazetteer titles & whole Wikipedia titles (1,500 per language) the tables were not built from; exact title, exact word, character error rate (CER) & yes, fully \\
+dev-R names, no eval pool & 271 gold name spans and 442 gold name words in 923 real replies, read with \code{names.tsv} stripped of the eval pool's names & yes \\
+validation (1,187 replies) & the benchmark's name score, aggregates only & barely (\S\ref{sec:f1}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Held-out titles}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.92\linewidth, height=58mm, bar width=13pt, ymin=0.25, ymax=0.56,
+  symbolic x coords={Hindi,Tamil}, xtick=data, enlarge x limits=0.45,
+  ylabel={exact whole title}, ylabel style={font=\small}, tick label style={font=\small},
+  legend style={font=\footnotesize, at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none},
+  nodes near coords, nodes near coords style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=3},
+  ymajorgrids, grid style={gray!25},
+]
+\addplot[fill=gray!35] coordinates {(Hindi,0.443)};
+\addplot[fill=blue!25] coordinates {(Hindi,0.451) (Tamil,0.321)};
+\addplot[fill=green!35!teal!40] coordinates {(Hindi,0.479) (Tamil,0.353)};
+\addplot[fill=orange!55] coordinates {(Hindi,0.508) (Tamil,0.362)};
+\legend{old path (table mode), reader without lexicon, + reference lexicon, + Gemma fill (shipped)}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact whole-title match on 1,500 held-out gazetteer titles per language (rounds 8 and 10 g2; same sample within a
+round). The old path was not scored in Tamil in round 8.}
+\label{fig:heldout}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Round 10 g2 (shipped tables vs reference only) & exact title & exact word & CER (\%) & titles better / worse \\
+\midrule
+Hindi, 1,500 & 0.479 $\to$ \textbf{0.508} & 0.670 $\to$ 0.693 & 3.3 $\to$ 3.1 & 51 / 26 \\
+Tamil, 1,500 (983 Indian, 517 world) & 0.353 $\to$ \textbf{0.362} & & 7.8 $\to$ 7.7 & 32 / 16 \\
+Tamil, Indian entities only & 0.418 $\to$ 0.428 & & 6.3 $\to$ 6.2 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two things to note. The gain is real but small in Tamil: the Tamil vote only uses Indian entities and filters purist spellings, so
+Gemma's Tamil answers (0.240 exact against Wikipedia) add few rows. And for every two titles Gemma made better it made one worse in
+Hindi (51 / 26): the table overrides IndicXlit even where IndicXlit had it right.
+
+\subsection{dev-R names}
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+dev-R, eval pool removed from \code{names.tsv} & reader, no lexicon & + reference lexicon & + Gemma (shipped) \\
+\midrule
+271 gold name spans: exact & 0.716 & 0.834 & \textbf{0.893} \\
+271 gold name spans: said right & & 0.985 & 0.989 \\
+923 replies, 442 name words, real tagger: exact (e2e) & & 0.887 & \textbf{0.912} \\
+same, decode level & & 0.891 & 0.916 \\
+same, said right (e2e) & & 0.991 & 0.991 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+"Exact" means the native spelling equals the gold one; "said right" means a listener would hear the right name (a variant spelling
+that sounds the same counts). Said right is near 0.99 in every arm: the tables mostly fix spellings that sound the same. That fits
+how TTS works: a Hindi voice reads \hi{इंदौर} and \hi{इन्दौर} alike. The exact gains matter where IndicXlit's spelling sounds
+wrong (Baroda \hi{बड़ौदा}, Nagar \hi{नगर}, Salai \ta{சாலை}).
+
+With the eval pool kept in \code{names.tsv}, the table path already scored 0.914 (e2e) and 0.919 (decode), and the Gemma rows left
+both unchanged.
+
+\subsection{Validation}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Validation, 1,187 replies & table (1 Dec) & reader (12:20) & + Gemma, proper only (14:40) \\
+\midrule
+names, e2e & 90.8 & \textbf{91.1} & 91.1 \\
+names, decode & 90.9 & \textbf{91.3} & 91.3 \\
+Tamil-English names, e2e & 87.5 & 88.2 & 88.2 \\
+Tamil-English names, decode & 87.9 & 88.5 & 88.5 \\
+Hindi-English names & 94.1 & 94.1 & 94.1 \\
+facts, decode / e2e & 97.1 / 96.8 & 97.1 / 96.8 & 97.1 / 96.8 \\
+reply score, decode & 95.9 & 96.0 & 96.0 \\
+replies changed vs the column before & & 3 better, 1 worse & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For scale: on the test split, turning transliteration off altogether drops the name score from 91.2 to 78.5 (the R3 ablation in
+\path{docs/results.md}). Transliteration is worth 13 points; the reader is worth a few tenths on validation; the Gemma rows are
+worth nothing on validation and several points on unseen names.
+
+\subsection{Why validation cannot see the tables (F1)}\label{sec:f1}
+
+The eval generator draws its names from the same pools as \code{names.tsv}, and the reader looks in \code{names.tsv} before the
+lexicon. So almost every name in validation is a hand-table hit, and validation's name score is close to a lookup-hit rate. That is
+finding F1 of the name study. It means:
+
+\begin{itemize}
+\item validation is a regression check for names (did a rule break a name that used to read right), not a measure of the tables;
+\item the evidence that the tables help is the held-out titles and dev-R without the eval pool, both of which were built for this;
+\item a real agent's names (customers, shops, towns not in the pool) are the held-out case, so the held-out numbers are the ones
+  that predict use.
+\end{itemize}
+
+\subsection{Reader mode against table mode}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & \code{RIME_NAMES=table} (old, ablation) & \code{RIME_NAMES=reader} (default) \\
+\midrule
+\code{names.tsv} hit & native cell & native cell (hand word first) \\
+other words & IndicXlit top 1 on the whole word & the step chain (\S\ref{sec:reader}): titles, short forms, acronyms, lexicon, phrases \\
+Dr, St, Pvt, Ltd inside a name & transliterated (\hi{डीआर}) & said (Doctor, Saint / Street, Private, Limited) \\
+initials, acronyms & read as a word & spelled, or the acronym table \\
+possessive, glued ending & one word to IndicXlit & name read, ending kept \\
+\code{NAME.en} & stays Latin & stays Latin, company ending said \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Pros, cons and an opinion}
+
+\textbf{What the tables do well.}
+\begin{itemize}
+\item A clear gain on names the system has never seen: Hindi held-out exact title 0.443 $\to$ 0.508, dev-R exact 0.716 $\to$ 0.893.
+\item Deterministic and local: a dictionary lookup, loaded in about 0.7 s, no GPU, the same answer every time.
+\item Auditable. Every row is either a vote over public titles or a logged Gemma answer with its prompt and seed. A wrong row can be
+  found and dropped (\code{name_audit_drop.tsv}) without retraining anything.
+\item Clean licences: Wikidata CC0, Wikipedia CC BY-SA 4.0, Gemma open weights. No Claude-written spelling.
+\item The step chain fixes things IndicXlit cannot know: Dr in a name, initials, acronyms, possessives, Ltd, glued Tamil endings.
+\end{itemize}
+
+\textbf{What they do badly.}
+\begin{itemize}
+\item About 90\% of the lexicon and 93\% of the phrases are Gemma's guesses, and Gemma matches Wikipedia only 38.5\% (Hindi) and
+  24\% (Tamil) of the time. A wrong guess is frozen into a lookup that beats IndicXlit. The vote and the guards catch some of this;
+  the 51 / 26 better / worse split shows they do not catch all.
+\item No context. The reader does not look at the rest of the reply, and names get no MuRIL rerank. A word that is both a name and
+  a word (Rahi \hi{रही}, Anna \ta{அண்ணா}, Abhi \hi{अभी}) gets one fixed answer.
+\item The tables depend on the tagger. A name tagged \code{NAME.en} (Anna Salai, WC-N16) or a span that runs one word too long
+  (Er. Komal varna, WC-N15) never reaches the right step.
+\item Tamil is weaker everywhere: 8,316 lexicon rows against 71,048 in Hindi, held-out exact 0.362 against 0.508, CER 7.7 against
+  3.1, and Tamil Wikipedia's formal spellings (Delhi \ta{தில்லி}) leak in through the rescue.
+\item 394,135 rows that must be rebuilt, not edited. A fix goes in as a hand row, an audit drop or a rule.
+\item The benchmark cannot show the gain (F1), so a regression in the tables would also be invisible on validation.
+\end{itemize}
+
+\textbf{Opinion.} The tables are worth shipping for Hindi: the held-out gain is large, the cost is a lookup, and the proper-nouns-only
+rule removed the class of bug that hurt most (a common word inside a brand read with a foreign spelling). For Tamil the gain is
+small and the rescue brings in formal spellings; a Tamil-only audit of the rescue rows would pay more than more Gemma rows. The
+biggest remaining risk is not the tables but the tagger handing them the wrong span, which no table fixes.
+
+\subsection{Open name misses}
+
+From \path{docs/wrong_cases.md} (WC-N rows) on 2 Dec. The short-form misses (WC-N27, N28) are in \S\ref{sec:sense-fail}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Open name misses.}
+\label{tab:wcn}
+\begin{tabularx}{\linewidth}{@{}lp{30mm}p{42mm}X@{}}
+\toprule
+Id & Input & Got $\to$ want & Cause \\
+\midrule
+WC-N11 & Kamal-kku (ta) & \ta{கமல்}kku $\to$ \ta{கமலுக்கு} & glued Tamil ending stays Latin; the reader reads only the stem \\
+WC-N14 & Rampur Dt. Meerut (hi) & \hi{मीरत} $\to$ \hi{मेरठ} & colonial spelling fails the sound test, rescue misses \\
+WC-N15 & Er. Komal varna connection & \hi{वर्णा} $\to$ \hi{वरना} & tagger span one word too long; the name path has no context \\
+WC-N16 & Anna Salai (ta, \code{NAME.en}) & stays Latin $\to$ \ta{அண்ணா சாலை} & tagger says English; \code{.en} names are not transliterated \\
+WC-N18 & Tata \& Sons & \hi{टाटा और सोंस} $\to$ \hi{टाटा एंड संस} & \& in a name read as the Hindi "and"; Sons to IndicXlit \\
+WC-N19 & AIIMS Delhi (ta) & \ta{ஏம்ஸ் தில்லி} $\to$ \ta{எய்ம்ஸ் டெல்லி} & IndicXlit reads aims; the rescue gives the formal Delhi \\
+WC-N21 & RAM, OM Prakash in capitals & R A M $\to$ \hi{राम} & planner spells a short all-capitals first word unless \code{names.tsv} knows it \\
+WC-N25 & Redmi Note 13 Pro, Dr. Reddy's & \hi{नोटे}, \hi{पीआरओ} & English words inside product names go to IndicXlit top 1 \\
+WC-N26 & José, 7-Eleven & \hi{जोसे} $\to$ \hi{होज़े} & IndicXlit reads Jose as English; the number reader takes the 7 \\
+WC-N29 & St. Jude Hospital & \hi{अस्पताल} $\to$ \hi{हॉस्पिटल} & a translated lexicon row; \code{hospital} is no longer a key, so probably fixed (not re-run) \\
+WC-N30 & Co-operative Bank & \hi{को आपरेटिव} $\to$ \hi{कोऑपरेटिव} & the hyphen splits; IndicXlit reads operative \\
+\bottomrule
+\end{tabularx}
+\end{table}

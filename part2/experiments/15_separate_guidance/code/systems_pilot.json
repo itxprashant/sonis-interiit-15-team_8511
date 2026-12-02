@@ -1,0 +1,1190 @@
+{
+ "_comment": "Inference pilots (team-approved 2026-11-29): A separate guidance grid on untrained (P_u_*) and trained (P_t_*) OmniVoice, all with the trained Seed-VC (B-ws) and the current bank; references P_u_blend / P_t_blend (current blend 0.5) and P_zs. B (adapter blend-back) and C (best-of-8) systems are added by train/pilots/decide.py from A's result. Tuned on EVALSET=dev24; winners confirmed once on v4b. Confirmation on v4b (team 2026-11-29): P_B_beta075, P_I_beta075, P_B_beta075_g, P_I_beta075_g (+ P_C_best8 if it passes). Added 2026-11-29 15:00 (team: use the GOP-loss model if it is not clearly worse): P_G_beta075, P_G_beta075_g. Best-of-8 dropped (time). 2026-11-29 18:00: P_G_beta075_g_lf = the final system with long-text chunking (identical to P_G_beta075_g on texts <= 10 s). 2026-11-30: R3_* = round-3 checkpoints under the final inference recipe (train/configs/c*.json).",
+ "converters": {
+  "base": null,
+  "new": "${P2_WORK_DIR}/runs/b_ws_cbt/ema-8000.pth"
+ },
+ "psets": {
+  "ours_new_nn": {
+   "bank": "cbt",
+   "picker": "nn",
+   "converter": "new"
+  }
+ },
+ "systems": {
+  "P_zs": {
+   "label": "zero-shot OmniVoice (no cascade)",
+   "ckpt": null,
+   "pset": "zs"
+  },
+  "P_u_blend": {
+   "label": "untrained OmniVoice, current blend 0.5 (reference)",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   }
+  },
+  "P_t_blend": {
+   "label": "trained proposed OmniVoice, current blend 0.5 (reference)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   }
+  },
+  "P_u_g_v2_d0": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 2, donor 0",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 2,
+    "w_donor": 0,
+    "donor_frac": 1.0
+   }
+  },
+  "P_u_g_v2_d05": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 2, donor 0.5",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 2,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   }
+  },
+  "P_u_g_v2_d1": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 2, donor 1",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 2,
+    "w_donor": 1,
+    "donor_frac": 1.0
+   }
+  },
+  "P_u_g_v3_d0": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 3, donor 0",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0,
+    "donor_frac": 1.0
+   }
+  },
+  "P_u_g_v3_d05": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 3, donor 0.5",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   }
+  },
+  "P_u_g_v3_d1": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 3, donor 1",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 1,
+    "donor_frac": 1.0
+   }
+  },
+  "P_u_g_v3_d1_early": {
+   "label": "untrained OmniVoice, separate guidance: text 3, voice 3, donor 1 (first half of steps)",
+   "ckpt": null,
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 1,
+    "donor_frac": 0.5
+   }
+  },
+  "P_t_g_v2_d0": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 2, donor 0",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 2,
+    "w_donor": 0,
+    "donor_frac": 1.0
+   }
+  },
+  "P_t_g_v2_d05": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 2, donor 0.5",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 2,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   }
+  },
+  "P_t_g_v2_d1": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 2, donor 1",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 2,
+    "w_donor": 1,
+    "donor_frac": 1.0
+   }
+  },
+  "P_t_g_v3_d0": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 3, donor 0",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0,
+    "donor_frac": 1.0
+   }
+  },
+  "P_t_g_v3_d05": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 3, donor 0.5",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   }
+  },
+  "P_t_g_v3_d1": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 3, donor 1",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 1,
+    "donor_frac": 1.0
+   }
+  },
+  "P_t_g_v3_d1_early": {
+   "label": "trained proposed OmniVoice, separate guidance: text 3, voice 3, donor 1 (first half of steps)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 1,
+    "donor_frac": 0.5
+   }
+  },
+  "P_B_beta000": {
+   "label": "trained proposed OmniVoice blended back toward base, beta 0.0",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.0
+  },
+  "P_B_beta025": {
+   "label": "trained proposed OmniVoice blended back toward base, beta 0.25",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.25
+  },
+  "P_B_beta050": {
+   "label": "trained proposed OmniVoice blended back toward base, beta 0.5",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.5
+  },
+  "P_B_beta075": {
+   "label": "trained proposed OmniVoice blended back toward base, beta 0.75",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.75
+  },
+  "P_C_best8": {
+   "label": "trained proposed OmniVoice blended back toward base, beta 0.75, best-of-8 (non-judge selection)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.75,
+   "nbest": 8
+  },
+  "P_I_beta075": {
+   "label": "codebook-independent OmniVoice blended back to 0.75, blend 0.5",
+   "ckpt": "${P2_WORK_DIR}/codebook_indep/runs/a_indep/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.75
+  },
+  "P_B_beta075_g": {
+   "label": "proposed OmniVoice blended back to 0.75 + separate guidance (voice 3, donor 0.5)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75
+  },
+  "P_I_beta075_g": {
+   "label": "codebook-independent OmniVoice blended back to 0.75 + separate guidance (voice 3, donor 0.5)",
+   "ckpt": "${P2_WORK_DIR}/codebook_indep/runs/a_indep/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75
+  },
+  "P_G_beta075": {
+   "label": "GOP-loss OmniVoice blended back to 0.75, blend 0.5",
+   "ckpt": "${P2_WORK_DIR}/runs/a_gop/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "blend",
+    "lam": 0.5
+   },
+   "lora_beta": 0.75
+  },
+  "P_G_beta075_g": {
+   "label": "GOP-loss OmniVoice blended back to 0.75 + separate guidance (voice 3, donor 0.5)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_gop/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75
+  },
+  "P_G_beta075_g_lf": {
+   "label": "SUPERSEDED 2026-11-30 23:05 by P_J_lf (joined prompt, team): FINAL: GOP-loss OmniVoice + blend-back 0.75 + separate guidance (voice 3, donor 0.5) + long-text phrase chunking (> 10 s)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_gop/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c1_conv_25k": {
+   "label": "round 3 c1_conv checkpoint 25000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c1_conv/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c1_conv_55k": {
+   "label": "round 3 c1_conv checkpoint 55000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c1_conv/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c1_conv_55k_b1": {
+   "label": "round 3 c1_conv checkpoint 55000, final inference recipe (guidance, blend-back 1.0, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c1_conv/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 1.0,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c2_conv_long_25k": {
+   "label": "round 3 c2_conv_long checkpoint 25000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c2_conv_long/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c2_conv_long_55k": {
+   "label": "round 3 c2_conv_long checkpoint 55000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c2_conv_long/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c2_conv_long_50k": {
+   "label": "round 3 c2_conv_long checkpoint 50000, final inference recipe (guidance, blend-back 0.75, long-text chunks) [training stopped by the team at 50k, 2026-11-30 21:35]",
+   "ckpt": "${P2_WORK_DIR}/runs/c2_conv_long/checkpoint-50000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c2_conv_long_55k_b1": {
+   "label": "round 3 c2_conv_long checkpoint 55000, final inference recipe (guidance, blend-back 1.0, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c2_conv_long/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 1.0,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c3_strong_long_25k": {
+   "label": "round 3 c3_strong_long checkpoint 25000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c3_strong_long/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c3_strong_long_55k": {
+   "label": "round 3 c3_strong_long checkpoint 55000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c3_strong_long/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c3_strong_long_50k": {
+   "label": "round 3 c3_strong_long checkpoint 50000, final inference recipe (guidance, blend-back 0.75, long-text chunks) [training stopped by the team at 50k, 2026-11-30 21:35]",
+   "ckpt": "${P2_WORK_DIR}/runs/c3_strong_long/checkpoint-50000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c3_strong_long_55k_b1": {
+   "label": "round 3 c3_strong_long checkpoint 55000, final inference recipe (guidance, blend-back 1.0, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c3_strong_long/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 1.0,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c4_orig_long_25k": {
+   "label": "round 3 c4_orig_long checkpoint 25000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c4_orig_long/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c4_orig_long_55k": {
+   "label": "round 3 c4_orig_long checkpoint 55000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c4_orig_long/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c4_orig_long_55k_b1": {
+   "label": "round 3 c4_orig_long checkpoint 55000, final inference recipe (guidance, blend-back 1.0, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c4_orig_long/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 1.0,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c5_conv_long_base_25k": {
+   "label": "round 3 c5_conv_long_base checkpoint 25000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c5_conv_long_base/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c5_conv_long_base_60k": {
+   "label": "round 3 c5_conv_long_base checkpoint 60000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c5_conv_long_base/checkpoint-60000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c5_conv_long_base_50k": {
+   "label": "round 3 c5_conv_long_base checkpoint 50000, final inference recipe (guidance, blend-back 0.75, long-text chunks) [training stopped by the team at 50k, 2026-11-30 21:35]",
+   "ckpt": "${P2_WORK_DIR}/runs/c5_conv_long_base/checkpoint-50000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c5_conv_long_base_60k_b1": {
+   "label": "round 3 c5_conv_long_base checkpoint 60000, final inference recipe (guidance, blend-back 1.0, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c5_conv_long_base/checkpoint-60000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 1.0,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c6_conv_long_nogop_25k": {
+   "label": "round 3 c6_conv_long_nogop checkpoint 25000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c6_conv_long_nogop/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c6_conv_long_nogop_55k": {
+   "label": "round 3 c6_conv_long_nogop checkpoint 55000, final inference recipe (guidance, blend-back 0.75, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c6_conv_long_nogop/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "R3_c6_conv_long_nogop_55k_b1": {
+   "label": "round 3 c6_conv_long_nogop checkpoint 55000, final inference recipe (guidance, blend-back 1.0, long-text chunks)",
+   "ckpt": "${P2_WORK_DIR}/runs/c6_conv_long_nogop/checkpoint-55000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "guide4",
+    "w_text": 3,
+    "w_voice": 3,
+    "w_donor": 0.5,
+    "donor_frac": 1.0
+   },
+   "lora_beta": 1.0,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)",
+    "join": {
+     "level": false,
+     "timbre": false,
+     "pitch": false,
+     "note": "CHOSEN by the team 2026-11-30 21:00 (\"keep v4\"): smooth join v4 = postjoin.py with POSTJOIN_V4=1 JOIN_SPEECH=union (chunks cut to speech = whisper-large-v3 words + Silero VAD, inner non-speech > 0.30 s shortened to 0.30 s; v5 VAD-only and v1-v3 rejected by listening). Earlier text: smooth join post-processing (train/pilots/join.py via train/long/postjoin.py): chunks trimmed to speech, 10 ms fades, room tone, heard gap = bridge pause, sentence start/end trimmed. Applied to listening folders; round-3 test-set / v4b metrics stay unjoined for all systems alike"
+    }
+   }
+  },
+  "P_J_lf": {
+   "label": "CHOSEN FINAL (team 2026-11-30 23:05: \"in final pipeline we will keep joinedprompt instead of blend prompt\"; earlier 16:05 not chosen): FINAL (2026-11-30): GOP-loss OmniVoice + blend-back 0.75 + JOINED prompt (enrollment + converted native), long-text chunks (plain bridge silences)",
+   "ckpt": "${P2_WORK_DIR}/runs/a_gop/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  },
+  "P_JD_lf": {
+   "label": "SUPERSEDED 2026-11-30 23:35 by P_JD3_lf (final model c3 50k): FINAL PIPELINE (team 2026-11-30 23:10): step 0 DeepFilterNet-3 denoising of the enrollment (stage0_denoise/) -> donor retrieval + trained Seed-VC from the DENOISED enrollment -> JOINED prompt (denoised enrollment part + converted native part, each <= 7.5 s) -> a_gop ckpt-30000 blend-back 0.75 -> long-text bridge -> aligned smooth join v4 (listening). Audio made by stage0_denoise/stage_c_joined.py (ARMS=clean), scored by eval_cbt; speaker similarity is to the ORIGINAL enrollment. Note: eval_cbt's native/donor columns (sim_nat) come from pset ours_new_nn (original-enrollment donors) and may name a different donor.",
+   "ckpt": "${P2_WORK_DIR}/runs/a_gop/checkpoint-30000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   },
+   "step0": "denoise"
+  },
+  "P_JD3_lf": {
+   "label": "FINAL PIPELINE (team 2026-11-30 23:35: final model = round-3 c3 strong-conversational + long, checkpoint 50000): step 0 DeepFilterNet-3 denoising -> donor retrieval + trained Seed-VC from the denoised enrollment -> JOINED prompt (each part <= 7.5 s) -> runs/c3_strong_long/checkpoint-50000 blend-back 0.75 -> long-text bridge -> aligned smooth join v4 (listening). Audio by stage0_denoise/stage_c_joined.py (ARMS=clean, CKPT=c3), scored by eval_cbt (speaker similarity to the ORIGINAL enrollment).",
+   "ckpt": "${P2_WORK_DIR}/runs/c3_strong_long/checkpoint-50000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   },
+   "step0": "denoise"
+  },
+  "R3_c1_conv_25k_J": {
+   "label": "NOT CHOSEN (team 2026-11-30 16:05: keep the blend system): round 3 c1_conv step 25k, joined prompt",
+   "ckpt": "${P2_WORK_DIR}/runs/c1_conv/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  },
+  "R3_c2_conv_long_25k_J": {
+   "label": "NOT CHOSEN (team 2026-11-30 16:05: keep the blend system): round 3 c2_conv_long step 25k, joined prompt",
+   "ckpt": "${P2_WORK_DIR}/runs/c2_conv_long/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  },
+  "R3_c3_strong_long_25k_J": {
+   "label": "NOT CHOSEN (team 2026-11-30 16:05: keep the blend system): round 3 c3_strong_long step 25k, joined prompt",
+   "ckpt": "${P2_WORK_DIR}/runs/c3_strong_long/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  },
+  "R3_c4_orig_long_25k_J": {
+   "label": "NOT CHOSEN (team 2026-11-30 16:05: keep the blend system): round 3 c4_orig_long step 25k, joined prompt",
+   "ckpt": "${P2_WORK_DIR}/runs/c4_orig_long/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  },
+  "R3_c5_conv_long_base_25k_J": {
+   "label": "NOT CHOSEN (team 2026-11-30 16:05: keep the blend system): round 3 c5_conv_long_base step 25k, joined prompt",
+   "ckpt": "${P2_WORK_DIR}/runs/c5_conv_long_base/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  },
+  "R3_c6_conv_long_nogop_25k_J": {
+   "label": "NOT CHOSEN (team 2026-11-30 16:05: keep the blend system): round 3 c6_conv_long_nogop step 25k, joined prompt",
+   "ckpt": "${P2_WORK_DIR}/runs/c6_conv_long_nogop/checkpoint-25000",
+   "pset": "ours_new_nn",
+   "infer": {
+    "mode": "joined",
+    "num_step": 32,
+    "note": "team 2026-11-30: no enrollment+native guidance blend; ONE joined prompt (enrollment + Seed-VC-converted native, pvc_prompts.json mix) per chunk, plain OmniVoice generate",
+    "prompt": "cut joined prompt: enrollment part + 0.3 s + converted native part, each <= 7.5 s (round-1 recipe, train/pilots/joined_prompt.py)"
+   },
+   "lora_beta": 0.75,
+   "longform": {
+    "max_sec": 10.0,
+    "spw": 0.062,
+    "pauses": {
+     "major": 0.25,
+     "minor": 0.15,
+     "word": 0.075,
+     "changed": "team 2026-11-30: halved, ratios kept (was 0.5 / 0.3 / 0.15)"
+    },
+    "code_floor": "off (tested 2026-11-29: worse, results/gold_listen/skip_compare.md)"
+   }
+  }
+ },
+ "comparisons": [],
+ "voice_gain": [],
+ "listen_systems": [],
+ "listen_prompt_ref": "P_u_blend"
+}

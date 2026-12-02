@@ -1,0 +1,38 @@
+# Titles before a name. mode=expand: the renderer's own ABBR class (Mr -> Mister). mode=title: the spoken title word is
+# written into the token and the token becomes a plain word of `lang` (hi/ta titles fall back to the reply's language).
+# dot_cue=1: written capitalised with a dot before a capitalised word (Dr. Mehta) it is a title even when the tagger said PLAIN.
+short	lang	spoken	mode	dot_cue
+dr	en	Doctor	expand	1
+mr	en	Mister	expand	1
+mrs	en	Missus	expand	1
+ms	en	Miz	expand	1
+adv	en	Advocate	title	1
+capt	en	Captain	title	1
+ch	en	Chaudhary	title	0
+col	en	Colonel	title	1
+er	en	Engineer	title	1
+fr	en	Father	title	0
+gen	en	General	title	0
+hon	en	Honourable	title	0
+hon'ble	en	Honourable	title	0
+insp	en	Inspector	title	1
+jr	en	Junior	title	0
+kum	hi	Kumari	title	1
+lt	en	Lieutenant	title	1
+maj	en	Major	title	0
+mohd	en	Mohammad	title	0
+mx	en	Mx	title	0
+prof	en	Professor	title	1
+pt	en	Pandit	title	0
+rev	en	Reverend	title	0
+selvi	ta	Selvi	title	0
+sgt	en	Sergeant	title	1
+shree	hi	Shri	title	0
+shri	hi	Shri	title	1
+shrimati	hi	Shrimati	title	0
+smt	hi	Shrimati	title	1
+sr	en	Senior	title	0
+sri	hi	Shri	title	0
+st	en	Saint	title	0
+thiru	ta	Thiru	title	1
+tmt	ta	Thirumathi	title	1

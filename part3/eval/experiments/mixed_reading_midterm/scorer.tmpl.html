@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Test Scorer</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e2e1dc;--acc:#2f5bd3;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#20201e;--ink:#ecebe6;--mute:#a09f98;--line:#34332f;--acc:#7c9cf5;--warn:#e0a948}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;overflow-x:auto}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+#drop.over{border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+pre{background:var(--bg);padding:10px;border-radius:8px;overflow-x:auto}
+.mute{color:var(--mute)} .warn{color:var(--warn)}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Mixed-language reading: scorer</h1>
+<p class="mute">For the team only. This page holds the unblinding key, so don't send it to listeners. Drop in every exported <code>mlr_*.json</code> file from both pairs. The numbers match <code>python -m eval.experiments.mixed_reading_midterm.score</code>.</p>
+<div id="drop">Drop listener JSON files here, or <input type="file" id="f" multiple accept=".json,application/json"></div>
+<div id="out"></div>
+<div class="card">
+<h2 style="margin-top:0">How the score is computed (PS §4.6, Appendix A)</h2>
+<ol>
+<li>A listener <b>passes</b> a clip only if Right language, Same person and Natural are all Yes. A clip with a missing answer is dropped for that listener.</li>
+<li><b>Reply score</b> = share of that reply's listeners who passed it, separately for each system.</li>
+<li><b>Measure</b> = mean of reply scores over replies that have at least one listener for both systems. <code>all</code> pools both pairs' replies. Points at end-term would be 2 × measure.</li>
+<li><b>95% CI</b>: Appendix A bootstrap. Replies sorted by id (UTF-8), 1,000 replicates, draw j of replicate r is sha256(<code>seed|bootstrap|mixed_language_reading|r|j</code>) mod n, values at sorted positions 24 and 974. Ours and the baseline use the same draws (paired). The difference CI uses the same draws.</li>
+<li>A listener who exported twice for one pair: the later export wins.</li>
+</ol>
+</div>
+</main>
+<script>
+const KEY = __KEY__;
+const MEASURE = "mixed_language_reading";
+// --- SHA-256 (sync, UTF-8) ---
+const K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256hex(str){
+  const m = new TextEncoder().encode(str), l = m.length, nb = ((l + 9 + 63) >> 6) << 6, b = new Uint8Array(nb);
+  b.set(m); b[l] = 0x80; const dv = new DataView(b.buffer); dv.setUint32(nb - 4, l * 8); dv.setUint32(nb - 8, Math.floor(l / 0x20000000));
+  const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]), w = new Uint32Array(64);
+  const r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < nb; o += 64){
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + 4*i);
+    for (let i = 16; i < 64; i++){ const a = w[i-15], c = w[i-2];
+      w[i] = (w[i-16] + (r(a,7) ^ r(a,18) ^ (a >>> 3)) + w[i-7] + (r(c,17) ^ r(c,19) ^ (c >>> 10))) >>> 0; }
+    let [A,B,C,D,E,F,G,Hh] = H;
+    for (let i = 0; i < 64; i++){
+      const t1 = (Hh + (r(E,6) ^ r(E,11) ^ r(E,25)) + ((E & F) ^ (~E & G)) + K256[i] + w[i]) >>> 0;
+      const t2 = ((r(A,2) ^ r(A,13) ^ r(A,22)) + ((A & B) ^ (A & C) ^ (B & C))) >>> 0;
+      Hh = G; G = F; F = E; E = (D + t1) >>> 0; D = C; C = B; B = A; A = (t1 + t2) >>> 0;
+    }
+    H[0]+=A; H[1]+=B; H[2]+=C; H[3]+=D; H[4]+=E; H[5]+=F; H[6]+=G; H[7]+=Hh;
+  }
+  return Array.from(H, x => x.toString(16).padStart(8, "0")).join("");
+}
+function draws(seed, n){
+  const N = BigInt(n), out = [];
+  for (let r = 1; r <= 1000; r++){ const d = new Array(n);
+    for (let j = 0; j < n; j++) d[j] = Number(BigInt("0x" + sha256hex(`${seed}|bootstrap|${MEASURE}|${r}|${j}`)) % N);
+    out.push(d); }
+  return out;
+}
+// self-check against the PS worked example
+(function(){ const N = 10n, h = j => Number(BigInt("0x" + sha256hex(`123|bootstrap|facts_and_names|1|${j}`)) % N);
+  if ([h(0),h(1),h(2)].join() !== "0,8,1") document.body.insertAdjacentHTML("afterbegin", "<p class=warn>SHA-256 self-check failed</p>"); })();
+const ci = v => { const s = [...v].sort((a,b) => a-b); return [s[24], s[974]]; };
+const mean = v => v.reduce((a,b) => a+b, 0) / v.length;
+const utf8cmp = (a,b) => { const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i]; return x.length - y.length; };
+
+const byCode = Object.fromEntries(KEY.clips.map(c => [c.code, c]));
+const files = {};
+async function add(list){
+  for (const f of list){ try { const d = JSON.parse(await f.text());
+      if (d.test !== MEASURE) throw 0;
+      if (d.version !== KEY.version) { alert(f.name + ": made with an older page (old sample), skipped"); continue; }
+      const k = d.pair + "|" + d.listener.trim().toLowerCase();
+      if (!files[k] || d.exported_at > files[k].exported_at) files[k] = d; }
+    catch (e) { alert("Not a listener export: " + f.name); } }
+  render();
+}
+function render(){
+  const votes = {}, qy = {}, lst = [];
+  for (const d of Object.values(files)){
+    let n = 0;
+    for (const a of d.answers){ if (a.q1 === null || a.q2 === null || a.q3 === null) continue; n++;
+      const c = byCode[a.code]; if (!c) continue; const k = c.pair + "|" + c.system + "|" + c.item;
+      (votes[k] = votes[k] || []).push(a.q1 && a.q2 && a.q3);
+      const q = qy[c.pair + "|" + c.system] = qy[c.pair + "|" + c.system] || {n:0,q1:0,q2:0,q3:0};
+      q.n++; q.q1 += a.q1; q.q2 += a.q2; q.q3 += a.q3; }
+    lst.push(`<tr><td>${esc(d.listener)}</td><td>${d.pair}</td><td>${esc(d.native||"")}</td><td>${n} / ${d.answers.length}</td><td>${d.exported_at.slice(0,16)}</td></tr>`);
+  }
+  let html = `<div class="card"><h2 style="margin-top:0">Listeners</h2><table><tr><th>Name</th><th>Pair</th><th>Native</th><th>Answered</th><th>Exported</th></tr>${lst.join("")}</table></div>`;
+  const csv = ["track,part,language,system,measure,value,n_items"];
+  let res = "";
+  for (const pair of ["hi-en","ta-en","all"]){
+    const items = [...new Set(KEY.clips.filter(c => pair === "all" || c.pair === pair).map(c => c.item))]
+      .filter(i => Object.keys(KEY.systems).every(s => votes[KEY.pairOf[i] + "|" + s + "|" + i])).sort(utf8cmp);
+    if (!items.length) continue;
+    const sc = {}; for (const s of ["current","baseline"]) sc[s] = items.map(i => mean(votes[KEY.pairOf[i] + "|" + s + "|" + i].map(Number)));
+    sc.diff = sc.current.map((x,i) => x - sc.baseline[i]);
+    const D = draws(KEY.seed, items.length);
+    const row = (lab, x) => { const [lo,hi] = ci(D.map(d => mean(d.map(p => x[p])))); return `<tr><td>${lab}</td><td>${(100*mean(x)).toFixed(1)}</td><td>${(100*lo).toFixed(1)} to ${(100*hi).toFixed(1)}</td></tr>`; };
+    const lc = items.map(i => votes[KEY.pairOf[i] + "|current|" + i].length);
+    res += `<div class="card"><h2 style="margin-top:0">${pair} <span class="mute">(${items.length} replies, ${Math.min(...lc)} to ${Math.max(...lc)} listeners per reply)</span></h2>
+      <table><tr><th>System</th><th>Measure (%)</th><th>95% CI</th></tr>${row("Ours (current)", sc.current)}${row("Sarvam-M baseline", sc.baseline)}${row("Ours minus baseline", sc.diff)}</table>`;
+    if (pair !== "all") res += `<p class="mute" style="margin:.8em 0 .3em">Share of Yes per question (all listener-clip answers, diagnostic)</p><table><tr><th>System</th><th>Right language</th><th>Same person</th><th>Natural</th><th>Answers</th></tr>${["current","baseline"].map(s => { const q = qy[pair+"|"+s]; return q ? `<tr><td>${s}</td>${["q1","q2","q3"].map(k => `<td>${(100*q[k]/q.n).toFixed(1)}</td>`).join("")}<td>${q.n}</td></tr>` : ""; }).join("")}</table>`;
+    res += `</div>`;
+    for (const s of ["baseline","current"]) csv.push(`1,3,${pair},${s},${MEASURE},${mean(sc[s]).toFixed(4)},${items.length}`);
+  }
+  html += res + `<div class="card"><h2 style="margin-top:0">results.csv rows</h2><pre id="csv">${csv.join("\n")}</pre><button id="cp">Copy</button></div>`;
+  document.getElementById("out").innerHTML = html;
+  const cp = document.getElementById("cp"); if (cp) cp.onclick = () => navigator.clipboard.writeText(document.getElementById("csv").textContent).then(() => cp.textContent = "Copied");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const drop = document.getElementById("drop");
+document.getElementById("f").onchange = e => add(e.target.files);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); };
+</script>
+</body>
+</html>

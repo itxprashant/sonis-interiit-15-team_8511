@@ -1,0 +1,5 @@
+# Optional auxiliary environment (e.g. Python 3.10 .venv_indicf5) for exact E52 naturalness scores.
+# Required for Audiobox Aesthetics PC/PQ when --aux_cache is omitted:
+audiobox_aesthetics==0.0.4
+# Optional for exact 5-fold UTMOSv2 (otherwise score.py --model e52 falls back to z_u2 = z_ut):
+# git+https://github.com/sarulab-speech/UTMOSv2.git

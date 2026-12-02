@@ -1,0 +1,40 @@
+{
+  "eval_clips": 11624,
+  "v3_words_labelled": 9235,
+  "v3_targets": 9235,
+  "english_entries": {
+    "v1": 9235,
+    "v2": 7746,
+    "v3": 8470
+  },
+  "words_changed_v2_to_v3": 1150,
+  "no_romanization": {
+    "CER": 0.2172541709899272,
+    "WER": 0.4095287473758584,
+    "english_recall": 0.0,
+    "english_precision": 0.0,
+    "english_tokens_out": 0
+  },
+  "v1": {
+    "CER": 0.14083231564545898,
+    "WER": 0.3492891308436393,
+    "english_recall": 0.8186268434750279,
+    "english_precision": 0.7525062656641605,
+    "english_tokens_out": 17556
+  },
+  "v2": {
+    "CER": 0.13960535135482569,
+    "WER": 0.35200349716109813,
+    "english_recall": 0.7543685710744826,
+    "english_precision": 0.7581267903848549,
+    "english_tokens_out": 16058
+  },
+  "v3": {
+    "CER": 0.1387892881082024,
+    "WER": 0.3500566763753552,
+    "english_recall": 0.7843598958978808,
+    "english_precision": 0.7505929791271347,
+    "english_tokens_out": 16864
+  },
+  "manifest_rows_changed_v3": 147623
+}

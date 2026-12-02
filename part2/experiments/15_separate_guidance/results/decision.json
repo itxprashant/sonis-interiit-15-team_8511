@@ -1,0 +1,12 @@
+{
+  "A_u": null,
+  "A_t": null,
+  "B_infer": {
+    "mode": "blend",
+    "lam": 0.5
+  },
+  "B_ref": "P_t_blend",
+  "B_uref": "P_u_blend",
+  "B": "P_B_beta075",
+  "C_src": "P_B_beta075"
+}

@@ -1,0 +1,39 @@
+{
+  "language": "Chhattisgarhi",
+  "confidence_threshold": -0.382,
+  "pipeline_manifest": {
+    "pairs": 200552,
+    "hours": 336.54,
+    "by_text_source": {
+      "asr": {
+        "pairs": 95563,
+        "hours": 160.92
+      },
+      "asr+byt5": {
+        "pairs": 95553,
+        "hours": 160.61
+      },
+      "human": {
+        "pairs": 9436,
+        "hours": 15.01
+      }
+    },
+    "third_language_top1_pairs": 59516
+  },
+  "dropped_unusable_human": 399,
+  "duplicate_audio_removed": 27,
+  "checks": {
+    "unique_pair_id": true,
+    "no_repeated_audio": true,
+    "audio_files_present": true,
+    "audio_hash_sample_300_ok": true
+  },
+  "baseline_pipeline_manifest": {
+    "pairs": 11363,
+    "hours": 16.79
+  },
+  "sha256": {
+    "pipeline_manifest_before_romanization.csv": "1ec58a761346be2749ed4e2db6aa15404493bf1c19352aa0b9bf49215b37fc1f",
+    "baseline_pipeline_manifest_staged.csv": "bffb9392bb346777c5d89334b497b26c1756205ba239d66137eaa253199ec9df"
+  }
+}

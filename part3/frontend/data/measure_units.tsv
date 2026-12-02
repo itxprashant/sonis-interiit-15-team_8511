@@ -1,0 +1,105 @@
+# measure_units.tsv - CURATED units for frontend/wfst/measure.py (MEASURE grammar). Owned by the MEASURE grammar.
+# columns: key | surfaces (comma separated) | en_singular | en_plural | hi_singular | hi_plural | ta_singular | ta_plural | flags
+#   surfaces: Latin ones match case-insensitively (dots removed); "=X" matches case-sensitively; a Devanagari/Tamil surface is a
+#   real word and is READ VERBATIM in its own language; "X!" marks an abbreviation (expanded via the columns, e.g. किमी);
+#   "~stem" (Tamil only) matches any written word that STARTS with stem (case endings kept: ~நாள -> நாளுக்கு, நாளில்).
+#   a cell "a;b" has a preferred form a and an alternative b (+1). hi_plural/ta_plural empty = same as singular.
+#   flags: q = takes half/quarter words (डेढ़ किलो, ढाई घंटे); c = only inside a duration chain (1 மணி 43 நிமிடங்கள்); s = spelled letters.
+# Native review needed for: Tamil plural/singular choice, working/business days, per-unit joins, hi spellings of data units.
+second	sec,secs,second,seconds,seconds.,सेकंड,सेकेंड,सेकण्ड,வினாடி,நொடி,~வினாடி,~நொடி,sek	second	seconds	सेकंड		வினாடி	வினாடிகள்	q
+minute	min,mins,minute,minutes,mint,mints,mnt,minat,मिनट,मिनिट,~நிமிட	minute	minutes	मिनट		நிமிடம்	நிமிடங்கள்	q
+hour	hr,hrs,hour,hours,h,ghanta,ghante,ghanto,ghantey,ghanton,ghantay,घंटा,घंटे,घंटों,~மணி நேர	hour	hours	घंटा	घंटे	மணி நேரம்	மணி நேரங்கள்	q
+hourc	மணி,~மணி	hour	hours	घंटा	घंटे	மணி	மணி	c
+day	day,days,din,dino,dinon,दिन,दिनों,दिवस,~நாள,~நாட்கள	day	days	दिन		நாள்	நாட்கள்	q
+workday	working day,working days,business day,business days,workday,workdays	working day	working days	कार्य दिवस		வேலை நாள்	வேலை நாட்கள்	
+workhour	business hours,business hour,working hours,working hour	business hour	business hours	कार्य घंटा	कार्य घंटे	வேலை நேரம்	வேலை நேரங்கள்	
+week	week,weeks,wk,wks,hafta,hafte,haftey,hafton,haftay,हफ्ता,हफ़्ता,हफ्ते,हफ़्ते,हफ्तों,सप्ताह,~வார	week	weeks	हफ़्ता	हफ़्ते	வாரம்	வாரங்கள்	q
+month	month,months,mth,mths,mahina,mahine,mahino,maheena,maheene,mahinon,महीना,महीने,महीनों,माह,~மாத	month	months	महीना	महीने	மாதம்	மாதங்கள்	q
+year	year,years,yr,yrs,saal,sal,saalo,salo,saalon,varsh,varsho,varsham,varusham,varusam,varushathuku,varushathula,varsathula,saaal,साल,सालों,वर्ष,वर्षों,बरस,बरसों,~ஆண்டு,~ஆண்டில்,~வருட,~வருஷ	year	years	साल		ஆண்டு	ஆண்டுகள்	q
+annum	annum	annum	annum	वर्ष		ஆண்டு		
+yearold	वर्षीय,yearold	year old	year old	वर्षीय		வயது		
+age	வயது,~வயது	years old	years old	साल		வயது		
+night	night,nights,raat,raatein,रात,रातें,இரவு,~இரவு	night	nights	रात	रातें	இரவு		
+percent	%,percent,percentage,per cent,pct,prtishat,pratishat,प्रतिशत,फीसदी,फीसद,फ़ीसदी,फ़ीसद,परसेंट,प्रतिशतता,~சதவீத,~சதவிகித,~சதவிதம	percent;per cent	percent;per cent	प्रतिशत;परसेंट		சதவீதம்;சதவிகிதம்		
+degree	degree,degrees,deg,°,º,डिग्री,டிகிரி	degree	degrees	डिग्री		டிகிரி		
+celsius	°c,ºc,℃,celsius,degreec,degc,degreecelsius,degreescelsius	degree Celsius	degrees Celsius	डिग्री सेल्सियस		டிகிரி செல்சியஸ்		
+fahrenheit	°f,ºf,℉,degreef,degf	degree Fahrenheit	degrees Fahrenheit	डिग्री फ़ारेनहाइट		டிகிரி பாரன்ஹீட்		
+mm	mm,mms,millimeter,millimetre,millimeters,millimetres,मिलीमीटर,एमएम,मिमी!	millimeter	millimeters	मिलीमीटर		மில்லிமீட்டர்		
+cm	cm,cms,centimeter,centimetre,centimeters,centimetres,सेंटीमीटर,सेमी!,~செமீ,~செ.மீ	centimeter	centimeters	सेंटीमीटर		சென்டிமீட்டர்		
+meter	m,mtr,mtrs,meter,metre,meters,metres,मीटर,~மீட்டர்	meter	meters	मीटर		மீட்டர்		
+km	km,kms,kilometer,kilometre,kilometers,kilometres,किलोमीटर,किमी!,~கிலோமீட்டர்	kilometer	kilometers	किलोमीटर		கிலோமீட்டர்		q
+inch	inch,inches,इंच,~இன்ச்,~அங்குல	inch	inches	इंच		இன்ச்		
+feet	ft,feet,foot,फुट,फीट,~அடி	foot	feet	फ़ुट		அடி		
+yard	yd,yds,yard,yards,गज	yard	yards	गज		யார்டு		
+mile	mile,miles,मील,~மைல்	mile	miles	मील		மைல்		q
+kos	kos,कोस,கோஸ்	kos	kos	कोस		கோஸ்		
+kg	kg,kgs,kilo,kilos,kilogram,kilograms,किलो,किलोग्राम,किग्रा!,~கிலோ	kilogram	kilograms	किलो		கிலோ		q
+gram	gm,gms,gram,grams,gramme,ग्राम,ग्रा!,~கிராம்	gram	grams	ग्राम		கிராம்		q
+mg	mg,mgs,milligram,milligrams,मिलीग्राम,मिग्रा!,மில்லிகிராம்	milligram	milligrams	मिलीग्राम		மில்லிகிராம்		
+ton	ton,tons,tonne,tonnes,टन,~டன்	ton	tons	टन		டன்		
+quintal	quintal,quintals,qtl,qtls,क्विंटल	quintal	quintals	क्विंटल		குவிண்டால்		
+pound	lb,lbs,pound,pounds	pound	pounds	पाउंड		பவுண்டு		
+ounce	oz,ounce,ounces	ounce	ounces	औंस		அவுன்ஸ்		
+litre	l,ltr,ltrs,lit,litre,litres,liter,liters,लीटर,लिटर,~லிட்டர்	liter	liters	लीटर		லிட்டர்		q
+ml	ml,mls,millilitre,milliliter,millilitres,milliliters,मिलीलीटर,मिली!,एमएल	milliliter	milliliters	मिलीलीटर		மில்லிலிட்டர்		
+cc	cc	cc	cc	सीसी		சிசி		s
+tbsp	tbsp,tablespoon,tablespoons,~டேபிள்ஸ்பூன்	tablespoon	tablespoons	टेबलस्पून		டேபிள்ஸ்பூன்		
+tsp	tsp,teaspoon,teaspoons,~தேக்கரண்டி	teaspoon	teaspoons	चम्मच		தேக்கரண்டி		
+acre	acre,acres,एकड़,~ஏக்கர்	acre	acres	एकड़		ஏக்கர்		
+hectare	hectare,hectares,हेक्टेयर	hectare	hectares	हेक्टेयर		ஹெக்டேர்		
+sqft	sq ft,sqft,sq.ft,ft²,square feet,square foot,sft,sq. ft,sq.ft.,sq. feet	square foot	square feet	वर्ग फ़ुट		சதுர அடி		
+sqm	sq m,sqm,sq mtr,m²,square meter,square meters,square metre,square metres,sq. m,sq. mtr,sq.m	square meter	square meters	वर्ग मीटर		சதுர மீட்டர்		
+sqkm	sq km,sqkm,km²,square kilometer,square kilometers,sq. km,sq.km	square kilometer	square kilometers	वर्ग किलोमीटर		சதுர கிலோமீட்டர்		
+sqcm	sq cm,sqcm,cm²,square centimeter,square centimeters,square centimetre,square centimetres,sq. cm,sq.cm	square centimeter	square centimeters	वर्ग सेंटीमीटर		சதுர சென்டிமீட்டர்		
+sqmm	sq mm,sqmm,mm²,square millimeter,square millimeters,square millimetre,square millimetres	square millimeter	square millimeters	वर्ग मिलीमीटर		சதுர மில்லிமீட்டர்		
+cum	cu m,m³,cubic meter,cubic meters,cubic metre,cubic metres	cubic meter	cubic meters	घन मीटर		கன மீட்டர்		
+cucm	cu cm,cucm,cm³,cubic centimeter,cubic centimeters,cubic centimetre,cubic centimetres	cubic centimeter	cubic centimeters	घन सेंटीमीटर		கன சென்டிமீட்டர்		
+cuft	cu ft,cuft,ft³,cubic feet,cubic foot	cubic foot	cubic feet	घन फ़ुट		கன அடி		
+bhk	bhk	B H K	B H K	बी एच के		பி எச் கே		s
+bit	bit,bits	bit	bits	बिट		பிட்		
+kb	kb,kilobyte,kilobytes,केबी,~கேபி	kilobyte	kilobytes	किलोबाइट		கிலோபைட்		
+mb	mb,megabyte,megabytes,एमबी,~எம்பி	megabyte	megabytes	मेगाबाइट		மெகாபைட்		
+gb	gb,gigabyte,gigabytes,गीगाबाइट,जीबी,~ஜிபி	gigabyte	gigabytes	गीगाबाइट		ஜிகாபைட்		
+tb	tb,terabyte,terabytes,टीबी,~டிபி	terabyte	terabytes	टेराबाइट		டெராபைட்		
+kbps	kbps,kbit/s,kb/s,kbs	kilobit per second	kilobits per second	किलोबिट प्रति सेकंड		கிலோபிட் ஒரு வினாடி		
+mbps	mbps,mbit/s,mb/s	megabit per second	megabits per second	मेगाबिट प्रति सेकंड		மெகாபிட் ஒரு வினாடி		
+gbps	gbps,gbit/s,gb/s	gigabit per second	gigabits per second	गीगाबिट प्रति सेकंड		ஜிகாபிட் ஒரு வினாடி		
+mah	mah	milliampere hour	milliampere hours	मिलीएम्पियर घंटा	मिलीएम्पियर घंटे	மில்லிஆம்பியர் மணி		
+mp	mp,megapixel,megapixels,मेगापिक्सल	megapixel	megapixels	मेगापिक्सल		மெகாபிக்சல்		
+fps	fps	frames per second	frames per second	फ़्रेम प्रति सेकंड		பிரேம்ஸ் ஒரு வினாடி		
+hz	hz,hertz	hertz	hertz	हर्ट्ज़		ஹெர்ட்ஸ்		
+khz	khz,kilohertz	kilohertz	kilohertz	किलोहर्ट्ज़		கிலோஹெர்ட்ஸ்		
+mhz	mhz,megahertz	megahertz	megahertz	मेगाहर्ट्ज़		மெகாஹெர்ட்ஸ்		
+ghz	ghz,gigahertz	gigahertz	gigahertz	गीगाहर्ट्ज़		ஜிகாஹெர்ட்ஸ்		
+watt	w,watt,watts,वाट,~வாட்	watt	watts	वाट		வாட்		
+kw	kw,kilowatt,kilowatts,किलोवाट	kilowatt	kilowatts	किलोवाट		கிலோவாட்		
+kwh	kwh	kilowatt hour	kilowatt hours	किलोवाट घंटा	किलोवाट घंटे	கிலோவாட் மணி		
+unit	unit,units,यूनिट,~யூனிட்	unit	units	यूनिट		யூனிட்		
+volt	v,volt,volts,वोल्ट	volt	volts	वोल्ट		வோல்ட்		
+kv	kv,kilovolt,kilovolts	kilovolt	kilovolts	किलोवोल्ट		கிலோவோல்ட்		
+amp	a,amp,amps,ampere,amperes,एम्पियर	ampere	amperes	एम्पियर		ஆம்பியர்		
+db	db,decibel,decibels	decibel	decibels	डेसिबल		டெசிபல்		
+nm	nm,newtonmeter,newton meter	newton meter	newton meters	न्यूटन मीटर		நியூட்டன் மீட்டர்		
+kmph	kmph,kph,kmh,km/h,km/hr,kmhr,km/hour,kms/hr	kilometer per hour	kilometers per hour	किलोमीटर प्रति घंटा		கிலோமீட்டர் ஒரு மணி நேரம்		
+kmpl	kmpl,km/l,kmpl.,kpl,km/ltr	kilometer per liter	kilometers per liter	किलोमीटर प्रति लीटर		கிலோமீட்டர் ஒரு லிட்டர்		
+mph	mph,mile per hour,miles per hour	mile per hour	miles per hour	मील प्रति घंटा		மைல் ஒரு மணி நேரம்		
+mps	m/s,mps	meter per second	meters per second	मीटर प्रति सेकंड		மீட்டர் ஒரு வினாடி		
+mgdl	mg/dl	milligram per deciliter	milligrams per deciliter	मिलीग्राम प्रति डेसीलीटर		மில்லிகிராம் ஒரு டெசிலிட்டர்		
+over	over,overs,ओवर	over	overs	ओवर		ஓவர்		
+# kitchen and household units (1/4 cup, 2 चम्मच, 3 glass): a Devanagari / Tamil surface is read as written; the Latin ones are said in the language
+cup	cup,cups,कप,~கப்	cup	cups	कप		கப்		q
+spoon	spoon,spoons,चम्मच,चमच,~ஸ்பூன்,~கரண்டி	spoon	spoons	चम्मच		ஸ்பூன்		q
+bowl	bowl,bowls,कटोरी,कटोरा,कटोरे,~கிண்ணம்,~கிண்ணத்	bowl	bowls	कटोरी		கிண்ணம்		q
+glass	glass,glasses,गिलास,~கிளாஸ்,~டம்ளர்	glass	glasses	गिलास		கிளாஸ்		q
+plate	plate,plates,प्लेट,~பிளேட்	plate	plates	प्लेट		பிளேட்		
+packet	packet,packets,पैकेट,पैकट,~பாக்கெட்	packet	packets	पैकेट		பாக்கெட்		
+bottle	bottle,bottles,बोतल,~பாட்டில்	bottle	bottles	बोतल		பாட்டில்		
+# international units of a vitamin dose (60K IU), said as the letters
+iu	IU,iu	I U	I U	आई यू		ஐ யூ		q
+psi	psi	pound per square inch	pounds per square inch	पीएसआई		பிஎஸ்ஐ		
+bar	=bar	bar	bar	बार		பார்		
+ma	=mA	milliampere	milliamperes	मिलीएम्पियर		மில்லிஆம்பியர்		
+ppm	ppm	part per million	parts per million	पीपीएम		பிபிஎம்		
+rpm	rpm	revolution per minute	revolutions per minute	आरपीएम		ஆர்பிஎம்		
+hp	=hp,horsepower	horsepower	horsepower	हॉर्सपावर		ஹார்ஸ்பவர்		
+bhp	bhp	brake horsepower	brake horsepower	बीएचपी		பிஎச்பி		

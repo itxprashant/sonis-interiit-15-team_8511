@@ -1,0 +1,31 @@
+{
+ "lang": "ta",
+ "scorer": "mms_tam+cdac_ta+conf_ta (scaled)",
+ "models": [
+  "mms_tam",
+  "cdac_ta",
+  "conf_ta"
+ ],
+ "scaled": true,
+ "scales": {
+  "mms_tam": 8.818775177001953,
+  "cdac_ta": 10.666912078857422,
+  "conf_ta": 12.959014892578125
+ },
+ "cfg": {
+  "T": 2.0,
+  "frac": 0.03,
+  "kmin": 1,
+  "how": "min",
+  "agg": "sumlog",
+  "trim": 0,
+  "norm": null,
+  "shift": {
+   "gemination": 6.0,
+   "length": 4.0,
+   "place": 4.0
+  }
+ },
+ "dev_auc_k1": 0.9331893004115226,
+ "dev_auc_k3": 0.9822427983539095
+}

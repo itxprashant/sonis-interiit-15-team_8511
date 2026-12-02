@@ -1,0 +1,14 @@
+# Seed-VC environment (Python 3.13): step 3 only (src/inference/convert.py, run as a subprocess; P2_SEEDVC_PYTHON).
+# Seed-VC v1 needs transformers 4.46. Its code: https://github.com/Plachtaa/seed-vc @ 51383efd921027683c89e5348211d93ff12ac2a8
+# (tools/download_models.py seedvc-code). `munch` and `dac` are provided by src/inference/seedvc_stubs.
+torch==2.11.0
+torchaudio==2.11.0
+transformers==4.46.1
+accelerate==1.14.0
+huggingface_hub==0.36.2
+einops==0.8.2
+numpy==2.4.6
+scipy==1.18.1
+librosa==0.11.0
+soundfile==0.14.0
+pyyaml==6.0.3

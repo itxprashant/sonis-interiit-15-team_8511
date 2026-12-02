@@ -1,0 +1,23 @@
+{
+  "sample_size": 300,
+  "seed": 42,
+  "selection": "random sample of LID-kept full-run clips, original metadata order",
+  "with_denoise": {
+    "wer": 0.3418299410310063,
+    "cer": 0.12568827227400825
+  },
+  "without_denoise": {
+    "wer": 0.3416397184706106,
+    "cer": 0.12373726425319749
+  },
+  "wer_gain_denoise_pp": -0.019022256039569196,
+  "cer_gain_denoise_pp": -0.195100802081076,
+  "clip_word_error_outcomes": {
+    "tied": 213,
+    "no_denoise_better": 47,
+    "denoise_better": 40
+  },
+  "post_wada_snr_gain_denoise_median_db": 9.120175908251671,
+  "post_wada_snr_gain_denoise_mean_db": 20.155535875654163,
+  "post_wada_snr_higher_with_denoise_clips": 267
+}

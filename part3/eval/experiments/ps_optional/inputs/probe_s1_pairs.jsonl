@@ -1,0 +1,549 @@
+{"a": "p a l", "a_tid": "b8b5438f2f52", "b": "ph a l", "b_tid": "eb8548876a40", "cls": "ASP", "form": "D", "item": "ASP1", "lang": "hi", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "316eb1e5e11a", "b": "kh a n a k", "b_tid": "710cc92a11a1", "cls": "ASP", "form": "D", "item": "ASP2", "lang": "hi", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "b1cf65668d77", "b": "th aa r aa", "b_tid": "755d308837bf", "cls": "ASP", "form": "D", "item": "ASP3", "lang": "hi", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "ebf0493bbece", "b": "ch a n d a n", "b_tid": "84c242fbeaf7", "cls": "ASP", "form": "D", "item": "ASP4", "lang": "hi", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "3e92b0881704", "b": "txh i k aa", "b_tid": "aabe47dfd853", "cls": "ASP", "form": "D", "item": "ASP5", "lang": "hi", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "e8b93758dbcc", "b": "s u kh ee sh", "b_tid": "769f9705b41c", "cls": "ASP", "form": "D", "item": "ASP6", "lang": "hi", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "b948cfccd086", "b": "bh a r a t", "b_tid": "78c3f532b661", "cls": "ASPV", "form": "D", "item": "ASPV1", "lang": "hi", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "c5c3d3afaf82", "b": "dh a v a l", "b_tid": "bd030612887f", "cls": "ASPV", "form": "D", "item": "ASPV2", "lang": "hi", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "7c54d1164595", "b": "gh oo sh", "b_tid": "c452d6455e81", "cls": "ASPV", "form": "D", "item": "ASPV3", "lang": "hi", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "4d7d06ec3c91", "b": "jh aa n s ii", "b_tid": "bf8734611c01", "cls": "ASPV", "form": "D", "item": "ASPV4", "lang": "hi", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "d57f3816bd40", "b": "dxh oo l aa", "b_tid": "92cc62cc90d8", "cls": "ASPV", "form": "D", "item": "ASPV5", "lang": "hi", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "467e43c08aef", "b": "a bh i n a v", "b_tid": "0da1de325b0e", "cls": "ASPV", "form": "D", "item": "ASPV6", "lang": "hi", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "22c86f0ee152", "b": "g oo p aa l", "b_tid": "4498046db0e1", "cls": "VOI", "form": "D", "item": "VOI1", "lang": "hi", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "37d85676637e", "b": "d ii p aa", "b_tid": "d4d4aa5e7e93", "cls": "VOI", "form": "D", "item": "VOI2", "lang": "hi", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "1a2ec1d7ae06", "b": "b aa l aa", "b_tid": "fd6531c81cd8", "cls": "VOI", "form": "D", "item": "VOI3", "lang": "hi", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "da9fbb2cb19a", "b": "j a n d u", "b_tid": "56a8437a165c", "cls": "VOI", "form": "D", "item": "VOI4", "lang": "hi", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "565fd14fd4ff", "b": "dx i n k uu", "b_tid": "77899cfd251a", "cls": "VOI", "form": "D", "item": "VOI5", "lang": "hi", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "1d652937ebf2", "b": "m u g ee sh", "b_tid": "7fd1ea0af436", "cls": "VOI", "form": "D", "item": "VOI6", "lang": "hi", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "b1cf65668d77", "b": "tx aa r aa", "b_tid": "ccfa41ef0275", "cls": "RET", "form": "D", "item": "RET1", "lang": "hi", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "aae59ad97a89", "b": "dx a m a n", "b_tid": "f86164c4a5bb", "cls": "RET", "form": "D", "item": "RET2", "lang": "hi", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "91cdee93cf88", "b": "k a nx i k aa", "b_tid": "5e2ea806429b", "cls": "RET", "form": "D", "item": "RET3", "lang": "hi", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "8c1a311c6092", "b": "txh aa k u r", "b_tid": "7231191d7ac9", "cls": "RET", "form": "D", "item": "RET4", "lang": "hi", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "e39c70fc0e6e", "b": "m oo tx ii", "b_tid": "f6233076a442", "cls": "RET", "form": "D", "item": "RET5", "lang": "hi", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "50185e58bc29", "b": "p a n dx i t", "b_tid": "3ec19b2bbf44", "cls": "RET", "form": "D", "item": "RET6", "lang": "hi", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "70d62bf2e7e8", "b": "k aa m a l", "b_tid": "967dbbb3f2c2", "cls": "VLEN", "form": "D", "item": "VLEN1", "lang": "hi", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "ee8596d4ba09", "b": "d ii n ee sh", "b_tid": "620d60ab84b9", "cls": "VLEN", "form": "D", "item": "VLEN2", "lang": "hi", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "0e3eacd1486f", "b": "s uu m i t", "b_tid": "9e90a47ea642", "cls": "VLEN", "form": "D", "item": "VLEN3", "lang": "hi", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "d39517438224", "b": "m ii n a l", "b_tid": "13017a5d227f", "cls": "VLEN", "form": "D", "item": "VLEN4", "lang": "hi", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "6773ceffd9ef", "b": "p uu n a m", "b_tid": "f64e97eaf0db", "cls": "VLEN", "form": "D", "item": "VLEN5", "lang": "hi", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "114880dc6c2d", "b": "r aa v i", "b_tid": "e5709e12f793", "cls": "VLEN", "form": "D", "item": "VLEN6", "lang": "hi", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "7b74f01a6489", "b": "j a r aa", "b_tid": "0294991f1dcb", "cls": "NUK", "form": "D", "item": "NUK1", "lang": "hi", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "162a42f882f7", "b": "ph a r ii d", "b_tid": "6a8007c973cb", "cls": "NUK", "form": "D", "item": "NUK2", "lang": "hi", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "c327000c4311", "b": "kh aa n", "b_tid": "940a652cb35a", "cls": "NUK", "form": "D", "item": "NUK3", "lang": "hi", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "74beb8a6e2ee", "b": "j ii n a t", "b_tid": "1fa2d30fe00e", "cls": "NUK", "form": "D", "item": "NUK4", "lang": "hi", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "64960c5a3a97", "b": "s a ph ii", "b_tid": "5edf05a4ce60", "cls": "NUK", "form": "D", "item": "NUK5", "lang": "hi", "sub": "NUK"}
+{"a": "q aa d i r", "a_tid": "74cd3dfe7ecf", "b": "k aa d i r", "b_tid": "5980c8199883", "cls": "NUK", "form": "D", "item": "NUK6", "lang": "hi", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "a2d7a0a976be", "b": "s ee l v a m", "b_tid": "abaf42072760", "cls": "EO", "form": "D", "item": "EO1", "lang": "hi", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "a358c55ef2e1", "b": "k oo m a l", "b_tid": "37773b69ac5c", "cls": "EO", "form": "D", "item": "EO2", "lang": "hi", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "1553da13616f", "b": "p ee r u m aa lx", "b_tid": "ddd5a550a89f", "cls": "EO", "form": "D", "item": "EO3", "lang": "hi", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "93bfa4085a98", "b": "v ee nx u", "b_tid": "ea8f39b0cab3", "cls": "EO", "form": "D", "item": "EO4", "lang": "hi", "sub": "EO"}
+{"a": "g o p u", "a_tid": "1e64400078a5", "b": "g oo p u", "b_tid": "084212eb57ce", "cls": "EO", "form": "D", "item": "EO5", "lang": "hi", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "4627eac2da1b", "b": "k oo dx i", "b_tid": "77df5ccb01ae", "cls": "EO", "form": "D", "item": "EO6", "lang": "hi", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "30d8509347f6", "b": "v aa lx i", "b_tid": "0a3075022284", "cls": "LIQ", "form": "D", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "30d8509347f6", "b": "v aa zh i", "b_tid": "0fd2f62c1af7", "cls": "LIQ", "form": "D", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "0a3075022284", "b": "v aa zh i", "b_tid": "0fd2f62c1af7", "cls": "LIQ", "form": "D", "item": "LIQ1", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "fd4a6d4630f2", "b": "k a lx a i", "b_tid": "f37f62a5ab63", "cls": "LIQ", "form": "D", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "fd4a6d4630f2", "b": "k a zh a i", "b_tid": "6fe23aa55bbb", "cls": "LIQ", "form": "D", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "f37f62a5ab63", "b": "k a zh a i", "b_tid": "6fe23aa55bbb", "cls": "LIQ", "form": "D", "item": "LIQ2", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "d2cf50344252", "b": "m a lx a r", "b_tid": "39a62a89dc7a", "cls": "LIQ", "form": "D", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "d2cf50344252", "b": "m a zh a r", "b_tid": "41f0e772df6e", "cls": "LIQ", "form": "D", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "39a62a89dc7a", "b": "m a zh a r", "b_tid": "41f0e772df6e", "cls": "LIQ", "form": "D", "item": "LIQ3", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "88dcfec328e6", "b": "a lx a k u", "b_tid": "9a521b446cf0", "cls": "LIQ", "form": "D", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "88dcfec328e6", "b": "a zh a k u", "b_tid": "44f0e256a98d", "cls": "LIQ", "form": "D", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "9a521b446cf0", "b": "a zh a k u", "b_tid": "44f0e256a98d", "cls": "LIQ", "form": "D", "item": "LIQ4", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "ce51b8a3cd1d", "b": "t a m i lx", "b_tid": "274465825655", "cls": "LIQ", "form": "D", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "ce51b8a3cd1d", "b": "t a m i zh", "b_tid": "c729b83f0bac", "cls": "LIQ", "form": "D", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "274465825655", "b": "t a m i zh", "b_tid": "c729b83f0bac", "cls": "LIQ", "form": "D", "item": "LIQ5", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "ee618faaff5f", "b": "p a lx a n i", "b_tid": "fadb3bd3e51a", "cls": "LIQ", "form": "D", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "ee618faaff5f", "b": "p a zh a n i", "b_tid": "3f21e79b2c9a", "cls": "LIQ", "form": "D", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "fadb3bd3e51a", "b": "p a zh a n i", "b_tid": "3f21e79b2c9a", "cls": "LIQ", "form": "D", "item": "LIQ6", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "caea50fa0d20", "b": "k a rx i", "b_tid": "e367d4b686cb", "cls": "RHO", "form": "D", "item": "RHO1", "lang": "hi", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "8d5557cad5c0", "b": "a rx i v u", "b_tid": "b93417854d2e", "cls": "RHO", "form": "D", "item": "RHO2", "lang": "hi", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "5c5e85da2ef7", "b": "m aa rx a nn", "b_tid": "389710875b04", "cls": "RHO", "form": "D", "item": "RHO3", "lang": "hi", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "b48f007a0487", "b": "k u rx i nj c i", "b_tid": "da29d86a141b", "cls": "RHO", "form": "D", "item": "RHO4", "lang": "hi", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "04914bbb4b62", "b": "p a rx a nn", "b_tid": "7db67867987f", "cls": "RHO", "form": "D", "item": "RHO5", "lang": "hi", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "1ae69a251e63", "b": "c ee rx a nn", "b_tid": "85dad81ae4a4", "cls": "RHO", "form": "D", "item": "RHO6", "lang": "hi", "sub": "RHO"}
+{"a": "p a l", "a_tid": "69067aa762ee", "b": "ph a l", "b_tid": "d2ad544a871b", "cls": "ASP", "form": "L0", "item": "ASP1", "lang": "hi", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "4b45d27855f6", "b": "kh a n a k", "b_tid": "0c19bc51c471", "cls": "ASP", "form": "L0", "item": "ASP2", "lang": "hi", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "66c6aae04721", "b": "th aa r aa", "b_tid": "1185e1630869", "cls": "ASP", "form": "L0", "item": "ASP3", "lang": "hi", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "53353ae117f6", "b": "ch a n d a n", "b_tid": "2344304d7f61", "cls": "ASP", "form": "L0", "item": "ASP4", "lang": "hi", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "c7821772ba69", "b": "txh i k aa", "b_tid": "e03389c5753a", "cls": "ASP", "form": "L0", "item": "ASP5", "lang": "hi", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "c93a2ef6daa0", "b": "s u kh ee sh", "b_tid": "9e691279c429", "cls": "ASP", "form": "L0", "item": "ASP6", "lang": "hi", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "874061bf22be", "b": "bh a r a t", "b_tid": "a8b88de30e26", "cls": "ASPV", "form": "L0", "item": "ASPV1", "lang": "hi", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "b223cf9785a9", "b": "dh a v a l", "b_tid": "345949d0072f", "cls": "ASPV", "form": "L0", "item": "ASPV2", "lang": "hi", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "af51f775f334", "b": "gh oo sh", "b_tid": "dab8d488f10f", "cls": "ASPV", "form": "L0", "item": "ASPV3", "lang": "hi", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "86b6d5f00bca", "b": "jh aa n s ii", "b_tid": "981825044bac", "cls": "ASPV", "form": "L0", "item": "ASPV4", "lang": "hi", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "ad45d8ad65ce", "b": "dxh oo l aa", "b_tid": "655eb1e425cf", "cls": "ASPV", "form": "L0", "item": "ASPV5", "lang": "hi", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "08fc17102f29", "b": "a bh i n a v", "b_tid": "2568d5dfc341", "cls": "ASPV", "form": "L0", "item": "ASPV6", "lang": "hi", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "7306b458a8f8", "b": "g oo p aa l", "b_tid": "60cacaf368f0", "cls": "VOI", "form": "L0", "item": "VOI1", "lang": "hi", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "d0a9da262e0e", "b": "d ii p aa", "b_tid": "91e66caefae7", "cls": "VOI", "form": "L0", "item": "VOI2", "lang": "hi", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "8dc5ca8011d9", "b": "b aa l aa", "b_tid": "12727c756c09", "cls": "VOI", "form": "L0", "item": "VOI3", "lang": "hi", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "a1425edb3069", "b": "j a n d u", "b_tid": "5526bc2ed872", "cls": "VOI", "form": "L0", "item": "VOI4", "lang": "hi", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "55555eddcdea", "b": "dx i n k uu", "b_tid": "b57dc8407c48", "cls": "VOI", "form": "L0", "item": "VOI5", "lang": "hi", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "7fc811019763", "b": "m u g ee sh", "b_tid": "cdedb6f1bb0f", "cls": "VOI", "form": "L0", "item": "VOI6", "lang": "hi", "sub": "VOI"}
+{"a": "k a m a l", "a_tid": "185ac889bea1", "b": "k aa m a l", "b_tid": "4e09e87019f2", "cls": "VLEN", "form": "L0", "item": "VLEN1", "lang": "hi", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "d993a3c85104", "b": "d ii n ee sh", "b_tid": "fb68c01ddc6b", "cls": "VLEN", "form": "L0", "item": "VLEN2", "lang": "hi", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "c42fdb5e51f9", "b": "s uu m i t", "b_tid": "1cbedfcdde87", "cls": "VLEN", "form": "L0", "item": "VLEN3", "lang": "hi", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "99c36ea90f7d", "b": "m ii n a l", "b_tid": "ff6c464b1485", "cls": "VLEN", "form": "L0", "item": "VLEN4", "lang": "hi", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "32888c80f515", "b": "p uu n a m", "b_tid": "ec28cb38f3cd", "cls": "VLEN", "form": "L0", "item": "VLEN5", "lang": "hi", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "ed6e2a7ed38a", "b": "r aa v i", "b_tid": "82995c412b87", "cls": "VLEN", "form": "L0", "item": "VLEN6", "lang": "hi", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "0e87733dd55f", "b": "j a r aa", "b_tid": "0d4bee751743", "cls": "NUK", "form": "L0", "item": "NUK1", "lang": "hi", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "6e9baa86edb4", "b": "ph a r ii d", "b_tid": "5cc99319f4bd", "cls": "NUK", "form": "L0", "item": "NUK2", "lang": "hi", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "9306bdf4029e", "b": "j ii n a t", "b_tid": "6949899f6b29", "cls": "NUK", "form": "L0", "item": "NUK4", "lang": "hi", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "92ce2b4bad32", "b": "s a ph ii", "b_tid": "0bdfc697d9b8", "cls": "NUK", "form": "L0", "item": "NUK5", "lang": "hi", "sub": "NUK"}
+{"a": "q aa d i r", "a_tid": "72463ee2e848", "b": "k aa d i r", "b_tid": "05246dca1a5a", "cls": "NUK", "form": "L0", "item": "NUK6", "lang": "hi", "sub": "NUK"}
+{"a": "v aa l i", "a_tid": "efa2c6a2ecb0", "b": "v aa zh i", "b_tid": "37eeacd64dad", "cls": "LIQ", "form": "L0", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "f9021abc731f", "b": "v aa zh i", "b_tid": "37eeacd64dad", "cls": "LIQ", "form": "L0", "item": "LIQ1", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "29b126a1fea3", "b": "k a zh a i", "b_tid": "a42b327ade3a", "cls": "LIQ", "form": "L0", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "0d7782ea9cf9", "b": "k a zh a i", "b_tid": "a42b327ade3a", "cls": "LIQ", "form": "L0", "item": "LIQ2", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "bfb4084df94b", "b": "m a zh a r", "b_tid": "219e2a9037cf", "cls": "LIQ", "form": "L0", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "537d0f82a4f6", "b": "m a zh a r", "b_tid": "219e2a9037cf", "cls": "LIQ", "form": "L0", "item": "LIQ3", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "7a82bf5bf1dc", "b": "a zh a k u", "b_tid": "8e5a7c6581e8", "cls": "LIQ", "form": "L0", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "b5458d60a11a", "b": "a zh a k u", "b_tid": "8e5a7c6581e8", "cls": "LIQ", "form": "L0", "item": "LIQ4", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "bdee3710ce7d", "b": "t a m i zh", "b_tid": "bdaf750ff399", "cls": "LIQ", "form": "L0", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "530dbc49550d", "b": "t a m i zh", "b_tid": "bdaf750ff399", "cls": "LIQ", "form": "L0", "item": "LIQ5", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "4e20271f4d0f", "b": "p a zh a n i", "b_tid": "937835a59de4", "cls": "LIQ", "form": "L0", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "7c4c9ebbb8b5", "b": "p a zh a n i", "b_tid": "937835a59de4", "cls": "LIQ", "form": "L0", "item": "LIQ6", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "p a l", "a_tid": "d165f9779486", "b": "ph a l", "b_tid": "314b0a313e9b", "cls": "ASP", "form": "L1", "item": "ASP1", "lang": "hi", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "e14f2b4b1ff6", "b": "kh a n a k", "b_tid": "4b9c060eabe6", "cls": "ASP", "form": "L1", "item": "ASP2", "lang": "hi", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "2865a7f1934a", "b": "th aa r aa", "b_tid": "5f60eb0449b9", "cls": "ASP", "form": "L1", "item": "ASP3", "lang": "hi", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "dd1a4e5b9167", "b": "ch a n d a n", "b_tid": "5a89b91e539e", "cls": "ASP", "form": "L1", "item": "ASP4", "lang": "hi", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "34460316300e", "b": "txh i k aa", "b_tid": "5ab995664b22", "cls": "ASP", "form": "L1", "item": "ASP5", "lang": "hi", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "2b8d86d0fe84", "b": "s u kh ee sh", "b_tid": "a64830f24078", "cls": "ASP", "form": "L1", "item": "ASP6", "lang": "hi", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "8a4356ba4a67", "b": "bh a r a t", "b_tid": "bb9a3325e935", "cls": "ASPV", "form": "L1", "item": "ASPV1", "lang": "hi", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "4cf260607f9e", "b": "dh a v a l", "b_tid": "d5072b8cf459", "cls": "ASPV", "form": "L1", "item": "ASPV2", "lang": "hi", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "7a0b01b499cb", "b": "gh oo sh", "b_tid": "01314c1391cd", "cls": "ASPV", "form": "L1", "item": "ASPV3", "lang": "hi", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "06de92879be7", "b": "jh aa n s ii", "b_tid": "37d02ede07ed", "cls": "ASPV", "form": "L1", "item": "ASPV4", "lang": "hi", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "53169359a4b3", "b": "dxh oo l aa", "b_tid": "64f28a2315c3", "cls": "ASPV", "form": "L1", "item": "ASPV5", "lang": "hi", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "0e24e0f87c73", "b": "a bh i n a v", "b_tid": "d2a7f29c3de2", "cls": "ASPV", "form": "L1", "item": "ASPV6", "lang": "hi", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "a49b7d295a25", "b": "g oo p aa l", "b_tid": "b319ae3e6b7b", "cls": "VOI", "form": "L1", "item": "VOI1", "lang": "hi", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "861a5576c588", "b": "d ii p aa", "b_tid": "37487c84b13a", "cls": "VOI", "form": "L1", "item": "VOI2", "lang": "hi", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "5fcdb0d91b30", "b": "b aa l aa", "b_tid": "f3d3bdb1b4b3", "cls": "VOI", "form": "L1", "item": "VOI3", "lang": "hi", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "e40f7e87ffd0", "b": "j a n d u", "b_tid": "6e096a7619fc", "cls": "VOI", "form": "L1", "item": "VOI4", "lang": "hi", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "34ed6165ec84", "b": "dx i n k uu", "b_tid": "c9569f3531c8", "cls": "VOI", "form": "L1", "item": "VOI5", "lang": "hi", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "f9a4be180121", "b": "m u g ee sh", "b_tid": "c2961be3fa14", "cls": "VOI", "form": "L1", "item": "VOI6", "lang": "hi", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "2865a7f1934a", "b": "tx aa r aa", "b_tid": "826d39c5139f", "cls": "RET", "form": "L1", "item": "RET1", "lang": "hi", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "93d60e7893fd", "b": "dx a m a n", "b_tid": "e1068b60fa0b", "cls": "RET", "form": "L1", "item": "RET2", "lang": "hi", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "ec8af8a65fda", "b": "k a nx i k aa", "b_tid": "12473286fd67", "cls": "RET", "form": "L1", "item": "RET3", "lang": "hi", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "8a63e87b6ad7", "b": "txh aa k u r", "b_tid": "3d692fecfec3", "cls": "RET", "form": "L1", "item": "RET4", "lang": "hi", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "9dd04a20031b", "b": "m oo tx ii", "b_tid": "24e680e60bcb", "cls": "RET", "form": "L1", "item": "RET5", "lang": "hi", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "ed0f7eeeb442", "b": "p a n dx i t", "b_tid": "c25114460bba", "cls": "RET", "form": "L1", "item": "RET6", "lang": "hi", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "096d3d2cb222", "b": "k aa m a l", "b_tid": "dd457980b511", "cls": "VLEN", "form": "L1", "item": "VLEN1", "lang": "hi", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "2abdbc8565eb", "b": "d ii n ee sh", "b_tid": "73eb27b929ce", "cls": "VLEN", "form": "L1", "item": "VLEN2", "lang": "hi", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "1b1dd19bb865", "b": "s uu m i t", "b_tid": "22e86780f510", "cls": "VLEN", "form": "L1", "item": "VLEN3", "lang": "hi", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "14889fcf1554", "b": "m ii n a l", "b_tid": "e54dd3e4af82", "cls": "VLEN", "form": "L1", "item": "VLEN4", "lang": "hi", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "c7c22e4443e2", "b": "p uu n a m", "b_tid": "5e3ab221620f", "cls": "VLEN", "form": "L1", "item": "VLEN5", "lang": "hi", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "f63d2bc07bad", "b": "r aa v i", "b_tid": "d962ec7e3237", "cls": "VLEN", "form": "L1", "item": "VLEN6", "lang": "hi", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "85cac84df94a", "b": "j a r aa", "b_tid": "b5d16c7e1c21", "cls": "NUK", "form": "L1", "item": "NUK1", "lang": "hi", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "76663eb9a4f7", "b": "ph a r ii d", "b_tid": "5bcb386305b5", "cls": "NUK", "form": "L1", "item": "NUK2", "lang": "hi", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "8fcba6c40bcc", "b": "kh aa n", "b_tid": "be06246706b0", "cls": "NUK", "form": "L1", "item": "NUK3", "lang": "hi", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "f0ec42ba75aa", "b": "j ii n a t", "b_tid": "026141e157e0", "cls": "NUK", "form": "L1", "item": "NUK4", "lang": "hi", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "46dcf03cae1b", "b": "s a ph ii", "b_tid": "859c330aa725", "cls": "NUK", "form": "L1", "item": "NUK5", "lang": "hi", "sub": "NUK"}
+{"a": "q aa d i r", "a_tid": "0cddbf1f09e7", "b": "k aa d i r", "b_tid": "b70466206500", "cls": "NUK", "form": "L1", "item": "NUK6", "lang": "hi", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "a43b3d7af262", "b": "s ee l v a m", "b_tid": "6f1c333a9b2d", "cls": "EO", "form": "L1", "item": "EO1", "lang": "hi", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "6803c4365003", "b": "k oo m a l", "b_tid": "c2054d35b61d", "cls": "EO", "form": "L1", "item": "EO2", "lang": "hi", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "24358c53560d", "b": "p ee r u m aa lx", "b_tid": "baa0d3715f3a", "cls": "EO", "form": "L1", "item": "EO3", "lang": "hi", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "6606252b657a", "b": "v ee nx u", "b_tid": "6188f18b6721", "cls": "EO", "form": "L1", "item": "EO4", "lang": "hi", "sub": "EO"}
+{"a": "g o p u", "a_tid": "e93a74678571", "b": "g oo p u", "b_tid": "a35b1b75f3da", "cls": "EO", "form": "L1", "item": "EO5", "lang": "hi", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "40cfdfe5549b", "b": "k oo dx i", "b_tid": "fda598d9c780", "cls": "EO", "form": "L1", "item": "EO6", "lang": "hi", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "f3c3abca2de7", "b": "v aa lx i", "b_tid": "0d7eba718d28", "cls": "LIQ", "form": "L1", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "f3c3abca2de7", "b": "v aa zh i", "b_tid": "bb6f88757ef0", "cls": "LIQ", "form": "L1", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "0d7eba718d28", "b": "v aa zh i", "b_tid": "bb6f88757ef0", "cls": "LIQ", "form": "L1", "item": "LIQ1", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "2dc49b124cc3", "b": "k a lx a i", "b_tid": "5fdece2552f7", "cls": "LIQ", "form": "L1", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "2dc49b124cc3", "b": "k a zh a i", "b_tid": "7d01fe651a82", "cls": "LIQ", "form": "L1", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "5fdece2552f7", "b": "k a zh a i", "b_tid": "7d01fe651a82", "cls": "LIQ", "form": "L1", "item": "LIQ2", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "3f3ab812f800", "b": "m a lx a r", "b_tid": "ecdf3fcd17b5", "cls": "LIQ", "form": "L1", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "3f3ab812f800", "b": "m a zh a r", "b_tid": "e77134c1d87a", "cls": "LIQ", "form": "L1", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "ecdf3fcd17b5", "b": "m a zh a r", "b_tid": "e77134c1d87a", "cls": "LIQ", "form": "L1", "item": "LIQ3", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "669b5e3674e1", "b": "a lx a k u", "b_tid": "c2053c2fde07", "cls": "LIQ", "form": "L1", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "669b5e3674e1", "b": "a zh a k u", "b_tid": "b77269e302a2", "cls": "LIQ", "form": "L1", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "c2053c2fde07", "b": "a zh a k u", "b_tid": "b77269e302a2", "cls": "LIQ", "form": "L1", "item": "LIQ4", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "fd6b620157da", "b": "t a m i lx", "b_tid": "714918b2df11", "cls": "LIQ", "form": "L1", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "fd6b620157da", "b": "t a m i zh", "b_tid": "908c3b16801e", "cls": "LIQ", "form": "L1", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "714918b2df11", "b": "t a m i zh", "b_tid": "908c3b16801e", "cls": "LIQ", "form": "L1", "item": "LIQ5", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "d9321c9f1865", "b": "p a lx a n i", "b_tid": "d8062cdc62d8", "cls": "LIQ", "form": "L1", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "d9321c9f1865", "b": "p a zh a n i", "b_tid": "9b92704be14d", "cls": "LIQ", "form": "L1", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "d8062cdc62d8", "b": "p a zh a n i", "b_tid": "9b92704be14d", "cls": "LIQ", "form": "L1", "item": "LIQ6", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "9669d15c72e7", "b": "k a rx i", "b_tid": "064d23a92249", "cls": "RHO", "form": "L1", "item": "RHO1", "lang": "hi", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "f78d3d371855", "b": "a rx i v u", "b_tid": "2da08d791bc4", "cls": "RHO", "form": "L1", "item": "RHO2", "lang": "hi", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "353c742d0bf0", "b": "m aa rx a nn", "b_tid": "18cf234b18a6", "cls": "RHO", "form": "L1", "item": "RHO3", "lang": "hi", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "2f51a0e17d11", "b": "k u rx i nj c i", "b_tid": "58d31acf2e0f", "cls": "RHO", "form": "L1", "item": "RHO4", "lang": "hi", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "74bb78206419", "b": "p a rx a nn", "b_tid": "1821ad67e383", "cls": "RHO", "form": "L1", "item": "RHO5", "lang": "hi", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "0b54a3bf8703", "b": "c ee rx a nn", "b_tid": "779fb7fd9711", "cls": "RHO", "form": "L1", "item": "RHO6", "lang": "hi", "sub": "RHO"}
+{"a": "c a n d u", "a_tid": "164355ee5e1a", "b": "j a n d u", "b_tid": "8465220f4989", "cls": "VOI", "form": "T1", "item": "VOI4", "lang": "hi", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "91afa2e57872", "b": "tx aa r aa", "b_tid": "41045c9ccc4a", "cls": "RET", "form": "T1", "item": "RET1", "lang": "hi", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "373939cad43a", "b": "dx a m a n", "b_tid": "12c549257c05", "cls": "RET", "form": "T1", "item": "RET2", "lang": "hi", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "54710b0ef536", "b": "k a nx i k aa", "b_tid": "8a5401f9cbfa", "cls": "RET", "form": "T1", "item": "RET3", "lang": "hi", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "2cbf2e23f04f", "b": "txh aa k u r", "b_tid": "f68416f874f5", "cls": "RET", "form": "T1", "item": "RET4", "lang": "hi", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "9eeb65318630", "b": "m oo tx ii", "b_tid": "b10660e57540", "cls": "RET", "form": "T1", "item": "RET5", "lang": "hi", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "c88a4e6f2502", "b": "p a n dx i t", "b_tid": "c10a90a1bca3", "cls": "RET", "form": "T1", "item": "RET6", "lang": "hi", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "9543bb137de1", "b": "k aa m a l", "b_tid": "e34df01bcdb1", "cls": "VLEN", "form": "T1", "item": "VLEN1", "lang": "hi", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "4466827a4729", "b": "d ii n ee sh", "b_tid": "2c4040604a56", "cls": "VLEN", "form": "T1", "item": "VLEN2", "lang": "hi", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "7691ada863a4", "b": "s uu m i t", "b_tid": "df2d7ba9296f", "cls": "VLEN", "form": "T1", "item": "VLEN3", "lang": "hi", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "0bf46c195654", "b": "m ii n a l", "b_tid": "2730a80cb088", "cls": "VLEN", "form": "T1", "item": "VLEN4", "lang": "hi", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "f7a088b67166", "b": "p uu n a m", "b_tid": "358eaf46cc1e", "cls": "VLEN", "form": "T1", "item": "VLEN5", "lang": "hi", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "dbcd11a1631b", "b": "r aa v i", "b_tid": "601cb10cabb0", "cls": "VLEN", "form": "T1", "item": "VLEN6", "lang": "hi", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "e2dbf0e57d44", "b": "j a r aa", "b_tid": "ab29d4186f37", "cls": "NUK", "form": "T1", "item": "NUK1", "lang": "hi", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "00599f41b9be", "b": "ph a r ii d", "b_tid": "e3096175491c", "cls": "NUK", "form": "T1", "item": "NUK2", "lang": "hi", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "1d5dbbea7d95", "b": "kh aa n", "b_tid": "96e839067cfa", "cls": "NUK", "form": "T1", "item": "NUK3", "lang": "hi", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "722b9192d48f", "b": "j ii n a t", "b_tid": "82a4bd04315b", "cls": "NUK", "form": "T1", "item": "NUK4", "lang": "hi", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "fb21ac89fb0f", "b": "s a ph ii", "b_tid": "5f620f4c06bc", "cls": "NUK", "form": "T1", "item": "NUK5", "lang": "hi", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "06af69bca876", "b": "s ee l v a m", "b_tid": "6ec0770c86c5", "cls": "EO", "form": "T1", "item": "EO1", "lang": "hi", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "de9af5518478", "b": "k oo m a l", "b_tid": "1257077a91f2", "cls": "EO", "form": "T1", "item": "EO2", "lang": "hi", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "0772b8cc365a", "b": "p ee r u m aa lx", "b_tid": "1e93fcf9eb08", "cls": "EO", "form": "T1", "item": "EO3", "lang": "hi", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "e5f6a7bf05ad", "b": "v ee nx u", "b_tid": "aca2c843c5f0", "cls": "EO", "form": "T1", "item": "EO4", "lang": "hi", "sub": "EO"}
+{"a": "g o p u", "a_tid": "707a79b77e1f", "b": "g oo p u", "b_tid": "e34153091090", "cls": "EO", "form": "T1", "item": "EO5", "lang": "hi", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "9d8b930b2489", "b": "k oo dx i", "b_tid": "221f6abe018d", "cls": "EO", "form": "T1", "item": "EO6", "lang": "hi", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "af37f322d56c", "b": "v aa lx i", "b_tid": "f418e9c816e6", "cls": "LIQ", "form": "T1", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "af37f322d56c", "b": "v aa zh i", "b_tid": "58e71833e0d4", "cls": "LIQ", "form": "T1", "item": "LIQ1", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "f418e9c816e6", "b": "v aa zh i", "b_tid": "58e71833e0d4", "cls": "LIQ", "form": "T1", "item": "LIQ1", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "35b7d562b89d", "b": "k a lx a i", "b_tid": "51a5d39326c0", "cls": "LIQ", "form": "T1", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "35b7d562b89d", "b": "k a zh a i", "b_tid": "8e09d6c67f0d", "cls": "LIQ", "form": "T1", "item": "LIQ2", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "51a5d39326c0", "b": "k a zh a i", "b_tid": "8e09d6c67f0d", "cls": "LIQ", "form": "T1", "item": "LIQ2", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "20cd56a869ae", "b": "m a lx a r", "b_tid": "ecb5ef72e4fd", "cls": "LIQ", "form": "T1", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "20cd56a869ae", "b": "m a zh a r", "b_tid": "cd1825e4b482", "cls": "LIQ", "form": "T1", "item": "LIQ3", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "ecb5ef72e4fd", "b": "m a zh a r", "b_tid": "cd1825e4b482", "cls": "LIQ", "form": "T1", "item": "LIQ3", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "aeaa0bc00b4b", "b": "a lx a k u", "b_tid": "cf1663986d5c", "cls": "LIQ", "form": "T1", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "aeaa0bc00b4b", "b": "a zh a k u", "b_tid": "56aa2c63a728", "cls": "LIQ", "form": "T1", "item": "LIQ4", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "cf1663986d5c", "b": "a zh a k u", "b_tid": "56aa2c63a728", "cls": "LIQ", "form": "T1", "item": "LIQ4", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "1dab67899abb", "b": "t a m i lx", "b_tid": "ba36bd8d558d", "cls": "LIQ", "form": "T1", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "1dab67899abb", "b": "t a m i zh", "b_tid": "2d49010edcd8", "cls": "LIQ", "form": "T1", "item": "LIQ5", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "ba36bd8d558d", "b": "t a m i zh", "b_tid": "2d49010edcd8", "cls": "LIQ", "form": "T1", "item": "LIQ5", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "8b0c715ec06b", "b": "p a lx a n i", "b_tid": "d13388941fbf", "cls": "LIQ", "form": "T1", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "8b0c715ec06b", "b": "p a zh a n i", "b_tid": "754cdb1a21b2", "cls": "LIQ", "form": "T1", "item": "LIQ6", "lang": "hi", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "d13388941fbf", "b": "p a zh a n i", "b_tid": "754cdb1a21b2", "cls": "LIQ", "form": "T1", "item": "LIQ6", "lang": "hi", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "1c919134951f", "b": "k a rx i", "b_tid": "ec424740efa9", "cls": "RHO", "form": "T1", "item": "RHO1", "lang": "hi", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "11cb12c4c36b", "b": "a rx i v u", "b_tid": "c82d4b250064", "cls": "RHO", "form": "T1", "item": "RHO2", "lang": "hi", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "da6b758acd32", "b": "m aa rx a nn", "b_tid": "59609c4aab2f", "cls": "RHO", "form": "T1", "item": "RHO3", "lang": "hi", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "aa682baa5a1b", "b": "k u rx i nj c i", "b_tid": "536e4cbf9bf7", "cls": "RHO", "form": "T1", "item": "RHO4", "lang": "hi", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "962fd650619e", "b": "p a rx a nn", "b_tid": "6150eceb84f8", "cls": "RHO", "form": "T1", "item": "RHO5", "lang": "hi", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "c84465e169de", "b": "c ee rx a nn", "b_tid": "ebb879a2fdd6", "cls": "RHO", "form": "T1", "item": "RHO6", "lang": "hi", "sub": "RHO"}
+{"a": "t aa r aa", "a_tid": "848516d98495", "b": "tx aa r aa", "b_tid": "72a181918eae", "cls": "RET", "form": "T0", "item": "RET1", "lang": "ta", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "5633a59ca9f6", "b": "dx a m a n", "b_tid": "015ff6bc9ce3", "cls": "RET", "form": "T0", "item": "RET2", "lang": "ta", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "cbfddf4e77cc", "b": "k a nx i k aa", "b_tid": "44de553a6d52", "cls": "RET", "form": "T0", "item": "RET3", "lang": "ta", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "d2b3f3afec6e", "b": "txh aa k u r", "b_tid": "25d27624b421", "cls": "RET", "form": "T0", "item": "RET4", "lang": "ta", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "1fb7d2463dd9", "b": "m oo tx ii", "b_tid": "2838a2ee0673", "cls": "RET", "form": "T0", "item": "RET5", "lang": "ta", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "95f6d457dcfe", "b": "p a n dx i t", "b_tid": "f4977512d1cd", "cls": "RET", "form": "T0", "item": "RET6", "lang": "ta", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "0e1e79b8f70a", "b": "k aa m a l", "b_tid": "798a252b753a", "cls": "VLEN", "form": "T0", "item": "VLEN1", "lang": "ta", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "4fb44891f64b", "b": "d ii n ee sh", "b_tid": "2693fcbbaa78", "cls": "VLEN", "form": "T0", "item": "VLEN2", "lang": "ta", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "9f2dd4d6f735", "b": "s uu m i t", "b_tid": "5bfc88e4f6dd", "cls": "VLEN", "form": "T0", "item": "VLEN3", "lang": "ta", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "3ba3192a4155", "b": "m ii n a l", "b_tid": "5ff9761f4c1f", "cls": "VLEN", "form": "T0", "item": "VLEN4", "lang": "ta", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "9157080fd9f5", "b": "p uu n a m", "b_tid": "7866d94f5b3f", "cls": "VLEN", "form": "T0", "item": "VLEN5", "lang": "ta", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "717b664f8eb5", "b": "r aa v i", "b_tid": "77516049e146", "cls": "VLEN", "form": "T0", "item": "VLEN6", "lang": "ta", "sub": "VLEN"}
+{"a": "s e l v a m", "a_tid": "15e4d505afd2", "b": "s ee l v a m", "b_tid": "a639eeea917c", "cls": "EO", "form": "T0", "item": "EO1", "lang": "ta", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "a652d814624a", "b": "k oo m a l", "b_tid": "50b01603b29c", "cls": "EO", "form": "T0", "item": "EO2", "lang": "ta", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "860bde210a6b", "b": "p ee r u m aa lx", "b_tid": "205a6845c7fc", "cls": "EO", "form": "T0", "item": "EO3", "lang": "ta", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "2b1fd8d129df", "b": "v ee nx u", "b_tid": "fa3907d17382", "cls": "EO", "form": "T0", "item": "EO4", "lang": "ta", "sub": "EO"}
+{"a": "g o p u", "a_tid": "471471554f89", "b": "g oo p u", "b_tid": "6033db96e661", "cls": "EO", "form": "T0", "item": "EO5", "lang": "ta", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "97c67240ab7c", "b": "k oo dx i", "b_tid": "6552c3baf23c", "cls": "EO", "form": "T0", "item": "EO6", "lang": "ta", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "198c38f030c2", "b": "v aa lx i", "b_tid": "78814c44c27a", "cls": "LIQ", "form": "T0", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "198c38f030c2", "b": "v aa zh i", "b_tid": "7e581cfa975d", "cls": "LIQ", "form": "T0", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "78814c44c27a", "b": "v aa zh i", "b_tid": "7e581cfa975d", "cls": "LIQ", "form": "T0", "item": "LIQ1", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "6471b41b1845", "b": "k a lx a i", "b_tid": "e452c388d0a5", "cls": "LIQ", "form": "T0", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "6471b41b1845", "b": "k a zh a i", "b_tid": "ed29305f1bb2", "cls": "LIQ", "form": "T0", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "e452c388d0a5", "b": "k a zh a i", "b_tid": "ed29305f1bb2", "cls": "LIQ", "form": "T0", "item": "LIQ2", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "82184ea57baf", "b": "m a lx a r", "b_tid": "7c8fe97b0660", "cls": "LIQ", "form": "T0", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "82184ea57baf", "b": "m a zh a r", "b_tid": "5a1ef31cefe9", "cls": "LIQ", "form": "T0", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "7c8fe97b0660", "b": "m a zh a r", "b_tid": "5a1ef31cefe9", "cls": "LIQ", "form": "T0", "item": "LIQ3", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "7b8f1e7741f3", "b": "a lx a k u", "b_tid": "9112a7c1aa33", "cls": "LIQ", "form": "T0", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "7b8f1e7741f3", "b": "a zh a k u", "b_tid": "aafbcb3fe94e", "cls": "LIQ", "form": "T0", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "9112a7c1aa33", "b": "a zh a k u", "b_tid": "aafbcb3fe94e", "cls": "LIQ", "form": "T0", "item": "LIQ4", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "bcf9b0e55dbb", "b": "t a m i lx", "b_tid": "ed0d1af3e7ed", "cls": "LIQ", "form": "T0", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "bcf9b0e55dbb", "b": "t a m i zh", "b_tid": "5c530309a58c", "cls": "LIQ", "form": "T0", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "ed0d1af3e7ed", "b": "t a m i zh", "b_tid": "5c530309a58c", "cls": "LIQ", "form": "T0", "item": "LIQ5", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "805dda841542", "b": "p a lx a n i", "b_tid": "716a0ede4e25", "cls": "LIQ", "form": "T0", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "805dda841542", "b": "p a zh a n i", "b_tid": "50ca8185c69a", "cls": "LIQ", "form": "T0", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "716a0ede4e25", "b": "p a zh a n i", "b_tid": "50ca8185c69a", "cls": "LIQ", "form": "T0", "item": "LIQ6", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "dd6c85999565", "b": "k a rx i", "b_tid": "20e4f34d77b0", "cls": "RHO", "form": "T0", "item": "RHO1", "lang": "ta", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "505f47025158", "b": "a rx i v u", "b_tid": "a3415f43d803", "cls": "RHO", "form": "T0", "item": "RHO2", "lang": "ta", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "1a5683a5dc6c", "b": "m aa rx a nn", "b_tid": "abc41df5f0cf", "cls": "RHO", "form": "T0", "item": "RHO3", "lang": "ta", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "76f5ad599df8", "b": "k u rx i nj c i", "b_tid": "8c70bc0843af", "cls": "RHO", "form": "T0", "item": "RHO4", "lang": "ta", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "cd1b2fb43b75", "b": "p a rx a nn", "b_tid": "911d6c2e1f65", "cls": "RHO", "form": "T0", "item": "RHO5", "lang": "ta", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "3e6c4f09e4df", "b": "c ee rx a nn", "b_tid": "931505655547", "cls": "RHO", "form": "T0", "item": "RHO6", "lang": "ta", "sub": "RHO"}
+{"a": "c a n d u", "a_tid": "a7d5f21b5c67", "b": "j a n d u", "b_tid": "e42c4ad699d7", "cls": "VOI", "form": "T1", "item": "VOI4", "lang": "ta", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "f01f29218b40", "b": "tx aa r aa", "b_tid": "fd901d42dfe3", "cls": "RET", "form": "T1", "item": "RET1", "lang": "ta", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "87b28a4c2113", "b": "dx a m a n", "b_tid": "14e7aa9ed8b0", "cls": "RET", "form": "T1", "item": "RET2", "lang": "ta", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "9b400d8bdf2d", "b": "k a nx i k aa", "b_tid": "2f016ea3d19e", "cls": "RET", "form": "T1", "item": "RET3", "lang": "ta", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "095a64c214d9", "b": "txh aa k u r", "b_tid": "a57bffecdb14", "cls": "RET", "form": "T1", "item": "RET4", "lang": "ta", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "7e4fda2c7cbd", "b": "m oo tx ii", "b_tid": "eb0266f96132", "cls": "RET", "form": "T1", "item": "RET5", "lang": "ta", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "5251c39134ee", "b": "p a n dx i t", "b_tid": "d8ba15c6685c", "cls": "RET", "form": "T1", "item": "RET6", "lang": "ta", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "f634fb5bc4b4", "b": "k aa m a l", "b_tid": "88410fd078b9", "cls": "VLEN", "form": "T1", "item": "VLEN1", "lang": "ta", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "e3df63974346", "b": "d ii n ee sh", "b_tid": "6b4ee7b22d27", "cls": "VLEN", "form": "T1", "item": "VLEN2", "lang": "ta", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "d3fe3bcd906a", "b": "s uu m i t", "b_tid": "1778535a6747", "cls": "VLEN", "form": "T1", "item": "VLEN3", "lang": "ta", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "e2addd85c110", "b": "m ii n a l", "b_tid": "c08a8c154fc4", "cls": "VLEN", "form": "T1", "item": "VLEN4", "lang": "ta", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "9a60aa5bd863", "b": "p uu n a m", "b_tid": "f710f4286bb9", "cls": "VLEN", "form": "T1", "item": "VLEN5", "lang": "ta", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "a3e50e659059", "b": "r aa v i", "b_tid": "2400d96b2a1b", "cls": "VLEN", "form": "T1", "item": "VLEN6", "lang": "ta", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "35da2c27a3c0", "b": "j a r aa", "b_tid": "5573c443977d", "cls": "NUK", "form": "T1", "item": "NUK1", "lang": "ta", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "24cf45ba308f", "b": "ph a r ii d", "b_tid": "6bbdaadcfe03", "cls": "NUK", "form": "T1", "item": "NUK2", "lang": "ta", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "c16e5a970b6f", "b": "kh aa n", "b_tid": "b889c2566dc3", "cls": "NUK", "form": "T1", "item": "NUK3", "lang": "ta", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "1ebd68775fd8", "b": "j ii n a t", "b_tid": "d6e94cf143ac", "cls": "NUK", "form": "T1", "item": "NUK4", "lang": "ta", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "07898068bec8", "b": "s a ph ii", "b_tid": "7ae8fa288722", "cls": "NUK", "form": "T1", "item": "NUK5", "lang": "ta", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "3a99b4cdeca9", "b": "s ee l v a m", "b_tid": "fa0e5d129c02", "cls": "EO", "form": "T1", "item": "EO1", "lang": "ta", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "bdd6b9caa034", "b": "k oo m a l", "b_tid": "f35f88b99f47", "cls": "EO", "form": "T1", "item": "EO2", "lang": "ta", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "5088a9aaccb7", "b": "p ee r u m aa lx", "b_tid": "6beaa42c7543", "cls": "EO", "form": "T1", "item": "EO3", "lang": "ta", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "94ee6c8e0d6b", "b": "v ee nx u", "b_tid": "7322f6711843", "cls": "EO", "form": "T1", "item": "EO4", "lang": "ta", "sub": "EO"}
+{"a": "g o p u", "a_tid": "d4a1bb20e882", "b": "g oo p u", "b_tid": "3a1a38646b1d", "cls": "EO", "form": "T1", "item": "EO5", "lang": "ta", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "e4dfcee2948b", "b": "k oo dx i", "b_tid": "fa0a0c33ad99", "cls": "EO", "form": "T1", "item": "EO6", "lang": "ta", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "62fd84bf9e77", "b": "v aa lx i", "b_tid": "892fe5f276d4", "cls": "LIQ", "form": "T1", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "62fd84bf9e77", "b": "v aa zh i", "b_tid": "127b1fce0a93", "cls": "LIQ", "form": "T1", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "892fe5f276d4", "b": "v aa zh i", "b_tid": "127b1fce0a93", "cls": "LIQ", "form": "T1", "item": "LIQ1", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "2f939ee1eef9", "b": "k a lx a i", "b_tid": "4a52b53bff7f", "cls": "LIQ", "form": "T1", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "2f939ee1eef9", "b": "k a zh a i", "b_tid": "df87980247be", "cls": "LIQ", "form": "T1", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "4a52b53bff7f", "b": "k a zh a i", "b_tid": "df87980247be", "cls": "LIQ", "form": "T1", "item": "LIQ2", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "0f0c240129f8", "b": "m a lx a r", "b_tid": "e4db2c22682a", "cls": "LIQ", "form": "T1", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "0f0c240129f8", "b": "m a zh a r", "b_tid": "268ee9ae5a3b", "cls": "LIQ", "form": "T1", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "e4db2c22682a", "b": "m a zh a r", "b_tid": "268ee9ae5a3b", "cls": "LIQ", "form": "T1", "item": "LIQ3", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "21c9019caf60", "b": "a lx a k u", "b_tid": "3ad8027d1d39", "cls": "LIQ", "form": "T1", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "21c9019caf60", "b": "a zh a k u", "b_tid": "07c6da2ca1c3", "cls": "LIQ", "form": "T1", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "3ad8027d1d39", "b": "a zh a k u", "b_tid": "07c6da2ca1c3", "cls": "LIQ", "form": "T1", "item": "LIQ4", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "bdfc6a5f0e83", "b": "t a m i lx", "b_tid": "84d55efc9ec6", "cls": "LIQ", "form": "T1", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "bdfc6a5f0e83", "b": "t a m i zh", "b_tid": "bfcf3f25ea6a", "cls": "LIQ", "form": "T1", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "84d55efc9ec6", "b": "t a m i zh", "b_tid": "bfcf3f25ea6a", "cls": "LIQ", "form": "T1", "item": "LIQ5", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "22434d815b79", "b": "p a lx a n i", "b_tid": "845345a7fb28", "cls": "LIQ", "form": "T1", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "22434d815b79", "b": "p a zh a n i", "b_tid": "d6db53a666ec", "cls": "LIQ", "form": "T1", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "845345a7fb28", "b": "p a zh a n i", "b_tid": "d6db53a666ec", "cls": "LIQ", "form": "T1", "item": "LIQ6", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "bcb34812df90", "b": "k a rx i", "b_tid": "997b8f925a02", "cls": "RHO", "form": "T1", "item": "RHO1", "lang": "ta", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "328ba6b4dee3", "b": "a rx i v u", "b_tid": "9e9c356ef15f", "cls": "RHO", "form": "T1", "item": "RHO2", "lang": "ta", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "d23f0a414a94", "b": "m aa rx a nn", "b_tid": "275aa580b387", "cls": "RHO", "form": "T1", "item": "RHO3", "lang": "ta", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "ee05fd531d98", "b": "k u rx i nj c i", "b_tid": "3772449fedef", "cls": "RHO", "form": "T1", "item": "RHO4", "lang": "ta", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "570da69f99b9", "b": "p a rx a nn", "b_tid": "81a49eb365ab", "cls": "RHO", "form": "T1", "item": "RHO5", "lang": "ta", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "a22e3d8a2e56", "b": "c ee rx a nn", "b_tid": "d9798c9c7170", "cls": "RHO", "form": "T1", "item": "RHO6", "lang": "ta", "sub": "RHO"}
+{"a": "p a l", "a_tid": "8d80cd0dadfd", "b": "ph a l", "b_tid": "9e6748dcaebf", "cls": "ASP", "form": "T2", "item": "ASP1", "lang": "ta", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "b8d7df7c3c86", "b": "kh a n a k", "b_tid": "10bfe23b180d", "cls": "ASP", "form": "T2", "item": "ASP2", "lang": "ta", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "ac4ce14c66cf", "b": "th aa r aa", "b_tid": "b19187ed9b57", "cls": "ASP", "form": "T2", "item": "ASP3", "lang": "ta", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "71da897ffbd6", "b": "ch a n d a n", "b_tid": "b0fd968007c0", "cls": "ASP", "form": "T2", "item": "ASP4", "lang": "ta", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "e4272f06e2ec", "b": "txh i k aa", "b_tid": "63014f9c6579", "cls": "ASP", "form": "T2", "item": "ASP5", "lang": "ta", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "0bdb7f2ad2ea", "b": "s u kh ee sh", "b_tid": "9e8515d331f3", "cls": "ASP", "form": "T2", "item": "ASP6", "lang": "ta", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "2f150c07a97d", "b": "bh a r a t", "b_tid": "abc02c6bcec0", "cls": "ASPV", "form": "T2", "item": "ASPV1", "lang": "ta", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "9a7d7f3b2d22", "b": "dh a v a l", "b_tid": "02fb63df2226", "cls": "ASPV", "form": "T2", "item": "ASPV2", "lang": "ta", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "a1a8e9ccc6bf", "b": "gh oo sh", "b_tid": "56e0280cbcb6", "cls": "ASPV", "form": "T2", "item": "ASPV3", "lang": "ta", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "64a4eecd49d0", "b": "jh aa n s ii", "b_tid": "6b99711c72e7", "cls": "ASPV", "form": "T2", "item": "ASPV4", "lang": "ta", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "e45a54b26dbc", "b": "dxh oo l aa", "b_tid": "e0fd7a389651", "cls": "ASPV", "form": "T2", "item": "ASPV5", "lang": "ta", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "7b5085729222", "b": "a bh i n a v", "b_tid": "6f88c1b09537", "cls": "ASPV", "form": "T2", "item": "ASPV6", "lang": "ta", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "70d3650a2410", "b": "g oo p aa l", "b_tid": "13dae0e56812", "cls": "VOI", "form": "T2", "item": "VOI1", "lang": "ta", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "6ea85d4affb1", "b": "d ii p aa", "b_tid": "3596863df089", "cls": "VOI", "form": "T2", "item": "VOI2", "lang": "ta", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "7a4d024ec04c", "b": "b aa l aa", "b_tid": "4649a4691333", "cls": "VOI", "form": "T2", "item": "VOI3", "lang": "ta", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "97312bd998f9", "b": "j a n d u", "b_tid": "a26f6b4f54af", "cls": "VOI", "form": "T2", "item": "VOI4", "lang": "ta", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "f88eda686614", "b": "dx i n k uu", "b_tid": "c09116c9e35a", "cls": "VOI", "form": "T2", "item": "VOI5", "lang": "ta", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "43df849fe0af", "b": "m u g ee sh", "b_tid": "ea6183abfb3d", "cls": "VOI", "form": "T2", "item": "VOI6", "lang": "ta", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "ac4ce14c66cf", "b": "tx aa r aa", "b_tid": "81e6dd6735bc", "cls": "RET", "form": "T2", "item": "RET1", "lang": "ta", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "b702fe3a9412", "b": "dx a m a n", "b_tid": "b1ce0516eea1", "cls": "RET", "form": "T2", "item": "RET2", "lang": "ta", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "a1756b446f48", "b": "k a nx i k aa", "b_tid": "399502befc02", "cls": "RET", "form": "T2", "item": "RET3", "lang": "ta", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "c0269b19388d", "b": "txh aa k u r", "b_tid": "ae29dd4d6148", "cls": "RET", "form": "T2", "item": "RET4", "lang": "ta", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "bd7994cd4f94", "b": "m oo tx ii", "b_tid": "94a1dd0adbca", "cls": "RET", "form": "T2", "item": "RET5", "lang": "ta", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "47197c421d49", "b": "p a n dx i t", "b_tid": "1d5bba06c166", "cls": "RET", "form": "T2", "item": "RET6", "lang": "ta", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "f1160ead6328", "b": "k aa m a l", "b_tid": "4627bd1b1145", "cls": "VLEN", "form": "T2", "item": "VLEN1", "lang": "ta", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "a266331200b3", "b": "d ii n ee sh", "b_tid": "209c4b786b12", "cls": "VLEN", "form": "T2", "item": "VLEN2", "lang": "ta", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "284c7113dcd9", "b": "s uu m i t", "b_tid": "227375572e71", "cls": "VLEN", "form": "T2", "item": "VLEN3", "lang": "ta", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "9f6871a8d8fa", "b": "m ii n a l", "b_tid": "7131e028a550", "cls": "VLEN", "form": "T2", "item": "VLEN4", "lang": "ta", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "b080e326c185", "b": "p uu n a m", "b_tid": "bf6472b7523c", "cls": "VLEN", "form": "T2", "item": "VLEN5", "lang": "ta", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "d9fbd946a37a", "b": "r aa v i", "b_tid": "635ecab2c56b", "cls": "VLEN", "form": "T2", "item": "VLEN6", "lang": "ta", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "a42b397a8ee4", "b": "j a r aa", "b_tid": "5adf3ff663a0", "cls": "NUK", "form": "T2", "item": "NUK1", "lang": "ta", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "d2909153d39f", "b": "ph a r ii d", "b_tid": "928d95dca71e", "cls": "NUK", "form": "T2", "item": "NUK2", "lang": "ta", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "7403623726b4", "b": "kh aa n", "b_tid": "355e1f9530c6", "cls": "NUK", "form": "T2", "item": "NUK3", "lang": "ta", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "3e57bac98329", "b": "j ii n a t", "b_tid": "8ac11feb2ed3", "cls": "NUK", "form": "T2", "item": "NUK4", "lang": "ta", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "31bdc9694142", "b": "s a ph ii", "b_tid": "315739083262", "cls": "NUK", "form": "T2", "item": "NUK5", "lang": "ta", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "f23f4b55d533", "b": "s ee l v a m", "b_tid": "2e736d9f9507", "cls": "EO", "form": "T2", "item": "EO1", "lang": "ta", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "828b0ac9f9f5", "b": "k oo m a l", "b_tid": "4f3cfa5ea4de", "cls": "EO", "form": "T2", "item": "EO2", "lang": "ta", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "c6b649c0eefb", "b": "p ee r u m aa lx", "b_tid": "f26148605199", "cls": "EO", "form": "T2", "item": "EO3", "lang": "ta", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "2b653e9d57e9", "b": "v ee nx u", "b_tid": "9bda16cb36bd", "cls": "EO", "form": "T2", "item": "EO4", "lang": "ta", "sub": "EO"}
+{"a": "g o p u", "a_tid": "b2e003176ddb", "b": "g oo p u", "b_tid": "1c8223ce0b05", "cls": "EO", "form": "T2", "item": "EO5", "lang": "ta", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "b0f26487d297", "b": "k oo dx i", "b_tid": "f322b00f373b", "cls": "EO", "form": "T2", "item": "EO6", "lang": "ta", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "c4ffbe60ac2b", "b": "v aa lx i", "b_tid": "bcefe6c191f4", "cls": "LIQ", "form": "T2", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "c4ffbe60ac2b", "b": "v aa zh i", "b_tid": "962f11c638c6", "cls": "LIQ", "form": "T2", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "bcefe6c191f4", "b": "v aa zh i", "b_tid": "962f11c638c6", "cls": "LIQ", "form": "T2", "item": "LIQ1", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "6658c561d377", "b": "k a lx a i", "b_tid": "e54c3cece553", "cls": "LIQ", "form": "T2", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "6658c561d377", "b": "k a zh a i", "b_tid": "50e75e85b417", "cls": "LIQ", "form": "T2", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "e54c3cece553", "b": "k a zh a i", "b_tid": "50e75e85b417", "cls": "LIQ", "form": "T2", "item": "LIQ2", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "c5b38f150bd7", "b": "m a lx a r", "b_tid": "5ecadbf1dbfe", "cls": "LIQ", "form": "T2", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "c5b38f150bd7", "b": "m a zh a r", "b_tid": "bc9b6f84ebe5", "cls": "LIQ", "form": "T2", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "5ecadbf1dbfe", "b": "m a zh a r", "b_tid": "bc9b6f84ebe5", "cls": "LIQ", "form": "T2", "item": "LIQ3", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "dc98f7c930e7", "b": "a lx a k u", "b_tid": "9a156e3e68e9", "cls": "LIQ", "form": "T2", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "dc98f7c930e7", "b": "a zh a k u", "b_tid": "8170b8c0b36f", "cls": "LIQ", "form": "T2", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "9a156e3e68e9", "b": "a zh a k u", "b_tid": "8170b8c0b36f", "cls": "LIQ", "form": "T2", "item": "LIQ4", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "224ba56562c5", "b": "t a m i lx", "b_tid": "94f33fba7cc7", "cls": "LIQ", "form": "T2", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "224ba56562c5", "b": "t a m i zh", "b_tid": "a432b9a1c94e", "cls": "LIQ", "form": "T2", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "94f33fba7cc7", "b": "t a m i zh", "b_tid": "a432b9a1c94e", "cls": "LIQ", "form": "T2", "item": "LIQ5", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "1572121951df", "b": "p a lx a n i", "b_tid": "c18c89d7cd66", "cls": "LIQ", "form": "T2", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "1572121951df", "b": "p a zh a n i", "b_tid": "4afa2ae23aad", "cls": "LIQ", "form": "T2", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "c18c89d7cd66", "b": "p a zh a n i", "b_tid": "4afa2ae23aad", "cls": "LIQ", "form": "T2", "item": "LIQ6", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "81783efc8c53", "b": "k a rx i", "b_tid": "a3957759ee4f", "cls": "RHO", "form": "T2", "item": "RHO1", "lang": "ta", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "c473493b8a56", "b": "a rx i v u", "b_tid": "93824bacec47", "cls": "RHO", "form": "T2", "item": "RHO2", "lang": "ta", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "ff08280dc06b", "b": "m aa rx a nn", "b_tid": "30ce56e6b8b6", "cls": "RHO", "form": "T2", "item": "RHO3", "lang": "ta", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "c7cac40ab54e", "b": "k u rx i nj c i", "b_tid": "f328b88baed4", "cls": "RHO", "form": "T2", "item": "RHO4", "lang": "ta", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "28e3633063ae", "b": "p a rx a nn", "b_tid": "5553688d38af", "cls": "RHO", "form": "T2", "item": "RHO5", "lang": "ta", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "2fdd6e5f74cf", "b": "c ee rx a nn", "b_tid": "f0a4df2166a0", "cls": "RHO", "form": "T2", "item": "RHO6", "lang": "ta", "sub": "RHO"}
+{"a": "p a l", "a_tid": "98ba2ab0d4ed", "b": "ph a l", "b_tid": "5e0d811d463e", "cls": "ASP", "form": "D", "item": "ASP1", "lang": "ta", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "e6f642e8f1cd", "b": "kh a n a k", "b_tid": "b39f546339db", "cls": "ASP", "form": "D", "item": "ASP2", "lang": "ta", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "ee54773081df", "b": "th aa r aa", "b_tid": "2ac7fa0764aa", "cls": "ASP", "form": "D", "item": "ASP3", "lang": "ta", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "22a63680bc6f", "b": "ch a n d a n", "b_tid": "6b06b417d67b", "cls": "ASP", "form": "D", "item": "ASP4", "lang": "ta", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "9db1f63b099f", "b": "txh i k aa", "b_tid": "245f18ca6ac7", "cls": "ASP", "form": "D", "item": "ASP5", "lang": "ta", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "3cf74c58b940", "b": "s u kh ee sh", "b_tid": "5bf974b6f3d3", "cls": "ASP", "form": "D", "item": "ASP6", "lang": "ta", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "88d719180f61", "b": "bh a r a t", "b_tid": "b728fff5aad8", "cls": "ASPV", "form": "D", "item": "ASPV1", "lang": "ta", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "008469f120ce", "b": "dh a v a l", "b_tid": "208d15933044", "cls": "ASPV", "form": "D", "item": "ASPV2", "lang": "ta", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "4a61fef1ddb9", "b": "gh oo sh", "b_tid": "acf8586f2162", "cls": "ASPV", "form": "D", "item": "ASPV3", "lang": "ta", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "b8c9c4c386a4", "b": "jh aa n s ii", "b_tid": "67dd80e2abc8", "cls": "ASPV", "form": "D", "item": "ASPV4", "lang": "ta", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "ed052e60892d", "b": "dxh oo l aa", "b_tid": "97f6dad10c71", "cls": "ASPV", "form": "D", "item": "ASPV5", "lang": "ta", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "15eb34b67f3e", "b": "a bh i n a v", "b_tid": "7e59e48ab32a", "cls": "ASPV", "form": "D", "item": "ASPV6", "lang": "ta", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "f52823f2af07", "b": "g oo p aa l", "b_tid": "b54c0cb8990c", "cls": "VOI", "form": "D", "item": "VOI1", "lang": "ta", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "248189431b9e", "b": "d ii p aa", "b_tid": "3cd04caf2844", "cls": "VOI", "form": "D", "item": "VOI2", "lang": "ta", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "6371f6229b53", "b": "b aa l aa", "b_tid": "24d639281988", "cls": "VOI", "form": "D", "item": "VOI3", "lang": "ta", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "b37d590f274b", "b": "j a n d u", "b_tid": "fa431e3fb9e7", "cls": "VOI", "form": "D", "item": "VOI4", "lang": "ta", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "679c6857c0c9", "b": "dx i n k uu", "b_tid": "0cd71647c688", "cls": "VOI", "form": "D", "item": "VOI5", "lang": "ta", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "5ed730be4dd0", "b": "m u g ee sh", "b_tid": "4928016a7f92", "cls": "VOI", "form": "D", "item": "VOI6", "lang": "ta", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "ee54773081df", "b": "tx aa r aa", "b_tid": "d9f83d3a7dec", "cls": "RET", "form": "D", "item": "RET1", "lang": "ta", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "b7387844cde5", "b": "dx a m a n", "b_tid": "031152d9d341", "cls": "RET", "form": "D", "item": "RET2", "lang": "ta", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "8dee8a7a7b73", "b": "k a nx i k aa", "b_tid": "c3a2aabb7c9d", "cls": "RET", "form": "D", "item": "RET3", "lang": "ta", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "4016383427c2", "b": "txh aa k u r", "b_tid": "52607e2dce3f", "cls": "RET", "form": "D", "item": "RET4", "lang": "ta", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "b0643e9ea57b", "b": "m oo tx ii", "b_tid": "8922e9b03e81", "cls": "RET", "form": "D", "item": "RET5", "lang": "ta", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "f9037e11dbe9", "b": "p a n dx i t", "b_tid": "1f5bdc289428", "cls": "RET", "form": "D", "item": "RET6", "lang": "ta", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "631ca9d61055", "b": "k aa m a l", "b_tid": "68df86d91bbe", "cls": "VLEN", "form": "D", "item": "VLEN1", "lang": "ta", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "8a8bcff6ab38", "b": "d ii n ee sh", "b_tid": "8ad3be630750", "cls": "VLEN", "form": "D", "item": "VLEN2", "lang": "ta", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "5ceba820f743", "b": "s uu m i t", "b_tid": "cad3c2c20081", "cls": "VLEN", "form": "D", "item": "VLEN3", "lang": "ta", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "df3f1040d1d2", "b": "m ii n a l", "b_tid": "75ef733e4cc9", "cls": "VLEN", "form": "D", "item": "VLEN4", "lang": "ta", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "914e70932556", "b": "p uu n a m", "b_tid": "7154f9aca570", "cls": "VLEN", "form": "D", "item": "VLEN5", "lang": "ta", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "4691dd94f3db", "b": "r aa v i", "b_tid": "43494a884e34", "cls": "VLEN", "form": "D", "item": "VLEN6", "lang": "ta", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "f5a882fb6ae2", "b": "j a r aa", "b_tid": "439b3c642644", "cls": "NUK", "form": "D", "item": "NUK1", "lang": "ta", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "47eda392b31c", "b": "ph a r ii d", "b_tid": "e34ae61487a8", "cls": "NUK", "form": "D", "item": "NUK2", "lang": "ta", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "2e4ea78c10c2", "b": "kh aa n", "b_tid": "c1a3b3ff577b", "cls": "NUK", "form": "D", "item": "NUK3", "lang": "ta", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "55591aa53453", "b": "j ii n a t", "b_tid": "4c7cdc14c2ed", "cls": "NUK", "form": "D", "item": "NUK4", "lang": "ta", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "36f0037888c6", "b": "s a ph ii", "b_tid": "3f300193a9b7", "cls": "NUK", "form": "D", "item": "NUK5", "lang": "ta", "sub": "NUK"}
+{"a": "q aa d i r", "a_tid": "562fd1764063", "b": "k aa d i r", "b_tid": "f32540475c3d", "cls": "NUK", "form": "D", "item": "NUK6", "lang": "ta", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "97a633e7c528", "b": "s ee l v a m", "b_tid": "d15f98cddf8a", "cls": "EO", "form": "D", "item": "EO1", "lang": "ta", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "05785b982038", "b": "k oo m a l", "b_tid": "d9896386c088", "cls": "EO", "form": "D", "item": "EO2", "lang": "ta", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "8730b01c0318", "b": "p ee r u m aa lx", "b_tid": "061c8d07400c", "cls": "EO", "form": "D", "item": "EO3", "lang": "ta", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "24ac095babec", "b": "v ee nx u", "b_tid": "35419564ab17", "cls": "EO", "form": "D", "item": "EO4", "lang": "ta", "sub": "EO"}
+{"a": "g o p u", "a_tid": "7285a5b59a3a", "b": "g oo p u", "b_tid": "fd86e31fb533", "cls": "EO", "form": "D", "item": "EO5", "lang": "ta", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "5892cfb148d6", "b": "k oo dx i", "b_tid": "4792de9d1a92", "cls": "EO", "form": "D", "item": "EO6", "lang": "ta", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "d641245e8205", "b": "v aa lx i", "b_tid": "76c79f811e3b", "cls": "LIQ", "form": "D", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "d641245e8205", "b": "v aa zh i", "b_tid": "d42dcb404e4b", "cls": "LIQ", "form": "D", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "76c79f811e3b", "b": "v aa zh i", "b_tid": "d42dcb404e4b", "cls": "LIQ", "form": "D", "item": "LIQ1", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "96c9d4250b5a", "b": "k a lx a i", "b_tid": "9308fcffc62f", "cls": "LIQ", "form": "D", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "96c9d4250b5a", "b": "k a zh a i", "b_tid": "66be7d56bcb7", "cls": "LIQ", "form": "D", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "9308fcffc62f", "b": "k a zh a i", "b_tid": "66be7d56bcb7", "cls": "LIQ", "form": "D", "item": "LIQ2", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "1a640e3f4af9", "b": "m a lx a r", "b_tid": "80cf825d2565", "cls": "LIQ", "form": "D", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "1a640e3f4af9", "b": "m a zh a r", "b_tid": "884e21350df1", "cls": "LIQ", "form": "D", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "80cf825d2565", "b": "m a zh a r", "b_tid": "884e21350df1", "cls": "LIQ", "form": "D", "item": "LIQ3", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "89f9479314a2", "b": "a lx a k u", "b_tid": "c7bd8fb6243f", "cls": "LIQ", "form": "D", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "89f9479314a2", "b": "a zh a k u", "b_tid": "c2b0bec6dddd", "cls": "LIQ", "form": "D", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "c7bd8fb6243f", "b": "a zh a k u", "b_tid": "c2b0bec6dddd", "cls": "LIQ", "form": "D", "item": "LIQ4", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "a5a681d30178", "b": "t a m i lx", "b_tid": "6b1c0e28686a", "cls": "LIQ", "form": "D", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "a5a681d30178", "b": "t a m i zh", "b_tid": "298cc9ad42a5", "cls": "LIQ", "form": "D", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "6b1c0e28686a", "b": "t a m i zh", "b_tid": "298cc9ad42a5", "cls": "LIQ", "form": "D", "item": "LIQ5", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "e39c1e5a4089", "b": "p a lx a n i", "b_tid": "301ba18bf76d", "cls": "LIQ", "form": "D", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "e39c1e5a4089", "b": "p a zh a n i", "b_tid": "a9c012350537", "cls": "LIQ", "form": "D", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "301ba18bf76d", "b": "p a zh a n i", "b_tid": "a9c012350537", "cls": "LIQ", "form": "D", "item": "LIQ6", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "9da8a388788c", "b": "k a rx i", "b_tid": "b17585cc1ed3", "cls": "RHO", "form": "D", "item": "RHO1", "lang": "ta", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "b19569c41ffc", "b": "a rx i v u", "b_tid": "f1949612b118", "cls": "RHO", "form": "D", "item": "RHO2", "lang": "ta", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "35197551f31c", "b": "m aa rx a nn", "b_tid": "4cc4a761f9f5", "cls": "RHO", "form": "D", "item": "RHO3", "lang": "ta", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "682f7e92a1c1", "b": "k u rx i nj c i", "b_tid": "e02a1c1e5f24", "cls": "RHO", "form": "D", "item": "RHO4", "lang": "ta", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "beecabeb67d5", "b": "p a rx a nn", "b_tid": "e7494e6edbaa", "cls": "RHO", "form": "D", "item": "RHO5", "lang": "ta", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "fad8de07692a", "b": "c ee rx a nn", "b_tid": "47312f42f8da", "cls": "RHO", "form": "D", "item": "RHO6", "lang": "ta", "sub": "RHO"}
+{"a": "p a l", "a_tid": "ad49f23388d1", "b": "ph a l", "b_tid": "0abe2d38f8fc", "cls": "ASP", "form": "L0", "item": "ASP1", "lang": "ta", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "0c4a70b7c522", "b": "kh a n a k", "b_tid": "f091fe5f2cbd", "cls": "ASP", "form": "L0", "item": "ASP2", "lang": "ta", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "149fd2382151", "b": "th aa r aa", "b_tid": "780560b68001", "cls": "ASP", "form": "L0", "item": "ASP3", "lang": "ta", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "871c79e6ba7e", "b": "ch a n d a n", "b_tid": "7f18a6603070", "cls": "ASP", "form": "L0", "item": "ASP4", "lang": "ta", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "e8d13eeac96d", "b": "txh i k aa", "b_tid": "3579057aa129", "cls": "ASP", "form": "L0", "item": "ASP5", "lang": "ta", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "23a06269ff9c", "b": "s u kh ee sh", "b_tid": "7351251abf65", "cls": "ASP", "form": "L0", "item": "ASP6", "lang": "ta", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "4dfc46b004ab", "b": "bh a r a t", "b_tid": "53ae5a8f277f", "cls": "ASPV", "form": "L0", "item": "ASPV1", "lang": "ta", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "5f2946443eb4", "b": "dh a v a l", "b_tid": "95665db74524", "cls": "ASPV", "form": "L0", "item": "ASPV2", "lang": "ta", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "cfd4ff9f26e0", "b": "gh oo sh", "b_tid": "4e6cf5c4333b", "cls": "ASPV", "form": "L0", "item": "ASPV3", "lang": "ta", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "eeb23e468095", "b": "jh aa n s ii", "b_tid": "e5c98d0692d8", "cls": "ASPV", "form": "L0", "item": "ASPV4", "lang": "ta", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "b006a56d54f4", "b": "dxh oo l aa", "b_tid": "bbef09e52a41", "cls": "ASPV", "form": "L0", "item": "ASPV5", "lang": "ta", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "1c7c19b68d8d", "b": "a bh i n a v", "b_tid": "431f98487d35", "cls": "ASPV", "form": "L0", "item": "ASPV6", "lang": "ta", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "6505b0a69106", "b": "g oo p aa l", "b_tid": "c23baec56cbf", "cls": "VOI", "form": "L0", "item": "VOI1", "lang": "ta", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "e815acb18a6a", "b": "d ii p aa", "b_tid": "6c1f33dbd162", "cls": "VOI", "form": "L0", "item": "VOI2", "lang": "ta", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "3d606eefb4af", "b": "b aa l aa", "b_tid": "f68c784858d6", "cls": "VOI", "form": "L0", "item": "VOI3", "lang": "ta", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "95527e673e4b", "b": "j a n d u", "b_tid": "0eee37e265ee", "cls": "VOI", "form": "L0", "item": "VOI4", "lang": "ta", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "eab2085ba394", "b": "dx i n k uu", "b_tid": "8cf635ae57b6", "cls": "VOI", "form": "L0", "item": "VOI5", "lang": "ta", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "c3313d5750b8", "b": "m u g ee sh", "b_tid": "edb0f9ed2d61", "cls": "VOI", "form": "L0", "item": "VOI6", "lang": "ta", "sub": "VOI"}
+{"a": "k a m a l", "a_tid": "aa345c279d8b", "b": "k aa m a l", "b_tid": "09b957b6e805", "cls": "VLEN", "form": "L0", "item": "VLEN1", "lang": "ta", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "963141fda041", "b": "d ii n ee sh", "b_tid": "74c79cfd417e", "cls": "VLEN", "form": "L0", "item": "VLEN2", "lang": "ta", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "42250bc894a2", "b": "s uu m i t", "b_tid": "ac00b8279bf7", "cls": "VLEN", "form": "L0", "item": "VLEN3", "lang": "ta", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "ba92ba3ddc1b", "b": "m ii n a l", "b_tid": "b9ade6c63ea2", "cls": "VLEN", "form": "L0", "item": "VLEN4", "lang": "ta", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "4038534a9ed8", "b": "p uu n a m", "b_tid": "4a8fc3ebd955", "cls": "VLEN", "form": "L0", "item": "VLEN5", "lang": "ta", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "1d0c93cd39e6", "b": "r aa v i", "b_tid": "51e30aa9a8a4", "cls": "VLEN", "form": "L0", "item": "VLEN6", "lang": "ta", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "0a17e0c949e0", "b": "j a r aa", "b_tid": "49ccf98e783a", "cls": "NUK", "form": "L0", "item": "NUK1", "lang": "ta", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "e7255920aba2", "b": "ph a r ii d", "b_tid": "f0ebb24a3949", "cls": "NUK", "form": "L0", "item": "NUK2", "lang": "ta", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "b8e6e9aa8d28", "b": "j ii n a t", "b_tid": "834f42118fda", "cls": "NUK", "form": "L0", "item": "NUK4", "lang": "ta", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "b6377791f028", "b": "s a ph ii", "b_tid": "d2ea97a78a6e", "cls": "NUK", "form": "L0", "item": "NUK5", "lang": "ta", "sub": "NUK"}
+{"a": "q aa d i r", "a_tid": "c9f691eeed21", "b": "k aa d i r", "b_tid": "adb92db32bf0", "cls": "NUK", "form": "L0", "item": "NUK6", "lang": "ta", "sub": "NUK"}
+{"a": "v aa l i", "a_tid": "222929bd2de7", "b": "v aa zh i", "b_tid": "b2125e93191f", "cls": "LIQ", "form": "L0", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "a5089f0fb9ee", "b": "v aa zh i", "b_tid": "b2125e93191f", "cls": "LIQ", "form": "L0", "item": "LIQ1", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "4f9ec0960767", "b": "k a zh a i", "b_tid": "e00a37b26204", "cls": "LIQ", "form": "L0", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "2f07339a60bd", "b": "k a zh a i", "b_tid": "e00a37b26204", "cls": "LIQ", "form": "L0", "item": "LIQ2", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "9e0f2a7f2192", "b": "m a zh a r", "b_tid": "86d54b6ff4df", "cls": "LIQ", "form": "L0", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "d69889d4b0af", "b": "m a zh a r", "b_tid": "86d54b6ff4df", "cls": "LIQ", "form": "L0", "item": "LIQ3", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "53bcef94562d", "b": "a zh a k u", "b_tid": "260c8f9bc17e", "cls": "LIQ", "form": "L0", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "1b5abfa16fd9", "b": "a zh a k u", "b_tid": "260c8f9bc17e", "cls": "LIQ", "form": "L0", "item": "LIQ4", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "9767b0ed41ed", "b": "t a m i zh", "b_tid": "02b360a18e86", "cls": "LIQ", "form": "L0", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "3d1716fb07c8", "b": "t a m i zh", "b_tid": "02b360a18e86", "cls": "LIQ", "form": "L0", "item": "LIQ5", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "db2747e6aabd", "b": "p a zh a n i", "b_tid": "2d09fcca3d87", "cls": "LIQ", "form": "L0", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "2de9fa6a16ac", "b": "p a zh a n i", "b_tid": "2d09fcca3d87", "cls": "LIQ", "form": "L0", "item": "LIQ6", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l", "a_tid": "f1529a316908", "b": "ph a l", "b_tid": "164d4fb308fb", "cls": "ASP", "form": "L1", "item": "ASP1", "lang": "ta", "sub": "ASP"}
+{"a": "k a n a k", "a_tid": "8102065e0785", "b": "kh a n a k", "b_tid": "855f0cb6517a", "cls": "ASP", "form": "L1", "item": "ASP2", "lang": "ta", "sub": "ASP"}
+{"a": "t aa r aa", "a_tid": "b16a5cee4b80", "b": "th aa r aa", "b_tid": "2abfecbd2ce3", "cls": "ASP", "form": "L1", "item": "ASP3", "lang": "ta", "sub": "ASP"}
+{"a": "c a n d a n", "a_tid": "fd24319e0afa", "b": "ch a n d a n", "b_tid": "ce4310082696", "cls": "ASP", "form": "L1", "item": "ASP4", "lang": "ta", "sub": "ASP"}
+{"a": "tx i k aa", "a_tid": "36b4775932ee", "b": "txh i k aa", "b_tid": "ac09298964cd", "cls": "ASP", "form": "L1", "item": "ASP5", "lang": "ta", "sub": "ASP"}
+{"a": "s u k ee sh", "a_tid": "161cf4e6c0f8", "b": "s u kh ee sh", "b_tid": "c3f69e07cbb5", "cls": "ASP", "form": "L1", "item": "ASP6", "lang": "ta", "sub": "ASP"}
+{"a": "b a r a t", "a_tid": "0722b366d14f", "b": "bh a r a t", "b_tid": "d9f8e58b172a", "cls": "ASPV", "form": "L1", "item": "ASPV1", "lang": "ta", "sub": "ASPV"}
+{"a": "d a v a l", "a_tid": "30b220842979", "b": "dh a v a l", "b_tid": "202562c91018", "cls": "ASPV", "form": "L1", "item": "ASPV2", "lang": "ta", "sub": "ASPV"}
+{"a": "g oo sh", "a_tid": "680e7ac4d505", "b": "gh oo sh", "b_tid": "111944378455", "cls": "ASPV", "form": "L1", "item": "ASPV3", "lang": "ta", "sub": "ASPV"}
+{"a": "j aa n s ii", "a_tid": "e83054be4045", "b": "jh aa n s ii", "b_tid": "a351062434df", "cls": "ASPV", "form": "L1", "item": "ASPV4", "lang": "ta", "sub": "ASPV"}
+{"a": "dx oo l aa", "a_tid": "17fa9f8428f8", "b": "dxh oo l aa", "b_tid": "f698fa196040", "cls": "ASPV", "form": "L1", "item": "ASPV5", "lang": "ta", "sub": "ASPV"}
+{"a": "a b i n a v", "a_tid": "f102c76f1d51", "b": "a bh i n a v", "b_tid": "f5e3660fe3e2", "cls": "ASPV", "form": "L1", "item": "ASPV6", "lang": "ta", "sub": "ASPV"}
+{"a": "k oo p aa l", "a_tid": "e32ef57594b5", "b": "g oo p aa l", "b_tid": "5d64af527cc0", "cls": "VOI", "form": "L1", "item": "VOI1", "lang": "ta", "sub": "VOI"}
+{"a": "t ii p aa", "a_tid": "9458221541bd", "b": "d ii p aa", "b_tid": "113be83b5f95", "cls": "VOI", "form": "L1", "item": "VOI2", "lang": "ta", "sub": "VOI"}
+{"a": "p aa l aa", "a_tid": "27b663a0db9f", "b": "b aa l aa", "b_tid": "68fd658da6b9", "cls": "VOI", "form": "L1", "item": "VOI3", "lang": "ta", "sub": "VOI"}
+{"a": "c a n d u", "a_tid": "3827b14aa0a1", "b": "j a n d u", "b_tid": "2b94c5c9edd6", "cls": "VOI", "form": "L1", "item": "VOI4", "lang": "ta", "sub": "VOI"}
+{"a": "tx i n k uu", "a_tid": "a609bd2350d4", "b": "dx i n k uu", "b_tid": "8d6cc5cd0d6b", "cls": "VOI", "form": "L1", "item": "VOI5", "lang": "ta", "sub": "VOI"}
+{"a": "m u k ee sh", "a_tid": "6e1d7d5face9", "b": "m u g ee sh", "b_tid": "ec1659d42c3e", "cls": "VOI", "form": "L1", "item": "VOI6", "lang": "ta", "sub": "VOI"}
+{"a": "t aa r aa", "a_tid": "b16a5cee4b80", "b": "tx aa r aa", "b_tid": "cc7770ad7143", "cls": "RET", "form": "L1", "item": "RET1", "lang": "ta", "sub": "RET"}
+{"a": "d a m a n", "a_tid": "fd15d59eeaeb", "b": "dx a m a n", "b_tid": "0d2a319d52dc", "cls": "RET", "form": "L1", "item": "RET2", "lang": "ta", "sub": "RET"}
+{"a": "k a n i k aa", "a_tid": "671aee055226", "b": "k a nx i k aa", "b_tid": "5d50638ab6a3", "cls": "RET", "form": "L1", "item": "RET3", "lang": "ta", "sub": "RET"}
+{"a": "th aa k u r", "a_tid": "652b6f10641c", "b": "txh aa k u r", "b_tid": "6965c0f9a9c9", "cls": "RET", "form": "L1", "item": "RET4", "lang": "ta", "sub": "RET"}
+{"a": "m oo t ii", "a_tid": "a98b0022209c", "b": "m oo tx ii", "b_tid": "427bb486f0e9", "cls": "RET", "form": "L1", "item": "RET5", "lang": "ta", "sub": "RET"}
+{"a": "p a n d i t", "a_tid": "aedc93ffa76c", "b": "p a n dx i t", "b_tid": "1fc524954efa", "cls": "RET", "form": "L1", "item": "RET6", "lang": "ta", "sub": "RET"}
+{"a": "k a m a l", "a_tid": "7c4f69e9b0d3", "b": "k aa m a l", "b_tid": "5cfecb564701", "cls": "VLEN", "form": "L1", "item": "VLEN1", "lang": "ta", "sub": "VLEN"}
+{"a": "d i n ee sh", "a_tid": "6154db6460dc", "b": "d ii n ee sh", "b_tid": "7a3bad03d787", "cls": "VLEN", "form": "L1", "item": "VLEN2", "lang": "ta", "sub": "VLEN"}
+{"a": "s u m i t", "a_tid": "f4bb2483b5db", "b": "s uu m i t", "b_tid": "2ba6607f3bac", "cls": "VLEN", "form": "L1", "item": "VLEN3", "lang": "ta", "sub": "VLEN"}
+{"a": "m i n a l", "a_tid": "fb9231457bb9", "b": "m ii n a l", "b_tid": "ae28fa767ea4", "cls": "VLEN", "form": "L1", "item": "VLEN4", "lang": "ta", "sub": "VLEN"}
+{"a": "p u n a m", "a_tid": "2caf6bf15a07", "b": "p uu n a m", "b_tid": "baadc5eadfb4", "cls": "VLEN", "form": "L1", "item": "VLEN5", "lang": "ta", "sub": "VLEN"}
+{"a": "r a v i", "a_tid": "1fb91994fbb3", "b": "r aa v i", "b_tid": "f2a815fec198", "cls": "VLEN", "form": "L1", "item": "VLEN6", "lang": "ta", "sub": "VLEN"}
+{"a": "z a r aa", "a_tid": "9d0a583bf562", "b": "j a r aa", "b_tid": "749d4db6f311", "cls": "NUK", "form": "L1", "item": "NUK1", "lang": "ta", "sub": "NUK"}
+{"a": "f a r ii d", "a_tid": "a4565a12182d", "b": "ph a r ii d", "b_tid": "a529ef89c858", "cls": "NUK", "form": "L1", "item": "NUK2", "lang": "ta", "sub": "NUK"}
+{"a": "x aa n", "a_tid": "1171e61d8c2e", "b": "kh aa n", "b_tid": "746488b1cf43", "cls": "NUK", "form": "L1", "item": "NUK3", "lang": "ta", "sub": "NUK"}
+{"a": "z ii n a t", "a_tid": "b2a64b58a6f1", "b": "j ii n a t", "b_tid": "c34d7384bdb1", "cls": "NUK", "form": "L1", "item": "NUK4", "lang": "ta", "sub": "NUK"}
+{"a": "s a f ii", "a_tid": "f171757a5f02", "b": "s a ph ii", "b_tid": "bd39edc7af9a", "cls": "NUK", "form": "L1", "item": "NUK5", "lang": "ta", "sub": "NUK"}
+{"a": "q aa d i r", "a_tid": "64a31d459cf1", "b": "k aa d i r", "b_tid": "c83c296c2248", "cls": "NUK", "form": "L1", "item": "NUK6", "lang": "ta", "sub": "NUK"}
+{"a": "s e l v a m", "a_tid": "47f48ebcde38", "b": "s ee l v a m", "b_tid": "139e3b9574f5", "cls": "EO", "form": "L1", "item": "EO1", "lang": "ta", "sub": "EO"}
+{"a": "k o m a l", "a_tid": "14cb5ca8f5d0", "b": "k oo m a l", "b_tid": "6ef9bfd74154", "cls": "EO", "form": "L1", "item": "EO2", "lang": "ta", "sub": "EO"}
+{"a": "p e r u m aa lx", "a_tid": "39fd4b4be15d", "b": "p ee r u m aa lx", "b_tid": "555cb979d4cc", "cls": "EO", "form": "L1", "item": "EO3", "lang": "ta", "sub": "EO"}
+{"a": "v e nx u", "a_tid": "10b6a96e4bec", "b": "v ee nx u", "b_tid": "d9821b4ac1bf", "cls": "EO", "form": "L1", "item": "EO4", "lang": "ta", "sub": "EO"}
+{"a": "g o p u", "a_tid": "171ec7bda882", "b": "g oo p u", "b_tid": "48cdde5fb4d0", "cls": "EO", "form": "L1", "item": "EO5", "lang": "ta", "sub": "EO"}
+{"a": "k o dx i", "a_tid": "0b4d503df522", "b": "k oo dx i", "b_tid": "2500e6055c4f", "cls": "EO", "form": "L1", "item": "EO6", "lang": "ta", "sub": "EO"}
+{"a": "v aa l i", "a_tid": "54f80285f6db", "b": "v aa lx i", "b_tid": "94591d1005a5", "cls": "LIQ", "form": "L1", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "v aa l i", "a_tid": "54f80285f6db", "b": "v aa zh i", "b_tid": "c6170648525a", "cls": "LIQ", "form": "L1", "item": "LIQ1", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "v aa lx i", "a_tid": "94591d1005a5", "b": "v aa zh i", "b_tid": "c6170648525a", "cls": "LIQ", "form": "L1", "item": "LIQ1", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a l a i", "a_tid": "adf53b199bde", "b": "k a lx a i", "b_tid": "de0dfb336266", "cls": "LIQ", "form": "L1", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "k a l a i", "a_tid": "adf53b199bde", "b": "k a zh a i", "b_tid": "086248aa0402", "cls": "LIQ", "form": "L1", "item": "LIQ2", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "k a lx a i", "a_tid": "de0dfb336266", "b": "k a zh a i", "b_tid": "086248aa0402", "cls": "LIQ", "form": "L1", "item": "LIQ2", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "m a l a r", "a_tid": "7fe85e471ea4", "b": "m a lx a r", "b_tid": "16476f39ef51", "cls": "LIQ", "form": "L1", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "m a l a r", "a_tid": "7fe85e471ea4", "b": "m a zh a r", "b_tid": "9d2b59d88cbe", "cls": "LIQ", "form": "L1", "item": "LIQ3", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "m a lx a r", "a_tid": "16476f39ef51", "b": "m a zh a r", "b_tid": "9d2b59d88cbe", "cls": "LIQ", "form": "L1", "item": "LIQ3", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "a l a k u", "a_tid": "b5738f7e90fa", "b": "a lx a k u", "b_tid": "a5cce1f0230c", "cls": "LIQ", "form": "L1", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "a l a k u", "a_tid": "b5738f7e90fa", "b": "a zh a k u", "b_tid": "44347e0b6623", "cls": "LIQ", "form": "L1", "item": "LIQ4", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "a lx a k u", "a_tid": "a5cce1f0230c", "b": "a zh a k u", "b_tid": "44347e0b6623", "cls": "LIQ", "form": "L1", "item": "LIQ4", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "t a m i l", "a_tid": "646c2f912e44", "b": "t a m i lx", "b_tid": "03a38709d6c1", "cls": "LIQ", "form": "L1", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "t a m i l", "a_tid": "646c2f912e44", "b": "t a m i zh", "b_tid": "c5b12cfccf60", "cls": "LIQ", "form": "L1", "item": "LIQ5", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "t a m i lx", "a_tid": "03a38709d6c1", "b": "t a m i zh", "b_tid": "c5b12cfccf60", "cls": "LIQ", "form": "L1", "item": "LIQ5", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "p a l a n i", "a_tid": "5283f4d1ac5b", "b": "p a lx a n i", "b_tid": "94fe1b2fc90a", "cls": "LIQ", "form": "L1", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-lx"}
+{"a": "p a l a n i", "a_tid": "5283f4d1ac5b", "b": "p a zh a n i", "b_tid": "74f84bed8253", "cls": "LIQ", "form": "L1", "item": "LIQ6", "lang": "ta", "sub": "LIQ:l-zh"}
+{"a": "p a lx a n i", "a_tid": "94fe1b2fc90a", "b": "p a zh a n i", "b_tid": "74f84bed8253", "cls": "LIQ", "form": "L1", "item": "LIQ6", "lang": "ta", "sub": "LIQ:lx-zh"}
+{"a": "k a r i", "a_tid": "1908d7db0a92", "b": "k a rx i", "b_tid": "3e7cca3f6556", "cls": "RHO", "form": "L1", "item": "RHO1", "lang": "ta", "sub": "RHO"}
+{"a": "a r i v u", "a_tid": "e5db23379586", "b": "a rx i v u", "b_tid": "105bda5c88a3", "cls": "RHO", "form": "L1", "item": "RHO2", "lang": "ta", "sub": "RHO"}
+{"a": "m aa r a nn", "a_tid": "9bb63e28100b", "b": "m aa rx a nn", "b_tid": "5481afd194ef", "cls": "RHO", "form": "L1", "item": "RHO3", "lang": "ta", "sub": "RHO"}
+{"a": "k u r i nj c i", "a_tid": "7fd49973ea35", "b": "k u rx i nj c i", "b_tid": "786e85b1a17f", "cls": "RHO", "form": "L1", "item": "RHO4", "lang": "ta", "sub": "RHO"}
+{"a": "p a r a nn", "a_tid": "e356d04794a3", "b": "p a rx a nn", "b_tid": "c1bf78d7ee4b", "cls": "RHO", "form": "L1", "item": "RHO5", "lang": "ta", "sub": "RHO"}
+{"a": "c ee r a nn", "a_tid": "017934c352d2", "b": "c ee rx a nn", "b_tid": "041d6cea4ec1", "cls": "RHO", "form": "L1", "item": "RHO6", "lang": "ta", "sub": "RHO"}

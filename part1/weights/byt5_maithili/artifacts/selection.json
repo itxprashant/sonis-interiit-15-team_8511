@@ -1,0 +1,13 @@
+{
+  "runs": {
+    "work_scratch": {
+      "dev_wer_light": 0.2940213167536361,
+      "tau": 0.3
+    },
+    "work_from_bhojpuri": {
+      "dev_wer_light": 0.29729654713000997,
+      "tau": 1.0
+    }
+  },
+  "chosen": "work_scratch"
+}

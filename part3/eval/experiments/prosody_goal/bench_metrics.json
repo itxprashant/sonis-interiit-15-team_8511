@@ -1,0 +1,83 @@
+{
+ "_note": "Declared before the bench is scored. direction = which value is the cleaner clip; type = continuous or count (rule 2 of the E1 admission rule).",
+ "artic_rate_third1": {
+  "better": "lower",
+  "reason": "syllables per second in the first third; a rushed start (D4) raises it.",
+  "type": "continuous"
+ },
+ "audiobox_pq": {
+  "better": "higher",
+  "reason": "Audiobox-Aesthetics production quality, higher is better by construction.",
+  "type": "continuous"
+ },
+ "energy_span_db": {
+  "better": "higher",
+  "reason": "p95 - p5 of voiced-frame energy in dB; flat delivery has a narrow span.",
+  "type": "continuous"
+ },
+ "indicmos": {
+  "better": "higher",
+  "reason": "predicted MOS for Indic speech, higher is better by construction.",
+  "type": "continuous"
+ },
+ "llm_pairwise_gemma": {
+  "better": "higher",
+  "reason": "same protocol as the Qwen judge, counted wins of the clean twin.",
+  "type": "count"
+ },
+ "llm_pairwise_qwen": {
+  "better": "higher",
+  "reason": "per clip pair wins on 'which has an unnatural pause' for the clean twin; counts only when both orders agree, so a count of preferences.",
+  "type": "count"
+ },
+ "npvi": {
+  "better": "higher",
+  "reason": "exploratory; the normalised pairwise variability of word durations is lower for monotone, evenly timed speech.",
+  "type": "continuous"
+ },
+ "part4_judge": {
+  "better": "higher",
+  "reason": "the Part 4 judge's naturalness score, higher is more natural.",
+  "type": "continuous"
+ },
+ "pause_surprisal": {
+  "better": "lower",
+  "reason": "mean -log P(observed pause bin) under Track P; an unlikely pause pattern is less natural.",
+  "type": "continuous"
+ },
+ "pitch_span_st": {
+  "better": "higher",
+  "reason": "p95 - p5 of F0 in semitones; a flat reading has a narrow span (D5).",
+  "type": "continuous"
+ },
+ "ridge_head": {
+  "better": "higher",
+  "reason": "the team's ridge head predicts naturalness, higher is more natural.",
+  "type": "continuous"
+ },
+ "rushed_start_index": {
+  "better": "lower",
+  "reason": "rate(first third) / rate(last two thirds); above 1 means the start is rushed.",
+  "type": "continuous"
+ },
+ "switch_pause_excess": {
+  "better": "lower",
+  "reason": "share of unmarked switches with a pause >= 150 ms minus the same share at plain boundaries; native speech has little excess, so more means a defect. [type corrected 27 Nov ~20:00 after the first scoring: a share of pauses >= 150 ms is thresholded, which README E1 rule 2 names explicitly (\"pause >= 150 ms, E2's own switch column\"); first reading kept in results/e1_card_first_reading.md]",
+  "type": "count"
+ },
+ "unmarked_pause_rate": {
+  "better": "lower",
+  "reason": "share of unmarked boundaries holding a pause >= 150 ms; an unmarked pause is the defect D1/D2 insert. [type corrected 27 Nov ~20:00 after the first scoring: a share of pauses >= 150 ms is thresholded, which README E1 rule 2 names explicitly (\"pause >= 150 ms, E2's own switch column\"); first reading kept in results/e1_card_first_reading.md]",
+  "type": "count"
+ },
+ "utmosv2": {
+  "better": "higher",
+  "reason": "predicted MOS, higher is better by construction.",
+  "type": "continuous"
+ },
+ "wavlm_defect_head": {
+  "better": "lower",
+  "reason": "the head is fit to output defect probability on bench-fit; a higher value means more defective.",
+  "type": "continuous"
+ }
+}

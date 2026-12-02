@@ -1,0 +1,24 @@
+{
+  "job_id": "<job>",
+  "queue": "<queue>",
+  "project": "<project>",
+  "gpus": 1,
+  "asr_workers": 8,
+  "beams": 10,
+  "beam_selection": "maximum_raw_log_probability_per_generated_token",
+  "source_selection": "Yes transcription flag AND nonempty source transcript",
+  "expected_input_clips": 15368,
+  "source_hours": 26.600091610555605,
+  "text_lid_retention": 0.8,
+  "postprocess_mode": "odd",
+  "smoke_clips": 32,
+  "estimated_runtime_hours": [
+    2,
+    4
+  ],
+  "estimate_excludes_queue_and_deployment": true,
+  "remote_root": "<earlier_run>/vaani_transcribed_text_lid",
+  "submitted_unix": 1794422553.4712176,
+  "stage_order": "pre_asr -> ASR -> text_LID -> spelling_rules -> ByT5 -> evaluation",
+  "replaces_job_id": "<job>"
+}

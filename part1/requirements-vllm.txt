@@ -1,0 +1,6 @@
+# Separate environment for the romanization labelling server only (Gemma-4-31B-it served by vLLM; Python 3.10).
+# The pipeline's label clients talk to it over HTTP, so it shares nothing with requirements.txt.
+# Point P1_VLLM_PYTHON at this environment's python. Not needed to apply the shipped lexicons.
+vllm==0.23.0
+torch==2.11.0
+transformers==5.12.0

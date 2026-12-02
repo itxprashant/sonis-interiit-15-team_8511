@@ -1,0 +1,23 @@
+{
+  "copied_from": "src_pipeline_final",
+  "original_sha256": {
+    "src_pipeline_final/evaluate.py": "e933685280cd644f2877c2c37f3faf4efa77c597b9985f748c4b465d42c855dd",
+    "src_pipeline_final/deploy.py": "e14e0fa1ad5a1ffe881d872394d872cbf58edbe1fbb1c3a87d7f9734711cce3f",
+    "src_pipeline_final/README.md": "45bde2f30b4576456b0b48e918986b0a579554d7d779d221424aeab728160736",
+    "src_pipeline_final/asr_core.py": "deb38376db4087fc6a10482c6afca89f1724827315a86610615a09416183ff75",
+    "src_pipeline_final/post_asr.py": "91e3300a1a400b9ab2aba6a3d4831acfcd5a2080de5c590293db958eadd03a43",
+    "src_pipeline_final/run_asr.py": "6926cb3cb5104b50bdd44943d9ff892218aa035b4dfec7b029af4a70d5903f5f",
+    "src_pipeline_final/benchmark_workers.py": "308d34654904c5e45282d8d3e5a863891d4838f9d5eade0f96b561624f2120da",
+    "src_pipeline_final/asr_worker.py": "076a62f61b1eac84978c7f41e2ce807b1470c079b73ab60ac1efc8afd7e0b835",
+    "src_pipeline_final/requirements.txt": "a76e228f1622f01bcc0ffcefaf63388cf7bb6f919e27d6d612aa48195e32aceb",
+    "src_pipeline_final/pre_asr.py": "07e163f1e91a61b64fe3d8418eb92a67f255a55b3befa4bba134239536a0251c",
+    "src_pipeline_final/checkpoint.py": "410f033a1bf1cef18d0a1584115ef8904f4e8629a4f4dce7a378e2ba3222455a",
+    "src_pipeline_final/orchestrator.py": "f8137380001c74031dae52c01a5188d332d68ab83752226bf85e06e727598c36",
+    "src_pipeline_final/MODELS.md": "257bdb4f553a536dda23d05f5fba290bbd1242e703e49371c78014c94e1f9eaf",
+    "src_pipeline_final/normalize.py": "bc2fd5d978885e729a4c719f3fe66e79497ef618d706587b2b5c7f5bd2badf39",
+    "src_pipeline_final/src_part1.zip": "9a37e3a1ccc294736539a707352a94ac9e8a4a32d9cd349c833045796387b92e",
+    "src_pipeline_final/lid.py": "f1f2a15e71f8fc6140881193351e5503d15b924f368ea8f42b7233baa5dd6c67",
+    "src_pipeline_final/prepare_vaani_parquet.py": "4ae096c489c6f3b862c1618a6fa21f744b9759e7c8806c8413c0dcc4408ddb5b",
+    "src_pipeline_final/post_asr_core.py": "a1dd79f6a541e8dd16b9e932257018353179d03ceff0b89164f755f52b4e66b3"
+  }
+}

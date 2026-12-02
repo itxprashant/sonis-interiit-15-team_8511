@@ -1,0 +1,109 @@
+{
+ "corpora": {
+  "indictts/hi": {
+   "failed_criterion": {
+    "articulation_rate": 211,
+    "detector_ok": 0,
+    "error": 24,
+    "flags": 286,
+    "mms_cer": 7,
+    "pitch_span": 2,
+    "snr": 0
+   },
+   "hours": 11.694,
+   "hours_passed": 10.538,
+   "pass_rate": 0.9066,
+   "passed": 5075,
+   "utterances": 5598
+  },
+  "indictts/ta": {
+   "failed_criterion": {
+    "articulation_rate": 238,
+    "detector_ok": 13,
+    "error": 92,
+    "flags": 146,
+    "mms_cer": 39,
+    "pitch_span": 0,
+    "snr": 1
+   },
+   "hours": 12.041,
+   "hours_passed": 10.521,
+   "pass_rate": 0.8892,
+   "passed": 4165,
+   "utterances": 4684
+  },
+  "rasa/hi": {
+   "failed_criterion": {
+    "articulation_rate": 276,
+    "detector_ok": 6,
+    "error": 0,
+    "flags": 428,
+    "mms_cer": 184,
+    "pitch_span": 0,
+    "snr": 0
+   },
+   "hours": 21.967,
+   "hours_passed": 20.256,
+   "pass_rate": 0.9206,
+   "passed": 9977,
+   "utterances": 10837
+  },
+  "rasa/ta": {
+   "failed_criterion": {
+    "articulation_rate": 4488,
+    "detector_ok": 4781,
+    "error": 0,
+    "flags": 146,
+    "mms_cer": 550,
+    "pitch_span": 0,
+    "snr": 2369
+   },
+   "hours": 21.979,
+   "hours_passed": 7.623,
+   "pass_rate": 0.3293,
+   "passed": 4513,
+   "utterances": 13703
+  }
+ },
+ "hours_cap": 20.0,
+ "selected": {
+  "hi": {
+   "by_corpus": {
+    "indictts": 3338,
+    "rasa": 6618
+   },
+   "candidate_hours": 24.19,
+   "hours": 20.0,
+   "passing_train_candidates": 11832,
+   "score_range": [
+    -1.186,
+    27.432
+   ],
+   "utterances": 9956
+  },
+  "ta": {
+   "by_corpus": {
+    "indictts": 3007,
+    "rasa": 4094
+   },
+   "candidate_hours": 14.17,
+   "hours": 14.17,
+   "passing_train_candidates": 7101,
+   "score_range": [
+    -5.348,
+    4.261
+   ],
+   "utterances": 7101
+  }
+ },
+ "thresholds": {
+  "articulation_rate": [
+   3.5,
+   6.8
+  ],
+  "mms_cer_max": 0.3,
+  "pitch_span_st_min": 4.0,
+  "snr_db_min": 25.0
+ },
+ "vaani_in_fine_tune": false
+}

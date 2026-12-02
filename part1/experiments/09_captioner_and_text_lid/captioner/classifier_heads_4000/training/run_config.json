@@ -1,0 +1,26 @@
+{
+  "manifest_sha256": "e1dbc1cb5f782a418ab2af24663abe9261fe9f31c206c28a857aadcebf49905d",
+  "labels_sha256": "3dbb16940c51b598c15eec2fe419b4d9d36854c5e6718f8bb3e9e93432d7c1ed",
+  "seed": 42,
+  "epochs": 200,
+  "heads": {
+    "speech_style": [
+      "conversational_speech",
+      "read_speech"
+    ],
+    "perceived_voice_gender": [
+      "male",
+      "female"
+    ],
+    "emotion": [
+      "neutral",
+      "happy",
+      "sad",
+      "angry"
+    ]
+  },
+  "split": "speaker_grouped_70_15_15",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "batch_size": 128
+}

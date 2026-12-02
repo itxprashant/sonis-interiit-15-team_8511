@@ -1,0 +1,13 @@
+{
+  "job_id": "154119",
+  "gpus": 3,
+  "asr_workers": 24,
+  "beams": 10,
+  "smoke_clips": 96,
+  "submitted_unix": 1793897767.807486,
+  "cancelled_jobs": [
+    "154119",
+    "154144"
+  ],
+  "cancelled_unix": 1793900637.9369023
+}

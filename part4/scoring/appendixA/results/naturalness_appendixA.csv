@@ -1,0 +1,108 @@
+block,model,measure,unit,n_items,estimate,ci_lo,ci_hi,old_lo,old_hi,old_source,status
+aasist_auc,SSL-AASIST DF (first),real_kathbath_hi,clip,50 real / 426 TTS,0.889014,0.852770,0.923944,0.854600,0.923300,"exp_e40_aasist.csv (auc_ci, 500 draws, np.percentile)",recomputed
+aasist_auc,SSL-AASIST DF (first),real_lahaja_hi,clip,50 real / 426 TTS,0.670704,0.603615,0.730329,0.606000,0.731100,"exp_e40_aasist.csv (auc_ci, 500 draws, np.percentile)",recomputed
+aasist_auc,SSL-AASIST DF (first),real_vaani_hi_hi,clip,50 real / 426 TTS,0.614554,0.530986,0.695915,0.524000,0.696400,"exp_e40_aasist.csv (auc_ci, 500 draws, np.percentile)",recomputed
+aasist_auc_subset,"SSL-AASIST DF (first, complete-window subset)",real_kathbath_hi,clip,50 real / 117 of 426 TTS,0.910769,0.861026,0.950427,0.864700,0.951300,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc_subset,"SSL-AASIST DF (mean, complete-window subset)",real_kathbath_hi,clip,50 real / 117 of 426 TTS,0.916410,0.869231,0.955043,0.859000,0.957400,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc_subset,"SSL-AASIST DF (first, complete-window subset)",real_lahaja_hi,clip,50 real / 117 of 426 TTS,0.707009,0.624957,0.782564,0.626300,0.784600,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc_subset,"SSL-AASIST DF (mean, complete-window subset)",real_lahaja_hi,clip,50 real / 117 of 426 TTS,0.752650,0.675214,0.829402,0.674200,0.822100,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc_subset,"SSL-AASIST DF (first, complete-window subset)",real_vaani_hi_hi,clip,50 real / 117 of 426 TTS,0.651453,0.561538,0.744274,0.561200,0.743300,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc_subset,"SSL-AASIST DF (mean, complete-window subset)",real_vaani_hi_hi,clip,50 real / 117 of 426 TTS,0.677436,0.578974,0.768205,0.570700,0.766900,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc,SSL-AASIST DF (first),real_kathbath_ta,clip,50 real / 314 TTS,0.830318,0.766688,0.888089,0.770500,0.884200,"exp_e40_aasist.csv (auc_ci, 500 draws, np.percentile)",recomputed
+aasist_auc_subset,"SSL-AASIST DF (first, complete-window subset)",real_kathbath_ta,clip,50 real / 290 of 314 TTS,0.826483,0.760828,0.883172,0.759400,0.881000,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_auc_subset,"SSL-AASIST DF (mean, complete-window subset)",real_kathbath_ta,clip,50 real / 290 of 314 TTS,0.785103,0.703172,0.857724,0.717200,0.848000,exp_e40_aasist.csv (auc_ci),recomputed
+aasist_blizzard,SSL-AASIST DF (first),blizzard_tts_sys_srcc_mean6,TTS system,"6 tests, 1040 clips",0.207143,-0.145422,0.527717,-0.151800,0.510200,"exp_e40_aasist.csv (Appendix A draws, np.percentile endpoints)",recomputed
+aasist_blizzard,SSL-AASIST DF (first),blizzard_nat_auc_mean6,clip,"6 tests, 1040 clips",0.993793,0.982030,0.999769,0.983300,0.999900,"exp_e40_aasist.csv (Appendix A draws, np.percentile endpoints)",recomputed
+aasist_blizzard,SSL-AASIST DF (first),tts_sys_srcc_hi_RD,TTS system,9 TTS systems,0.216667,-0.773913,0.853211,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),nat_auc_hi_RD,clip,20 nat / 180 TTS,1.000000,1.000000,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),tts_sys_srcc_hi_SUS,TTS system,9 TTS systems,0.566667,-0.272727,0.982456,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),nat_auc_hi_SUS,clip,20 nat / 180 TTS,0.965972,0.896111,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),tts_sys_srcc_hi_ML,TTS system,6 TTS systems,0.314286,-0.800000,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),nat_auc_hi_ML,clip,20 nat / 120 TTS,1.000000,1.000000,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),tts_sys_srcc_ta_RD,TTS system,9 TTS systems,0.216667,-0.534483,0.842105,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),nat_auc_ta_RD,clip,20 nat / 180 TTS,1.000000,1.000000,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),tts_sys_srcc_ta_SUS,TTS system,7 TTS systems,-0.214286,-0.886792,0.686275,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),nat_auc_ta_SUS,clip,20 nat / 140 TTS,0.996786,0.989286,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),tts_sys_srcc_ta_ML,TTS system,6 TTS systems,0.142857,-1.000000,1.000000,,,,recomputed
+aasist_blizzard,SSL-AASIST DF (first),nat_auc_ta_ML,clip,20 nat / 120 TTS,1.000000,1.000000,1.000000,,,,recomputed
+aasist_asv_sample,SSL-AASIST DF,asv21_la_sample_auc,utterance,25 bona fide / 25 spoof,0.980800,0.928000,1.000000,0.936000,1.000000,exp_e40_verify.csv (auc_ci),recomputed
+utmos22_auc,UTMOS22,real_kathbath_hi,clip,50 real / 426 TTS,0.236854,0.179484,0.304977,0.174695,0.302676,exp_e52_test.csv (already e38 draws); differs in the last digits: item order,recomputed
+utmos22_auc,UTMOS22,real_lahaja_hi,clip,50 real / 426 TTS,0.126150,0.078545,0.180845,0.079296,0.181221,exp_e52_test.csv (already e38 draws); differs in the last digits: item order,recomputed
+utmos22_auc,UTMOS22,real_vaani_hi_hi,clip,50 real / 426 TTS,0.051455,0.025305,0.080188,0.024695,0.081033,exp_e52_test.csv (already e38 draws); differs in the last digits: item order,recomputed
+utmos22_auc,UTMOS22,real_kathbath_ta,clip,50 real / 314 TTS,0.200318,0.151529,0.256369,0.152229,0.254586,exp_e52_test.csv (already e38 draws); differs in the last digits: item order,recomputed
+e52_blizzard,UTMOS22,bz_nat_auc_mean6,clip,6 tests,0.986772,0.969934,0.996806,0.968981,0.996759,exp_e52_test.csv,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_hi_RD,TTS system,9 TTS systems,-0.250000,-0.945455,0.582609,-0.945455,0.582609,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_hi_SUS,TTS system,9 TTS systems,-0.150000,-0.930435,0.666667,-0.930435,0.666667,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_hi_ML,TTS system,6 TTS systems,0.028571,-1.000000,1.000000,-1.000000,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_ta_RD,TTS system,9 TTS systems,-0.383333,-1.000000,0.433628,-1.000000,0.433628,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_ta_SUS,TTS system,7 TTS systems,-0.857143,-1.000000,-0.400000,-1.000000,-0.400000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_ta_ML,TTS system,6 TTS systems,-0.085714,-1.000000,0.800000,-1.000000,0.800000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_mean6,TTS system,6 tests,-0.282937,-0.664270,0.086942,-0.664270,0.086942,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_hi_mean3,TTS system,3 tests,-0.123810,-0.660148,0.444816,-0.660148,0.444816,exp_e52_test.csv; identical,recomputed
+e52_blizzard,e31_raw,bz_tts_srcc_ta_mean3,TTS system,3 tests,-0.442063,-0.892703,0.004059,-0.892703,0.004059,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_hi_RD,TTS system,9 TTS systems,-0.033333,-0.842105,0.800000,-0.842105,0.800000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_hi_SUS,TTS system,9 TTS systems,0.066667,-0.944444,0.826087,-0.944444,0.826087,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_hi_ML,TTS system,6 TTS systems,0.371429,-1.000000,1.000000,-1.000000,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_ta_RD,TTS system,9 TTS systems,0.533333,-0.263158,1.000000,-0.263158,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_ta_SUS,TTS system,7 TTS systems,0.714286,-0.169811,1.000000,-0.169811,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_ta_ML,TTS system,6 TTS systems,0.942857,0.500000,1.000000,0.500000,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_mean6,TTS system,6 tests,0.432540,0.070313,0.693584,0.070313,0.693584,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_hi_mean3,TTS system,3 tests,0.134921,-0.451680,0.579634,-0.451680,0.579634,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOS22,bz_tts_srcc_ta_mean3,TTS system,3 tests,0.730159,0.315789,0.951070,0.315789,0.951070,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_hi_RD,TTS system,9 TTS systems,-0.050000,-0.894737,0.736842,-0.894737,0.736842,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_hi_SUS,TTS system,9 TTS systems,0.450000,-0.384615,0.944444,-0.384615,0.944444,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_hi_ML,TTS system,6 TTS systems,0.257143,-1.000000,0.800000,-1.000000,0.800000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_ta_RD,TTS system,9 TTS systems,0.283333,-0.692308,0.931624,-0.692308,0.931624,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_ta_SUS,TTS system,7 TTS systems,0.357143,-0.956522,0.886792,-0.956522,0.886792,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_ta_ML,TTS system,6 TTS systems,0.771429,0.000000,1.000000,0.000000,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_mean6,TTS system,6 tests,0.344841,-0.048528,0.583956,-0.048528,0.583956,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_hi_mean3,TTS system,3 tests,0.219048,-0.354811,0.576551,-0.354811,0.576551,exp_e52_test.csv; identical,recomputed
+e52_blizzard,UTMOSv2,bz_tts_srcc_ta_mean3,TTS system,3 tests,0.470635,-0.102615,0.764706,-0.102615,0.764706,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_hi_RD,TTS system,9 TTS systems,0.000000,-0.811966,0.736842,-0.811966,0.736842,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_hi_SUS,TTS system,9 TTS systems,0.233333,-0.785714,0.859649,-0.785714,0.859649,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_hi_ML,TTS system,6 TTS systems,0.485714,-1.000000,1.000000,-1.000000,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_ta_RD,TTS system,9 TTS systems,-0.133333,-0.714286,0.714286,-0.714286,0.714286,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_ta_SUS,TTS system,7 TTS systems,-0.214286,-0.764706,0.956522,-0.764706,0.956522,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_ta_ML,TTS system,6 TTS systems,0.200000,-1.000000,1.000000,-1.000000,1.000000,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_mean6,TTS system,6 tests,0.095238,-0.305689,0.450253,-0.305689,0.450253,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_hi_mean3,TTS system,3 tests,0.239683,-0.333951,0.655402,-0.333951,0.655402,exp_e52_test.csv; identical,recomputed
+e52_blizzard,E52,bz_tts_srcc_ta_mean3,TTS system,3 tests,-0.049206,-0.612601,0.479085,-0.612601,0.479085,exp_e52_test.csv; identical,recomputed
+e52_stored_auc,e31_raw,real_kathbath_hi,clip,,0.954272,0.928545,0.976009,0.928545,0.976009,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,e31_raw,real_lahaja_hi,clip,,0.925399,0.888545,0.956244,0.888545,0.956244,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,e31_raw,real_vaani_hi_hi,clip,,0.946620,0.918357,0.972160,0.918357,0.972160,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,e31_raw,real_kathbath_ta,clip,,0.817707,0.744904,0.883439,0.744904,0.883439,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,e31_raw,bz_nat_auc_mean6,clip,,0.901286,0.874616,0.924134,0.874616,0.924134,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,e31_raw,GEN,clip,,0.708770,0.666908,0.747183,0.666908,0.747183,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,E52,real_kathbath_hi,clip,,0.953568,0.908122,0.983521,0.908122,0.983521,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,E52,real_lahaja_hi,clip,,0.943427,0.898732,0.975258,0.898732,0.975258,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,E52,real_vaani_hi_hi,clip,,0.956103,0.926479,0.979953,0.926479,0.979953,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,E52,real_kathbath_ta,clip,,0.817452,0.741338,0.882675,0.741338,0.882675,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,E52,bz_nat_auc_mean6,clip,,0.963743,0.944524,0.976925,0.944524,0.976925,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,E52,GEN,clip,,0.720737,0.680049,0.758492,0.680049,0.758492,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,UTMOSv2,real_kathbath_hi,clip,,0.184249,0.125352,0.250352,0.125352,0.250352,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,UTMOSv2,real_lahaja_hi,clip,,0.136667,0.083357,0.203427,0.083357,0.203427,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,UTMOSv2,real_vaani_hi_hi,clip,,0.107559,0.064225,0.154554,0.064225,0.154554,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,UTMOSv2,real_kathbath_ta,clip,,0.192484,0.145478,0.239554,0.145478,0.239554,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,UTMOSv2,bz_nat_auc_mean6,clip,,0.979517,0.963694,0.990916,0.963694,0.990916,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e52_stored_auc,UTMOSv2,GEN,clip,,0.381850,0.337526,0.423993,0.337526,0.423993,exp_e52_test.csv,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+e33_blizzard,e31_raw (default),sys_srcc_tts_hi_RD,TTS system,9 TTS systems,-0.250000,-0.931034,0.606838,-0.950000,0.580000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e31_raw (default),sys_srcc_tts_hi_SUS,TTS system,9 TTS systems,-0.150000,-0.947368,0.631579,-0.950000,0.670000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e31_raw (default),sys_srcc_tts_hi_ML,TTS system,6 TTS systems,0.028571,-1.000000,1.000000,-0.940000,1.000000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e31_raw (default),sys_srcc_tts_ta_RD,TTS system,9 TTS systems,-0.383333,-1.000000,0.487179,-1.000000,0.440000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e31_raw (default),sys_srcc_tts_ta_SUS,TTS system,7 TTS systems,-0.857143,-1.000000,-0.347826,-1.000000,-0.370000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e31_raw (default),sys_srcc_tts_ta_ML,TTS system,6 TTS systems,-0.085714,-1.000000,0.806452,-1.000000,0.810000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e31_raw (default),sys_srcc_tts_mean6,TTS system,6 tests,-0.282937,-0.637193,0.060389,,,,recomputed (E33 reported no mean-of-6 interval)
+e33_blizzard,e10b_anc0,sys_srcc_tts_hi_RD,TTS system,9 TTS systems,-0.300000,-0.889908,0.538462,-0.900000,0.570000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e10b_anc0,sys_srcc_tts_hi_SUS,TTS system,9 TTS systems,0.100000,-0.716981,0.878788,-0.680000,0.850000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e10b_anc0,sys_srcc_tts_hi_ML,TTS system,6 TTS systems,-0.257143,-1.000000,0.920000,-1.000000,0.800000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e10b_anc0,sys_srcc_tts_ta_RD,TTS system,9 TTS systems,-0.350000,-0.981818,0.541284,-0.950000,0.510000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e10b_anc0,sys_srcc_tts_ta_SUS,TTS system,7 TTS systems,-0.857143,-1.000000,-0.347826,-1.000000,-0.400000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e10b_anc0,sys_srcc_tts_ta_ML,TTS system,6 TTS systems,-0.085714,-1.000000,0.806452,-1.000000,0.810000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,e10b_anc0,sys_srcc_tts_mean6,TTS system,6 tests,-0.291667,-0.636010,0.056516,,,,recomputed (E33 reported no mean-of-6 interval)
+e33_blizzard,UTMOS,sys_srcc_tts_hi_RD,TTS system,9 TTS systems,-0.033333,-0.810345,0.785714,-0.770000,0.730000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,UTMOS,sys_srcc_tts_hi_SUS,TTS system,9 TTS systems,0.066667,-0.945455,0.824561,-0.940000,0.830000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,UTMOS,sys_srcc_tts_hi_ML,TTS system,6 TTS systems,0.371429,-1.000000,1.000000,-0.640000,0.940000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,UTMOS,sys_srcc_tts_ta_RD,TTS system,9 TTS systems,0.533333,-0.304348,1.000000,-0.230000,1.000000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,UTMOS,sys_srcc_tts_ta_SUS,TTS system,7 TTS systems,0.714286,-0.058824,1.000000,-0.120000,1.000000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,UTMOS,sys_srcc_tts_ta_ML,TTS system,6 TTS systems,0.942857,0.515152,1.000000,0.520000,1.000000,"exp_e33_blizzard.csv (rng.choice, 2000 draws, nanpercentile; scores rounded to 3 decimals in the source)",recomputed
+e33_blizzard,UTMOS,sys_srcc_tts_mean6,TTS system,6 tests,0.432540,0.086335,0.689221,,,,recomputed (E33 reported no mean-of-6 interval)

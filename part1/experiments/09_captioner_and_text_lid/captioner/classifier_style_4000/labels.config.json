@@ -1,0 +1,6 @@
+{
+  "manifest_sha256": "e1dbc1cb5f782a418ab2af24663abe9261fe9f31c206c28a857aadcebf49905d",
+  "prompt": "Listen to this Bhojpuri recording and label its speech style. Bhojpuri is known dataset context; do not identify language or transcribe the words. Use the audio, not the topic or meaning of speech.\n\nReturn one attribute:\n- speech_style: conversational_speech, read_speech, or unclear. Conversational includes spontaneous informal monologues and dialogue. Read means audible evidence of reading or reciting prepared text. Describing a scene, speaking clearly, or being alone is insufficient evidence of reading. If the distinction cannot be heard, choose unclear.\n\nReturn only a JSON object with exactly this structure; no markdown:\n{\"audio_caption\":\"one short description of speech delivery\",\"speech_style\":\"conversational_speech|read_speech|unclear\",\"confidence\":{\"speech_style\":0.0},\"evidence\":{\"speech_style\":\"brief audible cue\"}}\n\nUse numeric confidence from 0 to 1. Keep all text concise.\n",
+  "model": "<models>/qwen3-omni-30b-a3b-captioner",
+  "max_new_tokens": 512
+}

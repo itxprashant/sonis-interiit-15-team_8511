@@ -1,0 +1,15 @@
+digraph questionnaire {
+  rankdir=TB; nodesep=0.25; ranksep=0.26;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f6fb", color="#5b6b8c", fontname="Helvetica", fontsize=10, margin="0.13,0.05"];
+  edge [color="#5b6b8c", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+  qs [label="Questions\ndecision sheet (words), designed written forms with known meaning,\nreal-text forms; seeded values; held-out and eval forms never asked", fillcolor="#e8eef9"];
+  models [label="Open models\nSarvam-M, Gemma-4-E4B, Qwen3.8-27B (cluster, vLLM)\nrounds 1-11 also Gemma-4-31B, DeepSeek-V3.2 (API)\ngreedy answer + 3 samples per question", fillcolor="#fdf0e2", color="#b5793a"];
+  ev [label="Evidence layer\nself-consistency and meaning checks; one vote per written form;\nmodel reliability weights; readings that depart from the writing;\ndecided = enough votes and a clear margin; a split decision may borrow\nfrom related languages; else a value-preserving default", fillcolor="#e9f5ec", color="#3c7a4a"];
+  dec [label="Decisions\nwords and cues, reading shapes, reader cases, flags,\nthe number core (verbaliser)", shape=note, fillcolor="#ffffff", color="#3c7a4a"];
+  te [label="Telugu (on main)\ntelugu_rules.py -> telugu_spans.py\n-> frontend/renderer/rules/te"];
+  lg [label="Any language (langgen, on main)\nemit.py -> generated number core + helpers + a rules root\n(RIME_RENDERER_RULES); built: hi, ta, te, kn, bn, gu, ml"];
+  evalq [label="Evaluation\nheld-out designed forms and real text (reference-free);\ndev-R; validation read once per round"];
+  gap [label="Next round, chosen by the build (followup.py)\nresidual: real-text forms read with a fault\nsplit: decisions the answers split on\naudit: thin rules; word: unread written words\nstop: no trigger yields a question", fillcolor="#fdf0e2", color="#b5793a"];
+  qs -> models -> ev -> dec; dec -> te; dec -> lg; te -> evalq; lg -> evalq;
+  evalq -> gap; gap -> qs;
+}

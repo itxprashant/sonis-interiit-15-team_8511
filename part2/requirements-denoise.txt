@@ -1,0 +1,7 @@
+# DeepFilterNet environment (Python 3.10): step 0 only (src/inference/denoise.py, run as a subprocess; P2_DENOISE_PYTHON).
+# CPU is enough (~0.07 x real time). deepfilternet asks `git` for its version: the pipeline puts a stub on PATH.
+torch==2.0.1
+torchaudio==2.0.2
+numpy==1.26.4
+deepfilternet==0.5.6
+soundfile==0.14.0

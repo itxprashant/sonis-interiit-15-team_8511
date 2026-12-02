@@ -1,0 +1,405 @@
+# Curated acronym readings (hand-written 2026-11-03, reviewed against the Gemma labels and CMUdict; see acronyms.py).
+# reading: L = spelled letter by letter (tag LETTERS) · W = said as a word (tag PLAIN) · AMB = depends on context
+# (also a common word, roman numeral, or pronoun): never forced, never used in acronym slots.
+# These rows override the automatic sources. Lines starting with # are comments.
+#
+# --- said as a word: Indian institutions, exams, schemes, companies ---
+ISRO	W	"isro"
+AIIMS	W	"aims"
+NITI	W	NITI Aayog
+IGNOU	W	"ignu"
+NABARD	W	"nabard"
+FICCI	W	"fikki"
+JIPMER	W	"jipmer"
+TASMAC	W	"tasmac"
+TANGEDCO	W	"tangedco"
+SIPCOT	W	"sipcot"
+TIDCO	W	"tidco"
+TANUVAS	W	"tanuvas"
+TANCET	W	"tan-set"
+NAFED	W	"nafed"
+AMRUT	W	"amrut" scheme
+UMANG	W	"umang" app
+OROP	W	"o-rop"
+SEBI	W	"sebi"
+CIBIL	W	"sibil"
+NEET	W	"neet"
+TET	W	"tet"
+CTET	L
+REET	W	"reet"
+NIFT	W	"nift"
+NIPER	W	"naiper"
+IISER	W	"eyeser"
+PGIMER	W	"pee-ji-imer"
+EAMCET	W	"em-set"
+CLAT	W	"clat"
+AFCAT	W	"af-cat"
+CAT	AMB	exam vs animal
+GATE	AMB	exam vs gate
+SAIL	W	"sail" (Steel Authority)
+GAIL	W	"gail"
+NALCO	W	"nalco"
+BHEL	W	"bhel"
+BEML	L
+POSCO	W	"posco"
+CRISIL	W	"krisil"
+NIFTY	W	"nifty"
+SENSEX	W	"sensex"
+NASDAQ	W	"nasdaq"
+JIO	W	"jio"
+AIRTEL	W	"airtel"
+BHIM	W	"bhim" app
+TASMAC	W
+OYO	W	"oyo"
+INOX	W	"inox"
+AADHAAR	W
+UIDAI	L
+NOTA	W	"nota"
+SIIMA	W	"seema" awards
+IIFA	W	"iifa"
+FEFSI	W	"fefsi"
+NALSA	W	"nalsa"
+MEMU	W	"memu" train
+DEMU	W	"demu" train
+NEFT	W	"neft"
+IMPS	W	"imps"
+RTGS	L
+NACH	W	"naach"
+PIN	W
+PAN	W
+SIM	W
+CAIT	W	"cait"
+SAARC	W	"saark"
+BIMSTEC	W	"bimstec"
+ASEAN	W	"asian"
+BRICS	W	"bricks"
+BRIC	W
+QUAD	W
+# --- said as a word: global ---
+NASA	W
+NATO	W
+UNESCO	W
+UNICEF	W
+OPEC	W	"opek"
+APEC	W	"aypek"
+CERN	W
+FIFA	W
+UEFA	W	"yoo-ay-fa"
+FIDE	W	"fee-day"
+IATA	W	"eye-ah-ta"
+ICAO	W	"eye-kay-oh"
+ICAR	W	"eye-car"
+ICANN	W	"eye-can"
+IUPAC	W	"yoo-pak"
+ECOSOC	W
+UNEP	W	"yoo-nep"
+USAID	W	"yoo-es-aid"
+FEMA	W
+PETA	W
+SARS	W
+AIDS	W
+COVID	W
+COVAXIN	W
+CRISPR	W	"crisper"
+ENIAC	W
+ARPANET	W
+GLONASS	W
+SATA	W
+MIDI	W
+MPEG	W	"em-peg"
+JPEG	W	"jay-peg"
+GIF	W
+IMAP	W	"eye-map"
+AMOLED	W	"ay-moled"
+OLED	W	"oh-led"
+QLED	W	"queue-led"
+LIDAR	W
+RADAR	W
+LASER	W
+SCUBA	W
+WIFI	W
+QWERTY	W
+FOMO	W
+YOLO	W
+ROFL	W
+LMAO	L
+LOL	W
+OMG	L
+BTW	L
+FYI	L
+ASAP	AMB	"a-sap" or spelled
+IMAX	W
+WION	W
+ISIS	W
+BAFTA	W
+OSCAR	W
+EXPO	W
+STEM	AMB	subject vs word
+EPIC	AMB	voter card vs word
+BITS	AMB	BITS Pilani vs word
+NIT	L	"N-I-T"
+ADAS	W	"ay-das"
+GABA	W
+# --- spelled (often confused) ---
+SBI	L
+HDFC	L
+ICICI	L
+IDFC	L
+IDBI	L
+PNB	L
+BOB	AMB	Bank of Baroda vs name
+UCO	L
+LIC	L
+GIC	L
+IRCTC	L
+IRFC	L
+BSNL	L
+MTNL	L
+ONGC	L
+NTPC	L
+BPCL	L
+HPCL	L
+IOCL	L
+DRDO	L
+BARC	L
+HAL	L
+BEL	L
+ECIL	L
+CSIR	L
+ICMR	L
+UGC	L
+AICTE	L
+NCERT	L
+CBSE	L
+ICSE	L
+CISCE	L
+NIOS	L
+UPSC	L
+SSC	L
+IBPS	L
+RRB	L
+JEE	L
+NTA	L
+CUET	W	"cue-et"
+CLAT	W
+IIT	L
+IIM	L
+IIIT	L	"triple-I-T"
+IISC	L
+JNU	L
+DU	L
+BHU	L
+AMU	L
+GST	L
+TDS	L
+PF	L
+EPF	L
+EPFO	L
+UAN	L
+ESIC	L
+PPF	L
+NPS	L
+SIP	L
+NAV	L
+ELSS	L
+EMI	L
+KYC	L
+OTP	L
+ATM	L
+UPI	L
+IFSC	L
+MICR	L
+CVV	L
+PNR	L
+RAC	L
+TTE	L
+RTO	L
+PUC	L
+FIR	L
+CBI	L
+NIA	L
+ED	L	Enforcement Directorate
+IT	AMB	income tax / tech vs pronoun
+RAW	W	R&AW agency is said "raw"
+CID	L
+SIT	AMB	team vs verb
+CRPF	L
+BSF	L
+CISF	L
+ITBP	L
+NSG	L
+NCC	L
+NSS	L
+BJP	L
+INC	L
+AAP	AMB	party vs "aap" (you)
+TMC	L
+DMK	L
+AIADMK	L
+ADMK	L
+PMK	L
+VCK	L
+MDMK	L
+NTK	L
+TVK	L
+BSP	L
+SP	AMB	party / police rank vs abbreviation
+RJD	L
+JDU	L
+NCP	L
+YSRCP	L
+TDP	L
+BRS	L
+CPI	L
+CPIM	L
+RSS	L
+VHP	L
+NDA	L
+UPA	L
+CM	L
+PM	L
+MP	AMB	member of parliament / Madhya Pradesh
+MLA	L
+IAS	L
+IPS	L
+IFS	L
+DGP	L
+SHO	L
+SDM	L
+BDO	L
+IPL	L
+ICC	L
+BCCI	L
+ODI	L
+MS	AMB	Ms. title vs MS Dhoni / Microsoft
+CSK	L
+RCB	L
+MI	L	Mumbai Indians
+KKR	L
+SRH	L
+DC	AMB
+PBKS	L
+LSG	L
+GT	AMB
+RR	L
+WWE	L
+NBA	L
+UFC	L
+OTT	L
+HD	L
+TV	L
+AC	L
+DTH	L
+LED	AMB	light vs verb
+LCD	L
+USB	L
+GPS	L
+SMS	L
+MMS	L
+APK	L
+AI	L
+ML	L
+VR	L
+AR	AMB	A.R. Rahman / augmented reality vs abbreviation
+IOS	L
+PC	L
+CPU	L
+GPU	L
+RAM	AMB	memory vs name Ram
+ROM	W
+SSD	L
+HDD	L
+URL	L
+HTML	L
+PDF	L
+QR	L
+NFC	L
+OTG	L
+SUV	L
+EV	L
+CNG	L
+LPG	L
+ABS	L
+BMW	L
+KTM	L
+TVS	L
+MRF	L
+CEO	L
+CFO	L
+CTO	L
+HR	L
+MBA	L
+BBA	L
+BCA	L
+MCA	L
+BTECH	AMB	"bee-tech"
+PHD	L
+MBBS	L
+MD	AMB
+DM	AMB
+ICU	L
+OPD	L
+ECG	L
+MRI	L
+CT	L
+BP	L
+HIV	L
+TB	L
+WHO	AMB	org vs question word
+UN	L
+UK	L
+US	AMB	country vs pronoun
+USA	L
+UAE	L
+UP	AMB	Uttar Pradesh vs "up"
+MP	AMB
+TN	L
+AP	L
+JK	L
+NCR	L
+NRI	L
+OCI	L
+VIP	L
+VVIP	L
+NGO	L
+SOS	L
+RIP	AMB
+OK	W	"okay"
+TATA	W
+ZEE	W
+SRI	W	"shree"
+AXIS	W
+MAC	W
+CEAT	W	"see-at"
+VI	W	Vi telecom, said "we"
+ROG	L
+ET	L	Economic Times
+TOI	L
+NDTV	L
+ANI	L
+PTI	L
+IANS	L
+BBC	L
+CNN	L
+IST	L
+AM	AMB	time vs "am"
+PM	L
+# --- roman numerals and short words: never acronyms here ---
+II	AMB
+III	AMB
+IV	AMB
+VI	W
+XI	AMB
+XII	AMB
+IS	AMB
+IN	AMB
+ON	AMB
+NO	AMB
+SO	AMB
+GO	AMB
+AS	AMB
+AT	AMB
+BE	AMB
+OR	AMB
+OF	AMB
+TO	AMB

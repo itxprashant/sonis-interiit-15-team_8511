@@ -1,0 +1,20 @@
+{
+  "note": "min_pause_s and rise_threshold_st were set on DEV data only (experiments/delivery/): min_pause_s by DEV Spearman; rise_threshold_st = DEV balanced-accuracy threshold for a +4 st final rise vs the unchanged control. The norms describe native read speech, not a tuned decision: 10th / 50th / 90th percentiles of articulation rate on 120 unmodified FLEURS clips per language (validation + test).",
+  "min_pause_s": 0.25,
+  "norms": {
+    "Hindi": {
+      "p10": 4.647,
+      "median": 5.802,
+      "p90": 7.4
+    },
+    "Tamil": {
+      "p10": 4.4,
+      "median": 5.912,
+      "p90": 7.233
+    }
+  },
+  "rise_threshold_st": {
+    "Hindi": 0.808,
+    "Tamil": 0.956
+  }
+}

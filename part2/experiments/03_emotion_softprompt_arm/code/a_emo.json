@@ -1,0 +1,53 @@
+{
+  "_comment": "Arm a_emo: per-language deep soft prompts ONLY (hi, ta, en; no LoRA, model frozen), trained on emotion-matched pvc prompts (Rasa donor clips of the Qwen3-4B label of the target transcript, converted into the target speaker) and the expanded target set (cache/train_emo). Team choices 2026-10-31: soft prompts only, audio embeddings frozen, ~14-15 h of training. prompt_weight_decay 0.01 added against round 1's prompt-norm growth (16 -> 134). Steps from the smoke probe (see _measured).",
+  "output_dir": "${P2_WORK_DIR}/round1/runs/a_emo",
+  "data_config": "${P2_WORK_DIR}/round1/cache/train_emo/pairs/a_emo/data_config.json",
+  "use_lora": false,
+  "use_prompts": true,
+  "prompt_langs": [
+    "hi",
+    "ta",
+    "en"
+  ],
+  "prompt_tokens": 32,
+  "prompt_lr": 0.001,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_type": "steps",
+  "warmup_steps": 1000,
+  "lr_scheduler_type": "cosine",
+  "max_grad_norm": 1.0,
+  "steps": 72000,
+  "seed": 42,
+  "batch_tokens": 16384,
+  "num_workers": 3,
+  "attn_implementation": "flex_attention",
+  "mixed_precision": "bf16",
+  "audio_codebook_weights": [
+    8,
+    8,
+    6,
+    6,
+    4,
+    4,
+    2,
+    2
+  ],
+  "drop_cond_ratio": 0.1,
+  "prompt_ratio_range": [
+    0.0,
+    0.3
+  ],
+  "mask_ratio_range": [
+    0.0,
+    1.0
+  ],
+  "language_ratio": 0.8,
+  "use_pinyin_ratio": 0.3,
+  "instruct_ratio": 1.0,
+  "only_instruct_ratio": 0.5,
+  "log_every": 50,
+  "save_every": 4000,
+  "_measured": "smoke probe 2026-10-31, A100-80GB, prompts only: batch_tokens 16384/24576/32768 -> 14023/14272/15040 audio tokens/s, 1.41/0.92/0.71 steps/s, peak 32/46/61 GB; 16384 kept (larger batches +2-7 % throughput). 72k steps / 1.41 steps/s = 14.2 h (team budget: 14-15 h of training). Data: 1519 h of targets (all eligible clips under round 1's filters; round 1 1105 h) -> ~27k steps per epoch by round 1's rate -> ~2.6 epochs.",
+  "prompt_weight_decay": 0.01
+}

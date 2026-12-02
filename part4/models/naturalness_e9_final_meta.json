@@ -1,0 +1,36 @@
+{
+  "method": "E9: multilayer (2,3,4,6) per-layer NAP + Tamil/Hindi margin ridge + bandwidth/SNR-gated UTMOS blend",
+  "winner": "E9 head + bw/snr-gated UTMOS",
+  "layers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "nap_k": 2,
+  "ridge_alpha": 10000.0,
+  "pair_weight": 0.2,
+  "target_gap_ta": 17.9,
+  "target_gap_hi": 17.996873156342176,
+  "avg_clean_srcc": 0.4275,
+  "beats_e5_avg_0.442": false,
+  "beats_e7_honest_avg_0.358": true,
+  "snr_lo": 25.0,
+  "snr_range": 15.0,
+  "bw_lo": 900.0,
+  "bw_range": 500.0,
+  "z_stats": {
+    "hi": {
+      "head_mu": 74.29478686707102,
+      "head_sd": 5.508726085968591,
+      "utmos_mu": 3.5426580483913424,
+      "utmos_sd": 0.6183127908145958
+    },
+    "ta": {
+      "head_mu": 63.680360354543275,
+      "head_sd": 20.97378531835956,
+      "utmos_mu": 3.4251731753349306,
+      "utmos_sd": 0.5347970470013262
+    }
+  }
+}

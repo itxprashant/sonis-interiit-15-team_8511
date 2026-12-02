@@ -1,0 +1,4345 @@
+{
+ "format": "questionnaire-pack/1",
+ "meta": {
+  "pair": "ta-en",
+  "source": "approved answers of loop outputs/questionnaire/runs/a6_gemma4_e4b/out/loop/gemma4_e4b",
+  "compile": {
+   "require": [
+    "parsed",
+    "kind_ok",
+    "fact_ok",
+    "digits_ok",
+    "aligned",
+    "script_ok"
+   ],
+   "min_precision": 0.7,
+   "min_support": 2,
+   "faithful": true
+  }
+ },
+ "how_to_read": {
+  "normalise": "NFC; Devanagari and Tamil digits to ASCII; zero-width characters removed; en/em dashes to '-'; whitespace collapsed; lowercase",
+  "match": "full-match every recogniser regex on the normalised span. Slot groups: h, m -> int; v -> the number without grouping commas (decimal). Table groups: look the matched text up in the table; its 'values' set fields (ap, scale, cur). Unset word fields take 'defaults'; time minutes default to 0",
+  "commit": "no regex matches -> miss; matches give different facts -> ambiguous; otherwise read the fact. A miss or ambiguous span goes to the fallback",
+  "read": "cases for (family, reading language), in order: the first whose 'when' holds and whose fact categories are inside 'seen' (null = no limit) speaks its template; none -> reader_gap (fallback)",
+  "when": "atomic conditions joined by ' & ', optional ' @h12 in a,b'. Fields: h, m, ap, h12 (12-hour hour), h24, nh (next hour), hm (h12 + m/60 for m in 0/15/30/45); v, scale, cur, full (v x scale), vint, fullint; nw (number of written words). See frontend/questionnaire/core.py PREDICATES",
+  "seen": "categories of the answers behind a case: time (ap, mclass 0/q/other, clock 12/24); amount (scale, cur, vclass int/frac). A case never applies outside them",
+  "template": "items: ['lit', word] | ['copy', k] (the k-th written word) | ['atom', name, field]. Atoms (number words of the reading language): card (cardinal), qty (idiomatic quantity: dhai, saade ...), dec (decimal reading), hourw / halfw (Tamil attributive hour forms)"
+ },
+ "stats": {
+  "answers": 206,
+  "rejected": 33,
+  "recognisers": 15,
+  "cases": 17
+ },
+ "families": {
+  "time": {
+   "defaults": {},
+   "tables": {
+    "c0": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00559",
+       "gemma4_e4b:q00801"
+      ]
+     },
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00411",
+       "gemma4_e4b:q00412",
+       "gemma4_e4b:q00413",
+       "gemma4_e4b:q00414",
+       "gemma4_e4b:q00415",
+       "gemma4_e4b:q00417",
+       "gemma4_e4b:q00418",
+       "gemma4_e4b:q00419",
+       "gemma4_e4b:q00420",
+       "gemma4_e4b:q00421",
+       "gemma4_e4b:q00422",
+       "gemma4_e4b:q00423",
+       "gemma4_e4b:q00424",
+       "gemma4_e4b:q00425",
+       "gemma4_e4b:q00426",
+       "gemma4_e4b:q00427",
+       "gemma4_e4b:q00428",
+       "gemma4_e4b:q00429",
+       "gemma4_e4b:q00430",
+       "gemma4_e4b:q00432",
+       "gemma4_e4b:q00433",
+       "gemma4_e4b:q00434",
+       "gemma4_e4b:q00435",
+       "gemma4_e4b:q00436",
+       "gemma4_e4b:q00437",
+       "gemma4_e4b:q00438",
+       "gemma4_e4b:q00439",
+       "gemma4_e4b:q00440",
+       "gemma4_e4b:q00441",
+       "gemma4_e4b:q00442",
+       "gemma4_e4b:q00443",
+       "gemma4_e4b:q00444",
+       "gemma4_e4b:q00445",
+       "gemma4_e4b:q00446",
+       "gemma4_e4b:q00481",
+       "gemma4_e4b:q00482",
+       "gemma4_e4b:q00484",
+       "gemma4_e4b:q00485",
+       "gemma4_e4b:q00486",
+       "gemma4_e4b:q00487",
+       "gemma4_e4b:q00488",
+       "gemma4_e4b:q00489",
+       "gemma4_e4b:q00490",
+       "gemma4_e4b:q00491",
+       "gemma4_e4b:q00542",
+       "gemma4_e4b:q00556",
+       "gemma4_e4b:q00582",
+       "gemma4_e4b:q00584",
+       "gemma4_e4b:q00588",
+       "gemma4_e4b:q00589",
+       "gemma4_e4b:q00590",
+       "gemma4_e4b:q00592",
+       "gemma4_e4b:q00603",
+       "gemma4_e4b:q00604",
+       "gemma4_e4b:q00606",
+       "gemma4_e4b:q00607",
+       "gemma4_e4b:q00621",
+       "gemma4_e4b:q00639",
+       "gemma4_e4b:q00640",
+       "gemma4_e4b:q00641",
+       "gemma4_e4b:q00664",
+       "gemma4_e4b:q00667",
+       "gemma4_e4b:q00668",
+       "gemma4_e4b:q00669",
+       "gemma4_e4b:q00670",
+       "gemma4_e4b:q00678",
+       "gemma4_e4b:q00679",
+       "gemma4_e4b:q00680",
+       "gemma4_e4b:q00684",
+       "gemma4_e4b:q00685",
+       "gemma4_e4b:q00701",
+       "gemma4_e4b:q00702",
+       "gemma4_e4b:q00705",
+       "gemma4_e4b:q00707",
+       "gemma4_e4b:q00708",
+       "gemma4_e4b:q00718",
+       "gemma4_e4b:q00754",
+       "gemma4_e4b:q00758",
+       "gemma4_e4b:q00781",
+       "gemma4_e4b:q00796",
+       "gemma4_e4b:q00800"
+      ]
+     }
+    ],
+    "c1": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00554",
+       "gemma4_e4b:q00719"
+      ]
+     },
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00543",
+       "gemma4_e4b:q00600",
+       "gemma4_e4b:q00601",
+       "gemma4_e4b:q00602",
+       "gemma4_e4b:q00610",
+       "gemma4_e4b:q00623",
+       "gemma4_e4b:q00681",
+       "gemma4_e4b:q00717",
+       "gemma4_e4b:q00720",
+       "gemma4_e4b:q00747",
+       "gemma4_e4b:q00755",
+       "gemma4_e4b:q00759",
+       "gemma4_e4b:q00795",
+       "gemma4_e4b:q00799",
+       "gemma4_e4b:q00802"
+      ]
+     }
+    ],
+    "c2": [
+     {
+      "surface": "-",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00543",
+       "gemma4_e4b:q00554",
+       "gemma4_e4b:q00600",
+       "gemma4_e4b:q00601",
+       "gemma4_e4b:q00602",
+       "gemma4_e4b:q00610",
+       "gemma4_e4b:q00623",
+       "gemma4_e4b:q00681",
+       "gemma4_e4b:q00717",
+       "gemma4_e4b:q00719",
+       "gemma4_e4b:q00720",
+       "gemma4_e4b:q00747",
+       "gemma4_e4b:q00755",
+       "gemma4_e4b:q00759",
+       "gemma4_e4b:q00795",
+       "gemma4_e4b:q00799",
+       "gemma4_e4b:q00802"
+      ]
+     }
+    ],
+    "c3": [
+     {
+      "surface": "க்கு",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00543",
+       "gemma4_e4b:q00554",
+       "gemma4_e4b:q00595",
+       "gemma4_e4b:q00600",
+       "gemma4_e4b:q00601",
+       "gemma4_e4b:q00602",
+       "gemma4_e4b:q00623",
+       "gemma4_e4b:q00637",
+       "gemma4_e4b:q00677",
+       "gemma4_e4b:q00681",
+       "gemma4_e4b:q00689",
+       "gemma4_e4b:q00717",
+       "gemma4_e4b:q00719",
+       "gemma4_e4b:q00720",
+       "gemma4_e4b:q00723",
+       "gemma4_e4b:q00745",
+       "gemma4_e4b:q00747",
+       "gemma4_e4b:q00755",
+       "gemma4_e4b:q00757",
+       "gemma4_e4b:q00759",
+       "gemma4_e4b:q00795",
+       "gemma4_e4b:q00799",
+       "gemma4_e4b:q00802"
+      ]
+     },
+     {
+      "surface": "க்குள்ள",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00610",
+       "gemma4_e4b:q00721"
+      ]
+     }
+    ],
+    "c4": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00650",
+       "gemma4_e4b:q00682",
+       "gemma4_e4b:q00761"
+      ]
+     },
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00469",
+       "gemma4_e4b:q00471",
+       "gemma4_e4b:q00472",
+       "gemma4_e4b:q00473",
+       "gemma4_e4b:q00474",
+       "gemma4_e4b:q00475",
+       "gemma4_e4b:q00477",
+       "gemma4_e4b:q00478",
+       "gemma4_e4b:q00480",
+       "gemma4_e4b:q00628",
+       "gemma4_e4b:q00638",
+       "gemma4_e4b:q00675",
+       "gemma4_e4b:q00785",
+       "gemma4_e4b:q00791",
+       "gemma4_e4b:q00815"
+      ]
+     }
+    ],
+    "c5": [
+     {
+      "surface": ":",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00677",
+       "gemma4_e4b:q00689",
+       "gemma4_e4b:q00721",
+       "gemma4_e4b:q00723",
+       "gemma4_e4b:q00745",
+       "gemma4_e4b:q00757"
+      ]
+     }
+    ],
+    "c6": [
+     {
+      "surface": "-",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00677",
+       "gemma4_e4b:q00689",
+       "gemma4_e4b:q00721",
+       "gemma4_e4b:q00723",
+       "gemma4_e4b:q00745",
+       "gemma4_e4b:q00757"
+      ]
+     }
+    ],
+    "c7": [
+     {
+      "surface": "am",
+      "values": {
+       "ap": "am"
+      },
+      "answers": [
+       "gemma4_e4b:q00449",
+       "gemma4_e4b:q00451",
+       "gemma4_e4b:q00465",
+       "gemma4_e4b:q00469",
+       "gemma4_e4b:q00475",
+       "gemma4_e4b:q00595",
+       "gemma4_e4b:q00628",
+       "gemma4_e4b:q00675",
+       "gemma4_e4b:q00791"
+      ]
+     },
+     {
+      "surface": "flash",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00815"
+      ]
+     },
+     {
+      "surface": "hrs",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00689"
+      ]
+     },
+     {
+      "surface": "maniku",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00549"
+      ]
+     },
+     {
+      "surface": "pm",
+      "values": {
+       "ap": "pm"
+      },
+      "answers": [
+       "gemma4_e4b:q00454",
+       "gemma4_e4b:q00455",
+       "gemma4_e4b:q00456",
+       "gemma4_e4b:q00458",
+       "gemma4_e4b:q00459",
+       "gemma4_e4b:q00460",
+       "gemma4_e4b:q00461",
+       "gemma4_e4b:q00462",
+       "gemma4_e4b:q00463",
+       "gemma4_e4b:q00464",
+       "gemma4_e4b:q00471",
+       "gemma4_e4b:q00472",
+       "gemma4_e4b:q00473",
+       "gemma4_e4b:q00474",
+       "gemma4_e4b:q00477",
+       "gemma4_e4b:q00478",
+       "gemma4_e4b:q00480",
+       "gemma4_e4b:q00558",
+       "gemma4_e4b:q00587",
+       "gemma4_e4b:q00627",
+       "gemma4_e4b:q00636",
+       "gemma4_e4b:q00637",
+       "gemma4_e4b:q00638",
+       "gemma4_e4b:q00642",
+       "gemma4_e4b:q00677",
+       "gemma4_e4b:q00682",
+       "gemma4_e4b:q00683",
+       "gemma4_e4b:q00721",
+       "gemma4_e4b:q00723",
+       "gemma4_e4b:q00745",
+       "gemma4_e4b:q00751",
+       "gemma4_e4b:q00757",
+       "gemma4_e4b:q00761",
+       "gemma4_e4b:q00785"
+      ]
+     },
+     {
+      "surface": "மணி",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00772"
+      ]
+     },
+     {
+      "surface": "மணிக்கு",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00544",
+       "gemma4_e4b:q00650",
+       "gemma4_e4b:q00760"
+      ]
+     }
+    ],
+    "c8": [
+     {
+      "surface": "-",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00595",
+       "gemma4_e4b:q00637"
+      ]
+     }
+    ]
+   },
+   "recognisers": [
+    {
+     "id": "rec.time.0",
+     "pattern": "{h}~@c0~{m}",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:|\\.)\\s*(?P<g2>\\d{2})",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c0"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00411",
+      "gemma4_e4b:q00412",
+      "gemma4_e4b:q00413",
+      "gemma4_e4b:q00414",
+      "gemma4_e4b:q00415",
+      "gemma4_e4b:q00417",
+      "gemma4_e4b:q00418",
+      "gemma4_e4b:q00419",
+      "gemma4_e4b:q00420",
+      "gemma4_e4b:q00421",
+      "gemma4_e4b:q00422",
+      "gemma4_e4b:q00423",
+      "gemma4_e4b:q00424",
+      "gemma4_e4b:q00425",
+      "gemma4_e4b:q00426",
+      "gemma4_e4b:q00427",
+      "gemma4_e4b:q00428",
+      "gemma4_e4b:q00429",
+      "gemma4_e4b:q00430",
+      "gemma4_e4b:q00432",
+      "gemma4_e4b:q00433",
+      "gemma4_e4b:q00434",
+      "gemma4_e4b:q00435",
+      "gemma4_e4b:q00436",
+      "gemma4_e4b:q00437",
+      "gemma4_e4b:q00438",
+      "gemma4_e4b:q00439",
+      "gemma4_e4b:q00440",
+      "gemma4_e4b:q00441",
+      "gemma4_e4b:q00442",
+      "gemma4_e4b:q00443",
+      "gemma4_e4b:q00444",
+      "gemma4_e4b:q00445",
+      "gemma4_e4b:q00446",
+      "gemma4_e4b:q00481",
+      "gemma4_e4b:q00482",
+      "gemma4_e4b:q00484",
+      "gemma4_e4b:q00485",
+      "gemma4_e4b:q00486",
+      "gemma4_e4b:q00487",
+      "gemma4_e4b:q00488",
+      "gemma4_e4b:q00489",
+      "gemma4_e4b:q00490",
+      "gemma4_e4b:q00491",
+      "gemma4_e4b:q00542",
+      "gemma4_e4b:q00556",
+      "gemma4_e4b:q00559",
+      "gemma4_e4b:q00582",
+      "gemma4_e4b:q00584",
+      "gemma4_e4b:q00588",
+      "gemma4_e4b:q00589",
+      "gemma4_e4b:q00590",
+      "gemma4_e4b:q00592",
+      "gemma4_e4b:q00603",
+      "gemma4_e4b:q00604",
+      "gemma4_e4b:q00606",
+      "gemma4_e4b:q00607",
+      "gemma4_e4b:q00621",
+      "gemma4_e4b:q00639",
+      "gemma4_e4b:q00640",
+      "gemma4_e4b:q00641",
+      "gemma4_e4b:q00664",
+      "gemma4_e4b:q00667",
+      "gemma4_e4b:q00668",
+      "gemma4_e4b:q00669",
+      "gemma4_e4b:q00670",
+      "gemma4_e4b:q00678",
+      "gemma4_e4b:q00679",
+      "gemma4_e4b:q00680",
+      "gemma4_e4b:q00684",
+      "gemma4_e4b:q00685",
+      "gemma4_e4b:q00701",
+      "gemma4_e4b:q00702",
+      "gemma4_e4b:q00705",
+      "gemma4_e4b:q00707",
+      "gemma4_e4b:q00708",
+      "gemma4_e4b:q00718",
+      "gemma4_e4b:q00754",
+      "gemma4_e4b:q00758",
+      "gemma4_e4b:q00781",
+      "gemma4_e4b:q00796",
+      "gemma4_e4b:q00800",
+      "gemma4_e4b:q00801"
+     ]
+    },
+    {
+     "id": "rec.time.1",
+     "pattern": "{h}~@c7",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>மணிக்கு|maniku|flash|hrs|மணி|am|pm)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "word",
+       "table": "c7"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00449",
+      "gemma4_e4b:q00451",
+      "gemma4_e4b:q00454",
+      "gemma4_e4b:q00455",
+      "gemma4_e4b:q00456",
+      "gemma4_e4b:q00458",
+      "gemma4_e4b:q00459",
+      "gemma4_e4b:q00460",
+      "gemma4_e4b:q00461",
+      "gemma4_e4b:q00462",
+      "gemma4_e4b:q00463",
+      "gemma4_e4b:q00464",
+      "gemma4_e4b:q00465",
+      "gemma4_e4b:q00544",
+      "gemma4_e4b:q00549",
+      "gemma4_e4b:q00558",
+      "gemma4_e4b:q00587",
+      "gemma4_e4b:q00627",
+      "gemma4_e4b:q00636",
+      "gemma4_e4b:q00642",
+      "gemma4_e4b:q00683",
+      "gemma4_e4b:q00751",
+      "gemma4_e4b:q00760",
+      "gemma4_e4b:q00772"
+     ]
+    },
+    {
+     "id": "rec.time.2",
+     "pattern": "{h}~@c4~{m}~@c7",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:|\\.)\\s*(?P<g2>\\d{2})\\s*(?P<g3>மணிக்கு|maniku|flash|hrs|மணி|am|pm)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c4"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c7"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00469",
+      "gemma4_e4b:q00471",
+      "gemma4_e4b:q00472",
+      "gemma4_e4b:q00473",
+      "gemma4_e4b:q00474",
+      "gemma4_e4b:q00475",
+      "gemma4_e4b:q00477",
+      "gemma4_e4b:q00478",
+      "gemma4_e4b:q00480",
+      "gemma4_e4b:q00628",
+      "gemma4_e4b:q00638",
+      "gemma4_e4b:q00650",
+      "gemma4_e4b:q00675",
+      "gemma4_e4b:q00682",
+      "gemma4_e4b:q00761",
+      "gemma4_e4b:q00785",
+      "gemma4_e4b:q00791",
+      "gemma4_e4b:q00815"
+     ]
+    },
+    {
+     "id": "rec.time.3",
+     "pattern": "{h}~@c1~{m}~-~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:|\\.)\\s*(?P<g2>\\d{2})\\s*(?P<g3>\\-)\\s*(?P<g4>க்குள்ள|க்கு)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c1"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      },
+      {
+       "group": "g3",
+       "kind": "punct",
+       "table": "c2"
+      },
+      {
+       "group": "g4",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00543",
+      "gemma4_e4b:q00554",
+      "gemma4_e4b:q00600",
+      "gemma4_e4b:q00601",
+      "gemma4_e4b:q00602",
+      "gemma4_e4b:q00610",
+      "gemma4_e4b:q00623",
+      "gemma4_e4b:q00681",
+      "gemma4_e4b:q00717",
+      "gemma4_e4b:q00719",
+      "gemma4_e4b:q00720",
+      "gemma4_e4b:q00747",
+      "gemma4_e4b:q00755",
+      "gemma4_e4b:q00759",
+      "gemma4_e4b:q00795",
+      "gemma4_e4b:q00799",
+      "gemma4_e4b:q00802"
+     ]
+    },
+    {
+     "id": "rec.time.4",
+     "pattern": "{h}~:~{m}~@c7~-~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>:)\\s*(?P<g2>\\d{2})\\s*(?P<g3>மணிக்கு|maniku|flash|hrs|மணி|am|pm)\\s*(?P<g4>\\-)\\s*(?P<g5>க்குள்ள|க்கு)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c5"
+      },
+      {
+       "group": "g2",
+       "slot": "m"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c7"
+      },
+      {
+       "group": "g4",
+       "kind": "punct",
+       "table": "c6"
+      },
+      {
+       "group": "g5",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00677",
+      "gemma4_e4b:q00689",
+      "gemma4_e4b:q00721",
+      "gemma4_e4b:q00723",
+      "gemma4_e4b:q00745",
+      "gemma4_e4b:q00757"
+     ]
+    },
+    {
+     "id": "rec.time.5",
+     "pattern": "{h}~@c7~-~@c3",
+     "regex": "(?P<g0>\\d{1,2})\\s*(?P<g1>மணிக்கு|maniku|flash|hrs|மணி|am|pm)\\s*(?P<g2>\\-)\\s*(?P<g3>க்குள்ள|க்கு)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "h"
+      },
+      {
+       "group": "g1",
+       "kind": "word",
+       "table": "c7"
+      },
+      {
+       "group": "g2",
+       "kind": "punct",
+       "table": "c8"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c3"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00595",
+      "gemma4_e4b:q00637"
+     ]
+    }
+   ],
+   "dropped_words": []
+  },
+  "amount": {
+   "defaults": {
+    "cur": "INR"
+   },
+   "tables": {
+    "c0": [
+     {
+      "surface": "₹",
+      "values": {
+       "cur": "INR"
+      },
+      "answers": [
+       "gemma4_e4b:q00493",
+       "gemma4_e4b:q00494",
+       "gemma4_e4b:q00495",
+       "gemma4_e4b:q00496",
+       "gemma4_e4b:q00498",
+       "gemma4_e4b:q00500",
+       "gemma4_e4b:q00501",
+       "gemma4_e4b:q00502",
+       "gemma4_e4b:q00533",
+       "gemma4_e4b:q00534",
+       "gemma4_e4b:q00538",
+       "gemma4_e4b:q00540",
+       "gemma4_e4b:q00566",
+       "gemma4_e4b:q00568",
+       "gemma4_e4b:q00579"
+      ]
+     }
+    ],
+    "c1": [
+     {
+      "surface": "₹",
+      "values": {
+       "cur": "INR"
+      },
+      "answers": [
+       "gemma4_e4b:q00506",
+       "gemma4_e4b:q00508",
+       "gemma4_e4b:q00509",
+       "gemma4_e4b:q00511",
+       "gemma4_e4b:q00532",
+       "gemma4_e4b:q00580",
+       "gemma4_e4b:q00586",
+       "gemma4_e4b:q00599",
+       "gemma4_e4b:q00613",
+       "gemma4_e4b:q00615",
+       "gemma4_e4b:q00616",
+       "gemma4_e4b:q00617",
+       "gemma4_e4b:q00643"
+      ]
+     }
+    ],
+    "c2": [
+     {
+      "surface": "cr",
+      "values": {
+       "scale": "crore"
+      },
+      "answers": [
+       "gemma4_e4b:q00580",
+       "gemma4_e4b:q00612",
+       "gemma4_e4b:q00643",
+       "gemma4_e4b:q00649"
+      ]
+     },
+     {
+      "surface": "crore",
+      "values": {
+       "scale": "crore"
+      },
+      "answers": [
+       "gemma4_e4b:q00508",
+       "gemma4_e4b:q00509",
+       "gemma4_e4b:q00521"
+      ]
+     },
+     {
+      "surface": "crores",
+      "values": {
+       "scale": "crore"
+      },
+      "answers": [
+       "gemma4_e4b:q00599",
+       "gemma4_e4b:q00613"
+      ]
+     },
+     {
+      "surface": "inr",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00520",
+       "gemma4_e4b:q00521"
+      ]
+     },
+     {
+      "surface": "lakh",
+      "values": {
+       "scale": "lakh"
+      },
+      "answers": [
+       "gemma4_e4b:q00506",
+       "gemma4_e4b:q00511",
+       "gemma4_e4b:q00518",
+       "gemma4_e4b:q00532",
+       "gemma4_e4b:q00586"
+      ]
+     },
+     {
+      "surface": "paisa",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00598",
+       "gemma4_e4b:q00611"
+      ]
+     },
+     {
+      "surface": "rs",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00513",
+       "gemma4_e4b:q00514",
+       "gemma4_e4b:q00515",
+       "gemma4_e4b:q00516",
+       "gemma4_e4b:q00518",
+       "gemma4_e4b:q00562",
+       "gemma4_e4b:q00569",
+       "gemma4_e4b:q00578",
+       "gemma4_e4b:q00644",
+       "gemma4_e4b:q00649"
+      ]
+     },
+     {
+      "surface": "rupa",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00726"
+      ]
+     },
+     {
+      "surface": "rupees",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00564"
+      ]
+     },
+     {
+      "surface": "tl",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00808"
+      ]
+     },
+     {
+      "surface": "ரூபாய்",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00565"
+      ]
+     }
+    ],
+    "c3": [
+     {
+      "surface": "/",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00614"
+      ]
+     }
+    ],
+    "c4": [
+     {
+      "surface": "-",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00614"
+      ]
+     }
+    ],
+    "c5": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00515",
+       "gemma4_e4b:q00516"
+      ]
+     }
+    ],
+    "c6": [
+     {
+      "surface": ".",
+      "values": {},
+      "answers": [
+       "gemma4_e4b:q00649"
+      ]
+     }
+    ]
+   },
+   "recognisers": [
+    {
+     "id": "rec.amount.0",
+     "pattern": "₹~{v}",
+     "regex": "(?P<g0>₹)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "punct",
+       "table": "c0"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00493",
+      "gemma4_e4b:q00494",
+      "gemma4_e4b:q00495",
+      "gemma4_e4b:q00496",
+      "gemma4_e4b:q00498",
+      "gemma4_e4b:q00500",
+      "gemma4_e4b:q00501",
+      "gemma4_e4b:q00502",
+      "gemma4_e4b:q00533",
+      "gemma4_e4b:q00534",
+      "gemma4_e4b:q00538",
+      "gemma4_e4b:q00540",
+      "gemma4_e4b:q00566",
+      "gemma4_e4b:q00568",
+      "gemma4_e4b:q00579"
+     ]
+    },
+    {
+     "id": "rec.amount.1",
+     "pattern": "₹~{v}~@c2",
+     "regex": "(?P<g0>₹)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g2>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "punct",
+       "table": "c1"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      },
+      {
+       "group": "g2",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00506",
+      "gemma4_e4b:q00508",
+      "gemma4_e4b:q00509",
+      "gemma4_e4b:q00511",
+      "gemma4_e4b:q00532",
+      "gemma4_e4b:q00580",
+      "gemma4_e4b:q00586",
+      "gemma4_e4b:q00599",
+      "gemma4_e4b:q00613",
+      "gemma4_e4b:q00615",
+      "gemma4_e4b:q00616",
+      "gemma4_e4b:q00617",
+      "gemma4_e4b:q00643"
+     ]
+    },
+    {
+     "id": "rec.amount.2",
+     "pattern": "{v}~@c2",
+     "regex": "(?P<g0>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g1>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "v"
+      },
+      {
+       "group": "g1",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00562",
+      "gemma4_e4b:q00564",
+      "gemma4_e4b:q00565",
+      "gemma4_e4b:q00598",
+      "gemma4_e4b:q00611",
+      "gemma4_e4b:q00612",
+      "gemma4_e4b:q00644",
+      "gemma4_e4b:q00726",
+      "gemma4_e4b:q00764",
+      "gemma4_e4b:q00808"
+     ]
+    },
+    {
+     "id": "rec.amount.3",
+     "pattern": "@c2~{v}",
+     "regex": "(?P<g0>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00513",
+      "gemma4_e4b:q00514",
+      "gemma4_e4b:q00520",
+      "gemma4_e4b:q00569",
+      "gemma4_e4b:q00577",
+      "gemma4_e4b:q00578"
+     ]
+    },
+    {
+     "id": "rec.amount.4",
+     "pattern": "{v}",
+     "regex": "(?P<g0>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00563",
+      "gemma4_e4b:q00575",
+      "gemma4_e4b:q00794"
+     ]
+    },
+    {
+     "id": "rec.amount.5",
+     "pattern": "@c2~.~{v}",
+     "regex": "(?P<g0>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)\\s*(?P<g1>\\.)\\s*(?P<g2>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c5"
+      },
+      {
+       "group": "g2",
+       "slot": "v"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00515",
+      "gemma4_e4b:q00516"
+     ]
+    },
+    {
+     "id": "rec.amount.6",
+     "pattern": "@c2~{v}~@c2",
+     "regex": "(?P<g0>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)\\s*(?P<g1>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g2>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "slot": "v"
+      },
+      {
+       "group": "g2",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00518",
+      "gemma4_e4b:q00521"
+     ]
+    },
+    {
+     "id": "rec.amount.7",
+     "pattern": "{v}~/~-",
+     "regex": "(?P<g0>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g1>/)\\s*(?P<g2>\\-)",
+     "groups": [
+      {
+       "group": "g0",
+       "slot": "v"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c3"
+      },
+      {
+       "group": "g2",
+       "kind": "punct",
+       "table": "c4"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00614"
+     ]
+    },
+    {
+     "id": "rec.amount.8",
+     "pattern": "@c2~.~{v}~@c2",
+     "regex": "(?P<g0>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)\\s*(?P<g1>\\.)\\s*(?P<g2>\\d[\\d,]*(?:\\.\\d+)?|(?<![^\\W\\d_])\\.\\d+)\\s*(?P<g3>rupees|ரூபாய்|crores|crore|paisa|lakh|rupa|inr|rs|cr|tl)",
+     "groups": [
+      {
+       "group": "g0",
+       "kind": "word",
+       "table": "c2"
+      },
+      {
+       "group": "g1",
+       "kind": "punct",
+       "table": "c6"
+      },
+      {
+       "group": "g2",
+       "slot": "v"
+      },
+      {
+       "group": "g3",
+       "kind": "word",
+       "table": "c2"
+      }
+     ],
+     "answers": [
+      "gemma4_e4b:q00649"
+     ]
+    }
+   ],
+   "dropped_words": [
+    {
+     "table": "c2",
+     "surface": "rm",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "RM10,000",
+       "meaning": {
+        "v": "10000",
+        "scale": "None",
+        "cur": "RM"
+       }
+      }
+     ]
+    },
+    {
+     "table": "c2",
+     "surface": "lac",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "₹89 lac",
+       "meaning": {
+        "v": "89",
+        "scale": "lakh",
+        "cur": "INR"
+       }
+      }
+     ]
+    },
+    {
+     "table": "c2",
+     "surface": "l",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "₹45 L",
+       "meaning": {
+        "v": "45",
+        "scale": "lakh",
+        "cur": "INR"
+       }
+      }
+     ]
+    },
+    {
+     "table": "c2",
+     "surface": "lakhs",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "₹59 lakhs",
+       "meaning": {
+        "v": "59",
+        "scale": "lakh",
+        "cur": "INR"
+       }
+      }
+     ]
+    },
+    {
+     "table": "c2",
+     "surface": "laks",
+     "answers": 1,
+     "agree": 0.0,
+     "reason": "most answers that wrote it disagree with what the regexes extract",
+     "examples": [
+      {
+       "written": "5 laks",
+       "meaning": {
+        "v": "5",
+        "scale": "lakh",
+        "cur": "INR"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cases": {
+  "time/ta": [
+   {
+    "when": "m==45",
+    "say": "card(h) மணி card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00435",
+     "gemma4_e4b:q00437",
+     "gemma4_e4b:q00487",
+     "gemma4_e4b:q00588",
+     "gemma4_e4b:q00589",
+     "gemma4_e4b:q00603",
+     "gemma4_e4b:q00641",
+     "gemma4_e4b:q00685"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "m==0 & nw==0",
+    "say": "card(h) மணி",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00411",
+     "gemma4_e4b:q00413",
+     "gemma4_e4b:q00417",
+     "gemma4_e4b:q00419",
+     "gemma4_e4b:q00542",
+     "gemma4_e4b:q00584",
+     "gemma4_e4b:q00640",
+     "gemma4_e4b:q00684"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "m==0 & ap none",
+    "say": "card(h) மணிக்கு",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணிக்கு"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00543",
+     "gemma4_e4b:q00544",
+     "gemma4_e4b:q00600",
+     "gemma4_e4b:q00602",
+     "gemma4_e4b:q00623",
+     "gemma4_e4b:q00681",
+     "gemma4_e4b:q00760",
+     "gemma4_e4b:q00802"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "m==15",
+    "say": "card(h) மணி card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00433",
+     "gemma4_e4b:q00485",
+     "gemma4_e4b:q00582",
+     "gemma4_e4b:q00708",
+     "gemma4_e4b:q00718",
+     "gemma4_e4b:q00758",
+     "gemma4_e4b:q00800"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h12 in 1,2 & nw==0",
+    "say": "card(h) card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00425",
+     "gemma4_e4b:q00427",
+     "gemma4_e4b:q00639",
+     "gemma4_e4b:q00667",
+     "gemma4_e4b:q00796"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h24 21-23",
+    "say": "hourw(h) மணி",
+    "template": [
+     [
+      "atom",
+      "hourw",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00461",
+     "gemma4_e4b:q00463",
+     "gemma4_e4b:q00627",
+     "gemma4_e4b:q00636",
+     "gemma4_e4b:q00637"
+    ],
+    "seen": {
+     "ap": [
+      "pm"
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h24 11-12",
+    "say": "hourw(h) மணி card(m) நிமிடம்",
+    "template": [
+     [
+      "atom",
+      "hourw",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "நிமிடம்"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00429",
+     "gemma4_e4b:q00445",
+     "gemma4_e4b:q00650",
+     "gemma4_e4b:q00669",
+     "gemma4_e4b:q00679"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "m not in q0 & ap none",
+    "say": "card(h) மணி card(m) நிமிடம்",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "நிமிடம்"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00439",
+     "gemma4_e4b:q00441",
+     "gemma4_e4b:q00443",
+     "gemma4_e4b:q00489",
+     "gemma4_e4b:q00670",
+     "gemma4_e4b:q00678",
+     "gemma4_e4b:q00680",
+     "gemma4_e4b:q00701"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "other"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "ap none & nw>=1",
+    "say": "card(h) முப்பதுக்கு",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "முப்பதுக்கு"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00601",
+     "gemma4_e4b:q00717",
+     "gemma4_e4b:q00719",
+     "gemma4_e4b:q00747",
+     "gemma4_e4b:q00755",
+     "gemma4_e4b:q00795",
+     "gemma4_e4b:q00799"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h24 3-5",
+    "say": "card(h) card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00668",
+     "gemma4_e4b:q00705",
+     "gemma4_e4b:q00754"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h24 10-10",
+    "say": "card(h) மணி card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00475",
+     "gemma4_e4b:q00628",
+     "gemma4_e4b:q00675"
+    ],
+    "seen": {
+     "ap": [
+      "am"
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "h>12",
+    "say": "card(h) மணி card(m) நிமிடம்",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "மணி"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "நிமிடம்"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00481",
+     "gemma4_e4b:q00664"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "q"
+     ],
+     "clock": [
+      "24"
+     ]
+    }
+   }
+  ],
+  "time/en": [
+   {
+    "when": "ap none",
+    "say": "card(h) card(m)",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00422",
+     "gemma4_e4b:q00424",
+     "gemma4_e4b:q00426",
+     "gemma4_e4b:q00428",
+     "gemma4_e4b:q00430",
+     "gemma4_e4b:q00432",
+     "gemma4_e4b:q00434",
+     "gemma4_e4b:q00436",
+     "gemma4_e4b:q00438",
+     "gemma4_e4b:q00440",
+     "gemma4_e4b:q00444",
+     "gemma4_e4b:q00446",
+     "gemma4_e4b:q00482",
+     "gemma4_e4b:q00486",
+     "gemma4_e4b:q00488",
+     "gemma4_e4b:q00490",
+     "gemma4_e4b:q00556",
+     "gemma4_e4b:q00559"
+    ],
+    "seen": {
+     "ap": [
+      null
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12",
+      "24"
+     ]
+    }
+   },
+   {
+    "when": "m==0",
+    "say": "card(h) p m",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "lit",
+      "p"
+     ],
+     [
+      "lit",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00454",
+     "gemma4_e4b:q00456",
+     "gemma4_e4b:q00458",
+     "gemma4_e4b:q00460",
+     "gemma4_e4b:q00462",
+     "gemma4_e4b:q00464",
+     "gemma4_e4b:q00558",
+     "gemma4_e4b:q00642"
+    ],
+    "seen": {
+     "ap": [
+      "pm"
+     ],
+     "mclass": [
+      "0"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   },
+   {
+    "when": "true",
+    "say": "card(h) card(m) p m",
+    "template": [
+     [
+      "atom",
+      "card",
+      "h"
+     ],
+     [
+      "atom",
+      "card",
+      "m"
+     ],
+     [
+      "lit",
+      "p"
+     ],
+     [
+      "lit",
+      "m"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00472",
+     "gemma4_e4b:q00474",
+     "gemma4_e4b:q00478",
+     "gemma4_e4b:q00480",
+     "gemma4_e4b:q00638",
+     "gemma4_e4b:q00682",
+     "gemma4_e4b:q00761",
+     "gemma4_e4b:q00785"
+    ],
+    "seen": {
+     "ap": [
+      "pm"
+     ],
+     "mclass": [
+      "other",
+      "q"
+     ],
+     "clock": [
+      "12"
+     ]
+    }
+   }
+  ],
+  "amount/ta": [
+   {
+    "when": "true",
+    "say": "card(full) ரூபாய்",
+    "template": [
+     [
+      "atom",
+      "card",
+      "full"
+     ],
+     [
+      "lit",
+      "ரூபாய்"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00493",
+     "gemma4_e4b:q00495",
+     "gemma4_e4b:q00509",
+     "gemma4_e4b:q00511",
+     "gemma4_e4b:q00513",
+     "gemma4_e4b:q00515",
+     "gemma4_e4b:q00521",
+     "gemma4_e4b:q00562",
+     "gemma4_e4b:q00563",
+     "gemma4_e4b:q00564",
+     "gemma4_e4b:q00565",
+     "gemma4_e4b:q00568",
+     "gemma4_e4b:q00569",
+     "gemma4_e4b:q00575",
+     "gemma4_e4b:q00599",
+     "gemma4_e4b:q00611",
+     "gemma4_e4b:q00612",
+     "gemma4_e4b:q00644",
+     "gemma4_e4b:q00649",
+     "gemma4_e4b:q00726",
+     "gemma4_e4b:q00794",
+     "gemma4_e4b:q00808"
+    ],
+    "seen": {
+     "scale": [
+      null,
+      "crore",
+      "lakh"
+     ],
+     "cur": [
+      "INR"
+     ],
+     "vclass": [
+      "int"
+     ]
+    }
+   }
+  ],
+  "amount/en": [
+   {
+    "when": "true",
+    "say": "card(full) rupees",
+    "template": [
+     [
+      "atom",
+      "card",
+      "full"
+     ],
+     [
+      "lit",
+      "rupees"
+     ]
+    ],
+    "answers": [
+     "gemma4_e4b:q00494",
+     "gemma4_e4b:q00496",
+     "gemma4_e4b:q00498",
+     "gemma4_e4b:q00514",
+     "gemma4_e4b:q00516",
+     "gemma4_e4b:q00520",
+     "gemma4_e4b:q00538",
+     "gemma4_e4b:q00578",
+     "gemma4_e4b:q00579",
+     "gemma4_e4b:q00580",
+     "gemma4_e4b:q00586",
+     "gemma4_e4b:q00613",
+     "gemma4_e4b:q00643"
+    ],
+    "seen": {
+     "scale": [
+      null,
+      "crore",
+      "lakh"
+     ],
+     "cur": [
+      "INR"
+     ],
+     "vclass": [
+      "int"
+     ]
+    }
+   }
+  ]
+ },
+ "rejected_answers": [
+  {
+   "id": "gemma4_e4b:q00484",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00423",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00449",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00455",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00459",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00465",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00469",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00477",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00491",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00587",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00590",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00595",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00607",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00707",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00721",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00751",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00757",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00791",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00801",
+   "reason": "no consistent case"
+  },
+  {
+   "id": "gemma4_e4b:q00527",
+   "reason": "currency symbol contradicts the stated currency"
+  },
+  {
+   "id": "gemma4_e4b:q00528",
+   "reason": "currency symbol contradicts the stated currency"
+  },
+  {
+   "id": "gemma4_e4b:q00530",
+   "reason": "currency symbol contradicts the stated currency"
+  },
+  {
+   "id": "gemma4_e4b:q00500",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00501",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00502",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00533",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00534",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00540",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00577",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00615",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00616",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00617",
+   "reason": "meaning not carried by the written form"
+  },
+  {
+   "id": "gemma4_e4b:q00764",
+   "reason": "meaning not carried by the written form"
+  }
+ ],
+ "answers": {
+  "gemma4_e4b:q00411": {
+   "family": "time",
+   "lang": "ta",
+   "written": "4:00",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "நான்கு மணி"
+  },
+  "gemma4_e4b:q00412": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:00",
+   "meaning": {
+    "h": "4",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "four o clock"
+  },
+  "gemma4_e4b:q00413": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7:00",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஏழு மணி"
+  },
+  "gemma4_e4b:q00414": {
+   "family": "time",
+   "lang": "en",
+   "written": "7:00",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "seven o clock"
+  },
+  "gemma4_e4b:q00415": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11:00",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பதினொரு மணி"
+  },
+  "gemma4_e4b:q00417": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:00",
+   "meaning": {
+    "h": "1",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஒன்று மணி"
+  },
+  "gemma4_e4b:q00418": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:00",
+   "meaning": {
+    "h": "1",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "one o clock"
+  },
+  "gemma4_e4b:q00419": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12:00",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணி"
+  },
+  "gemma4_e4b:q00420": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:00",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "twelve o clock"
+  },
+  "gemma4_e4b:q00421": {
+   "family": "time",
+   "lang": "ta",
+   "written": "4:30",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "நான்கு மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00422": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:30",
+   "meaning": {
+    "h": "4",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "four thirty"
+  },
+  "gemma4_e4b:q00423": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9:30",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஒன்பது மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00424": {
+   "family": "time",
+   "lang": "en",
+   "written": "9:30",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "nine thirty"
+  },
+  "gemma4_e4b:q00425": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:30",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஒன்று முப்பது"
+  },
+  "gemma4_e4b:q00426": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:30",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "one thirty"
+  },
+  "gemma4_e4b:q00427": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:30",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "இரண்டு முப்பது"
+  },
+  "gemma4_e4b:q00428": {
+   "family": "time",
+   "lang": "en",
+   "written": "2:30",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "two thirty"
+  },
+  "gemma4_e4b:q00429": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12:30",
+   "meaning": {
+    "h": "12",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00430": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:30",
+   "meaning": {
+    "h": "12",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "twelve thirty"
+  },
+  "gemma4_e4b:q00432": {
+   "family": "time",
+   "lang": "en",
+   "written": "6:15",
+   "meaning": {
+    "h": "6",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "six fifteen"
+  },
+  "gemma4_e4b:q00433": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:15",
+   "meaning": {
+    "h": "1",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ஒன்று மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00434": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:15",
+   "meaning": {
+    "h": "1",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "one fifteen"
+  },
+  "gemma4_e4b:q00435": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:45",
+   "meaning": {
+    "h": "8",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "எட்டு மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00436": {
+   "family": "time",
+   "lang": "en",
+   "written": "8:45",
+   "meaning": {
+    "h": "8",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "eight forty five"
+  },
+  "gemma4_e4b:q00437": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12:45",
+   "meaning": {
+    "h": "12",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00438": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:45",
+   "meaning": {
+    "h": "12",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "twelve forty five"
+  },
+  "gemma4_e4b:q00439": {
+   "family": "time",
+   "lang": "ta",
+   "written": "4:20",
+   "meaning": {
+    "h": "4",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "நான்கு மணி இருபது நிமிடம்"
+  },
+  "gemma4_e4b:q00440": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:20",
+   "meaning": {
+    "h": "4",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "four twenty"
+  },
+  "gemma4_e4b:q00441": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:05",
+   "meaning": {
+    "h": "10",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "பத்து மணி ஐந்து நிமிடம்"
+  },
+  "gemma4_e4b:q00442": {
+   "family": "time",
+   "lang": "en",
+   "written": "10:05",
+   "meaning": {
+    "h": "10",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "ten oh five"
+  },
+  "gemma4_e4b:q00443": {
+   "family": "time",
+   "lang": "ta",
+   "written": "3:50",
+   "meaning": {
+    "h": "3",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "மூன்று மணி ஐம்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00444": {
+   "family": "time",
+   "lang": "en",
+   "written": "3:50",
+   "meaning": {
+    "h": "3",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "three fifty"
+  },
+  "gemma4_e4b:q00445": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11:10",
+   "meaning": {
+    "h": "11",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "பதினொரு மணி பத்து நிமிடம்"
+  },
+  "gemma4_e4b:q00446": {
+   "family": "time",
+   "lang": "en",
+   "written": "11:10",
+   "meaning": {
+    "h": "11",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "eleven ten"
+  },
+  "gemma4_e4b:q00449": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9 am",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "காலை ஒன்பது மணி"
+  },
+  "gemma4_e4b:q00451": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11 am",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "காலை பதினொரு மணி"
+  },
+  "gemma4_e4b:q00454": {
+   "family": "time",
+   "lang": "en",
+   "written": "12 pm",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "twelve p m"
+  },
+  "gemma4_e4b:q00455": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2 pm",
+   "meaning": {
+    "h": "2",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "இரண்டு மணி பி.எம்."
+  },
+  "gemma4_e4b:q00456": {
+   "family": "time",
+   "lang": "en",
+   "written": "2 pm",
+   "meaning": {
+    "h": "2",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "two p m"
+  },
+  "gemma4_e4b:q00458": {
+   "family": "time",
+   "lang": "en",
+   "written": "5 pm",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "five p m"
+  },
+  "gemma4_e4b:q00459": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7 pm",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "ஏழு மணி"
+  },
+  "gemma4_e4b:q00460": {
+   "family": "time",
+   "lang": "en",
+   "written": "7 pm",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "seven p m"
+  },
+  "gemma4_e4b:q00461": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9 pm",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "ஒன்பது மணி"
+  },
+  "gemma4_e4b:q00462": {
+   "family": "time",
+   "lang": "en",
+   "written": "9 pm",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "nine p m"
+  },
+  "gemma4_e4b:q00463": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11 pm",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "பதினொரு மணி"
+  },
+  "gemma4_e4b:q00464": {
+   "family": "time",
+   "lang": "en",
+   "written": "11 pm",
+   "meaning": {
+    "h": "11",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "eleven p m"
+  },
+  "gemma4_e4b:q00465": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12 am",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "பன்னிரண்டு மணி"
+  },
+  "gemma4_e4b:q00469": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9:30 AM",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "ஒன்பது மணி முப்பது"
+  },
+  "gemma4_e4b:q00471": {
+   "family": "time",
+   "lang": "ta",
+   "written": "4:15 PM",
+   "meaning": {
+    "h": "4",
+    "m": "15",
+    "ap": "pm"
+   },
+   "spoken": "நான்கு மணி பதினைந்து பி.எம்"
+  },
+  "gemma4_e4b:q00472": {
+   "family": "time",
+   "lang": "en",
+   "written": "4:15 PM",
+   "meaning": {
+    "h": "4",
+    "m": "15",
+    "ap": "pm"
+   },
+   "spoken": "four fifteen p m"
+  },
+  "gemma4_e4b:q00473": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:45 PM",
+   "meaning": {
+    "h": "6",
+    "m": "45",
+    "ap": "pm"
+   },
+   "spoken": "ஆறு மணி நாற்பத்தைந்து பி.எம்."
+  },
+  "gemma4_e4b:q00474": {
+   "family": "time",
+   "lang": "en",
+   "written": "6:45 PM",
+   "meaning": {
+    "h": "6",
+    "m": "45",
+    "ap": "pm"
+   },
+   "spoken": "six forty five p m"
+  },
+  "gemma4_e4b:q00475": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:20 AM",
+   "meaning": {
+    "h": "10",
+    "m": "20",
+    "ap": "am"
+   },
+   "spoken": "பத்து மணி இருபது"
+  },
+  "gemma4_e4b:q00477": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:30 PM",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "எட்டு மணி முப்பது"
+  },
+  "gemma4_e4b:q00478": {
+   "family": "time",
+   "lang": "en",
+   "written": "8:30 PM",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "eight thirty p m"
+  },
+  "gemma4_e4b:q00480": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:30 PM",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "one thirty p m"
+  },
+  "gemma4_e4b:q00481": {
+   "family": "time",
+   "lang": "ta",
+   "written": "16:30",
+   "meaning": {
+    "h": "16",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பதினாறு மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00482": {
+   "family": "time",
+   "lang": "en",
+   "written": "16:30",
+   "meaning": {
+    "h": "16",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "sixteen thirty"
+  },
+  "gemma4_e4b:q00484": {
+   "family": "time",
+   "lang": "en",
+   "written": "21:00",
+   "meaning": {
+    "h": "21",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "twenty one zero zero"
+  },
+  "gemma4_e4b:q00485": {
+   "family": "time",
+   "lang": "ta",
+   "written": "09:15",
+   "meaning": {
+    "h": "9",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ஒன்பது மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00486": {
+   "family": "time",
+   "lang": "en",
+   "written": "09:15",
+   "meaning": {
+    "h": "9",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "nine fifteen"
+  },
+  "gemma4_e4b:q00487": {
+   "family": "time",
+   "lang": "ta",
+   "written": "13:45",
+   "meaning": {
+    "h": "13",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "பதின்மூன்று மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00488": {
+   "family": "time",
+   "lang": "en",
+   "written": "13:45",
+   "meaning": {
+    "h": "13",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "thirteen forty five"
+  },
+  "gemma4_e4b:q00489": {
+   "family": "time",
+   "lang": "ta",
+   "written": "18:20",
+   "meaning": {
+    "h": "18",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "பதினெட்டு மணி இருபது நிமிடம்"
+  },
+  "gemma4_e4b:q00490": {
+   "family": "time",
+   "lang": "en",
+   "written": "18:20",
+   "meaning": {
+    "h": "18",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "eighteen twenty"
+  },
+  "gemma4_e4b:q00491": {
+   "family": "time",
+   "lang": "ta",
+   "written": "00:30",
+   "meaning": {
+    "h": "0",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00493": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஐந்நூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00494": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹500",
+   "meaning": {
+    "v": "500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "five hundred rupees"
+  },
+  "gemma4_e4b:q00495": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹1,200",
+   "meaning": {
+    "v": "1200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஆயிரத்து இருநூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00496": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1,200",
+   "meaning": {
+    "v": "1200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "one thousand two hundred rupees"
+  },
+  "gemma4_e4b:q00498": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹45,000",
+   "meaning": {
+    "v": "45000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "forty five thousand rupees"
+  },
+  "gemma4_e4b:q00500": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1,20,000",
+   "meaning": {
+    "v": "120000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "one lakh twenty thousand rupees"
+  },
+  "gemma4_e4b:q00501": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹12,50,000",
+   "meaning": {
+    "v": "1250000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "பன்னிரண்டு லட்சத்து ஐம்பதாயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00502": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹12,50,000",
+   "meaning": {
+    "v": "1250000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "twelve lakh fifty thousand rupees"
+  },
+  "gemma4_e4b:q00506": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹2.5 lakh",
+   "meaning": {
+    "v": "2.5",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "two point five lakh rupees"
+  },
+  "gemma4_e4b:q00508": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1.5 crore",
+   "meaning": {
+    "v": "1.5",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "one point five crore rupees"
+  },
+  "gemma4_e4b:q00509": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹3 crore",
+   "meaning": {
+    "v": "3",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "மூன்று கோடி ரூபாய்"
+  },
+  "gemma4_e4b:q00511": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹75 lakh",
+   "meaning": {
+    "v": "75",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "எழுபத்தைந்து லட்சம் ரூபாய்"
+  },
+  "gemma4_e4b:q00513": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "Rs 800",
+   "meaning": {
+    "v": "800",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "எண்ணூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00514": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 800",
+   "meaning": {
+    "v": "800",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "eight hundred rupees"
+  },
+  "gemma4_e4b:q00515": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "Rs. 15,000",
+   "meaning": {
+    "v": "15000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "பதினைந்தாயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00516": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs. 15,000",
+   "meaning": {
+    "v": "15000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "fifteen thousand rupees"
+  },
+  "gemma4_e4b:q00518": {
+   "family": "amount",
+   "lang": "en",
+   "written": "Rs 4.75 lakh",
+   "meaning": {
+    "v": "4.75",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "four point seven five lakh rupees"
+  },
+  "gemma4_e4b:q00520": {
+   "family": "amount",
+   "lang": "en",
+   "written": "INR 2,999",
+   "meaning": {
+    "v": "2999",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "two thousand nine hundred ninety nine rupees"
+  },
+  "gemma4_e4b:q00521": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "INR 50 crore",
+   "meaning": {
+    "v": "50",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "ஐம்பது கோடி ரூபாய்"
+  },
+  "gemma4_e4b:q00527": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "$120",
+   "meaning": {
+    "v": "120",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "நூற்று இருபது ரூபாய்"
+  },
+  "gemma4_e4b:q00528": {
+   "family": "amount",
+   "lang": "en",
+   "written": "$120",
+   "meaning": {
+    "v": "120",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "one hundred twenty rupees"
+  },
+  "gemma4_e4b:q00530": {
+   "family": "amount",
+   "lang": "en",
+   "written": "$1.5 million",
+   "meaning": {
+    "v": "1.5",
+    "scale": "million",
+    "cur": "INR"
+   },
+   "spoken": "one point five million rupees"
+  },
+  "gemma4_e4b:q00532": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹0.5 lakh",
+   "meaning": {
+    "v": "0.5",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "zero point five lakh rupees"
+  },
+  "gemma4_e4b:q00533": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹1,00,00,000",
+   "meaning": {
+    "v": "10000000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "ஒரு கோடி ரூபாய்"
+  },
+  "gemma4_e4b:q00534": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹1,00,00,000",
+   "meaning": {
+    "v": "10000000",
+    "scale": "million",
+    "cur": "INR"
+   },
+   "spoken": "one crore rupees"
+  },
+  "gemma4_e4b:q00538": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹350",
+   "meaning": {
+    "v": "350",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "three hundred fifty rupees"
+  },
+  "gemma4_e4b:q00540": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹7,25,000",
+   "meaning": {
+    "v": "725000",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "seven lakh twenty five thousand rupees"
+  },
+  "gemma4_e4b:q00542": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:00",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பத்து மணி"
+  },
+  "gemma4_e4b:q00543": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:00-க்கு",
+   "meaning": {
+    "h": "1",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஒன்று மணிக்கு"
+  },
+  "gemma4_e4b:q00544": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6 மணிக்கு",
+   "meaning": {
+    "h": "6",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஆறு மணிக்கு"
+  },
+  "gemma4_e4b:q00549": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12 maniku",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணி"
+  },
+  "gemma4_e4b:q00554": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10.45-க்கு",
+   "meaning": {
+    "h": "10",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "பத்து மணி நாற்பத்தைந்துக்கு"
+  },
+  "gemma4_e4b:q00556": {
+   "family": "time",
+   "lang": "en",
+   "written": "12:55",
+   "meaning": {
+    "h": "12",
+    "m": "55",
+    "ap": null
+   },
+   "spoken": "twelve fifty five"
+  },
+  "gemma4_e4b:q00558": {
+   "family": "time",
+   "lang": "en",
+   "written": "12 pm",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "twelve p m"
+  },
+  "gemma4_e4b:q00559": {
+   "family": "time",
+   "lang": "en",
+   "written": "8.30",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "eight thirty"
+  },
+  "gemma4_e4b:q00562": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "100rs",
+   "meaning": {
+    "v": "100",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "நூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00563": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "2000",
+   "meaning": {
+    "v": "2000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "இரண்டாயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00564": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "1000 rupees",
+   "meaning": {
+    "v": "1000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஆயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00565": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "1000 ரூபாய்",
+   "meaning": {
+    "v": "1000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஆயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00566": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹600",
+   "meaning": {
+    "v": "600",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஆறுநூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00568": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹5,000",
+   "meaning": {
+    "v": "5000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஐந்தாயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00569": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "Rs 200",
+   "meaning": {
+    "v": "200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "இருநூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00575": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "20,000",
+   "meaning": {
+    "v": "20000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "இருபதாயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00577": {
+   "family": "amount",
+   "lang": "en",
+   "written": "RM10,000",
+   "meaning": {
+    "v": "10000",
+    "scale": null,
+    "cur": "RM"
+   },
+   "spoken": "ten thousand rupees"
+  },
+  "gemma4_e4b:q00578": {
+   "family": "amount",
+   "lang": "en",
+   "written": "rs 600",
+   "meaning": {
+    "v": "600",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "six hundred rupees"
+  },
+  "gemma4_e4b:q00579": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹2,500",
+   "meaning": {
+    "v": "2500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "two thousand five hundred rupees"
+  },
+  "gemma4_e4b:q00580": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹6 cr",
+   "meaning": {
+    "v": "6",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "six crore rupees"
+  },
+  "gemma4_e4b:q00582": {
+   "family": "time",
+   "lang": "ta",
+   "written": "4:15",
+   "meaning": {
+    "h": "4",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "நான்கு மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00584": {
+   "family": "time",
+   "lang": "ta",
+   "written": "13:00",
+   "meaning": {
+    "h": "13",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பதின்மூன்று மணி"
+  },
+  "gemma4_e4b:q00586": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹68 lakh",
+   "meaning": {
+    "v": "68",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "sixty eight lakh rupees"
+  },
+  "gemma4_e4b:q00587": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8 pm",
+   "meaning": {
+    "h": "8",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "எட்டு மணி பி.எம்"
+  },
+  "gemma4_e4b:q00588": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9:45",
+   "meaning": {
+    "h": "9",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "ஒன்பது மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00589": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:45",
+   "meaning": {
+    "h": "1",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "ஒன்று மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00590": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:30",
+   "meaning": {
+    "h": "6",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஆறு மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00592": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:15",
+   "meaning": {
+    "h": "6",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ஆறு மணி பதினைந்து நிமிடம்"
+  },
+  "gemma4_e4b:q00595": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7am-க்கு",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": "am"
+   },
+   "spoken": "ஏழு மணிக்கு"
+  },
+  "gemma4_e4b:q00598": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "10 paisa",
+   "meaning": {
+    "v": "10",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "பத்து பைசா"
+  },
+  "gemma4_e4b:q00599": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹80 crores",
+   "meaning": {
+    "v": "80",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "எண்பது கோடி ரூபாய்"
+  },
+  "gemma4_e4b:q00600": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:00-க்கு",
+   "meaning": {
+    "h": "6",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஆறு மணிக்கு"
+  },
+  "gemma4_e4b:q00601": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:30-க்கு",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஒன்று முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00602": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12:00-க்கு",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணிக்கு"
+  },
+  "gemma4_e4b:q00603": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1:45",
+   "meaning": {
+    "h": "1",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "ஒன்று மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00604": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9:15",
+   "meaning": {
+    "h": "9",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ஒன்பது மணி பதினைந்து நிமிடம்"
+  },
+  "gemma4_e4b:q00606": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:50",
+   "meaning": {
+    "h": "2",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "இரண்டு மணி ஐம்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00607": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:30",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "எட்டு முப்பது"
+  },
+  "gemma4_e4b:q00610": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7:00-க்குள்ள",
+   "meaning": {
+    "h": "7",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஏழு மணிக்குள்ள"
+  },
+  "gemma4_e4b:q00611": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "10 paisa",
+   "meaning": {
+    "v": "10",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "பத்து ரூபாய்"
+  },
+  "gemma4_e4b:q00612": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "14 cr",
+   "meaning": {
+    "v": "14",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "பதினான்கு கோடி ரூபாய்"
+  },
+  "gemma4_e4b:q00613": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹80 crores",
+   "meaning": {
+    "v": "80",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "eighty crore rupees"
+  },
+  "gemma4_e4b:q00614": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "4,500/-",
+   "meaning": {
+    "v": "4500",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "நானாயிரத்து ஐந்நூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00615": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹89 lac",
+   "meaning": {
+    "v": "89",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "எண்பத்தொன்பது லட்சம் ரூபாய்"
+  },
+  "gemma4_e4b:q00616": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹45 L",
+   "meaning": {
+    "v": "45",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "நாற்பத்தைந்து லட்சம் ரூபாய்"
+  },
+  "gemma4_e4b:q00617": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "₹59 lakhs",
+   "meaning": {
+    "v": "59",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "ஐம்பத்தொன்பது லட்சம் ரூபாய்"
+  },
+  "gemma4_e4b:q00621": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:30",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பத்து மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00623": {
+   "family": "time",
+   "lang": "ta",
+   "written": "5:00-க்கு",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஐந்து மணிக்கு"
+  },
+  "gemma4_e4b:q00627": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10 pm",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "பத்து மணி"
+  },
+  "gemma4_e4b:q00628": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:30 AM",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "பத்து மணி முப்பது"
+  },
+  "gemma4_e4b:q00636": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9pm",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "ஒன்பது மணி"
+  },
+  "gemma4_e4b:q00637": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10 pm-க்கு",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "பத்து மணி"
+  },
+  "gemma4_e4b:q00638": {
+   "family": "time",
+   "lang": "en",
+   "written": "7:30pm",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "seven thirty p m"
+  },
+  "gemma4_e4b:q00639": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:35",
+   "meaning": {
+    "h": "2",
+    "m": "35",
+    "ap": null
+   },
+   "spoken": "இரண்டு முப்பத்தைந்து"
+  },
+  "gemma4_e4b:q00640": {
+   "family": "time",
+   "lang": "ta",
+   "written": "5:00",
+   "meaning": {
+    "h": "5",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஐந்து மணி"
+  },
+  "gemma4_e4b:q00641": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:45",
+   "meaning": {
+    "h": "6",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "ஆறு மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00642": {
+   "family": "time",
+   "lang": "en",
+   "written": "10 pm",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "ten p m"
+  },
+  "gemma4_e4b:q00643": {
+   "family": "amount",
+   "lang": "en",
+   "written": "₹93 cr",
+   "meaning": {
+    "v": "93",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "ninety three crore rupees"
+  },
+  "gemma4_e4b:q00644": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "10rs",
+   "meaning": {
+    "v": "10",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "பத்து ரூபாய்"
+  },
+  "gemma4_e4b:q00649": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "Rs. 1 cr",
+   "meaning": {
+    "v": "1",
+    "scale": "crore",
+    "cur": "INR"
+   },
+   "spoken": "ஒரு கோடி ரூபாய்"
+  },
+  "gemma4_e4b:q00650": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11.30 மணிக்கு",
+   "meaning": {
+    "h": "11",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பதினொரு மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00664": {
+   "family": "time",
+   "lang": "ta",
+   "written": "15:30",
+   "meaning": {
+    "h": "15",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பதினைந்து மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00667": {
+   "family": "time",
+   "lang": "ta",
+   "written": "01:30",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஒன்று முப்பது"
+  },
+  "gemma4_e4b:q00668": {
+   "family": "time",
+   "lang": "ta",
+   "written": "05:30",
+   "meaning": {
+    "h": "5",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஐந்து முப்பது"
+  },
+  "gemma4_e4b:q00669": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11:05",
+   "meaning": {
+    "h": "11",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "பதினொரு மணி ஐந்து நிமிடம்"
+  },
+  "gemma4_e4b:q00670": {
+   "family": "time",
+   "lang": "ta",
+   "written": "03:05",
+   "meaning": {
+    "h": "3",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "மூன்று மணி ஐந்து நிமிடம்"
+  },
+  "gemma4_e4b:q00675": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:30am",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "பத்து மணி முப்பது"
+  },
+  "gemma4_e4b:q00677": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11:30pm-க்கு",
+   "meaning": {
+    "h": "11",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "பதினொரு மணி முப்பது"
+  },
+  "gemma4_e4b:q00678": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:40",
+   "meaning": {
+    "h": "8",
+    "m": "40",
+    "ap": null
+   },
+   "spoken": "எட்டு மணி நாற்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00679": {
+   "family": "time",
+   "lang": "ta",
+   "written": "11:30",
+   "meaning": {
+    "h": "11",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பதினொரு மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00680": {
+   "family": "time",
+   "lang": "ta",
+   "written": "5:50",
+   "meaning": {
+    "h": "5",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "ஐந்து மணி ஐம்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00681": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:00-க்கு",
+   "meaning": {
+    "h": "8",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "எட்டு மணிக்கு"
+  },
+  "gemma4_e4b:q00682": {
+   "family": "time",
+   "lang": "en",
+   "written": "8.15 PM",
+   "meaning": {
+    "h": "8",
+    "m": "15",
+    "ap": "pm"
+   },
+   "spoken": "eight fifteen p m"
+  },
+  "gemma4_e4b:q00683": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10pm",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "பத்து மணி பி.எம்."
+  },
+  "gemma4_e4b:q00684": {
+   "family": "time",
+   "lang": "ta",
+   "written": "3:00",
+   "meaning": {
+    "h": "3",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "மூன்று மணி"
+  },
+  "gemma4_e4b:q00685": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7:45",
+   "meaning": {
+    "h": "7",
+    "m": "45",
+    "ap": null
+   },
+   "spoken": "ஏழு மணி நாற்பத்தைந்து"
+  },
+  "gemma4_e4b:q00689": {
+   "family": "time",
+   "lang": "en",
+   "written": "18:20 hrs-க்கு",
+   "meaning": {
+    "h": "18",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "eighteen twenty hours-kku"
+  },
+  "gemma4_e4b:q00701": {
+   "family": "time",
+   "lang": "ta",
+   "written": "15:10",
+   "meaning": {
+    "h": "15",
+    "m": "10",
+    "ap": null
+   },
+   "spoken": "பதினைந்து மணி பத்து நிமிடம்"
+  },
+  "gemma4_e4b:q00702": {
+   "family": "time",
+   "lang": "ta",
+   "written": "0:20",
+   "meaning": {
+    "h": "0",
+    "m": "20",
+    "ap": null
+   },
+   "spoken": "பூஜ்ஜியம் இருபது"
+  },
+  "gemma4_e4b:q00705": {
+   "family": "time",
+   "lang": "ta",
+   "written": "3:30",
+   "meaning": {
+    "h": "3",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "மூன்று முப்பது"
+  },
+  "gemma4_e4b:q00707": {
+   "family": "time",
+   "lang": "ta",
+   "written": "09:30",
+   "meaning": {
+    "h": "9",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஒன்பது மணி முப்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00708": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:15",
+   "meaning": {
+    "h": "2",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "இரண்டு மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00717": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:30-க்கு",
+   "meaning": {
+    "h": "6",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஆறு முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00718": {
+   "family": "time",
+   "lang": "ta",
+   "written": "3:15",
+   "meaning": {
+    "h": "3",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "மூன்று மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00719": {
+   "family": "time",
+   "lang": "ta",
+   "written": "1.30-க்கு",
+   "meaning": {
+    "h": "1",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஒன்று முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00720": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12:30-க்கு",
+   "meaning": {
+    "h": "12",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணி முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00721": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:30 pm-க்குள்ள",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "எட்டு முப்பது பி.எம்-க்குள்ள"
+  },
+  "gemma4_e4b:q00723": {
+   "family": "time",
+   "lang": "en",
+   "written": "1:15pm-க்கு",
+   "meaning": {
+    "h": "1",
+    "m": "15",
+    "ap": "pm"
+   },
+   "spoken": "one fifteen p m-kku"
+  },
+  "gemma4_e4b:q00726": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "200 rupa",
+   "meaning": {
+    "v": "200",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "இருநூறு ரூபாய்"
+  },
+  "gemma4_e4b:q00745": {
+   "family": "time",
+   "lang": "en",
+   "written": "11:25pm-க்கு",
+   "meaning": {
+    "h": "11",
+    "m": "25",
+    "ap": "pm"
+   },
+   "spoken": "eleven twenty five p m-kku"
+  },
+  "gemma4_e4b:q00747": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:30-க்கு",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "இரண்டு முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00751": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8pm",
+   "meaning": {
+    "h": "8",
+    "m": "0",
+    "ap": "pm"
+   },
+   "spoken": "எட்டு பி.எம்."
+  },
+  "gemma4_e4b:q00754": {
+   "family": "time",
+   "lang": "ta",
+   "written": "5:30",
+   "meaning": {
+    "h": "5",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஐந்து முப்பது"
+  },
+  "gemma4_e4b:q00755": {
+   "family": "time",
+   "lang": "ta",
+   "written": "8:30-க்கு",
+   "meaning": {
+    "h": "8",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "எட்டு முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00757": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:30 pm-க்கு",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": "pm"
+   },
+   "spoken": "இரண்டு முப்பது பி.எம்-க்கு"
+  },
+  "gemma4_e4b:q00758": {
+   "family": "time",
+   "lang": "ta",
+   "written": "5:15",
+   "meaning": {
+    "h": "5",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ஐந்து மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00759": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10:30-க்கு",
+   "meaning": {
+    "h": "10",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "பத்து மணி முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00760": {
+   "family": "time",
+   "lang": "ta",
+   "written": "12 மணிக்கு",
+   "meaning": {
+    "h": "12",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பன்னிரண்டு மணிக்கு"
+  },
+  "gemma4_e4b:q00761": {
+   "family": "time",
+   "lang": "en",
+   "written": "5.45 pm",
+   "meaning": {
+    "h": "5",
+    "m": "45",
+    "ap": "pm"
+   },
+   "spoken": "five forty five p m"
+  },
+  "gemma4_e4b:q00764": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "5 laks",
+   "meaning": {
+    "v": "5",
+    "scale": "lakh",
+    "cur": "INR"
+   },
+   "spoken": "ஐந்து லட்சம் ரூபாய்"
+  },
+  "gemma4_e4b:q00772": {
+   "family": "time",
+   "lang": "ta",
+   "written": "10 மணி",
+   "meaning": {
+    "h": "10",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "பத்து மணி"
+  },
+  "gemma4_e4b:q00781": {
+   "family": "time",
+   "lang": "ta",
+   "written": "0:50",
+   "meaning": {
+    "h": "0",
+    "m": "50",
+    "ap": null
+   },
+   "spoken": "பூஜ்ஜியம் மணி ஐம்பது நிமிடம்"
+  },
+  "gemma4_e4b:q00785": {
+   "family": "time",
+   "lang": "en",
+   "written": "7:55 pm",
+   "meaning": {
+    "h": "7",
+    "m": "55",
+    "ap": "pm"
+   },
+   "spoken": "seven fifty five p m"
+  },
+  "gemma4_e4b:q00791": {
+   "family": "time",
+   "lang": "ta",
+   "written": "2:30 AM",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": "am"
+   },
+   "spoken": "இரண்டு முப்பது காலை"
+  },
+  "gemma4_e4b:q00794": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "50000",
+   "meaning": {
+    "v": "50000",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஐம்பதாயிரம் ரூபாய்"
+  },
+  "gemma4_e4b:q00795": {
+   "family": "time",
+   "lang": "ta",
+   "written": "5:30-க்கு",
+   "meaning": {
+    "h": "5",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஐந்து முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00796": {
+   "family": "time",
+   "lang": "ta",
+   "written": "02:30",
+   "meaning": {
+    "h": "2",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "இரண்டு முப்பது"
+  },
+  "gemma4_e4b:q00799": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7:30-க்கு",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஏழு முப்பதுக்கு"
+  },
+  "gemma4_e4b:q00800": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7:15",
+   "meaning": {
+    "h": "7",
+    "m": "15",
+    "ap": null
+   },
+   "spoken": "ஏழு மணி பதினைந்து"
+  },
+  "gemma4_e4b:q00801": {
+   "family": "time",
+   "lang": "ta",
+   "written": "7.30",
+   "meaning": {
+    "h": "7",
+    "m": "30",
+    "ap": null
+   },
+   "spoken": "ஏழு முப்பது"
+  },
+  "gemma4_e4b:q00802": {
+   "family": "time",
+   "lang": "ta",
+   "written": "9:00-க்கு",
+   "meaning": {
+    "h": "9",
+    "m": "0",
+    "ap": null
+   },
+   "spoken": "ஒன்பது மணிக்கு"
+  },
+  "gemma4_e4b:q00808": {
+   "family": "amount",
+   "lang": "ta",
+   "written": "6 TL",
+   "meaning": {
+    "v": "6",
+    "scale": null,
+    "cur": "INR"
+   },
+   "spoken": "ஆறு ரூபாய்"
+  },
+  "gemma4_e4b:q00815": {
+   "family": "time",
+   "lang": "ta",
+   "written": "6:05Flash",
+   "meaning": {
+    "h": "6",
+    "m": "5",
+    "ap": null
+   },
+   "spoken": "ஆறு மணி ஐந்து"
+  }
+ }
+}

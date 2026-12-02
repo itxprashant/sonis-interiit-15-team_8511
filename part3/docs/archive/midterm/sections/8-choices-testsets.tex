@@ -1,0 +1,32 @@
+% Guidelines §1.1: where the problem statement is silent, explain the choice
+% we made and why.
+\section{Our Choices}
+\label{sec:choices}
+
+% CUT (space; same as Part 1 spelling conventions): Transcripts follow each word's most frequent form in Vaani's train references, since Bhojpuri has no standard spelling.
+\paragraph{Part 1.} Bhojpuri has no standard spelling, so we use the majority form in Vaani's train references. A clip is kept on its whole-clip label; Hindi words inside Bhojpuri speech are allowed. Thresholds are set on transcribed clips and applied unchanged to untranscribed ones.
+
+\paragraph{Part 2.} Enrollment transcripts come from Whisper-large-v3 per segment. ECAPA and Indic ASR, not the official scorers, choose settings. Mixed input keeps Hindi in Devanagari and English in Latin; fully romanized Hinglish doubles CER (12.9\% against 5.9\%).
+% CUT (space; in Part 2 risks): We ask the organizers whether the deterministic reseed chain and a GPL-3.0 converter are allowed.
+
+
+\paragraph{Part 3.} The scorer accepts readings that follow PS Appendix~B's general rules for every system alike; no reading was added from test misses. Masked digits are read per character (XXXX5771 digit by digit) and titles expanded (Er.\ as Engineer). Gemma~4 31B only labels data offline; nothing above 1B runs on a reply.
+
+\paragraph{Part 4.} Naturalness maps MANGO's 0--100 scale to 1--5; similarity is a calibrated match probability. A failed clip gets a neutral score and a log line, never a missing row.
+% CUT (space; in Part 4 Pronunciation): Pronunciation uses acoustic likelihoods only, since the PS warns that ASR round trips hide errors. Tamil voicing is not scored, since the script does not write it.
+
+
+% CUT (space): test sets are scored from test_set.zip; the report only has to name the Part 4 TTS systems, now in Part 4 Data.
+% Rubric: contributed test sets (5 pts), scored from test_set.zip.
+% Guidelines §1.1: the report must name every TTS system in the Part 4 set.
+% \section{Contributed Test Sets}
+% \label{sec:testsets}
+
+% \paragraph{Part 1.} 100 new everyday Bhojpuri sentences of 10--18 words (mean 13.8), not from Vaani or public text and unused for training or tuning; 27 contain English words in Latin script, none contains digits. Lacking a standard spelling, they follow common written usage: Bhojpuri verb endings and an avagraha for a short final vowel.
+
+% \paragraph{Part 2.} Three consenting adults enroll in Hindi (19.7\,s), Tamil (16.4\,s) and Indian English (14.8\,s), and each reads the same 10 digit-free everyday sentences in their other two languages: 60 items, each with a reference recording of the enrolled speaker (mono, 16\,kHz, 16-bit).
+
+% \paragraph{Part 3.} 50 Hindi--English (Latin script) and 50 Tamil--English (Tamil script, English in Latin) agent replies we wrote by hand in banking, health, travel, government and other service settings, 13--36 words each, every one built around a reading trap (homographs such as \emph{the}/\emph{me}, glued Tamil suffixes, lakh and crore decimals, IDs with leading zeros, slashes and dashes). They hold 292 facts (111 dates and times, 79 amounts, 70 IDs, 18 ranges, 12 phone numbers, 2 email and UPI ids) with 5.4 accepted readings each under Appendix~B, and 57 names, each with a reference recording by a consenting speaker (mono, 16\,kHz, 16-bit). A native Tamil speaker reviewed the Tamil wording, and an LLM review cut the replies to what an agent would say aloud.
+
+% \paragraph{Part 4.} 284 clips (140 Hindi, 144 Tamil): 35 Hindi and 36 Tamil texts, each rendered by MMS-TTS\citep{pratap2023mms,kim2021vits}, Indic Parler-TTS\citep{indicparler,lyth2024parler} and Sarvam Bulbul~v3\citep{bulbul} (commercial API) and read by a consenting human speaker. Twelve texts per language carry a minimal pair (44 Hindi and 48 Tamil clips\todo{check 44}) covering aspiration, retroflex versus dental, gemination, vowel length, nasal vowels, voicing, sibilants, and Tamil laterals, rhotics and nasals. Clips last 6.0--19.8\,s (mono, 24\,kHz, 16-bit).\todo{add clones of the speaker; fill reference audio}
+% TODO: speaker-reference audio (reference_audio_path) is still empty in the manifest.

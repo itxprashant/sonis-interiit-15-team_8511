@@ -1,0 +1,251 @@
+{
+ "BLOCK": {
+  "$t": [
+   3200,
+   3327
+  ]
+ },
+ "ENGLISH_MARKS": {
+  "approx": {
+   "$t": [
+    "about",
+    ""
+   ]
+  },
+  "gt": {
+   "$t": [
+    "more than",
+    ""
+   ]
+  },
+  "lt": {
+   "$t": [
+    "less than",
+    ""
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "plus minus",
+    ""
+   ]
+  }
+ },
+ "JOINS": {},
+ "MARKS": {
+  "gt": {
+   "$t": [
+    "",
+    "ಹೆಚ್ಚು"
+   ]
+  },
+  "lt": {
+   "$t": [
+    "",
+    "ಕಡಿಮೆ"
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "ಪ್ಲಸ್ ಮೈನಸ್",
+    ""
+   ]
+  }
+ },
+ "PARTS": {
+  "$m": [
+   [
+    1,
+    "morning"
+   ],
+   [
+    2,
+    "afternoon"
+   ],
+   [
+    3,
+    "morning"
+   ],
+   [
+    5,
+    "morning"
+   ],
+   [
+    6,
+    "evening"
+   ],
+   [
+    7,
+    "morning"
+   ],
+   [
+    8,
+    "morning"
+   ],
+   [
+    9,
+    "morning"
+   ],
+   [
+    10,
+    "morning"
+   ],
+   [
+    11,
+    "morning"
+   ],
+   [
+    12,
+    "morning"
+   ],
+   [
+    13,
+    "afternoon"
+   ],
+   [
+    14,
+    "evening"
+   ],
+   [
+    15,
+    "afternoon"
+   ],
+   [
+    16,
+    "evening"
+   ],
+   [
+    17,
+    "evening"
+   ],
+   [
+    18,
+    "evening"
+   ],
+   [
+    19,
+    "evening"
+   ],
+   [
+    20,
+    "night"
+   ],
+   [
+    21,
+    "night"
+   ],
+   [
+    22,
+    "night"
+   ],
+   [
+    23,
+    "night"
+   ]
+  ]
+ },
+ "PART_FIRST": [
+  "afternoon",
+  "evening",
+  "night"
+ ],
+ "WORDS": {
+  "_ap": {
+   "am": [
+    "ಎ ಎಂ",
+    "ಎ ಎಮ್",
+    "ನಿಮಿಷ ಎ ಎಮ್"
+   ],
+   "pm": [
+    "ಪಿ ಎಂ",
+    "ಪಿ ಎಮ್",
+    "ನಿಮಿಷ ಪೀ ಎಂ"
+   ]
+  },
+  "_attr1": null,
+  "_da": {
+   "$t": [
+    "ು",
+    "ನೆ"
+   ]
+  },
+  "_hour_suffix": null,
+  "_qw": {
+   "mode": "digits",
+   "votes": {
+    "digits": 33,
+    "number": 28
+   }
+  },
+  "code.plus": "ಪ್ಲಸ್",
+  "currency.EUR": "ಯೂರೋ",
+  "currency.GBP": "ಪೌಂಡ್‌ಗಳು",
+  "currency.USD": "ಡಾಲರ್‌ಗಳು",
+  "month.1": "ಜನವರಿ",
+  "month.10": "ಅಕ್ಟೋಬರ್",
+  "month.11": "ನವೆಂಬರ್",
+  "month.12": "ಡಿಸೆಂಬರ್",
+  "month.2": "ಫೆಬ್ರವರಿ",
+  "month.3": "ಮಾರ್ಚ್",
+  "month.4": "ಏಪ್ರಿಲ್",
+  "month.5": "ಮೇ",
+  "month.6": "ಜೂನ್",
+  "month.7": "ಜುಲೈ",
+  "month.8": "ಆಗಸ್ಟ್",
+  "month.9": "ಸೆಪ್ಟೆಂಬರ್",
+  "part.afternoon": "ಮಧ್ಯಾಹ್ನ",
+  "part.night": "ರಾತ್ರಿ",
+  "scale.billion": "ಬಿಲಿಯನ್",
+  "scale.hundred": "ನೂರು",
+  "scale.million": "ಮಿಲಿಯನ್",
+  "sheet.and_": "ಮತ್ತು",
+  "sheet.clock_word": "ಗಂಟೆ",
+  "sheet.crore": "ಕೋಟಿ",
+  "sheet.currency_major": "ರೂಪಾಯಿ",
+  "sheet.currency_minor": "ಪೈಸೆ",
+  "sheet.date_noun": "ತಾರೀಕು",
+  "sheet.decimal_point": "ಪಾಯಿಂಟ್",
+  "sheet.evening": "ಸಂಜೆ",
+  "sheet.half": "ಅರ್ಧ",
+  "sheet.lakh": "ಲಕ್ಷ",
+  "sheet.minus": "ಮೈನಸ್",
+  "sheet.morning": "ಬೆಳಿಗ್ಗೆ",
+  "sheet.night_word": "ರಾತ್ರಿ",
+  "sheet.one_and_half": "ಒಂದೂವರೆ",
+  "sheet.ordinal_5": "ಐದನೇ",
+  "sheet.per_annum_amount": "ಪ್ರತಿ ವರ್ಷ",
+  "sheet.per_annum_pct": "ವರ್ಷಕ್ಕೆ",
+  "sheet.percent": "ಶೇಕಡಾ",
+  "sheet.plus": "ಪ್ಲಸ್",
+  "sheet.range_close": "ವರೆಗೆ",
+  "sheet.range_to": "ರಿಂದ",
+  "sheet.thousand": "ಸಾವಿರ",
+  "sheet.two_and_half": "ಎರಡೂವರೆ",
+  "unit.cm": "ಸೆಂಟಿಮೀಟರ್",
+  "unit.day": "ದಿನಗಳು",
+  "unit.g": "ಗ್ರಾಂ",
+  "unit.hour": "ಗಂಟೆಗಳು",
+  "unit.kg": "ಕಿಲೋಗ್ರಾಂ",
+  "unit.km": "ಕಿಲೋಮೀಟರ್",
+  "unit.l": "ಲೀಟರ್",
+  "unit.m": "ಮೀಟರ್",
+  "unit.minute": "ನಿಮಿಷಗಳು",
+  "unit.month": "ತಿಂಗಳುಗಳು",
+  "unit.second": "ಸೆಕೆಂಡುಗಳು",
+  "unit.year": "ವರ್ಷಗಳು",
+  "weekday.1": "ಸೋಮವಾರ",
+  "weekday.2": "ಮಂಗಳವಾರ",
+  "weekday.3": "ಬುಧವಾರ",
+  "weekday.4": "ಗುರುವಾರ",
+  "weekday.5": "ಶುಕ್ರವಾರ",
+  "weekday.6": "ಶನಿವಾರ",
+  "weekday.7": "ಭಾನುವಾರ",
+  "word.half_past": "ಅರ್ಧ",
+  "word.minutes": "ನಿಮಿಷಗಳು",
+  "word.quarter_past": "ಕಾಲು",
+  "word.quarter_to": "ಕಾಲು"
+ },
+ "YEAR": {
+  "20": "cardinal"
+ }
+}

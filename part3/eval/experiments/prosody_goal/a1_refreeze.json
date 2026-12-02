@@ -1,0 +1,70 @@
+{
+ "hi": {
+  "dropped": [],
+  "kept": 60,
+  "per_set": {
+   "v1": 21,
+   "v2": 16,
+   "v3": 16,
+   "v4": 7
+  },
+  "text_changed": 3
+ },
+ "ta": {
+  "dropped": [
+   {
+    "id": "v1:ta03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/03/2026"
+   },
+   {
+    "id": "v1:ta09",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05-04-2027"
+   },
+   {
+    "id": "v2:tb01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/06/2026"
+   },
+   {
+    "id": "v2:tb04",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/11/1989"
+   },
+   {
+    "id": "v2:tb05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: ₹4.75 lakh"
+   },
+   {
+    "id": "v3:tc02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/03/2027"
+   },
+   {
+    "id": "v3:tc03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/09/2026"
+   },
+   {
+    "id": "v3:tc04",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/01/2028"
+   },
+   {
+    "id": "v3:tc12",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 01/04/2027"
+   }
+  ],
+  "kept": 60,
+  "per_set": {
+   "v1": 19,
+   "v2": 13,
+   "v3": 12,
+   "v4": 16
+  },
+  "text_changed": 5
+ }
+}

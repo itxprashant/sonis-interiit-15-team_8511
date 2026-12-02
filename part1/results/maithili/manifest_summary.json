@@ -1,0 +1,39 @@
+{
+  "language": "Maithili",
+  "confidence_threshold": -0.215,
+  "pipeline_manifest": {
+    "pairs": 183190,
+    "hours": 353.8,
+    "by_text_source": {
+      "asr": {
+        "pairs": 87708,
+        "hours": 169.63
+      },
+      "asr+byt5": {
+        "pairs": 87467,
+        "hours": 168.96
+      },
+      "human": {
+        "pairs": 8015,
+        "hours": 15.2
+      }
+    },
+    "third_language_top1_pairs": 102624
+  },
+  "dropped_unusable_human": 948,
+  "duplicate_audio_removed": 104,
+  "checks": {
+    "unique_pair_id": true,
+    "no_repeated_audio": true,
+    "audio_files_present": true,
+    "audio_hash_sample_300_ok": true
+  },
+  "baseline_pipeline_manifest": {
+    "pairs": 10031,
+    "hours": 18.44
+  },
+  "sha256": {
+    "pipeline_manifest_before_romanization.csv": "a25112241d9faee25d96d6361b3ee4f67ffc746a99d0859fedce8e1078d56c4c",
+    "baseline_pipeline_manifest_staged.csv": "77a3021990cab3c15318e58c1c727415db2f59c31d7e2bffd3d5279c8c2f1291"
+  }
+}

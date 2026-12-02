@@ -1,0 +1,16 @@
+{
+  "clips": 287492,
+  "hours": 489.9044302037963,
+  "asr_status_counts": {
+    "ok": 287492
+  },
+  "asr_ok_hours": 489.9044302037963,
+  "by_source": {
+    "asr_all_v1 (this folder)": 87601,
+    "full_1gpu8 (490 h run)": 199891
+  },
+  "with_byt5_postprocessing": 99946,
+  "with_human_reference": 15368,
+  "empty_hypotheses_among_ok": 0,
+  "notes": []
+}

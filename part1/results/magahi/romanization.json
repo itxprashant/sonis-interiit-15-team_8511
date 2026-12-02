@@ -1,0 +1,38 @@
+{
+  "language": "Magahi",
+  "model": "google/gemma-4-31B-it @ 3548789868c5356dbf307c98e6f609007b82b3eb",
+  "lexicon": {
+    "vocab_words": 24824,
+    "pass1_english": 4727,
+    "pass2_targets": 4727,
+    "pass2_labelled": 4727,
+    "final_english": 4351
+  },
+  "eval_clips": 2074,
+  "before_romanization": {
+    "CER": 0.2510365225658225,
+    "WER": 0.45592894319981897,
+    "english_recall": 0.0,
+    "english_precision": 0.0,
+    "latin_words_out": 0,
+    "latin_words_human": 3275
+  },
+  "after_romanization": {
+    "CER": 0.16196160245068264,
+    "WER": 0.39171758316361166,
+    "english_recall": 0.7593893129770992,
+    "english_precision": 0.7788913247729408,
+    "latin_words_out": 3193,
+    "latin_words_human": 3275
+  },
+  "manifest": {
+    "rows": 40818,
+    "rows_changed": 27522
+  },
+  "asr_vs_vaani_devanagari": {
+    "clips": 2074,
+    "clips_left_out_empty": 0,
+    "CER": 0.14833923250744896,
+    "WER": 0.3854927265523292
+  }
+}

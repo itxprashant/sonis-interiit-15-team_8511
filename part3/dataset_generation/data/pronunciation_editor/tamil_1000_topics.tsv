@@ -1,0 +1,26 @@
+topic	place	identifier	quantity	identifier_en	quantity_en
+library	நூலகத்தில்	நூலின் பட்டியல் குறியீடு	திருப்பிக் கொடுக்கப்பட்ட புத்தகங்கள்	catalogue key	books returned
+clinic	வட்டார மருத்துவமனையில்	நோயாளியின் கோப்பு இலக்கம்	தடுப்பூசி பெற்றவர்கள்	patient file number	people vaccinated
+rail	ரயில் நிலையத்தில்	பயணச்சீட்டின் முன்பதிவு அடையாளம்	ரத்து செய்யப்பட்ட பயணச்சீட்டுகள்	reservation reference	cancelled tickets
+parcel	அஞ்சல் நிலையத்தில்	பொட்டலத்தின் தடமறியும் குறியீடு	பிரித்து வைக்கப்பட்ட பொட்டலங்கள்	tracking code	parcels sorted
+hostel	மாணவர் விடுதியில்	அலமாரியின் பூட்டுக்குறி	புதிதாகச் சேர்ந்த மாணவர்கள்	locker PIN	new residents
+farm	விதை மையத்தில்	விதைப் பையின் தொகுதி அடையாளம்	வழங்கப்பட்ட விதைப் பைகள்	seed lot code	bags issued
+archive	ஆவணக் காப்பகத்தில்	ஓலைச்சுவடியின் சேர்க்கை இலக்கம்	படமாக்கப்பட்ட ஓலைச்சுவடிகள்	accession number	manuscripts scanned
+water	குடிநீர் வாரியத்தில்	இணைப்பின் நுகர்வோர் குறியெண்	பழுது நீக்கப்பட்ட குழாய்கள்	consumer key	pipes repaired
+exam	தேர்வு மையத்தில்	விண்ணப்பதாரரின் தேர்வெண்	திருத்தப்பட்ட விடைத்தாள்கள்	candidate number	scripts marked
+port	துறைமுகத்தில்	சரக்குப் பெட்டியின் முத்திரைக் குறியீடு	இறக்கப்பட்ட சரக்குப் பெட்டிகள்	seal code	containers unloaded
+bakery	கூட்டுறவு அடுமனையில்	ரொட்டித் தொகுதியின் அடையாள இலக்கம்	விற்ற ரொட்டிகள்	batch identifier	loaves sold
+museum	அருங்காட்சியகத்தில்	காட்சிப்பொருளின் பட்டியல் எண்	நேரில் வந்த பார்வையாளர்கள்	exhibit reference	visitors admitted
+studio	ஒலிப்பதிவுக் கூடத்தில்	ஒலிக்கோப்பின் தேடல் சாவி	சேமிக்கப்பட்ட ஒலிப்பதிவுகள்	clip lookup key	recordings saved
+repair	பழுதுபார்ப்பு நிலையத்தில்	பணிச்சீட்டின் சேவை இலக்கம்	சீரமைக்கப்பட்ட கருவிகள்	job ticket number	devices repaired
+wildlife	பறவைகள் சரணாலயத்தில்	கால்வளையத்தின் அடையாள எண்	கணக்கெடுப்பில் கண்ட பறவைகள்	band identifier	birds counted
+ballot	வாக்காளர் உதவி மையத்தில்	மனுவின் ஒப்புகைக் குறியீடு	ஏற்கப்பட்ட திருத்த மனுக்கள்	acknowledgement code	corrections accepted
+theatre	நாடக அரங்கத்தில்	நுழைவுச்சீட்டின் சரிபார்ப்புக் குறி	நிரம்பிய இருக்கைகள்	entry pass code	occupied seats
+lab	பரிசோதனைக் கூடத்தில்	மாதிரிக் குப்பியின் தனிக்குறி	ஆய்வு செய்த மாதிரிகள்	specimen ID	samples tested
+ferry	படகுத் துறையில்	பயண அட்டையின் தொடர் இலக்கம்	கரை சேர்ந்த பயணிகள்	pass serial	passengers landed
+weaving	நெசவுக் கூடத்தில்	துணிச் சுருளின் அடையாளக்குறி	அனுப்பிய துணிச் சுருள்கள்	roll identifier	rolls shipped
+school	பள்ளி அலுவலகத்தில்	மாணவரின் சேர்க்கை எண்	வழங்கிய பாடநூல்கள்	admission number	textbooks issued
+recycling	மறுசுழற்சி மையத்தில்	எடைச்சீட்டின் தேடல் குறியீடு	தரம் பிரித்த பாட்டில்கள்	weighbridge reference	bottles sorted
+legal	சட்ட உதவி மையத்தில்	வழக்கின் தாக்கல் இலக்கம்	விசாரிக்கப்பட்ட மனுக்கள்	filing reference	petitions heard
+grid	மின்வாரிய அலுவலகத்தில்	மின்மானியின் கருவி அடையாளம்	மாற்றப்பட்ட மின்மானிகள்	meter serial	meters replaced
+sports	விளையாட்டு அரங்கில்	வீரரின் போட்டி அடையாள எண்	முடிவுக்கோட்டை கடந்த வீரர்கள்	race bib number	finishers counted

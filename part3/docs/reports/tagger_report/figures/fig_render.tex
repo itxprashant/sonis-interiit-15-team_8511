@@ -1,0 +1,15 @@
+\begin{tikzpicture}[every node/.style={font=\small}, node distance=6mm]
+  \node[box, text width=72mm, align=center] (sp) {span: words ``Rs 2-3 lakh'', class RANGE, language hi};
+  \node[box, below=of sp, text width=72mm, align=center, fill=gray!10] (ch) {class chain from \texttt{common/RANGE.star}\\[-1pt]{\scriptsize tried in order until one gives words}};
+  \node[box, below=of ch, text width=72mm, align=center, fill=blue!8] (gr) {grammar: parse the whole span into a value\\[-1pt]{\scriptsize \texttt{range(lo = amount 2, hi = amount 3 lakh)}}};
+  \node[box, below=of gr, text width=72mm, align=center, fill=blue!8] (rd) {reader of the language (\texttt{hi/measure.star}):\\[-1pt]{\scriptsize the value kind ``range'' picks the reader}};
+  \node[box, below=of rd, text width=72mm, align=center] (out) {``do se teen lakh rupaye''};
+  \draw[arr] (sp) -- (ch);
+  \draw[arr] (ch) -- (gr);
+  \draw[arr] (gr) -- (rd);
+  \draw[arr] (rd) -- (out);
+  \node[small, right=10mm of ch, text width=44mm, align=left] (fb) {If the grammar fails, the next link runs: trim, escalator (LLM), baseline (spell digits and capitals).};
+  \draw[arr, dashed] (ch.east) -- (fb.west);
+  \node[small, right=10mm of rd, text width=44mm, align=left] (cx) {Reader cases also see the context subclass (\texttt{ORDINAL.fem}, \texttt{ID.as\_number}, \texttt{SCORE.by}) and the words around the span.};
+  \draw[arr, dashed] (cx.west) -- (rd.east);
+\end{tikzpicture}

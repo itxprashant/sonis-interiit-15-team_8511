@@ -1,0 +1,700 @@
+% Part 3 ("Say it right"): the complete system architecture, state on 1 December 2026 (the end-term branch).
+% Build: ./build.sh  (Graphviz for the figures, XeLaTeX for the document).
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2.1cm, top=2.2cm, bottom=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{Noto Sans Mono}[Scale=0.84]
+\newfontfamily\telugu{Noto Sans Telugu}[Script=Telugu, Scale=0.95]
+\newfontfamily\tamil{Noto Sans Tamil}[Script=Tamil, Scale=0.92]
+\newfontfamily\deva{Noto Sans Devanagari}[Script=Devanagari, Scale=0.95]
+\newcommand{\te}[1]{{\telugu #1}}
+\newcommand{\ta}[1]{{\tamil #1}}
+\newcommand{\hi}[1]{{\deva #1}}
+\newfontfamily\bengali{Noto Sans Bengali}[Script=Bengali, Scale=0.95]
+\newcommand{\bn}[1]{{\bengali #1}}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\definecolor{accent}{HTML}{2F5D8A}
+\definecolor{soft}{HTML}{F2F5FA}
+\titleformat{\section}{\sffamily\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+\setlist{itemsep=1pt, topsep=3pt, leftmargin=1.3em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\keybox}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small Part 3: system architecture}
+\fancyhead[R]{\sffamily\small 1 December 2026}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+
+\begin{document}
+
+\begin{center}
+{\sffamily\Huge\bfseries\color{accent} Part 3: Say It Right}\\[6pt]
+{\sffamily\Large The complete system architecture of the text front end}\\[4pt]
+{\sffamily\normalsize State of the repository's end-term branch on 1 December 2026}
+\end{center}
+\vspace{4pt}
+
+\keybox{\textbf{In one paragraph.} A voice agent writes a reply in mixed Hindi–English or Tamil–English, in Latin,
+native or romanised script, full of amounts, dates, times, IDs, phone numbers, e-mails and names. The text front end
+turns that reply into text the speech synthesiser reads correctly, and delivers it to the voice. An \textbf{input
+sanitizer} undoes format-only changes; a trained tagger (\textbf{final\_v7}, MuRIL with a two-level CRF, a language head
+and per-span heads) decides what each run of words is and in which language it should be spoken; the \textbf{P1 planner}
+settles the few spans whose reading depends on their meaning (and MuRIL picks the meaning of a short form the rules leave as written); a rule-driven \textbf{span renderer}, whose every written
+shape and word lives in a Starlark rule book, parses each fact span into a value and says it in that language;
+transliteration writes the remaining romanised words in native script; a small prompted LLM reads only the spans no rule can
+parse (the fallback, on by default). The text is then spoken by Part 2's final voice system; the evaluation and the submitted
+outputs use it with our delivery bridge off (the bridge is kept as a study, Section~\ref{sec:bridge}). No model ever writes a digit. On the test split, read once, 95.4\% of facts
+are said right end to end (hi-en 97.0, ta-en 93.6). A benchmark scores every system as text and after speech synthesis
+and recognition. A questionnaire pipeline adds a language from open models' answers: Telugu runs in the renderer, and the
+same code rebuilds Hindi and Tamil from answers alone.}
+
+\tableofcontents
+\vspace{2pt}
+
+% ======================================================================================================================
+\section{The task and the design principle}
+
+\textbf{Task.} The input is an agent reply as written; the output is the same reply in a form the text-to-speech (TTS)
+voice says right. Two failures show the problem: a Hindi word that looks English (\emph{the} is the Hindi \hi{थे},
+“were”), and an English word with a Tamil ending (\emph{meeting-}\ta{ல}). Facts must keep their value: \emph{Rs 2.5 cr}
+is \hi{ढाई करोड़ रुपये} or “two point five crore rupees”, never a different number.
+
+\textbf{Scoring (the problem statement).} Listeners score each reply: 3 points for facts and names said right and 2 for
+mixed-language naturalness. Appendix B of the problem statement lists the readings that count as correct (lakh / crore,
+\hi{ढाई} / \hi{साढ़े}, dates in either language, IDs digit by digit or in natural groups of two in either language,
+“double” / “triple” digits, \code{@} = “at”). The baseline is \code{sarvam-m} (24B) prompted with Appendix C. Our
+contribution must be learned; rules are allowed next to a trained part and with an ablation. Every training sentence and
+label comes from an open model, a licensed human source or code (§9).
+
+\textbf{Design principle.} Deciding a word's type and spoken language needs the whole sentence, so a model does it.
+Reading \emph{Rs 2.5 cr} as \hi{ढाई करोड़ रुपये} is arithmetic with one right answer, so code does it. A prompted LLM
+rewrites every word of the reply and can change any of them; the tagger writes no text at all. Its worst mistake sends a
+span to the wrong reader, and every reading is traceable to the tag, the planner decision, the grammar production and the
+reader case that made it.
+
+% ======================================================================================================================
+\section{The runtime pipeline}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth,height=0.60\textheight,keepaspectratio]{figures/runtime.pdf}
+\caption{The runtime pipeline. Dashed boxes are off in the evaluation: the voice guard (opt-in) and our bridge (a study, used only on the older base-OmniVoice path); the text goes to Part 2's system. The fallback is on by default and reads only spans no rule can parse.}
+\label{fig:runtime}
+\end{figure}
+
+Figure~\ref{fig:runtime} shows one reply's path. \code{build\_frontend} (\code{frontend/renderer/pipeline.py}) composes it
+into one object, \code{SpanFrontend}: \code{fe(raw, pair)} or \code{fe.batch(raws, pairs)} runs the same steps as the
+benchmark's \code{tag}, \code{xlit} and \code{spans} stages (a test checks they agree).
+
+\begin{enumerate}
+\item The \textbf{input sanitizer} undoes format-only changes (Section~\ref{sec:sanitizer}).
+\item The \textbf{tagger} labels every word: a plain word with its language, or a span of a fact class with a reading
+language and, where it matters, a context value (\code{B-ORDINAL.hi\textasciitilde fem}).
+\item The \textbf{P1 planner} rewrites a span only when its reading depends on a meaning that context settles
+(Section~\ref{sec:planner}); otherwise the reply passes unchanged. After the first read, MuRIL picks the meaning of a tagged
+short form (\emph{Dr}, \emph{St}, \emph{Sec}) that the rules left as written, and the reply is read again with the picks.
+\item The \textbf{span renderer} reads each fact span through its class's chain of readers and writes the words; a span
+that no rule can parse goes to the fallback (Section~\ref{sec:fallback}); plain
+words go to transliteration and the name reader; the pieces are joined with language tags for the voice. Two guarantees
+close it: the \emph{sweep} reads any digit or symbol left in a segment in that segment's language, so no digit ever
+reaches the voice, and each language's \emph{tidy} hook applies its morphology to the joined text (Tamil sandhi, Telugu
+combining forms).
+\item The \textbf{voice} speaks the text. The benchmark's \code{tts} stage and the end-term outputs
+(\code{eval/\allowbreak runner/\allowbreak generate.py}) use Part 2's final system \code{P\_\allowbreak G\_\allowbreak beta075\_\allowbreak g\_\allowbreak lf}, with our bridge off
+(Section~\ref{sec:bridge}). The bridge, which delivers the text to base OmniVoice with a per-voice arrangement and changes no
+spoken word, is the older path (\code{TTS\_VOICE=omnivoice}).
+\end{enumerate}
+
+\textbf{Three replies through the planner and the renderer} (produced by the code on 29 November with hand-given tags,
+when phone numbers and codes were said in the reply language's digit words; transliteration of the plain words is not
+applied here):
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+written & Aapki 4th EMI ₹2,500 ki hai, 5 Dec tak pay kar dijiye. \\
+tags & \code{4th} ORDINAL.hi$\sim$fem, \code{₹2,500} MONEY.hi, \code{5 Dec} DATETIME.hi \\
+said & Aapki \hi{चौथी} EMI \hi{दो हज़ार पाँच सौ रुपये} ki hai, \hi{पाँच दिसंबर} tak pay kar dijiye\hi{।} \\
+\midrule
+written & \ta{உங்க} loan ₹2.5 lakh, 7:30 \ta{மணிக்கு} call \ta{பண்ணுங்க} 9876543210 \\
+said & \ta{உங்க} loan \ta{இரண்டரை லட்சம் ரூபாய்}, \ta{ஏழரை மணிக்கு} call \ta{பண்ணுங்க} \ta{ஒன்பது எட்டு ஏழு ஆறு ஐந்து, நான்கு மூன்று இரண்டு ஒன்று பூஜ்யம்} \\
+\midrule
+written & Aapka PNR 4521367890 hai aur payment ₹3.25 lakh, 10-12 Nov ke beech \\
+said & Aapka PNR \hi{चार पाँच दो एक तीन छह सात आठ नौ शून्य} hai aur payment \hi{तीन लाख पच्चीस हज़ार रुपये}, \hi{दस से बारह नवंबर} ke beech \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The feminine ordinal (\hi{चौथी}, agreeing with \emph{EMI}) comes from the tagger's context value; \ta{இரண்டரை} (two and a
+half) is the Tamil idiom before a scale word; the written case ending of \ta{மணிக்கு} is kept on the clock word. Phone
+numbers and codes are read digit by digit, in the groups the reply wrote (one of the readings Appendix B allows). The
+examples above show the 29 November reading, in the reply language's digit words. Since 30 November the default is
+\code{RIME\_CODES=en}: codes and phone numbers are said in English digit words, chosen on the renderer's development set
+(hold) by ear; \code{RIME\_CODES=native} is the earlier reading, kept as the ablation (\code{frontend/settings.py}). A two-decimal lakh amount is said as the whole number (\hi{तीन लाख पच्चीस हज़ार}, a team
+decision), a one-decimal one with the fraction word (\hi{ढाई लाख}).
+
+% ======================================================================================================================
+\section{Repository components}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/components.pdf}
+\caption{The five components and the direction of imports (an arrow points from the importer to the imported).
+\code{shared} imports nothing; nothing imports \code{eval}. A layering test enforces this.}
+\label{fig:components}
+\end{figure}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}
+\toprule
+Component & Owns & Does not own \\
+\midrule
+\code{shared/} & the class set (\code{semiotic.py}), the tag schemas (\code{tags\_v6.py}, \code{tags\_v7.py}), seeded RNGs (seed 4), paths, script LID, digit folding, \code{jobs/} (cluster environment and \code{common.sh}, the vLLM launcher) & any model, dataset or score \\
+\code{dataset\_generation/} & training data: the real tagging pool, synthetic replies, open-model labels (v5; final\_v7: mined real text, generated cells, two models' labels reconciled) & the eval sets, the tagger \\
+\code{tagger/} & span and language tagging: \code{v7.py} (final\_v7, the tagger), \code{mind.py} (m\_ind, kept as a reference), \code{rule\_tagger.py} (the rules-only control), the 425-row token gold, the final\_v7 run & how a span is spoken \\
+\code{frontend/} & how a span is spoken: \code{renderer/} (the span renderer and its rule book), \code{planner/} (P1 and the short-form meanings, \code{sense\_mlm.py}), \code{bridge/} (delivery to the voice), \code{common/} (the reading library, transliteration, the input sanitizer), \code{data/} (every lookup table), \code{settings.py} (every \code{RIME\_*} switch), \code{fallback/}, \code{questionnaire/}, the opt-in \code{retrieval/} and \code{editor/} & tagging decisions, scoring \\
+\code{eval/} & the eval sets (clean, dev-R, hand-written, hard), their generator, curation and review, the scorers (\code{scoring/appendix\_a.py}: the end-term selection), the benchmark runner (\code{runner/systems.py}: the registry of systems under test; \code{runner/generate.py}: the end-term outputs), \code{release/} (the code archive subset, the weights list), the studies & the systems under test \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Two folders sit outside the components: \code{spelling\_ranker/} (a LoRA adapter on the tagger's MuRIL that ranks
+IndicXlit's spellings) and \code{agentic\_harness/} (an explainer only). Every component has the same shape
+(\code{<code>}, \code{data/}, \code{tests/}, \code{experiments/}, \code{README.md}); finished experiments are frozen, and a
+winning experiment is promoted into the component as production code with a ledger entry. Removed code is in git: the
+29--30 November end-term clean-up (dead fallback triggers, unused reading-library parts and others) is listed in
+\code{docs/archive/README.md}, with its code at commit \code{58a95763}; the earlier removals (the WFST front end, the regex
+renderer, the sense resolver, old taggers) are on branch \code{docs/audit} at \code{b88b2bc}.
+
+% ======================================================================================================================
+\section{The tagger: final\_v7}
+
+\subsection{Model}
+final\_v7 (\code{tagger/v7.py}, run \code{B\_s4}) is MuRIL (\code{muril-base-cased}, 237M parameters) with two levels of
+output.
+\begin{itemize}
+\item \textbf{Level 1: a CRF over families and a language head.} Every word gets a BIO label over four families,
+\code{NUM}, \code{CODE}, \code{ABBR}, \code{NAME} (9 labels). A separate language head gives each plain word and each span
+its reading language, relative to the pair: native or English (a Hindi-English reply cannot get Tamil).
+\item \textbf{Level 2: heads per span.} A leaf head per family picks one of the 15 leaf classes; five context sub-heads
+pick a value among those legal for the span's surface (the shape gate), kept when its probability is at least 0.5 (the
+probability is passed on either way).
+\item \textbf{Long replies} are cut into windows of at most 60 words, at a sentence end past half a window.
+\end{itemize}
+The runtime decoder is the trainer's decode half, with the same parameter names, so the trained weights load strictly; a
+test checks its output equals the trainer's. Output per reply: renderer labels, context values and their probabilities.
+
+\subsection{Tag set (schema v7)}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+Parent & Leaves & Context sub-head: values (default first) \\
+\midrule
+NUM & MONEY, MEASURE, DATETIME, RANGE, SCORE, CARDINAL, ORDINAL, FRACTION & ORDINAL form: default, fem, obl, date; SCORE relation: default, for, out\_of, by, ratio, versus; MEASURE glued unit: default, metre, minute, km, karat, litre \\
+CODE & PHONE, EMAIL, ID, LETTERS & ID form: default, as\_number, address; EMAIL owner: default, person \\
+ABBR & TITLE, SHORT & – \\
+NAME & (none) & – \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Examples of context values: \emph{aapki 4th kist} (ORDINAL.fem), \emph{10th floor par} (ORDINAL.obl), \emph{coach B2}
+(ID.as\_number), \emph{122/79} (ID.address, read “X by Y”), \emph{BP 130/85} (SCORE.by), \emph{22k gold}
+(MEASURE.karat). A shape gate lists the values legal for a span's surface; the training targets, the decoder mask and the
+labelling prompt all use it. Disputed forms were settled by approved conventions (one rule each, e.g.\ vehicle numbers
+digit by digit, a word-joined range is one RANGE). The 14-class runtime view used by the eval sets is derived from the
+leaves.
+
+\subsection{Training data and provenance}
+\code{train\_v7} holds 127,947 rows: real chat and service text (licensed pools, Sangraha for Tamil) relabelled, 53,355
+Gemma-written synthetic replies, 16,589 replies generated for thin cells (rare context values, minimal pairs, script
+against language) and 4,960 mined real rows. Every row was labelled by two open models, Gemma~4~31B and Qwen3.8-27B, at
+temperature 0 with the prompt v7a; a reconciler keeps the rows the two agree on and caps over-represented shapes (67,343
+rows dropped). An audit of 500 generated rows found 4.6\% with an error (3.2\% audible). Rows we wrote with a closed model (\code{claude\_synth}) are dropped in every loader. CuCom, an open dataset released in January 2025 before the PS, is kept: its README does not name the model that wrote its conversations, so it may have been a closed one;
+earlier checkpoints that saw them (V2, the fallback adapter) are discontinued and must not ship.
+
+\subsection{Selection and results}
+Two variants (A: the language inside the CRF labels; B: the separate language head) were trained with three seeds each for
+30k steps (development macro-F1 0.964–0.967 for all six). The pick, written before the runs, used the renderer's
+development set end to end: facts A 92.27, B 92.04 on average; B was kept (within 0.3 of A) and its best seed is
+\code{B\_s4} (92.32). On validation (report only) it says 95.1\% of facts right end to end. \textbf{On the test split, read
+once:} 95.4\% of facts (hi-en 97.0, ta-en 93.6), reply score 94.6 (93.1–96.0), others 87.5, names 91.2; by class MONEY
+91.7, DATETIME 93.7, PHONE 100, ID 99.0, EMAIL 96.8, RANGE 91.4; per token, type 95.2\% and language 97.8\%. m\_ind, the
+interim tagger (parent CRF with the language inside the labels, trained 10k steps on the v5 rows and their attributes),
+is not the runtime; it stays loadable as a reference (\code{tagger/mind.py}).
+
+% ======================================================================================================================
+\section{The P1 planner}\label{sec:planner}
+Some spans read differently by meaning: \emph{2:15 ghante} is a duration, not a clock time; \emph{5k} near a run is five
+kilometres; \emph{Dr} before a name is a title but after an amount is a debit. The planner (\code{frontend/planner/}) runs
+between the tagger and the renderer. For each such span it scores the meanings from the tagger's labels and context cues
+(general domain words, not taken from any eval row) and, only when the best meaning beats the runner-up by at least 1 and
+differs from what the renderer would do anyway, rewrites the span into a written form the renderer already reads with only
+that meaning. Three decisions remain after a leave-one-out trim: D7 clock-shaped durations (\emph{2:15 ghante} $\rightarrow$ 2 hours
+15 minutes; Tamil becomes one DATETIME span), D12 race distances (\emph{5k run}), D13 short forms (\emph{Dr}, \emph{St},
+\emph{Dt}, \emph{min}). On the renderer's development set (hold) it raises the meaning verdict end to end from 93.9 to
+95.8; validation facts are unchanged and others go from 89.1 to 89.3.
+
+A fourth decision, D14 (29 November), reads a number that is part of a product, model or medicine name the way the name is
+said, in English: \emph{iPhone 15} $\rightarrow$ fifteen, \emph{S24PLUS} $\rightarrow$ S twenty four plus, \emph{Dolo 650}
+$\rightarrow$ six fifty, \emph{Boeing 737-800} $\rightarrow$ seven thirty seven eight hundred. The v7 tagger has no such
+value, so the planner marks the span \code{ID.en\textasciitilde model} on one strong cue (a model suffix, a brand before it,
+a medicine form word such as \emph{Tab.} before the name) and declines on a count after it (\emph{10 tablets}), a label or
+currency word before it, a year, or a piece of a longer code. Validation facts are unchanged; others go from 89.7 to 90.2
+(hi-en) and 89.5 to 89.8 (ta-en), 6 won and 0 lost; dev-R output is unchanged. A tagger value for a v8 is proposed in
+\code{docs/plans/tags\_v8\_id\_model.md}. The benchmark's \code{spans} frontend includes it;
+\code{spans\_noplan} is the renderer alone.
+
+\textbf{Short-form meanings (1 December, on by default).} A tagged short form with several meanings (\emph{Dr}, \emph{St},
+\emph{Dt}, \emph{Cr}, \emph{Sec}, \emph{Pt}, \emph{Col}, \emph{Sr}, \emph{min}) is read by the rules first (D13, the
+short-form reader, TITLE). A form the rules left as written goes to MuRIL
+(\code{frontend/planner/sense\_mlm.py}, expansions in \code{frontend/data/short\_senses.tsv}), which scores each expansion in
+the sentence without training and rewrites the form when one meaning leads by 2 nats; the reply is then read again with the
+picks. \code{RIME\_SENSE=0} leaves it to the rules alone. On dev-S (the sense probe set, macro over 9 families) the rules
+alone score 73.4 and rules first with MuRIL where they leave the form 79.6; MuRIL first scored higher on dev-S (89.4) but
+overrode right readings on dev-R (of 75 changed tune replies, 1 was better and about 65 worse), so the rules go first and
+dev-R output is unchanged. The effect on the eval set and the added GPU time are not measured yet
+(\code{docs/LOGBOOK.md}, 1 December).
+
+% ======================================================================================================================
+\section{The span renderer}
+
+\subsection{Engine and rule book}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/renderer.pdf}
+\caption{The span renderer: a rule book in Starlark, compiled once and cached, read by an engine that holds no written
+shape and no word of any language.}
+\label{fig:renderer}
+\end{figure}
+
+The engine (\code{frontend/renderer/*.py}) knows no language. Everything about written forms and languages is declared in
+the rule book \code{rules/}, written in Starlark (Python-like, without I/O, clock or randomness):
+
+\begin{itemize}
+\item \code{index.star}: the languages, in registry order (\code{en}, \code{hi}, \code{ta}, \code{te}).
+\item \code{common/<CLASS>.star}: one file per tagger class: \code{klass(...)} declares its grammar root and its chain of
+readers; \code{rule(...)} productions build the grammar from typed slots (\code{slots.star}, the only regular expressions),
+literals, lexicons and other nonterminals; \code{table\_lexicon(...)} fills a lexicon from a shared table.
+\item \code{<code>/language.star} and its reader files: the language's identity and policies, spoken terms, symbols, its
+written words (\code{lexicon}, \code{lexicon\_stems}: a stem takes the rest of its word, so a case ending is kept), and its
+readers, one per value kind (\code{number}, \code{amount}, \code{time}, \code{date}, \code{range}, \code{measure},
+\code{code} ...), each an ordered list of cases \code{case(when=, let=, say=)}.
+\item \code{<code>/functions.py}: Python helpers its readers call by name; \code{numerals(...)}: the language's number
+verbaliser; \code{hook("tidy", ...)}: its morphology on the joined text.
+\end{itemize}
+A class file never names a word of a language: it says \code{lex("currency")} and every language adds its own rows. The
+book is compiled once to a JSON cache keyed by a hash of the files (\code{starlark} is needed only to rebuild it).
+
+\subsection{How a span is read}
+For a span such as \emph{₹2-3 lakh} of class RANGE in Hindi, the class's chain is tried link by link until one gives
+words: the \textbf{grammar} parses the whole span into a value (\code{\{kind: range, lo: \{amount 2\}, hi: \{amount 3,
+lakh\}\}}); the value's kind names the reader of the reading language, whose first matching case says
+\hi{दो से तीन लाख रुपये}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Chain link & What it does \\
+\midrule
+\code{grammar} & parse the span with the class root (\code{grammar:CARDINAL}: with another class's root, for a likely mislabel), read the first parse; every whole parse is kept and traced \\
+\code{resolver:<name>} & a Python reader: short forms, names (table, transliterator), letters \\
+\code{trim} & the grammar on the span without edge words that carry no digit; the trimmed words are said as words \\
+\code{llm} & the fallback's reading (on by default), only for a span that the links above could not parse \\
+\code{baseline} & digits and capitals spelled; a span with no digit is said as its words; a link that reads nothing falls here \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Readers see the span's context as well as its value: the words before and after it (\code{prev\_in("period")},
+\code{next\_starts("currency")}), the tagger's context value (\code{attr}) and its probability, and the span as written. That
+is how ordinal agreement (\hi{चौथी} EMI), “the reply already writes the currency word” and “a clock word follows” are
+declared rather than coded. Expressions in \code{when}, \code{let} and \code{say} are a safe subset of Python (literals,
+arithmetic, comparisons, conditionals, calls to declared functions). A trace records for every span the link that read it,
+the grammar productions behind the value, the reader cases that fired and the other parses, so every reading can be traced.
+
+\subsection{The reading library and the tables}
+\code{frontend/common/reading/} is the shared reading library: the number verbalisers of each language (Indian system with
+lakh and crore; Hindi idioms \hi{डेढ़}, \hi{ढाई}, \hi{साढ़े}; Tamil fused and combining forms with sandhi, e.g.
+\ta{இருபத்து மூவாயிரத்து} for 23 thousand; Telugu's answer-derived number core), parsing and token helpers, and per-tag
+helpers. Every lookup table lives in \code{frontend/data/} as a TSV (months, weekdays, currencies with per-language words,
+units, scale words, names, titles, short forms, function words); a word is added by editing a table, never the code.
+
+\subsection{Languages}
+English, Hindi and Tamil are hand-written rule sets; Telugu is generated from the questionnaire's decisions
+(Section~\ref{sec:questionnaire}). A language declares its policies in \code{language.star}: how an untagged number is
+read, whether a fact labelled with another pair's native language is read in English, units said as written, and whether
+codes and phone numbers are read with its own digit words (\code{reads\_codes}: on for Hindi, Tamil and Telugu; the
+Telugu answers decided it). Every rule-book change is tuned on the renderer's development set (dev-R) and must leave the
+text on the eval set unchanged unless it is meant to (an output diff before and after).
+
+Two further pairs are chosen only by an explicit hint, never from the script: an English-only reply (\code{en-en}: every
+fact read in English, names as written) and Bhojpuri (\code{bho-en}). Both are tagged as \code{hi-en}, the tagger's
+trained pair, and relabelled. Bhojpuri's rules are generated by langgen and sit in \code{rules/bho} outside the
+registry: only a Bhojpuri reply is read with the book that adds them (\code{engine.reading}), because registering the
+language let its romanised lexicon rows (\emph{date}) change 8 validation and 58 dev-R Hindi and Tamil facts. With the
+folder outside the registry, Hindi and Tamil outputs are byte-identical.
+
+% ======================================================================================================================
+\section{Words that are not facts}
+\textbf{Transliteration.} A romanised Hindi or Tamil word is written in native script for the voice: a function-word table
+answers first; otherwise IndicXlit proposes eight spellings without context and MuRIL picks one using the sentence (a
+masked-language-model score combined with IndicXlit's, weight 0.2). When the right spelling is among the eight, the
+picker chooses it 97.5\% of the time for Hindi and 97.3\% for Tamil (mid-term measurement). A LoRA ranker on the tagger's
+own MuRIL is the trained alternative (\code{spelling\_ranker/}). \textbf{Names} are read from a names table, then IndicXlit.
+\textbf{Short forms and titles} on plain words are expanded from a short-form lexicon; unit words on plain words are not
+spoken.
+
+% ======================================================================================================================
+\section{The fallback (on by default, parse-only)}\label{sec:fallback}
+A span that no rule can parse is read by a small LLM instead of the baseline reading (digits and capitals spelled). A span
+is sent only after the class grammar, the resolvers and the trim link have all failed; a span the rules parse is never sent,
+however unsure the tagger was (the earlier route that sent unsure spans to the LLM first was removed on 29 November). Plain
+words, PHONE, ID, EMAIL, NAME and ABBREVIATION are never sent. Code decides what it can first: a number is locked and read
+by the renderer's parser, a table acronym is spelled, and a span with one possible reading needs no model; the model fills
+only what is left (free words between locked pieces, a pick among readings made by code). The model is Gemma~4~E4B,
+prompted, with no adapter (the earlier adapter saw closed-model text and must not ship), run in process under an xgrammar
+grammar that allows spoken words in the right script only, with one greedy reading per span
+(\code{frontend/fallback/}). In the end-term runs it took 60--87\,ms per span sent and added about 5\,ms per reply on validation. \code{RIME\_FALLBACK=off} is the ablation: the text is the
+rules' alone. The model folder comes from \code{FB\_LLM}.
+
+% ======================================================================================================================
+\section{Input robustness: the sanitizer (on by default) and the voice guard (opt-in)}\label{sec:sanitizer}
+The \textbf{input sanitizer} (\code{frontend/common/sanitize.py}) undoes format-only changes before the tagger and the
+readers: NFC, HTML entities, line breaks, zero-width and control characters, odd spaces, full-width and native digits,
+curly quotes and dashes in ranges, markdown, emoji, repeated marks, glued punctuation and capitals, while never touching a
+USSD code, a masked number, a hashtag or an ID. On the final system, over 11,239 perturbed dev-R replies never used to build
+it, the 17 format changes other than capitals and glued punctuation lose no fact (2,148 without it); chat-style formatting
+(bold facts, bullets, emoji) scores 92.7 against 46.4 unsanitized and 92.7 clean; clean replies gain 0.1 to 0.5 points.
+Text written in capitals is its limit (80\% of replies said the same). It is on by default since 29 November, in the
+runtime (\code{SpanFrontend}, \code{build\_frontend}) and in the benchmark (\code{SANITIZE=0} or \code{RIME\_SANITIZE=0}
+turns it off for the ablation row); the Sarvam-M baseline always gets the reply unchanged (Appendix C). The \textbf{voice
+guard} removes format residue (emoji, list and markdown marks) from our text before TTS; it is opt-in
+(\code{VOICE\_GUARD=1}).
+
+% ======================================================================================================================
+\section{Delivery to the voice: Part 2's system, and the bridge study}\label{sec:bridge}
+\textbf{What speaks the text now.} Since 30 November the benchmark's \code{tts} stage speaks every text through Part 2's
+final system \code{P\_G\_beta075\_g\_lf} (their \code{long\_generate}), with our bridge off. It runs in Part 2's environment,
+read only from their code, through \code{eval/jobs/part2\_voice.sh} and \code{eval/runner/part2\_voice.py}; each reply gets
+one of Part 2's development speakers of its language (8 per language, rotated with seed 4). The end-term outputs
+(\code{eval/runner/generate.py}) speak ours and the baseline's text the same way, in the pooled speaker's voice. The
+submitted outputs and the current evaluations therefore use Part 2's system with the bridge off. \code{TTS\_VOICE=omnivoice}
+keeps the older path: base OmniVoice with our bridge. The rest of this section describes the bridge, which stays in
+\code{frontend/bridge/} (\code{RIME\_BRIDGE=0} turns it off; \code{RIME\_BRIDGE} is ignored under the default voice).
+
+\textbf{The bridge.} The voice system does not read a string the way a person does. OmniVoice fixes a reply's length before it speaks, from the
+reply's character weight and the prompt's speed. With a \emph{fast} prompt (the Part 2 speaker) the reply gets a short
+canvas and the voice rushes, sometimes dropping a word inside a number or a code; with a \emph{slow} prompt it fills spare
+frames with pauses, even inside a number. The bridge (\code{frontend/bridge/}, the audio-delivery study's arrangement “B”)
+changes \emph{how} the text is delivered, never \emph{what} it says: where the voice is called, what silence is held
+between calls (written into the voice's token grid before generation), phrase lengths, guidance and, for a slow voice, a
+tightened copy of the prompt. The voice type comes from the prompt alone; there are four arrangements:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+Voice & Name & Delivery \\
+\midrule
+Hindi, fast prompt & \code{S4X42p} & one call per sentence; short silences held at commas; guidance text 4 / prompt 2; the first call capped for an early start \\
+Tamil, fast prompt & \code{Pj} & one call per phrase, cut at the source's commas and full stops, never inside a fact, a name or a spelled code; fixed silences 0.30 / 0.50 s \\
+Hindi, slow prompt & \code{StW331pkc} & tightened prompt; sentence calls with held silences; guidance 3 / 3 / 1; the last phrase carried into the next call's grid; a floor for spelled codes \\
+Tamil, slow prompt & \code{HtW331} & tightened prompt; held silences; guidance 3 / 3 / 1; one call for the whole reply \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\code{bridge.speak(model, text, prompt\_wav, prompt\_text, lang)} returns one waveform; \code{RIME\_BRIDGE=0} makes it one
+plain \code{generate} call. With \code{TTS\_VOICE=omnivoice} the \code{tts} stage goes through it and records the
+setting. The end-term runs R1 and R2 (\code{docs/reports/endterm\_runs/endterm\_runs.tex}) used this path, with the bridge on
+and off. The Part 2 path has had no GPU run yet: the 30 November evaluation jobs were all stopped while the code changed.
+
+% ======================================================================================================================
+\section{Evaluation and the benchmark}
+
+\subsection{Eval sets}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Set & Contents \\
+\midrule
+clean (current) & 1,698 replies, reviewed and patched: 1,312 written by Gemma from briefs, 229 verbatim from public datasets, 157 older replies written by LLM agents (a Claude brief); \textbf{validation} 614 hi-en / 573 ta-en, \textbf{test} 264 / 247 (read once). Every fact carries accepted and forbidden readings; v7 labels in \code{labels\_v7/}. \\
+dev-R & 1,312 harder Gemma-written replies for developing the renderer and planner (tune 923 / hold 389), with a meaning verdict per planted form \\
+hand-written & 100 replies (50 per pair) written by the team, then revised row by row with Gemini: the check on shared blind spots; the mid-term submission bundle \\
+hard (\code{hard\_v1}) & 26 attack rows written by Claude (13 per pair) on forms the renderer once misread with gold tags: night and noon times, bracketed area codes, wrapped hours, day ranges, ISO timestamps, seconds, inches, IU, pace; all pass since 29 November \\
+token gold & 425 hand-labelled rows for the tagger \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Flat CSV exports of the clean, hand-written and hard sets (every sentence, every span and its readings) are in
+\code{eval/data/csv/}. Since 30 November the gold's preferred and normalised text says numbers in the reply's language,
+as the renderer does (a Hindi reply's phone and ID digits in Hindi: 1,040 of 1,698 clean rows, 94 of 100 hand-written,
+24 of 26 hard; \code{eval/curation/native\_numbers.py}). Accepted and forbidden readings are unchanged, so fact scores
+are unchanged; only the gold-text control moves. The strict scorer also accepts the formal Tamil dative on digit words
+(\ta{பூஜ்ஜியத்திற்கு}) and the Hindi spelling \hi{उन्यासी} (79); the shipped system's verdicts did not change.
+
+\subsection{The benchmark}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/bench.pdf}
+\caption{The benchmark: every system on one frozen set, scored as text and after TTS and ASR, with every intermediate
+kept so a lost fact can be traced to the component that lost it.}
+\label{fig:bench}
+\end{figure}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Name & What it measures \\
+\midrule
+\code{tagger} & does each gold span get a run of its class (final\_v7 by default) \\
+\code{spans@decode} & the span renderer alone, given the ground-truth tags \\
+\code{spans@e2e}, \code{baseline@e2e} & end to end: tagged and read in an accepted way (the baseline reads the raw reply); \code{spans\_noplan} without the planner \\
+\code{...@oracle} & the e2e text through TTS (Part 2's system by default; our bridge only with \code{TTS\_VOICE=omnivoice}) and ASR: does the fact survive speech \\
+\code{oracle} & the gold spoken text through the same TTS and ASR: the ceiling \\
+\code{raw} & the input unchanged: the floor \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Verdicts.} A span is right as text when an accepted reading is in the output and no forbidden one, compared without
+script, spacing or punctuation, with spelling variants, English words in Indian script and Tamil case endings on digit
+words folded. Heard: the same on the ASR transcript, or the fact's value parsed back. The \textbf{reply score} (the problem
+statement's measure) is the share of a reply's facts and names that are right, averaged over replies. An optional LLM judge
+(Gemma~4~31B under xgrammar, version 2 agrees with a hand reading 95\% of the time) reads Appendix B and gives span and
+reply verdicts.
+
+\needspace{14\baselineskip}
+\subsection{Results of the final system}
+\textbf{Test split, read once (29 November; final\_v7 \code{B\_s4}, planner, span renderer, sanitizer; text verdict):}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Lcccccc@{}}
+\toprule
+System & \shortstack{facts} & \shortstack{facts\\hi-en} & \shortstack{facts\\ta-en} & \shortstack{reply score\\(95\% CI)} & \shortstack{others} & \shortstack{names} \\
+\midrule
+\textbf{final\_v7 + planner + span renderer} & 95.4 & 97.0 & 93.6 & 94.6 (93.1–96.0) & 87.5 & 91.2 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Weakest slice: real text (87.1); traps 91.5. The test split was read before D14 (Section~\ref{sec:planner}) and is
+not read again; on validation D14 leaves facts unchanged.
+
+\textbf{Heard results.} The end-term runs report (\code{docs/reports/endterm\_runs/endterm\_runs.tex}) holds the ablations
+and the audio runs. Run R1, on the test split by ear (every system through the same voice, base OmniVoice with our bridge, before
+the switch to Part 2's system): our reply score heard is 80.0 (77.4--82.7), $+17.3$ above the Appendix~C baseline and $+3.4$
+above the rules-only control; the gold text is heard at 90.0. The Part 2 voice path has had no GPU run yet (all evaluation
+jobs were stopped on 30 November while the code changed), so no heard result exists for the final voice. The text results
+above use the code of 29 November; the short-form meanings (1 December) have not been measured on the eval set.
+\textbf{Earlier reference points} (mid-term, 11 November, test split, mid-term system): heard reply score 91.2 for our system
+against 67.6 for Sarvam-M (hi-en 94.4 / 80.4, ta-en 87.7 / 53.8), and on the hand-written replies 82.6 against 62.3; per
+reply 82 ms (hi-en) and 19 ms (ta-en) on one GPU against 2.8\,s and 4.0\,s for Sarvam-M.
+
+% ======================================================================================================================
+\section{Adding a language: the questionnaire pipeline}\label{sec:questionnaire}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.80\linewidth,height=0.50\textheight,keepaspectratio]{figures/questionnaire.pdf}
+\caption{From open models' answers to a language in the span renderer. Telugu and the language-neutral
+pipeline (langgen) are both on \code{main}. No one on the team wrote a Telugu or Kannada rule by hand.}
+\label{fig:questionnaire}
+\end{figure}
+
+A new language should not need a native speaker writing rules. The questionnaire pipeline asks open models how written
+forms are said, keeps only what the answers agree on, and compiles the result into the rule book
+(\code{frontend/questionnaire/}, \code{eval/experiments/questionnaire/}).
+
+\begin{enumerate}
+\item \textbf{Questions.} A decision sheet of words (the rupee word, the clock word, “from” and “up to” in a range,
+month and weekday names, letter names), designed written forms whose meaning is known (“how is \emph{₹2.5 lakh} said
+aloud?”), real-text forms, and designed classes (ordinals, fractions, dates, codes, 24-hour times). Values are seeded;
+held-out forms and eval sentences are never asked. After the designed rounds the questions choose themselves: the
+current rules' own failures and the answers' splits decide the next round (below).
+\item \textbf{Answers.} Open models from different families answer every question, greedily and with three samples:
+Sarvam-M, Gemma-4-E4B and Qwen3.8-27B on the GPU cluster (vLLM); in rounds 1--11 also Gemma-4-31B and DeepSeek-V3.2,
+both open-weights, through OpenRouter (\code{google/gemma-4-31b-it}, \code{deepseek/deepseek-v3.2}). From round 12 only the cluster models answer.
+\item \textbf{Evidence layer.} Answers are checked for self-consistency and meaning; each written form gives one vote per
+reading shape; a decision needs enough votes and a clear margin, and only readings the rules can produce vote. A
+structural decision a language's own answers split on may borrow from related languages (below).
+\item \textbf{Compilation.} The decisions (words and cues, reading shapes, reader cases, flags, the number core) are
+compiled into the span renderer's format; an undecided kind is read in English or by a value-preserving default, a
+declared gap.
+\end{enumerate}
+
+\textbf{Telugu (on \code{main}, rounds 1–17).} Held-out real-text amounts keep their value 202 / 205 times (e.g.\
+\te{పన్నెండు వేల ఐదు వందల రూపాయలు} for ₹12,500), real-text times 97\%; dates 95\%, years 100\%; phone numbers and codes
+are read with Telugu digits, as the answers decided (22 forms to 8). End to end with the interim tagger, never trained on
+Telugu, 98.0\% of amounts and 97.9\% of times keep their value and no sentence keeps a digit. Hindi and Tamil outputs were
+byte-identical before and after Telugu was added. The same answers also fed the hand-written Hindi and Tamil rules: written
+cue words carried over (\code{docs/research/questionnaire\_rulebook\_bridge.md}).
+
+\textbf{One pipeline for any language (langgen; on \code{main} since 29 November).}
+\code{eval/\allowbreak experiments/\allowbreak questionnaire/\allowbreak langgen/} is the same idea written once for every language: the only per-language
+input is a Unicode description of its script. It writes a number core, helper functions and a rules root that replaces the
+hand-written language (\code{RIME\_RENDERER\_RULES}). The decisions use evidence that holds in any language: readings that
+\emph{depart} from the written order decide the order (dates, the part-of-day word, shared months in ranges), since
+mirrored readings prove nothing; families of readings decide where answers split by detail (keep the scale word or say the
+whole number); spelling variants pool; a template must carry the meaning's values; undecided classes take
+value-preserving defaults; case endings glued to numbers join as the language's real text writes them. Built so far:
+Hindi, Tamil, Telugu, Kannada, Bengali, Gujarati and Malayalam (no engine change after Telugu). Round 11 asked nothing new: what the reply writes inside
+a span is kept (a clock word or a unit with its case ending, \ta{7-9 மணிக்குள்ள}), a bare number before the clock word
+is an hour (\ta{ஒரு மணிக்கு}), and spelling variants pool for endings on digit words. Round 12 asked again the decisions
+the answers had split on (chosen by each language's own vote margins, never by a gold), durations written like a clock
+(a duration must use the language's hour word: Hindi answers had read \emph{4:40 hrs} as the clock time
+\hi{चार बजकर चालीस मिनट}) and numbers in product names (English in all four languages). The build is deterministic
+(the same files in every process).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Lccccccccc@{}}
+\toprule
+Strict facts on validation, read once per round & 1 & 2–3 & 4–6 & 7 & 8–10 & 11 & 12 & A–E & hand rules \\
+\midrule
+Hindi generated from answers alone & 95.8 & 95.8 & 96.3 & 96.3 & 96.3 & 96.3 & \textbf{96.5} & 96.4 & 97.9 \\
+Tamil generated from answers alone & 83.6 & 87.6 & 89.4 & 91.1 & 91.2 & 92.3 & 92.3 & \textbf{92.3} & 96.2 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Tuning used only the renderer's development set, real text and designed held-out forms (100\% on every reference-free
+check for all four languages); the gains carried to validation, read only. Where the answers and the gold disagree (Tamil
+dates with a year, Tamil one-decimal lakh amounts, two Tamil number spellings), the answers were kept and the disagreement
+is listed in the study's README.
+
+\textbf{Borrowing from related languages.} A structural decision a language's own answers split on (the part of the day
+before or after the hour, a 24-hour time kept or converted, a scaled amount's scale word kept, the attributive hour one,
+numbers in names in the language's words) takes a prior worth four votes from the same decision in languages of its
+family (Glottolog metadata, never a rule), each weighted by how often the two languages' own decisions agree; the
+pooled votes must clear the same margin. With every answer it changes nothing: the four languages' splits are well
+attested (Tamil's morning word 8 votes before the hour, 8 after). Where evidence is thin it helps: built from one cluster
+model's answers, Tamil, Telugu and Kannada agree with their all-answer decisions on 62 of 87 decisions alone and 72 of 87
+with borrowing (11 of the 13 changed decisions move to the all-answer one), mostly decisions one model's answers say
+nothing about. This is the situation of a new language, whose relatives are already built.
+
+\textbf{Three new languages.} Bengali, Gujarati and Malayalam were run with no change to the method (cluster models only,
+no real text, so no residual or word questions), each converging after three dynamic rounds. One general rule was missing
+and is now learned for any language: an hour classifier glued to the number (Bengali \bn{চারটা}); only Bengali qualifies.
+Every held-out designed form passes in all three; the number cores use a model's reading for 98--100\% of 0--100 and
+72--86\% of large numbers (Malayalam lowest). The decision similarities, learned from the data alone, put Malayalam next to
+Tamil and Bengali next to Gujarati. A model round trip (readers write the value back) was tried as a gold-free score and
+rejected: on Hindi and Tamil it cannot tell the hand rules from the generated ones, because the cluster models
+mis-transcribe correct spoken amounts. Judged instead by reading the output (30 written forms per language, scored by
+Claude, not a native speaker, and calibrated on Hindi and Tamil, where the judged scores run 3--4 points under the gold
+accuracy): Hindi 93, Tamil 88, Telugu 88, Gujarati 88, Malayalam 87, Bengali 85, Kannada 73\%; the main error is the
+core's number words (Bengali 65, Gujarati 47, Kannada's and Malayalam's hundreds composed instead of their own words).
+A native check is still needed (\code{langgen/RESULTS.md}, \code{judged\_30nov.csv}).
+
+\textbf{Bhojpuri (1 December).} A language that shares Hindi's script, run with the method unchanged (designed rounds,
+dynamic rounds A–B, round C empty; 1.4 GPU-h). It exposed two general gaps, now fixed for every language. First, the
+number core read a decade by its pattern where most answers fuse (one model's \hi{चालीस दो} against another's
+\hi{बयालीस} turned the whole 40s into “forty + unit”, the cause of the Bengali 65 and Gujarati 47 errors): a decade
+now reads the way most of its answers do, a reading must add up to its number, and a number no answer says right is
+read as tens + unit (Hindi, Tamil, Telugu, Malayalam unchanged; Kannada 2, Bengali 14, Gujarati 16 numbers corrected).
+Second, years in hundreds (\hi{उन्नीस सौ अट्ठानवे}, every Hindi and Bhojpuri answer) were not a known shape; years are
+now decided per century. On a synthetic Bhojpuri gold set whose readings are provisional Hindi proxies, validation
+strict facts are 68.8 for the generated Bhojpuri against 81.2 for the Hindi rules read as Bhojpuri: the gap is the
+answers' own choices (\hi{ग्यारह बजे तीस मिनट} where the gold says \hi{साढ़े ग्यारह बजे}; \hi{दो} for
+Bhojpuri \hi{दू}) and the small models' disagreement on two-digit words. Judged sample 80\%, no wrong value.
+A second pass used real speech: a teammate's counts from 201,767 Vaani transcripts show the models drift to Hindi exactly
+where Bhojpuri differs (two \hi{दू} in 93\% of numeral contexts, six \hi{छौ}, a bare hundred \hi{सौ}). langgen now lets
+real text decide a number where its evidence is clear, lets a number the language's own answers split on borrow a
+related language's decided word (only one its own models offered), and keeps a currency word written in the
+language's script. On real written forms scored against the transcribers' own words, the held-out half (read once)
+gives 85.4\% for the generated Bhojpuri against 62.8\% for the Hindi rules; every other language's numbers are unchanged.
+
+\textbf{English-only replies.} With no English eval set, dev-R's tuning replies were rewritten in English by Gemma~4 E4B
+on the cluster, every fact kept verbatim (668 replies, 1,017 facts): the shipped tagger, trained only on Hinglish and
+Tamil–English, reads them at 95.9\% against 97.1\% with gold tags.
+
+\textbf{The questionnaire chooses its own questions.} After the designed rounds, \code{followup.py} writes each round
+from the current build, the same way for every language: \emph{residual} (real-text forms of the language's asked half
+that the rules read with a fault: a digit left, an English hand-off, a number not said), \emph{split} (new seeded
+forms for a decision the answers split on), \emph{audit} (fresh forms for a thinly supported rule) and \emph{word}
+(written words a fact span leaves unread, which the models classify; a decided word must also agree with how the real
+text tags it). Real text is halved by a hash, and the held-out half is never asked. The first study's agentic loop
+(runs 4–6) had shown such questions to be about twice as efficient as asking frequent forms, but one model approving its
+own answers kept its conventions; here several models vote. Five rounds (A–E, 222 questions over four languages, cluster
+models only) ran until no trigger found anything. The Hindi written words found (\emph{bajhe}, \emph{bje},
+\emph{rupya}, \emph{ruppes} \ldots) are the list a person had found for the hand-written rules; the models' Tamil
+`clock words' \emph{naal} (day) and \ta{நிமிஷம்} (minute) were refused by the tag check. On the unseen half of real text
+no form is flagged (0 of 486 Hindi, 0 of 267 Tamil); validation barely moves (Hindi 96.5 to 96.4: four night times now
+said \hi{रात के नौ बजे}, which the strict gold does not list).
+
+% ======================================================================================================================
+\section{Research modules (study code, not defaults)}
+\begin{itemize}
+\item \textbf{Audio delivery and the prosody goal run.} How the Part 2 voice speaks the front end's text; its best
+arrangement became the voice bridge, which stays in the code but is off in the current evaluation (Section~\ref{sec:bridge}). Study code:
+\code{eval/experiments/prosody\_research/}, \code{eval/experiments/prosody\_goal/}.
+\item \textbf{Optional directions of the problem statement.} Fixing one word inside a finished recording (training-free
+infill in the voice's token grid), sound-level control across scripts, and a written-to-spoken rewriter that keeps every
+fact verbatim (\code{eval/experiments/ps\_optional/}).
+\item \textbf{Input robustness.} The study behind the sanitizer default (\code{eval/experiments/input\_robustness/}).
+\item \textbf{Retrieval and editor studies.} A verified example bank with conservative reading checks, and learned edit
+selection over rule-enumerated edits; diagnostics, not part of the benchmark.
+\end{itemize}
+
+% ======================================================================================================================
+\section{Status and open items}
+\begin{itemize}
+\item \textbf{Audio benchmark.} The end-term runs (R1, R2, the ablations) are in
+\code{docs/\allowbreak reports/\allowbreak endterm\_\allowbreak runs/\allowbreak endterm\_\allowbreak runs.tex}, spoken by base OmniVoice with our bridge. The evaluation now speaks
+through Part 2's system with the bridge off; that path has had no GPU run, and every evaluation job was stopped on 30 November
+while the code changes. The effect of the short-form meanings on the eval set and their GPU time are not measured.
+\item \textbf{Before the freeze} (audit list): done: final\_v7 the runtime and job default, no fallback adapter, the
+sanitizer with its ablation, the CuCom ruling, the rules-only control (bench system \code{rules}, in the end-term runs), the
+\code{generate} command (smoke-tested on the cluster before the voice switch; its Part 2 path is tested with \code{FAKE=1} only), a draft data manifest and a freeze file with model digests
+(\code{docs/release/}). Open: the final voice runs through Part 2's system, the freeze file's open rows, the GPU-hour total,
+report wording and the code archive scrub.
+\item \textbf{Tagger.} The reading-language rule for number spans by their neighbours is not applied to training or test
+gold (an open decision).
+\item \textbf{Renderer gaps.} Measured with the interim tagger, RANGE, ABBREVIATION, MONEY and MEASURE trailed the removed
+regex renderer on validation; fixes are tuned on dev-R and the hard set, never on test misses.
+\item \textbf{Opt-in stages} (voice guard, Tamil spelling punctuation) wait for their listening or benchmark
+checks before becoming defaults.
+\item \textbf{Languages.} A native-speaker review of the generated Telugu rules and of langgen's generated languages
+(Telugu and Kannada are checked reference-free only). langgen is on \code{main} and dynamic; it is a study, and the
+shipped Hindi and Tamil remain the hand-written rule sets.
+\item \textbf{Normaliser issues found on 30 November} (being fixed separately; reproduced with hand-given labels, and an
+end-to-end probe with the tagger is \code{eval/experiments/normaliser\_check/e2e.py}): \emph{and} dropped when
+“10 AM and 2 PM” is one span (the sequence reader says no joiner); \hi{तक} added before \hi{के बीच}; the full stop lost
+after a unit abbreviation that ends a sentence (\emph{10 mins. Never}, \emph{rs.}); short forms read unevenly
+(\emph{Nov} alone kept, \emph{mins.} kept, \hi{डॉ.} not expanded); a possessive merged into a name (\emph{Rao's});
+short codes said in English inside a Hindi reply (\emph{seat B3}); \emph{Ms.} read as Miss; no English-only mode (an
+English reply's digits in Hindi, names in Devanagari).
+\end{itemize}
+
+\keybox{\textbf{Working rules.} Seed 4 everywhere. Tune the renderer on dev-R, read validation, never tune on test (read
+once). Every change covers both pairs, romanised Tamil included. A change to the front end must not change its output on
+the eval set unless it is meant to (an output diff before and after). Training data comes from open models, frozen and
+recorded; rows we wrote with a closed model are dropped (CuCom, an open dataset released before the PS, is kept and disclosed). Nothing is published outside the team. Code is the source of truth:
+when a document disagrees with the code, the document is fixed.}
+
+\end{document}

@@ -1,0 +1,970 @@
+{
+ "anchor_confirm_hi_v1": {
+  "effective_sha256": "b9eff4d2f3637f2bb1492f7439dd0f375795acf1b94f273546ca35f1c4847562",
+  "git_sha": "d73db967c2bc7a6d70b38618440a40c1ed386b65",
+  "job_id": "194543.cluster",
+  "requests": 796,
+  "requests_sha256": "64e1e154a5602656794cc42da2c16f006a1c11081418c7db167f83751f5227ef",
+  "run": "prosody_hi_anchor_confirm_02"
+ },
+ "anchor_confirm_slow_hi_v1": {
+  "effective_sha256": "ce8553dbafb5c11c744f944e03be1545e1885a92ef37f21f4672eccbb4094b39",
+  "git_sha": "cd6b769c0959b6afcf36b87c06ce937c212c9945",
+  "job_id": "194482.cluster",
+  "requests": 642,
+  "requests_sha256": "a9fd764625c710a8b7f1a013eb7fa33170d91dc27bf0f0268dfde98af4f8cd9d",
+  "run": "prosody_hi_anchor_confirm_slow_01"
+ },
+ "anchor_confirm_ta_v1": {
+  "effective_sha256": "98504ce737de3f97a709adbaf7f013106d28748f6c5df50354e8977339a63b26",
+  "git_sha": "312d89a311bd578113d0668fa8c3f63a827ef5cc",
+  "job_id": "194541.cluster",
+  "requests": 640,
+  "requests_sha256": "e09e93906b22bbf22dcea82cb22e82f2986c496324a10e819c1c5c9ffbf26845",
+  "run": "prosody_ta_anchor_confirm_01"
+ },
+ "anchor_confirm_ta_v1b": {
+  "effective_sha256": "c08ae0413fe59b2435a252c98cdeadbb2b1939231353a1d42424fd9103d1bdc8",
+  "git_sha": "8d412816e595caac5f9ae22604f7f56b30e6816d",
+  "job_id": "194561.cluster",
+  "requests": 484,
+  "requests_sha256": "254a03aa7a5f2049b865b7758572199fd179401f5ffbec5fd323c4878af8b60e",
+  "run": "prosody_ta_anchor_confirm_room_01"
+ },
+ "anchor_fast_hi_v2": {
+  "effective_sha256": "e6d4a671083edb002782412675d16d37698b85a0bf07c7617ea25477a63670c1",
+  "git_sha": "b8db63997e4a5ae8a3cf5660667c30ef38ed12fd",
+  "job_id": "194452.cluster",
+  "requests": 1073,
+  "requests_sha256": "d1053afe8e2c95c4d79b41d3e4a2b8731ea66c1f44f3d8aee4e9797b3fe005c3",
+  "run": "prosody_hi_anchor_fast_02"
+ },
+ "anchor_fast_ta_v1": {
+  "effective_sha256": "32f09f060c1ac345e525b4c557724e7f5c8f72a2960752e78fc08bc864c7cf53",
+  "git_sha": "9650b5b790a3d9aa28317649a49adf6b93249ccb",
+  "job_id": "194326.cluster",
+  "requests": 1088,
+  "requests_sha256": "59d53b211f6cf7d06b62ae920b38e674170a3897a68c8c0758fd12bec1e1dae5",
+  "run": "prosody_ta_anchor_fast_01"
+ },
+ "anchor_slow_hi_v1": {
+  "effective_sha256": "72369b96ef5ad50a4b604b60c4c987bd7ff175e68f860dd100affeff6f2ecef3",
+  "git_sha": "9650b5b790a3d9aa28317649a49adf6b93249ccb",
+  "job_id": "194334.cluster",
+  "requests": 520,
+  "requests_sha256": "afefdc500e142672d8c9ff12679dacd1ed2ab63d96e81db633898d863787975f",
+  "run": "prosody_hi_anchor_slow_01"
+ },
+ "anchor_slow_ta_v1": {
+  "effective_sha256": "d3629a7301dc2f8b33774a12510efd3bc4033f77e334e9cf36f5c32f66bedf99",
+  "git_sha": "9650b5b790a3d9aa28317649a49adf6b93249ccb",
+  "job_id": "194328.cluster",
+  "requests": 520,
+  "requests_sha256": "b66e996044b740ed871c5fba9083155addb583fb986affd66cf158097a41de76",
+  "run": "prosody_ta_anchor_slow_01"
+ },
+ "boost_hi_v1": {
+  "effective_sha256": "96abc80685a6814c9647b6fe55fb095593f08450ad7db0a23f4c398316f97060",
+  "git_sha": "075a91c1d11b503f76d9af3f041a47ccdd6167aa",
+  "job_id": "194540.cluster",
+  "requests": 1608,
+  "requests_sha256": "ec513fd551940c7134ff53a3de7f02c0b9f62e1b88239f6994568442a7164d2f",
+  "run": "prosody_hi_boost_01"
+ },
+ "boost_ta_v1": {
+  "effective_sha256": "beb32d645190a5f18f75f6b2c0661b306a883c7ac384ebaddbcbb9ef2af9386c",
+  "git_sha": "075a91c1d11b503f76d9af3f041a47ccdd6167aa",
+  "job_id": "194539.cluster",
+  "requests": 1626,
+  "requests_sha256": "994b5f5bd7ae771be64778856da2ed855edf4dddfa876276df1a5220d67332d0",
+  "run": "prosody_ta_boost_01"
+ },
+ "carry_confirm_slow_ta_v1": {
+  "effective_sha256": "6cb119ffdf209a0c4a213e60340577a6b5ae9b886ad2401e416a39eca298bb2b",
+  "git_sha": "29d4bde14ce9907598937569425333a8b84e4529",
+  "job_id": "196114.cluster",
+  "requests": 1128,
+  "requests_sha256": "d68ddd370149d93d3a144fe5c963896d9a290cd8c153fe0a510a0af278228fbe",
+  "run": "prosody_ta_carry_confirm_slow_01"
+ },
+ "carry_confirm_ta_v1": {
+  "effective_sha256": "172818a3392d2df30554b2f62026868e0e4f0e92659254f6380f173b422a406c",
+  "git_sha": "0fc2816db74ff85f21d3db960f144ff720f0aadb",
+  "job_id": "196306.cluster",
+  "requests": 796,
+  "requests_sha256": "d2aaa16134db8c0f1211d04b76b59e1e1f0f188450823cf1eb4e7b3bb0c01332",
+  "run": "prosody_ta_carry_confirm_01"
+ },
+ "carry_slow_ta_v1": {
+  "effective_sha256": "d9065b519a35348ad813a207085d8d18e267db57743c6ecc37ffef533c47da31",
+  "git_sha": "29ae2163bf131be0c9261b984f8ded706b1880fd",
+  "job_id": "196014.cluster",
+  "requests": 709,
+  "requests_sha256": "8c9b4ade25e3578547fe3ec4b393ae4ace16c905f79191b7461d8a6e3fb7505b",
+  "run": "prosody_ta_carry_slow_01"
+ },
+ "carry_ta_v1": {
+  "effective_sha256": "acabbdfadc08d07f61c70ef0f06d1b10162216a819d32d6dcddf73a727f9ac75",
+  "git_sha": "29ae2163bf131be0c9261b984f8ded706b1880fd",
+  "job_id": "196013.cluster",
+  "requests": 2696,
+  "requests_sha256": "cad3391742a69794625964ac0f3a1197439619d1ae9d895c7ddeb437ea1c4cc9",
+  "run": "prosody_ta_carry_01"
+ },
+ "codes_hi_v1": {
+  "effective_sha256": "9e59f85524d81c1e3d55175e1c406a6fe8ed21fafbebd9f2aa58c25b30e86216",
+  "git_sha": "fa39d550a92ee6ded9b68e7b237f2df871d726b4",
+  "job_id": "191465.cluster",
+  "requests": 1368,
+  "requests_sha256": "63e4f3774368f4e0a25226df2392b4cf301931947d723a84bfac43897929e56c",
+  "run": "prosody_hi_codes_01"
+ },
+ "codes_ta_v1": {
+  "effective_sha256": "cd9289d3e876f75ff48cfac77b8ff5806f618a66fbbf2acbb7824d30b100e6e7",
+  "git_sha": "fa39d550a92ee6ded9b68e7b237f2df871d726b4",
+  "job_id": "191463.cluster",
+  "requests": 1368,
+  "requests_sha256": "de6e7ee1436ebf772e11466589935434a08f4b94d80ab2ec3615f767e0c78232",
+  "run": "prosody_ta_codes_01"
+ },
+ "confirm_hi_v2a": {
+  "effective_sha256": "d8010ae74019584386ff1b162abf06cdd961835a1f00216dc983599e5a05bf3c",
+  "git_sha": "470dbab1c4f101810d1068a74d2a1b6ae09398de",
+  "job_id": "191003.cluster",
+  "requests": 1068,
+  "requests_sha256": "f4cb32b7d8edd99da9c890ac1683dc3f105ca7ee842c1b893ead519738bf47aa",
+  "run": "prosody_hi_confirm_02a"
+ },
+ "confirm_hi_v2b": {
+  "effective_sha256": "bbf05fb3dabe89971468c9f5d521275fc83c7cf5d35e98df36c24178a5bf3864",
+  "git_sha": "470dbab1c4f101810d1068a74d2a1b6ae09398de",
+  "job_id": "191006.cluster",
+  "requests": 1128,
+  "requests_sha256": "81c1181cbcadd2964738c1f9ac5e1260ccb8694fdcaf1504ce9b3530a07c532b",
+  "run": "prosody_hi_confirm_02c"
+ },
+ "confirm_hi_v3": {
+  "effective_sha256": "56e7eccfe4847310b7166117a38b1577bf63306bebcd3895157a1c447edb7873",
+  "git_sha": "e36590d3bf2148ec8da50ba42c5bb85c1cf79373",
+  "job_id": "191252.cluster",
+  "requests": 855,
+  "requests_sha256": "b3ac26ebbada6656402af4e5c8b484063b8dcca28cc3192bc2d3421be1a68013",
+  "run": "prosody_hi_confirm_03"
+ },
+ "confirm_hi_v3m": {
+  "effective_sha256": "29eaa1c28fb41a01550653e693b5565d6b60db0e44d6120cc55a36ebe82b7fe6",
+  "git_sha": "c73e3ee2f9866ece6fd622e4d21fc10ad807d79d",
+  "job_id": "191257.cluster",
+  "requests": 342,
+  "requests_sha256": "a6d654ec64326cfddae8dd660d564d0788bf33428ca5b032e6c10e5761f86b4e",
+  "run": "prosody_hi_confirm_03m"
+ },
+ "confirm_ta_v2a": {
+  "effective_sha256": "958d37e7567966cb1a53d4b8222d3d5cd932a397045d810405b5a5721c602a16",
+  "git_sha": "470dbab1c4f101810d1068a74d2a1b6ae09398de",
+  "job_id": "191002.cluster",
+  "requests": 1078,
+  "requests_sha256": "bf601743860da72d0f87bda0cc344562084da1729c581d877458101098c27c3c",
+  "run": "prosody_ta_confirm_02a"
+ },
+ "confirm_ta_v2b": {
+  "effective_sha256": "7acd41218ece26b4bc915d0067d8a546c41f864dc94cd60c5b0f7c6a5a58b22c",
+  "git_sha": "8385ac77fc115023815820afbb20b10d21197fce",
+  "job_id": "191015.cluster",
+  "requests": 1148,
+  "requests_sha256": "3e259887dda8f11f4d628e0239c87672f66ae4430f07b24a2d4ef67d1bd365ae",
+  "run": "prosody_ta_confirm_02d"
+ },
+ "confirm_ta_v3": {
+  "effective_sha256": "bb43a08f6747bbd85f951c775290ea5703a1ef4828c0460f9c6483db237f01c9",
+  "git_sha": "e36590d3bf2148ec8da50ba42c5bb85c1cf79373",
+  "job_id": "191245.cluster",
+  "requests": 855,
+  "requests_sha256": "2ce584dfbe997b94901f19693734cd65cc150add13245841d7ed25fc8ab0c566",
+  "run": "prosody_ta_confirm_03"
+ },
+ "confirm_ta_v3m": {
+  "effective_sha256": "d91667fd036682ed0a4c8ee881d3932b9bc1462a9de65437d4afe596a964f0d5",
+  "git_sha": "c73e3ee2f9866ece6fd622e4d21fc10ad807d79d",
+  "job_id": "191256.cluster",
+  "requests": 342,
+  "requests_sha256": "6ff7e5c3058aba44a1e5d392dad726ef0f10c815d178418898043c756fcf7c47",
+  "run": "prosody_ta_confirm_03m"
+ },
+ "diag_hi_v1": {
+  "effective_sha256": "a90c5cf41f39b50147d2bf886a14ab07b939a51be9730118e3da78e80f3310e9",
+  "git_sha": "9da5ba44305f8f56d607bd14bcf1401117789899",
+  "job_id": "190765.cluster",
+  "requests": 1230,
+  "requests_sha256": "d1b6c0e76442908859be748091af36f3d87b2939dfb8d5d14190e721bc3d63df",
+  "run": "prosody_hi_diag_01"
+ },
+ "diag_ta_v1": {
+  "effective_sha256": "e0e2603b60151cfec14a6ba84a589881818baaf9c8ae519dd34083b9908f58cd",
+  "git_sha": "9da5ba44305f8f56d607bd14bcf1401117789899",
+  "job_id": "190760.cluster",
+  "requests": 1270,
+  "requests_sha256": "bb563ec87c6c953673a0b70545dca65d0172614515897ade129a9111d3305ec7",
+  "run": "prosody_ta_diag_01"
+ },
+ "eleventh_confirm_slow_hi_v1": {
+  "effective_sha256": "3f2643219b7511a7243045f4733c3c9497e074387160c9fa86466c2e321f2bde",
+  "git_sha": "5669efd1fc69159d82f69a59eaf3efbaf017ba99",
+  "job_id": "195067.cluster",
+  "requests": 642,
+  "requests_sha256": "536385fd0492fb18f9298e4bd2dc2c97ca745ccb4e7c659c3a1b88ab1d68413f",
+  "run": "prosody_hi_eleventh_confirm_slow_01"
+ },
+ "eleventh_confirm_slow_ta_v1": {
+  "effective_sha256": "d9413ea62706d0dc54e7e0fbcb0cf33ba4a9289b144667a4139feca10eeb3e74",
+  "git_sha": "a2dd136ee8ab94033cb5125b63b812af6dc76c39",
+  "job_id": "195033.cluster",
+  "requests": 642,
+  "requests_sha256": "b771aa2810e1b01c54c36dfaf6bcfa50b79f17e56e76c7bafdb7795b1554bc5f",
+  "run": "prosody_ta_eleventh_confirm_slow_01"
+ },
+ "firstcap_hi_v1": {
+  "effective_sha256": "67059b0c262c3f35f9fedb629a71ae12b91c9865475fb6c97f8441f8ab31dd95",
+  "git_sha": "573549a68fa2168b2a681f85b84c276692c75d2b",
+  "job_id": "194422.cluster",
+  "requests": 602,
+  "requests_sha256": "f09e99691ae9c0ba43acd48c8ad41e9ab4cbb4e0c5576d23fb4a56f048a1c3d5",
+  "run": "prosody_hi_firstcap_01"
+ },
+ "firstcap_ta_v1": {
+  "effective_sha256": "a3a71814720a58c42dac0555819f7e86b641edb3f630da9e8c47e1423d883174",
+  "git_sha": "573549a68fa2168b2a681f85b84c276692c75d2b",
+  "job_id": "194421.cluster",
+  "requests": 602,
+  "requests_sha256": "c460b49d2cafbab719224c01cbf6e2e38b3f231a79957cadfcdab4e96c0461b3",
+  "run": "prosody_ta_firstcap_01"
+ },
+ "grid_confirm_hi_v1": {
+  "effective_sha256": "b7d13b35cffaa93c8ed0c8169f24ce9393d5fd78ecee4092b24cd2d78b93f69c",
+  "git_sha": "ff26b88d0df534d20234b36d40229b246db58129",
+  "job_id": "191933.cluster",
+  "requests": 358,
+  "requests_sha256": "2e6e39ca88c6a86e86d6e4368acc7546589738a23632a3628403638abdcbe667",
+  "run": "prosody_hi_grid_confirm_01"
+ },
+ "grid_confirm_hi_v2": {
+  "effective_sha256": "ffcff6f5272ecd4baf73506fc543631de141c98f1c0379d8a989377094abddf0",
+  "git_sha": "e2d33eb98dfe0dae3541833551f63d56a415ea89",
+  "job_id": "192020.cluster",
+  "requests": 586,
+  "requests_sha256": "54f1d8034005cc194c7b46b4d3dd44c010025af8fe4ee6c3a2d9df5a1946a19b",
+  "run": "prosody_hi_grid_confirm_02"
+ },
+ "grid_confirm_hi_v3": {
+  "effective_sha256": "ce8de8fecc276af802a7967cad2ea8786c41478d2648a25fee0c9877bc5d6d2d",
+  "git_sha": "036c576ea94b1c6a1e27db26c12ff7928f2eaa3e",
+  "job_id": "192234.cluster",
+  "requests": 640,
+  "requests_sha256": "4fc967d5f554c1fceb3b84cdb2409273567e2c4c79a504319e2f81362b950b49",
+  "run": "prosody_hi_grid_confirm_03"
+ },
+ "grid_confirm_ta_v1": {
+  "effective_sha256": "95bbb0866bc092e703f12c4c10917b300496055d9c65651770ae26448408d0dc",
+  "git_sha": "ff26b88d0df534d20234b36d40229b246db58129",
+  "job_id": "191932.cluster",
+  "requests": 358,
+  "requests_sha256": "2fae28e5e11baa0cba2d0dc8196ccdeeb6a57f7bc68ab6982ee2582b83e1e400",
+  "run": "prosody_ta_grid_confirm_01"
+ },
+ "grid_confirm_ta_v2": {
+  "effective_sha256": "cbe50a141d26e3fb5a3654ee8a802d874f44abe35cb9a682ca7982e3af449819",
+  "git_sha": "e2d33eb98dfe0dae3541833551f63d56a415ea89",
+  "job_id": "192019.cluster",
+  "requests": 586,
+  "requests_sha256": "06c1181c7a95a2f71d0fac997f81841b18722ef7caf1e57bef740b6230cfef8a",
+  "run": "prosody_ta_grid_confirm_02"
+ },
+ "grid_confirm_ta_v3": {
+  "effective_sha256": "1cd98ae8c1f5dc14f7ecdc2f17cbe59ff11d2d7b5359e47120df76ea8fc88a09",
+  "git_sha": "5bd48d91a7b1867051b7e0fb8459b070288fa1da",
+  "job_id": "192482.cluster",
+  "requests": 640,
+  "requests_sha256": "75a1188fd2b5bd114ac318d99fad6a43341d6ad09836abc0cfaf54cd0b2265ba",
+  "run": "prosody_ta_grid_confirm_03"
+ },
+ "grid_hi_v1": {
+  "effective_sha256": "37b3b92a5c848d11e233afa8d55fa3c061ce8bd45d8ef5b94188b3ecc043e77f",
+  "git_sha": "5055ad416a3de99d96779393f921459ad3dd3292",
+  "job_id": "191823.cluster",
+  "requests": 1024,
+  "requests_sha256": "5fa78148778c303390e3e1929c3343d789c63e922b3bfcb97848027554e56fbe",
+  "run": "prosody_hi_grid_01"
+ },
+ "grid_hi_v1b": {
+  "effective_sha256": "89e6ce75f18e081b73ac3a8fc13049c9ae434481d73cb8fd06ac98645b767ab6",
+  "git_sha": "c04c832f56ffb446262168aafae099dd1bf14a32",
+  "job_id": "191858.cluster",
+  "requests": 592,
+  "requests_sha256": "721f52fab8ea15c14b64b8b9216d60565cca5928b3609f68e0131539c10e4730",
+  "run": "prosody_hi_grid_02"
+ },
+ "grid_ta_v1": {
+  "effective_sha256": "bdaf54587f27323c3e5cef9f1f194e0999a25a85ac79c41a956952dad4c8c235",
+  "git_sha": "5055ad416a3de99d96779393f921459ad3dd3292",
+  "job_id": "191822.cluster",
+  "requests": 1024,
+  "requests_sha256": "5533adf1ae796ff310c52f1f11f48c82575e03789081702ab8719cd463a55f4c",
+  "run": "prosody_ta_grid_01"
+ },
+ "grid_ta_v1b": {
+  "effective_sha256": "b11794ffcf433cdb4554162b71c29743bb0c0a157f6eeb86973aedcf9d7e4c59",
+  "git_sha": "c04c832f56ffb446262168aafae099dd1bf14a32",
+  "job_id": "191857.cluster",
+  "requests": 592,
+  "requests_sha256": "b68fff840e44b10ba4bb7d17d79489ef6d8bbdf9f8c814c5bbac1a81bddfb852",
+  "run": "prosody_ta_grid_02"
+ },
+ "gridslow_confirm_hi_v1": {
+  "effective_sha256": "cef3dfefebb536806a32831d0aa6988ef452bea910a93a2d500910d7e7cc7894",
+  "git_sha": "ff26b88d0df534d20234b36d40229b246db58129",
+  "job_id": "191931.cluster",
+  "requests": 624,
+  "requests_sha256": "d2ea5c04b310a370791255e77604d4c39e4201ce0d8f6884199bf1c7fc83bcb0",
+  "run": "prosody_hi_gridslow_confirm_01"
+ },
+ "gridslow_confirm_ta_v1": {
+  "effective_sha256": "970fd854690e4e38628fb0f74e1deec6f116300888b2a4ccae357f09aa56dc95",
+  "git_sha": "ff26b88d0df534d20234b36d40229b246db58129",
+  "job_id": "191930.cluster",
+  "requests": 624,
+  "requests_sha256": "4fab4f87db5c057cb669281a69d0867588d5d264263b2421cf4a5f66c58a8472",
+  "run": "prosody_ta_gridslow_confirm_01"
+ },
+ "gridslow_hi_v1": {
+  "effective_sha256": "cba771f8ac66485d584be3e8318d75e753d362864a40e85e1fb1ed850df97828",
+  "git_sha": "b455a33821296594e9437718d8fd3e1bdf2ab7db",
+  "job_id": "191908.cluster",
+  "requests": 331,
+  "requests_sha256": "8ac5dd13694a4462cc023ce51385c5b06c18f39bb22d023e90379a6c6f8c7dc0",
+  "run": "prosody_hi_gridslow_01"
+ },
+ "gridslow_ta_v1": {
+  "effective_sha256": "1ecba46417cb59adf09b44021158f35d4548fbb7f848c3062c7df5e518cb3667",
+  "git_sha": "b455a33821296594e9437718d8fd3e1bdf2ab7db",
+  "job_id": "191907.cluster",
+  "requests": 331,
+  "requests_sha256": "0c00e57c36b22294ec970eb1e906520ed8a0fadb06a48b4c2a80f42fb65346d5",
+  "run": "prosody_ta_gridslow_01"
+ },
+ "layer_confirm_hi_v1": {
+  "effective_sha256": "3a91dd1da8b669ac2a6d36e3d3c8c4a5be2381f7b850c0c7409a135b2ddf5a50",
+  "git_sha": "66ecb9d609d486a6064722a89ef53d1a9aa5fe77",
+  "job_id": "194251.cluster",
+  "requests": 796,
+  "requests_sha256": "1c56a6049385fb843f03b0663287924ac667f37584f001d8aa110afc095c1905",
+  "run": "prosody_hi_layer_confirm_01"
+ },
+ "layer_confirm_ta_v1": {
+  "effective_sha256": "5ef368a69cb1fab6531e12411d0851fcfd601e8f7f84fdce92bb146ee2350145",
+  "git_sha": "f30f74dbfb040bdaf6e90a60a1ed23ebe8ae3f26",
+  "job_id": "192836.cluster",
+  "requests": 640,
+  "requests_sha256": "823f0de1ed791bc70ed5f015c8e0a74f8a69275b9762b3460673697e478aeef1",
+  "run": "prosody_ta_layer_confirm_01"
+ },
+ "layer_extra_v1": {
+  "effective_sha256": "18dca4fce240afc3b902de3acd28e83df30d6fc322123eb32bb1a701e9b9ce9d",
+  "git_sha": "7a9a968a2a2a3bcceaa665e2cee0296f4cebe4bf",
+  "job_id": "192568.cluster",
+  "requests": 664,
+  "requests_sha256": "ed35628c4f9644e67b58fb77c06e3747d1f0d1226704e482fd2f89d944bdb048",
+  "run": "prosody_layer_extra_01"
+ },
+ "layer_fast_hi_v1": {
+  "effective_sha256": "8d85948903b7228d2e228b18d940f6b943b93213b5baa03db5160d4c62698545",
+  "git_sha": "78f252af17903880392a5be71f34c70b0f28ecc2",
+  "job_id": "192523.cluster",
+  "requests": 728,
+  "requests_sha256": "7dd3d16aee4239511add36bc4f71e0ddd8b6c07d6b6da6c59f90b5d8f09c17c0",
+  "run": "prosody_hi_layer_fast_01"
+ },
+ "layer_fast_ta_v1": {
+  "effective_sha256": "8455cd5df6d9bf7504e405e6d3bf0c91422f1d17e0560ae37dff9fb8b10b76e4",
+  "git_sha": "78f252af17903880392a5be71f34c70b0f28ecc2",
+  "job_id": "192515.cluster",
+  "requests": 728,
+  "requests_sha256": "2e1516eb3315283f4b000fb0ecd6f465e41a45bf49f09d4ebf9c9043d9ccb98b",
+  "run": "prosody_ta_layer_fast_01"
+ },
+ "layer_slow_hi_v1": {
+  "effective_sha256": "201884a92c002ba982bd89b8971fcf94b3897f7681af94e796a162de9be45aa0",
+  "git_sha": "3a7acf20e0d3840ae845ff645f847b4642ea5faa",
+  "job_id": "192564.cluster",
+  "requests": 315,
+  "requests_sha256": "31aa467ac5a16ffc3de513b06d20dbeac9a8e396fd1dcc4a4382be9f7e25f69f",
+  "run": "prosody_hi_layer_slow_01"
+ },
+ "layer_slow_ta_v1": {
+  "effective_sha256": "2b9dfc5cd982d3cac1f7a1608c2ad47a10a56a9cde4c5e49eeba04efcd722fd6",
+  "git_sha": "3a7acf20e0d3840ae845ff645f847b4642ea5faa",
+  "job_id": "192562.cluster",
+  "requests": 315,
+  "requests_sha256": "10f848f82ec38761b46b3199b124fb522b7916069533252e663c7ff81127fda3",
+  "run": "prosody_ta_layer_slow_01"
+ },
+ "midroom_confirm_ta_v1": {
+  "effective_sha256": "74a842625ba8808f04475ce21e5c91d3d3535e910bc67b28496a961dacc4face",
+  "git_sha": "4fff2268467a06c3f4ab412567c143c816fd0f24",
+  "job_id": "196076.cluster",
+  "requests": 796,
+  "requests_sha256": "14ead3e837d0518004594efacbc440863acc6a1d2901ae8684ff66648a4e78ff",
+  "run": "prosody_ta_midroom_confirm_01"
+ },
+ "midroom_ta_v1": {
+  "effective_sha256": "46506ccbbe9d412030a6c80057e04a13183a2b1c392284f2686f27b620d2168f",
+  "git_sha": "e87bfa84617952e2ed5a24252caf572cf5503b50",
+  "job_id": "195926.cluster",
+  "requests": 2312,
+  "requests_sha256": "f5c46242fce61f7141dd0cd7d67c56878e7b8c3c891163918caea60de482e2a7",
+  "run": "prosody_ta_midroom_01"
+ },
+ "ninth_confirm_hi_v1": {
+  "effective_sha256": "2b62bb88312e7ebe937571e8d822d5f421ea692d982e33f5a53aa5cccb0ab104",
+  "git_sha": "52e0975275f39a223d0e0f2131143073891e9d7f",
+  "job_id": "194613.cluster",
+  "requests": 624,
+  "requests_sha256": "b1f422dc438e928aa63cd64864ee132cb444c213b70f5963f8a881eb058b55bb",
+  "run": "prosody_hi_ninth_confirm_01"
+ },
+ "ninth_confirm_hi_v1b": {
+  "effective_sha256": "66a88871551bdfebf7e62dcfb552902c85fc7a2a9bd43320c93e5a9623c61e77",
+  "git_sha": "879810c893327377972c89a4a8ee5468404c5faf",
+  "job_id": "194710.cluster",
+  "requests": 796,
+  "requests_sha256": "eb44688b9eb448f2f13876af7e5d5b5e87a071d99030b99fab2935de7f9cb8f8",
+  "run": "prosody_hi_ninth_confirm_vg_01"
+ },
+ "ninth_confirm_slow_hi_v1": {
+  "effective_sha256": "f5521a46e12304958bf15b0888a72fc206461182ed01439bc2fd3073fb9fba33",
+  "git_sha": "52e0975275f39a223d0e0f2131143073891e9d7f",
+  "job_id": "194614.cluster",
+  "requests": 642,
+  "requests_sha256": "551db481e3233bb1f18a0f175fc61707e9dcb52d454d23bafbb86d1e8704dd08",
+  "run": "prosody_hi_ninth_confirm_slow_01"
+ },
+ "ninth_confirm_slow_ta_v1": {
+  "effective_sha256": "9cf15a47fe8d3f333e3ecc641f050266ae27efe54a0b41ed19fb935e5220d98c",
+  "git_sha": "0c4ff5d30b9227946ada0c933aee8d2a0de9750b",
+  "job_id": "194815.cluster",
+  "requests": 666,
+  "requests_sha256": "0fdc76f8d09642aff145652458391649cebd317ee43a187676fa620ba7b070bb",
+  "run": "prosody_ta_ninth_confirm_slow_01"
+ },
+ "ninth_confirm_ta_v1": {
+  "effective_sha256": "00b42f9c038913439bf959e272d3ae3a03ce56ee5f76f403d884df6dbb834bd6",
+  "git_sha": "8f47bb846c472f6adef9ec0fdb3042361a4db099",
+  "job_id": "194830.cluster",
+  "requests": 796,
+  "requests_sha256": "40628c61f426ae20159ecd2b935b0f4cbad01ad846f216059c9330c78dbeb8fc",
+  "run": "prosody_ta_ninth_confirm_01"
+ },
+ "promptup_hi_v1": {
+  "effective_sha256": "a8756997ded8a832cbcd8968278ca6912465c51c08e990c5772f7759bdaff57c",
+  "git_sha": "1b2610beb593f2349d1e8411375a35e459f4d0ee",
+  "job_id": "195034.cluster",
+  "requests": 331,
+  "requests_sha256": "9c9c5c7f1b88142d84dae3d94d3eb3ece4bd958a53ec41487a1db46f0bbd0c16",
+  "run": "prosody_hi_promptup_01"
+ },
+ "promptup_ta_v1": {
+  "effective_sha256": "33dbac0ed4b30ad1deef5868cefbb30d342da2c3877d5b85f6cb52cfff36f5be",
+  "git_sha": "0fe5e9001dacee72320ff6c1a24179dbab9db3eb",
+  "job_id": "195017.cluster",
+  "requests": 331,
+  "requests_sha256": "936332f0237b806f7ad96e88ee0823fd16e8cb31ea8304f2730de49345517507",
+  "run": "prosody_ta_promptup_01"
+ },
+ "push_hi_v1": {
+  "effective_sha256": "7cd93bb07d8b96ec0cedd441088fc2decf4fd36881a0636e18e7de0a8f5e8db6",
+  "git_sha": "a9bf4ea891ec260920d77805970693c5be0dde1e",
+  "job_id": "192691.cluster",
+  "requests": 684,
+  "requests_sha256": "4e18ed4d7162fbb02f3c8d1189c971d2f4ecf3a5a2c195b1dbb2aad34be07538",
+  "run": "prosody_hi_push_01"
+ },
+ "push_ta_v1": {
+  "effective_sha256": "756c96ad56cba3b440dbda48d3a6b782236b8f78b0591f47cf1da375542a975b",
+  "git_sha": "f59247c2234b81c9f2770746a9a3a1f5b3e4429c",
+  "job_id": "192651.cluster",
+  "requests": 684,
+  "requests_sha256": "40a532b0ab2e7eacfb330791f6572239df783f5a6b0a2a60d7b40b908ef37945",
+  "run": "prosody_ta_push_01"
+ },
+ "remedy_hi_v2": {
+  "effective_sha256": "72155a39d46b0bb8db0f9112c5628b298785f91b57a51ed60036645d944d332f",
+  "git_sha": "4d53a40fc134ab5f5238638ed3473d717d8b17db",
+  "job_id": "190805.cluster",
+  "requests": 936,
+  "requests_sha256": "18b20ad57136e58008c76dbb15c534318cc881649b1e14dc950035a199e27c92",
+  "run": "prosody_hi_remedy_02"
+ },
+ "remedy_hi_v3": {
+  "effective_sha256": "6273ee99e642e9004ca5f9a38b9d063f36ec4cc73a4c8c2129b5eaada653b36f",
+  "git_sha": "5039a9ba41ff85f2e93515c12c96cf021509f090",
+  "job_id": "191087.cluster",
+  "requests": 880,
+  "requests_sha256": "6f9ff17d5570f62b748ca28f671dc9c7867228b280fa0974352b46943b9b1bfd",
+  "run": "prosody_hi_remedy_03"
+ },
+ "remedy_hi_v4": {
+  "effective_sha256": "604693f7ced6d22cff9c479e8fafba99bce8e193fafd35adffe1dd6bfd72249d",
+  "git_sha": "43c116d66c0ea72ff92e494446936f299765adb0",
+  "job_id": "191196.cluster",
+  "requests": 864,
+  "requests_sha256": "b9e75e676745b2ffa735df2a18c81181affb38743160a9de654757917f929efc",
+  "run": "prosody_hi_remedy_04"
+ },
+ "remedy_ta_v1": {
+  "effective_sha256": "ac641859cc792f8d67c60e57d75280ae81d1b312679bbf0afbe290160f121f29",
+  "git_sha": "9e1f9792fbeea15bcc68816b10b85ee5a4bcbaa4",
+  "job_id": "190798.cluster",
+  "requests": 1092,
+  "requests_sha256": "85fba6b752a198296e94fa378b1723de5e08b7692caeccafb6380c4ab7cdac39",
+  "run": "prosody_ta_remedy_01"
+ },
+ "remedy_ta_v2": {
+  "effective_sha256": "32d86fb82b3fa11923ee7bec7c9f35d2e6478e70b30089a221ec7be22ac72ddf",
+  "git_sha": "4d53a40fc134ab5f5238638ed3473d717d8b17db",
+  "job_id": "190804.cluster",
+  "requests": 936,
+  "requests_sha256": "217146b83ea5ca837c71be523266551255442124f7fd7ccce3283fe99a82fef0",
+  "run": "prosody_ta_remedy_02"
+ },
+ "remedy_ta_v3": {
+  "effective_sha256": "5065f457c6f0cd4e353e6f15441f5a3dbff946b4ff787abc97a68f2f0167b88b",
+  "git_sha": "5039a9ba41ff85f2e93515c12c96cf021509f090",
+  "job_id": "191086.cluster",
+  "requests": 440,
+  "requests_sha256": "f86a2e38d944dd36435ee621203c4d10d40e68a1ee9111df5ccac99a2ba312c8",
+  "run": "prosody_ta_remedy_03"
+ },
+ "remedy_ta_v4": {
+  "effective_sha256": "3667d8d91d8092626afe62207b8d1b3543d620f20339c637741ed219b64a8efd",
+  "git_sha": "43c116d66c0ea72ff92e494446936f299765adb0",
+  "job_id": "191195.cluster",
+  "requests": 864,
+  "requests_sha256": "69cc9ab62a63022a0b85bf1b6acb356829fb11dbaceab044b647672a1f5b701d",
+  "run": "prosody_ta_remedy_04"
+ },
+ "repair_v1": {
+  "effective_sha256": "104f9cecb204c967b87b70fc2b63c559205ed2530a99254852dd2bf8d423b070",
+  "git_sha": "0c362333ea7bdebf581dbb7f6d0da618c79d5e99",
+  "job_id": "191895.cluster",
+  "requests": 130,
+  "requests_sha256": "bb6e5af8a3029f48c0241c1ee00b723a05081391100316cadf40ffc4f6387c97",
+  "run": "prosody_repair_01"
+ },
+ "replicate_hi_v1": {
+  "effective_sha256": "1743a7ef24696d49dd9b241288c1494c4e8b872469abee851bcbc7d4f7364c30",
+  "git_sha": "4c3722f136121a8be14f99867bb6dfdc4a311d1e",
+  "job_id": "195867.cluster",
+  "requests": 796,
+  "requests_sha256": "5fa8e2472b0cd40181e3a90750c50f85b8cbee10934e1623a175b562e3015439",
+  "run": "prosody_hi_replicate_01"
+ },
+ "replicate_slow_hi_v1": {
+  "effective_sha256": "8f10cd9ba048026ba3d1743e80bcc7a4dec6166cf584ad73e7523c50dbbac9ff",
+  "git_sha": "4c3722f136121a8be14f99867bb6dfdc4a311d1e",
+  "job_id": "195869.cluster",
+  "requests": 642,
+  "requests_sha256": "9f519ad4f77f9202d16066b6ec23c256870294ba215e40d5455c53a9d4717491",
+  "run": "prosody_hi_replicate_slow_01"
+ },
+ "replicate_slow_ta_v1": {
+  "effective_sha256": "1233b2d41ed3f2d7f8b0ffec266cf799799202fb76d7dbe8f20c1f03a3ce32cd",
+  "git_sha": "4c3722f136121a8be14f99867bb6dfdc4a311d1e",
+  "job_id": "195868.cluster",
+  "requests": 642,
+  "requests_sha256": "70f78f0d7e54eee32fe8a83d768ffa7ec574176ef037e201bf272cf59e88b02e",
+  "run": "prosody_ta_replicate_slow_01"
+ },
+ "replicate_ta_v1": {
+  "effective_sha256": "2d0bcf9c4e2fd62ea93d57072bb0a63e8cbf09322190b1fe4d491955dec65801",
+  "git_sha": "4c3722f136121a8be14f99867bb6dfdc4a311d1e",
+  "job_id": "195865.cluster",
+  "requests": 796,
+  "requests_sha256": "2398e909f4bc126f7d024cc801d24ad814ff0e9921266ac123456c351b9ae04e",
+  "run": "prosody_ta_replicate_01"
+ },
+ "room_hi_v1": {
+  "effective_sha256": "23479617cfde6620f565868685d9ac3e943b51b9a61749c7b4d480bfe6b7d71b",
+  "git_sha": "ceeb74901dbda618936b4cef07a81db8e342c018",
+  "job_id": "194340.cluster",
+  "requests": 608,
+  "requests_sha256": "8b96f54481f97a7bd98e98ddd90c6b5881758de3273d97a50f7bd6ffe340b9db",
+  "run": "prosody_hi_room_02"
+ },
+ "room_ta_v1": {
+  "effective_sha256": "de042967648ae36ba5a029297d4e9fef00e52a59e8319c8f5e3d157143dc23f0",
+  "git_sha": "ceeb74901dbda618936b4cef07a81db8e342c018",
+  "job_id": "194335.cluster",
+  "requests": 1376,
+  "requests_sha256": "1cab333445c42082f1446464f47a827397e1e21161afc8850abc37731e69b210",
+  "run": "prosody_ta_room_01"
+ },
+ "sampler2_ta_v1": {
+  "effective_sha256": "2ed842a76478f002e4016c2d3aa95882fc7bdc103146ff7fb2c7eeecf066a5c7",
+  "git_sha": "036c576ea94b1c6a1e27db26c12ff7928f2eaa3e",
+  "job_id": "192233.cluster",
+  "requests": 764,
+  "requests_sha256": "f30d661075e52e3cb42a566507c14ac936b7f4c6da6f91750da03d1d21bbb016",
+  "run": "prosody_ta_sampler_02"
+ },
+ "sampler2b_ta_v1": {
+  "effective_sha256": "5a5623a14b1237ce8c93d402eec70f45ceedb4cf50ce8da2b7119393908fc7f7",
+  "git_sha": "c49a3c30cfe435b89ebf59e8bc8b37d5582ee265",
+  "job_id": "192237.cluster",
+  "requests": 270,
+  "requests_sha256": "e5739d8a3b030d9e044f5eb0d484603d7e2ac426b3db79eea65c0cfbd88f2243",
+  "run": "prosody_ta_sampler_02b"
+ },
+ "sampler_hi_v1": {
+  "effective_sha256": "0119525d235cb2d7661cf35c7ca57fe4821e5345694b796d9f8efcb3df56fb6f",
+  "git_sha": "d8d9ad7ded41c4d2ff4d3b2862bc54edca3b0af5",
+  "job_id": "192158.cluster",
+  "requests": 972,
+  "requests_sha256": "b5bacec3cd13d42db40fa2a59edca44c934a77d7a1d77a70f833cf8c9d7bfaea",
+  "run": "prosody_hi_sampler_01"
+ },
+ "sampler_ta_v1": {
+  "effective_sha256": "bf18db35c74d9ed219a6902ed2df8d122225ff54ecd239344434bf1a5df18597",
+  "git_sha": "d8d9ad7ded41c4d2ff4d3b2862bc54edca3b0af5",
+  "job_id": "192154.cluster",
+  "requests": 972,
+  "requests_sha256": "958ac364d2a4f9cbd863ccc054e8507ab0775c72d3f876b1e62d126144003b6a",
+  "run": "prosody_ta_sampler_01"
+ },
+ "sentence_hi_v1": {
+  "effective_sha256": "58c74d4546da5ca451e31422a505b37cb3681ef1ea447761914afab08ee8b24f",
+  "git_sha": "f30f74dbfb040bdaf6e90a60a1ed23ebe8ae3f26",
+  "job_id": "194214.cluster",
+  "requests": 602,
+  "requests_sha256": "c27d4a497585a48218d2df914eb6dc6036ae4af2fc42a9095774a4d33c8fd667",
+  "run": "prosody_hi_sentence_01"
+ },
+ "sentence_ta_v1": {
+  "effective_sha256": "ff5c5e05cceb5f2c70943dd0ff03cc3ad81d1d830eeaa9fb11fe00b6cf945c3b",
+  "git_sha": "f30f74dbfb040bdaf6e90a60a1ed23ebe8ae3f26",
+  "job_id": "194210.cluster",
+  "requests": 602,
+  "requests_sha256": "3b2720dd82ce2e1988356ad04ed632b0a50999b82df55b97fc49108eb00ec5db",
+  "run": "prosody_ta_sentence_02"
+ },
+ "sentroom_ta_v1": {
+  "effective_sha256": "f81ca6bc71f2190bb942664f02e59912f20fd66e999907d2f316488797bc7191",
+  "git_sha": "a7f372cb24dc61738533f52fc1bbbad569456a27",
+  "job_id": "194616.cluster",
+  "requests": 1604,
+  "requests_sha256": "58aec230be66d4216ed289b28d7b34a4c18371a87922e2f4d4e6640835b63ffd",
+  "run": "prosody_ta_sentroom_01"
+ },
+ "sentslow_confirm_hi_v1": {
+  "effective_sha256": "50bffba13c6a47b0741620bfcee66c86e613d2e6d82c593fd5371be4cf771dd1",
+  "git_sha": "f19c1822a81de311879b7ec1dc6bfaf7598250f0",
+  "job_id": "195988.cluster",
+  "requests": 1128,
+  "requests_sha256": "ede9bd6be41b8434c2afce40a881cff5a55a892496be13a279c619ea3f19d1f1",
+  "run": "prosody_hi_sentslow_confirm_01"
+ },
+ "sentslow_hi_v1": {
+  "effective_sha256": "e56b204d8b9f01d5f87a2e30f959c6ce6ea534ba959f7d450c5f84d1877b639d",
+  "git_sha": "378d0428823d22e600a131695c41d91c261bd2f1",
+  "job_id": "195935.cluster",
+  "requests": 610,
+  "requests_sha256": "d6be8c29f0fe17b85c5a066c50825687344862c1e24c19d1ac90f67f0ec1f280",
+  "run": "prosody_hi_sentslow_01"
+ },
+ "sentslow_replicate_hi_v1": {
+  "effective_sha256": "e5db948f478c79b4570fee09e1a0429e5777d08c2276efb6e5926ae4080347c3",
+  "git_sha": "4643c9ecc5ed31bd401d31bfa146702b5e616f14",
+  "job_id": "196354.cluster",
+  "requests": 1128,
+  "requests_sha256": "a57117a8c541ab655b32cc105d2fc3fab1dde176b81fe4f8525ac0cb25f5b99e",
+  "run": "prosody_hi_sentslow_replicate_01"
+ },
+ "sentslow_ta_v1": {
+  "effective_sha256": "bfe35ba2beea3f992da7a63c022a41719e562a9e1c27502ff7e3856787928580",
+  "git_sha": "378d0428823d22e600a131695c41d91c261bd2f1",
+  "job_id": "195934.cluster",
+  "requests": 610,
+  "requests_sha256": "d640c0eb07486891b6b5b597b1cd89041b2bf528f0f277a0fc843c17bc7363a9",
+  "run": "prosody_ta_sentslow_01"
+ },
+ "served_confirm_hi_v1": {
+  "effective_sha256": "e55d8e77ddb7acb71b151c77fdeeeff23b2ed15e494e003757464b0dbdd36c53",
+  "git_sha": "863c970b518fa47476839619a6fa7ecbbd9cdabb",
+  "job_id": "198336.cluster",
+  "requests": 1398,
+  "requests_sha256": "5ccef132d629942b7cc11d0a891e04f1fce296d6b79bf542fc693ddcb4f079ab",
+  "run": "prosody_hi_served_confirm_01"
+ },
+ "served_confirm_ta_v1": {
+  "effective_sha256": "1b35130b044b3555f0679b8afbada35369f1a24f126f369df14904f7948baef2",
+  "git_sha": "863c970b518fa47476839619a6fa7ecbbd9cdabb",
+  "job_id": "198335.cluster",
+  "requests": 1398,
+  "requests_sha256": "1fbef77824c384a1d64fefad27b1f296ab601736b273b063d90356c04b3bb3e3",
+  "run": "prosody_ta_served_confirm_01"
+ },
+ "served_hi_v1": {
+  "effective_sha256": "1141dedd4af21a23d9324e9b0f7aae29784d68537472b3271830e9d9c9de0ea7",
+  "git_sha": "13f2fca4289ba86d700dff423c80a8a902102ba2",
+  "job_id": "197017.cluster",
+  "requests": 1096,
+  "requests_sha256": "a481051bfe28e4b92363cb0b51dae3ed9021e952a00f35b4c50a3695c9c10092",
+  "run": "prosody_hi_served_01"
+ },
+ "served_replicate_hi_v1": {
+  "effective_sha256": "5f957594fa0e67273671c21f664d8d538c0b6ea670cf690206c123017fde5652",
+  "git_sha": "33a64888e866cf259fa0ee48c69365dcea2cd0db",
+  "job_id": "199475.cluster",
+  "requests": 1398,
+  "requests_sha256": "e411c87ab961b8e8daa300a81182cbf2e1a464a72d08016ffb2e939d665a86fd",
+  "run": "prosody_hi_served_replicate_01"
+ },
+ "served_replicate_ta_v1": {
+  "effective_sha256": "807c4bc5b23c02ca2a35e630cd99cbf8aeca68e31dc29c47dd4b63f58d4d4510",
+  "git_sha": "33a64888e866cf259fa0ee48c69365dcea2cd0db",
+  "job_id": "199472.cluster",
+  "requests": 1398,
+  "requests_sha256": "c4ff2c30fa9141dcbe9256031c6b1ff2583327c711542e8f706e4f37e4419e4c",
+  "run": "prosody_ta_served_replicate_01"
+ },
+ "served_ta_v1": {
+  "effective_sha256": "36ae2d03b38fdd988050b79b42a2a605006c77ca968f82d581ec2aa94911673e",
+  "git_sha": "13f2fca4289ba86d700dff423c80a8a902102ba2",
+  "job_id": "197015.cluster",
+  "requests": 1024,
+  "requests_sha256": "ac83e40da6ff8580effd0bcac7b99adfa469dfb0d7780fec576b8664086508f8",
+  "run": "prosody_ta_served_01"
+ },
+ "slowfix_hi_v1": {
+  "effective_sha256": "641fc6a147db177cb86857abc1d8b0bf5a512dd41a0ef089c8ad3d4c79ed0bc8",
+  "git_sha": "54ac6079a375325f0fc4df9cc3502abd68dc7d53",
+  "job_id": "192710.cluster",
+  "requests": 394,
+  "requests_sha256": "c8a5ddd07d59f3bd5e64a9b84a05a00a81269d8a681f5f767a4c87b133b490ff",
+  "run": "prosody_hi_slowfix_01"
+ },
+ "slowfix_ta_v1": {
+  "effective_sha256": "b11c2e5d45579c835fecdcdeae8be0a744cf8d8bcc9220f1ad4ac0fdce541998",
+  "git_sha": "54ac6079a375325f0fc4df9cc3502abd68dc7d53",
+  "job_id": "192709.cluster",
+  "requests": 394,
+  "requests_sha256": "ed2f2a86e6073b1c3159563e03c185781b8969d8221b1bf8afbe12f5d473d1e1",
+  "run": "prosody_ta_slowfix_02"
+ },
+ "smoke_v10": {
+  "effective_sha256": "0aeec721321011f75d764c425b02cd3e957af95e1e26fdde139256aefec03895",
+  "git_sha": "011281e7ce878e45270cab4f7b576e5b687549cf",
+  "job_id": "191791.cluster",
+  "requests": 48,
+  "requests_sha256": "9cf5d53ffe6b0de12acfacf78d450088bc69649842d237873961bba686a6afee",
+  "run": "prosody_smoke_10"
+ },
+ "smoke_v11": {
+  "effective_sha256": "57bedb3ac3e29ad972109891ccf9d83d0296f9c80590f0deac20cf19ef52a621",
+  "git_sha": "c0512e59ca01aab31a90658d0e8803fff5539605",
+  "job_id": "191821.cluster",
+  "requests": 96,
+  "requests_sha256": "7eaadff5403d6311a0065a33d7287642291b0a6608d0c968383ac2b7fd60b3ef",
+  "run": "prosody_smoke_11"
+ },
+ "smoke_v12": {
+  "effective_sha256": "c8158fca7a1ece2c7d78246aafdbd31e73d55bfa84e0a50dba41e638d437fcb0",
+  "git_sha": "ab5c072c27b5e5afdc04db2ef4fc433320b34890",
+  "job_id": "192236.cluster",
+  "requests": 8,
+  "requests_sha256": "a7bc1d13c76d0add1b8fb70e6e38317709af5bad8caa79187913e5b1ec706a4b",
+  "run": "prosody_smoke_12b"
+ },
+ "smoke_v13": {
+  "effective_sha256": "cc362235c80cd844bc267aafc4ad18657a0503588ddc7e2706fd925551d5a553",
+  "git_sha": "78f252af17903880392a5be71f34c70b0f28ecc2",
+  "job_id": "192514.cluster",
+  "requests": 36,
+  "requests_sha256": "8ca05295a581eaed36895614c9b711d745667289616212db160d6233a7c92f52",
+  "run": "prosody_smoke_13"
+ },
+ "smoke_v14": {
+  "effective_sha256": "87ba19a13e4191eb974f7c7aef4e56ac1b3bd8fa110a060a39be95829c7585e3",
+  "git_sha": "c940f19e2ff3ad50aeefede99e94a858031d8df7",
+  "job_id": "194288.cluster",
+  "requests": 36,
+  "requests_sha256": "e0290fd535229054838af4ffe1aa49e19ee897aeccccacfc99e629ca26869046",
+  "run": "prosody_smoke_14"
+ },
+ "smoke_v15": {
+  "effective_sha256": "376f5f2c89a63eaf93d486769f416222ec1ff12f42013a45101e3956714cccea",
+  "git_sha": "842860ff899ff6e8d15ff0d5db49ac3fbb472d78",
+  "job_id": "194312.cluster",
+  "requests": 32,
+  "requests_sha256": "e421292f4bfde2ed9b35806c25a0e371df394de985e1ab70a9cde4aad6cb8829",
+  "run": "prosody_smoke_15"
+ },
+ "smoke_v16": {
+  "effective_sha256": "c7ca4fe1994a17900e046f8d05c078b679ecbf8e3a98c0c2eb5d089baff9371e",
+  "git_sha": "89a1358b993bc103d17c0075b86505e216e5a8b8",
+  "job_id": "194400.cluster",
+  "requests": 32,
+  "requests_sha256": "d3105181ee1e8ae14e6e882c5ab21b68d3a6c93a62d899e424c58d91bcce4ff4",
+  "run": "prosody_smoke_16"
+ },
+ "smoke_v17": {
+  "effective_sha256": "ae8d06cdf07aa5d06fc596d374c5fc17a6bd0d2bf938dceabc60e90dc92c8de4",
+  "git_sha": "da61c368ad468b291c1fe29f0b933a1a01b3e49d",
+  "job_id": "194510.cluster",
+  "requests": 40,
+  "requests_sha256": "baada2ce718e7d6b2b8b2424f08bb51b6f5838f7d998031937867880e0630bba",
+  "run": "prosody_smoke_17"
+ },
+ "smoke_v18": {
+  "effective_sha256": "beb3cefbd3f1c0a53d0f8053d88efcdebb510ab45a37c25753bba0d6fd1e109c",
+  "git_sha": "349a9dd39fbd7a637ff9d8f376ed086775da4ac2",
+  "job_id": "194854.cluster",
+  "requests": 40,
+  "requests_sha256": "ee16176d522dd7698ecbe115755565b9469e42300c0d76d923dca9cd23cae4b8",
+  "run": "prosody_smoke_18"
+ },
+ "smoke_v19": {
+  "effective_sha256": "39ed0ad2d36113341d4a8db1a00a37a906985904eff0480b5917cd334dca6fc7",
+  "git_sha": "6ad41d6518cbfaac4ac5aadaee885122d0fe2ec4",
+  "job_id": "195933.cluster",
+  "requests": 56,
+  "requests_sha256": "ce325a88869e86ca5b1b13de2aedddd2996578a9f987d6d2c1442c8e5cb4d2a7",
+  "run": "prosody_smoke_19"
+ },
+ "smoke_v2": {
+  "effective_sha256": "d56e47fe65f8ce7702cb3150b2a390c70afc8a2f87672d2112a5c74891c7f483",
+  "git_sha": "2edb55082010a2691ee9e701c555a7c64c8a398f",
+  "job_id": "190740.cluster",
+  "requests": 50,
+  "requests_sha256": "28b07ee259f9f7cdde0fd2ee289778ba02ec145ebe30d93275da955e9951aea7",
+  "run": "prosody_ta_smoke_02"
+ },
+ "smoke_v20": {
+  "effective_sha256": "d6a061fb1e87b35120621b3cb7bfe9f0da41d38e199cff1fc8b81bd068eb0d0f",
+  "git_sha": "c2bc4e6d812f1efa0a167da15420e11d390bb6df",
+  "job_id": "195990.cluster",
+  "requests": 35,
+  "requests_sha256": "620fa19859c53ef66294ce865d141aa95dcb2a49ce529c072e493422a1d3de62",
+  "run": "prosody_smoke_20"
+ },
+ "smoke_v3": {
+  "effective_sha256": "04609d1b473489a4ea1a0e3c1db87947f311cdb2519985bab6227f90c3540072",
+  "git_sha": "9e1f9792fbeea15bcc68816b10b85ee5a4bcbaa4",
+  "job_id": "190797.cluster",
+  "requests": 21,
+  "requests_sha256": "9d4d57e4fdd1a101972ee7ce6be41bcf145047289557db1ed414e3a6b87c5890",
+  "run": "prosody_ta_smoke_03"
+ },
+ "smoke_v4": {
+  "effective_sha256": "ecbba50b74c68b7345895b35dee1036ba53f9baf11971126f31ec3ee090e67d4",
+  "git_sha": "4d53a40fc134ab5f5238638ed3473d717d8b17db",
+  "job_id": "190803.cluster",
+  "requests": 24,
+  "requests_sha256": "3f6667532c0331cbef3153958f61050cf5699995a6bab0c0e1c3adb332971afe",
+  "run": "prosody_smoke_04"
+ },
+ "smoke_v5": {
+  "effective_sha256": "749910eae2fd9ab53b773cdbe7bbfeee83fcb9eef8f588255983fd7482238331",
+  "git_sha": "4cf5fd814e43db878f81b47bcd36bad6b13b66fe",
+  "job_id": "190823.cluster",
+  "requests": 44,
+  "requests_sha256": "b989dc4bbdfa84c29be2f3ed91a4f98fc9f44d568e9d1f4c4160befc505c4f05",
+  "run": "prosody_smoke_05"
+ },
+ "smoke_v6": {
+  "effective_sha256": "5eeade2a79df8b0d69a2ee45527a43f55357a4cd5c9cc5618236c44002663c19",
+  "git_sha": "470dbab1c4f101810d1068a74d2a1b6ae09398de",
+  "job_id": "191001.cluster",
+  "requests": 16,
+  "requests_sha256": "b00e5e26a65d1769784ffd0d41c32d1346077f5f38da140d144948e9c44de99a",
+  "run": "prosody_smoke_06"
+ },
+ "smoke_v7": {
+  "effective_sha256": "691d0940cf8106cab5510a6bc00e5baaef8ce410a65c72c38b9baa97cc037ff9",
+  "git_sha": "5039a9ba41ff85f2e93515c12c96cf021509f090",
+  "job_id": "191085.cluster",
+  "requests": 16,
+  "requests_sha256": "d63c43ab61571fc903b2e2320e724450be57d328fbeb93fa9d8fb29a3ca89a4b",
+  "run": "prosody_smoke_07b"
+ },
+ "smoke_v8": {
+  "effective_sha256": "b66e6cc9e92efaa7e712f7f1bb50b7a690f6f5f632969f5a72fc0455436d1b99",
+  "git_sha": "641228e9f551f0d82bd60640a3150744988c4395",
+  "job_id": "191185.cluster",
+  "requests": 40,
+  "requests_sha256": "a3ac736a44857a3c1370987fb17b4c10a592053ad7321f9ebda819372f8b2a1f",
+  "run": "prosody_smoke_08"
+ },
+ "smoke_v9": {
+  "effective_sha256": "0866b898f6b3d9fd9f8bcd416e68b498abb5d6794ef2dbb903009521a8e0f2db",
+  "git_sha": "d2a1d6b8dd160be069a394571ab84b63171bcdca",
+  "job_id": "191455.cluster",
+  "requests": 18,
+  "requests_sha256": "bb0ebe0aa2042d1715c1fe07aa3e81e611a23b11478c40322186fc67601d0346",
+  "run": "prosody_smoke_09"
+ },
+ "softslow_ta_v1": {
+  "effective_sha256": "7e9805803d20891bf7f86cf96d055805bff2e7f6521ea5ab165d0bba4713230b",
+  "git_sha": "61ba69ba58e34fab3c4aacebfd8e925aa514143f",
+  "job_id": "194733.cluster",
+  "requests": 528,
+  "requests_sha256": "6bf96985033c5cd14a2ea236a95a2e34ebea4cb8fbc050034d7e2f33211dcb12",
+  "run": "prosody_ta_softslow_01"
+ },
+ "tenth_confirm_slow_hi_v1": {
+  "effective_sha256": "e159061ed462f2b6935dbb67b076b4fd6a3720157c269ccde65564a96f1c4c9b",
+  "git_sha": "e652f010e314b66822b535bd7066b882979c0c7f",
+  "job_id": "194931.cluster",
+  "requests": 642,
+  "requests_sha256": "7b3f7f9b0d5d4d3ddd6967f33f82a0012e58b81bfec6b84b464200712246c9ab",
+  "run": "prosody_hi_tenth_confirm_slow_01"
+ },
+ "tenth_confirm_slow_ta_v1": {
+  "effective_sha256": "c4970dd47373cab8bd71f398cb1a586173f3e866bb2afe8087d27b7e4d1c3fb6",
+  "git_sha": "e652f010e314b66822b535bd7066b882979c0c7f",
+  "job_id": "194930.cluster",
+  "requests": 642,
+  "requests_sha256": "65d0c1ea21f8dc5c57352b8954bf014d09606b51ac1971f157e96cef34e3f9cc",
+  "run": "prosody_ta_tenth_confirm_slow_01"
+ },
+ "twoprompt_hi_v1": {
+  "effective_sha256": "eb602aac728da25ae7ccec340540e3951305269929bf8abebb55ebfbac49612e",
+  "git_sha": "e438d736ed6a2bef144601576a40b81445626609",
+  "job_id": "194864.cluster",
+  "requests": 457,
+  "requests_sha256": "c0c089bcc56f328330a1dfefb9438296a9b6884f8b4e18322808e620e0b281c5",
+  "run": "prosody_hi_twoprompt_01"
+ },
+ "twoprompt_ta_v1": {
+  "effective_sha256": "72e5f452bc34203c18dc330b3282d5c0413a1989f36aa7287f0c879008602995",
+  "git_sha": "e438d736ed6a2bef144601576a40b81445626609",
+  "job_id": "194863.cluster",
+  "requests": 457,
+  "requests_sha256": "6b3186801167f7736fd0eaca61c9ae1304560d5eb8bc19786f07a8848bbfe349",
+  "run": "prosody_ta_twoprompt_01"
+ },
+ "voicegen_hi_v1": {
+  "effective_sha256": "0997c1477151a7faeb453f1a1b90370b7a569cfb1210e8156ac064a1df424369",
+  "git_sha": "5df933fbb8d957f5705ed26a84163b88fe387678",
+  "job_id": "194603.cluster",
+  "requests": 907,
+  "requests_sha256": "26b693c6919ff26017c079973cce35d4dc9188d763858c2e59fffa6751cf7406",
+  "run": "prosody_hi_voicegen_01"
+ },
+ "voicegen_ta_v1": {
+  "effective_sha256": "ba4642c59a02c2737f91d9d4195381b1fd7f869382eb3c6d14c859e6605253ff",
+  "git_sha": "5df933fbb8d957f5705ed26a84163b88fe387678",
+  "job_id": "194602.cluster",
+  "requests": 907,
+  "requests_sha256": "a554ea022c076e3a1a9d059047eaed7116b7f75131540db8760a4ba6ac966fd2",
+  "run": "prosody_ta_voicegen_01"
+ }
+}

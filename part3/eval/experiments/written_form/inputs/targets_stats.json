@@ -1,0 +1,20 @@
+{
+ "heldout_types": {
+  "hi-en": 166,
+  "ta-en": 125
+ },
+ "replies": {
+  "hi-en/e1": 80,
+  "hi-en/pool": 477,
+  "ta-en/e1": 80,
+  "ta-en/pool": 446
+ },
+ "targets": {
+  "hi-en": 3797,
+  "ta-en": 3644
+ },
+ "types": {
+  "hi-en": 803,
+  "ta-en": 646
+ }
+}

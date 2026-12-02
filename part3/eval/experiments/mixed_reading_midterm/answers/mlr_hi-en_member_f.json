@@ -1,0 +1,510 @@
+{
+  "test": "mixed_language_reading",
+  "pair": "hi-en",
+  "version": "cc26d2ba",
+  "listener": "Member F",
+  "native": "Hindi, English",
+  "exported_at": "2026-11-12T15:53:17.538Z",
+  "answers": [
+    {
+      "code": "50c192",
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "658ca9",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "65d21c",
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "01bf72",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "be45e8",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "3d94e1",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "07e77b",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "546338",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": "instead of different - said alag alag"
+    },
+    {
+      "code": "33831e",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "f16317",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": "words getting repeated twice"
+    },
+    {
+      "code": "c69b11",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 3,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "676d7b",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "6e6d60",
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "1cbd4b",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": "instead of ga said je"
+    },
+    {
+      "code": "a99612",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "aba718",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 4,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "2b29e4",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "f838e5",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 3,
+      "rate": 1,
+      "note": "Arrival not that perfect but kinda good"
+    },
+    {
+      "code": "38d58a",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "9d6693",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "908717",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "98073e",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 3,
+      "rate": 1,
+      "note": "caption also kinda wrong - \"mein\" instead of \"main\""
+    },
+    {
+      "code": "ad24f7",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "14129d",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "9b5f91",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "d3508b",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "1aeef4",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 5,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "ce7050",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "02c044",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "bc1717",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "f670a7",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "3fe1f9",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "1f9a67",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "d3ea8f",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "46cbd6",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 3,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "13b9fe",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "1a4fa3",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "199f48",
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "da6411",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 3,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "44ffec",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "af6e67",
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 3,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "d4d660",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "662945",
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "d3cc80",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "67ce66",
+      "q1": false,
+      "q2": true,
+      "q3": true,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "59c060",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 1,
+      "rate": 1,
+      "note": "at at instead of eight eight"
+    },
+    {
+      "code": "306799",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": "consult mein slightly issue"
+    },
+    {
+      "code": "052316",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "49efab",
+      "q1": false,
+      "q2": true,
+      "q3": false,
+      "pass": false,
+      "plays": 2,
+      "rate": 1,
+      "note": ""
+    },
+    {
+      "code": "7c329c",
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "pass": true,
+      "plays": 1,
+      "rate": 1,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "clips": 500,
+  "new_clips_this_invocation": 500,
+  "load_seconds_this_invocation": 153.26159490086138,
+  "elapsed_seconds_this_invocation": 3657.6817527320236,
+  "summed_clip_inference_seconds": 3465.9863159395754,
+  "parse_errors": 0
+}

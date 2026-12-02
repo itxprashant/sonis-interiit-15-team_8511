@@ -1,0 +1,38 @@
+{
+  "clips": 500,
+  "lid_counts": {
+    "bhojpuri": 360,
+    "hindi": 140
+  },
+  "captioner_counts": {
+    "bhojpuri": 224,
+    "hindi": 256,
+    "no_speech": 1,
+    "unclear": 16,
+    "other": 3
+  },
+  "cross_tab_lid_rows_captioner_columns": {
+    "hindi": {
+      "hindi": 71,
+      "bhojpuri": 60,
+      "unclear": 7,
+      "other": 2,
+      "no_speech": 0
+    },
+    "bhojpuri": {
+      "hindi": 185,
+      "bhojpuri": 164,
+      "unclear": 9,
+      "other": 1,
+      "no_speech": 1
+    }
+  },
+  "same_binary_label_count": 235,
+  "binary_captioner_outputs": 480,
+  "binary_coverage": 0.96,
+  "agreement_among_binary_outputs": 0.4895833333333333,
+  "strict_same_label_fraction_all_clips": 0.47,
+  "captioner_reports_both_languages": 4,
+  "parse_errors": 0,
+  "interpretation": "agreement_with_src_pipeline_final_LID_not_human_ground_truth_accuracy"
+}

@@ -1,0 +1,98 @@
+Part 3 (text normalisation for code-mixed replies): the licences of what this folder ships, and the notices that its
+third-party licences require. docs/release/data_manifest_part3.csv lists every data source and model with its licence and
+amount; eval/release/weights.md lists every model with its revision and SHA-256. The licence texts named here are in
+LICENSES/ (and, for the Boson and Meta agreements, in ../part2/LICENSES/ of the team submission).
+
+
+1. Our trained weights and tables
+
+  weights/tagger_lora_large/ (the shipped tagger: a LoRA adapter on MuRIL-large), weights/tagger_v7_C8L/ and weights/tagger_v7_C3/
+  (the earlier ones)
+      Trained by us from MuRIL (Apache-2.0). Their training text is listed row by row in the data manifest (role
+      tagger_train). Most of it is Gemma-written or under CC0 / CC-BY / Apache-2.0 / MIT, but it also holds rows under
+      CC-BY-NC-SA-4.0 (L3Cube HingLID, mined rows), CC-BY-SA-4.0 (HiNER-original and MUCS 2021, mined rows) and
+      CC-BY-SA-3.0 / GFDL (CMU Hinglish DoG). We release these weights for non-commercial research use, with attribution to
+      the sources in the data manifest; to the extent the weights are adaptations of that text, the share-alike and
+      non-commercial terms of those licences apply to them.
+  weights/sense_lora_large_2/ (the shipped short-form reader: two adapters), weights/sense_lora_large/ (L12 on MuRIL-large) and
+  weights/sense_lora/ (L12 on MuRIL-base, 1-2 Dec)
+      Twelve LoRA adapters and heads trained by us on MuRIL-large (sense_lora_large; its base is weights/muril-large-cased) or on
+      MuRIL base (sense_lora, whose base/ is MuRIL base unchanged), both Apache-2.0. Training text:
+      the short-form contraction set (CuCom, COMI-LINGUA, MUCS 2021, Tanglish, Naamapadam, MASSIVE, SETU, CivicDex; the
+      licence of each row is its source's, data manifest) and Gemma-written replies. MUCS 2021 is CC-BY-SA-4.0, so the same
+      statement as above applies: released for non-commercial research use, with attribution, share-alike to the extent the
+      adapters are adaptations of that text.
+  weights/spell_freq/ (the shipped spelling ranker)
+      A LoRA adapter and a frequency MLP trained by us on MuRIL-large (Apache-2.0). Its training text (the spelling-ranker
+      dataset) holds Samanantar rows (CC-BY-NC-4.0), Dakshina (CC-BY-SA-4.0), Sangraha (CC-BY-4.0), Aksharantar, and OPUS-100 /
+      IndicInstruct rows whose licences are not stated; gold spellings of chat rows were written by Gemma (open model). Released
+      for non-commercial research use with attribution; share-alike to the extent the weights adapt that text.
+  frontend/data/name_lexicon.tsv, name_phrases.tsv
+      Spellings voted from Wikidata labels (CC0 1.0) and Wikipedia titles (CC BY-SA 4.0), with Gemma 4 31B it spellings in
+      their gaps. Because they adapt Wikipedia titles, these tables are licensed under CC BY-SA 4.0
+      (https://creativecommons.org/licenses/by-sa/4.0/). Attribution: Wikipedia contributors; Wikidata.
+  frontend/data/en_words.txt, en_common.txt
+      Filtered from the wordfreq English word list (CC BY-SA 4.0, https://github.com/rspeer/wordfreq) and, for
+      en_common.txt, Webster's Second (web2, public domain). The filtered lists are themselves licensed under CC BY-SA 4.0.
+  eval/experiments/ps_optional/inputs/duration_w3.pkl, duration_w3b.pkl
+      Research models of the optional study (not part of the system). See section 4 for their names.
+
+
+2. Third-party models we redistribute (Apache-2.0; text in LICENSES/Apache-2.0.txt)
+
+  weights/muril-large-cased/   google/muril-large-cased @ ace319f0: vocab.txt, tokenizer_config.json and
+                               special_tokens_map.json unchanged; config.json and model.safetensors are the copy the
+                               training runs saved (the same weights stored in float16, re-saved by transformers with
+                               "dtype": "float16"; modified files; model.safetensors a download).
+  weights/tagger_lora_large/, weights/tagger_v7_C8L/
+                               the tokenizer files the training runs saved from that MuRIL (tokenizer.json is
+                               transformers' serialisation of the same vocabulary; modified form).
+  weights/sense_lora_large/*/  each adapter's copy of that MuRIL's tokenizer, as its training run saved it.
+  weights/sense_lora/base/     google/muril-base-cased @ afd9f36c, unchanged (config and tokenizer files in this folder,
+                               pytorch_model.bin and vocab.txt a download). Each adapter folder also holds that MuRIL's
+                               tokenizer as its training run saved it.
+  The MuRIL repositories have no NOTICE file. MuRIL: Copyright Google.
+
+
+3. Third-party text in this folder (evaluation sets and research inputs)
+
+  eval/data/clean/final.jsonl (slice "real", 229 rows) keeps verbatim text of public datasets, each under its licence:
+    CuCom 75 (Apache-2.0), Sangraha 58 (CC-BY-4.0), COMI-LINGUA 34 (CC-BY-4.0), Tanglish-Corpus-185k 20 (CC-BY-4.0),
+    Naamapadam 16 (CC0-1.0), SETU Hinglish support 6000 12 (MIT, below), Hinglish-TOP 11 (Apache-2.0), PHINC 2 (CC-BY-4.0),
+    and one CMU Hinglish DoG row, id cmu_dog:934b31d27530, which is under CC-BY-SA-3.0 / GFDL (its own terms, not ours).
+    Each row's "source" field names its dataset; the data manifest links every licence.
+  eval/data/senses_probe/rows.jsonl: the 157 rows of slice "natural" are COMI-LINGUA test sentences (CC-BY-4.0,
+    https://creativecommons.org/licenses/by/4.0/).
+  eval/runner/ref_voices/: two Google FLEURS clips and their transcripts (CC-BY-4.0).
+  eval/experiments/ps_optional/inputs/: Aksharantar (AI4Bharat) names and their gold spellings (CC-BY-4.0).
+  eval/data/handwritten/submission/answers/names/: 57 recordings of names, read by team members for this work.
+
+  MIT notice for SETU Hinglish support 6000 (cyash1204/setu-hinglish-support-6000 @ a3d6e8c3) and CivicDex
+  (JadeSamLee/civicdex @ b46543ef), whose rows are in the evaluation set above (SETU) and in our training data (SETU,
+  CivicDex). Neither dataset card gives a copyright line: Copyright (c) the dataset authors. Permission notice: the MIT
+  License, LICENSES/MIT.txt.
+
+
+4. Higgs Audio 2 (the codec of OmniVoice, Part 2's base model)
+
+The two research models in eval/experiments/ps_optional/inputs/ were fitted on word durations of audio rendered by
+OmniVoice, whose audio tokenizer is Boson AI's Higgs Audio v2 tokenizer (Boson Higgs Audio 2 Community License, based on
+the Meta Llama 3 Community License; copies in ../part2/LICENSES/). Section 1.b.i of that licence asks that a model trained
+with the Higgs Materials be named starting with "Higgs Audio 2", so they are:
+
+  Higgs Audio 2 Duration Model W3     eval/experiments/ps_optional/inputs/duration_w3.pkl
+  Higgs Audio 2 Duration Model W3b    eval/experiments/ps_optional/inputs/duration_w3b.pkl
+
+(file names unchanged, so the code that loads them still applies). Its notices:
+
+  Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and
+  Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.
+
+The shipped system speaks through Part 2's voice; its notices are Part 2's (../part2/NOTICE).
+
+
+5. Indic Open Model License (bodhan-ai/indic-transcribe-core and -flex)
+
+Part 3 uses indic-transcribe only as an automatic measure (the ASR of the bench's audio stage); it is downloaded, not
+redistributed. No Part 3 weight, table or research model here was trained on its output: the training text of the tagger,
+L12 and the name tables is listed in the data manifest and holds no indic-transcribe transcription.

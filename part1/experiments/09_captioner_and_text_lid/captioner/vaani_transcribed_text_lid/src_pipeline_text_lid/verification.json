@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "smoke_report": "smoke_report.json",
+  "original_pipeline_unchanged": true,
+  "duration_algorithm_unchanged": true,
+  "standalone_model_comparison_clips": 20,
+  "max_hindi_probability_difference_from_training_inference": 9.5367431640625e-07,
+  "real_saved_beam_sets_verified": 220,
+  "legacy_beams_without_token_counts": "rejected explicitly; no length guessed",
+  "runtime_external_project_imports": false,
+  "notes": "Smoke uses real IndicBERT, synthetic audio, and stubbed ASR/ByT5. Production pipeline not run."
+}

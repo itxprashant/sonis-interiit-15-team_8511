@@ -1,0 +1,247 @@
+{
+ "BLOCK": {
+  "$t": [
+   2432,
+   2559
+  ]
+ },
+ "ENGLISH_MARKS": {
+  "approx": {
+   "$t": [
+    "about",
+    ""
+   ]
+  },
+  "gt": {
+   "$t": [
+    "more than",
+    ""
+   ]
+  },
+  "lt": {
+   "$t": [
+    "less than",
+    ""
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "plus minus",
+    ""
+   ]
+  }
+ },
+ "JOINS": {},
+ "MARKS": {
+  "gt": {
+   "$t": [
+    "",
+    "বেশি"
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "প্লাস মাইনাস",
+    ""
+   ]
+  }
+ },
+ "PARTS": {
+  "$m": [
+   [
+    1,
+    "morning"
+   ],
+   [
+    2,
+    "afternoon"
+   ],
+   [
+    4,
+    "morning"
+   ],
+   [
+    5,
+    "morning"
+   ],
+   [
+    6,
+    "morning"
+   ],
+   [
+    7,
+    "morning"
+   ],
+   [
+    8,
+    "morning"
+   ],
+   [
+    9,
+    "morning"
+   ],
+   [
+    10,
+    "morning"
+   ],
+   [
+    11,
+    "morning"
+   ],
+   [
+    12,
+    "afternoon"
+   ],
+   [
+    13,
+    "afternoon"
+   ],
+   [
+    14,
+    "afternoon"
+   ],
+   [
+    15,
+    "afternoon"
+   ],
+   [
+    16,
+    "afternoon"
+   ],
+   [
+    17,
+    "evening"
+   ],
+   [
+    18,
+    "evening"
+   ],
+   [
+    19,
+    "evening"
+   ],
+   [
+    20,
+    "night"
+   ],
+   [
+    21,
+    "night"
+   ],
+   [
+    22,
+    "night"
+   ],
+   [
+    23,
+    "night"
+   ]
+  ]
+ },
+ "PART_FIRST": [
+  "afternoon",
+  "evening",
+  "morning",
+  "night"
+ ],
+ "WORDS": {
+  "_ap": {
+   "am": [
+    "নয়টা",
+    "এগারোটা"
+   ],
+   "pm": [
+    "আটটা",
+    "সাতটা",
+    "ছয়টা",
+    "দুইটা",
+    "বারোটা"
+   ]
+  },
+  "_attr1": null,
+  "_da": {
+   "$t": [
+    "",
+    "ই"
+   ]
+  },
+  "_hour_suffix": "টা",
+  "_qw": {
+   "mode": "digits",
+   "votes": {
+    "digits": 53,
+    "number": 13
+   }
+  },
+  "code.plus": "প্লাস",
+  "currency.EUR": "ইউরো",
+  "currency.GBP": "পাউন্ড",
+  "currency.USD": "ডলার",
+  "month.1": "জানুয়ারি",
+  "month.10": "অক্টোবর",
+  "month.11": "নভেম্বর",
+  "month.12": "ডিসেম্বর",
+  "month.2": "ফেব্রুয়ারি",
+  "month.3": "মার্চ",
+  "month.4": "এপ্রিল",
+  "month.5": "মে",
+  "month.6": "জুন",
+  "month.7": "জুলাই",
+  "month.8": "আগস্ট",
+  "month.9": "সেপ্টেম্বর",
+  "part.afternoon": "দুপুর",
+  "part.night": "রাত",
+  "scale.billion": "বিলিয়ন",
+  "scale.hundred": "শত",
+  "scale.million": "দশ লক্ষ",
+  "sheet.and_": "এবং",
+  "sheet.clock_word": "টা",
+  "sheet.crore": "কোটি",
+  "sheet.currency_major": "টাকা",
+  "sheet.currency_minor": "পয়সা",
+  "sheet.date_noun": "তারিখ",
+  "sheet.decimal_point": "দশমিক",
+  "sheet.evening": "সন্ধ্যা",
+  "sheet.half": "আধা",
+  "sheet.lakh": "লাখ",
+  "sheet.minus": "ঋণাত্মক",
+  "sheet.morning": "সকাল",
+  "sheet.night_word": "রাত",
+  "sheet.one_and_half": "দেড়",
+  "sheet.ordinal_5": "পঞ্চম",
+  "sheet.per_annum_amount": "প্রতি বছর",
+  "sheet.per_annum_pct": "বার্ষিক",
+  "sheet.percent": "শতাংশ",
+  "sheet.plus": "প্লাস",
+  "sheet.range_close": "পর্যন্ত",
+  "sheet.range_to": "থেকে",
+  "sheet.thousand": "হাজার",
+  "sheet.two_and_half": "দুই দশমিক পাঁচ",
+  "unit.cm": "সেন্টিমিটার",
+  "unit.day": "দিন",
+  "unit.g": "গ্রাম",
+  "unit.hour": "ঘণ্টা",
+  "unit.kg": "কিলোগ্রাম",
+  "unit.km": "কিলোমিটার",
+  "unit.l": "লিটার",
+  "unit.m": "মিটার",
+  "unit.minute": "মিনিট",
+  "unit.month": "মাস",
+  "unit.second": "সেকেন্ড",
+  "unit.year": "বছর",
+  "weekday.1": "সোমবার",
+  "weekday.2": "মঙ্গলবার",
+  "weekday.3": "বুধবার",
+  "weekday.4": "বৃহস্পতিবার",
+  "weekday.5": "শুক্রবার",
+  "weekday.6": "শনিবার",
+  "weekday.7": "রবিবার",
+  "word.half_past": "আধা",
+  "word.minutes": "মিনিট",
+  "word.quarter_past": "চতুর্থাংশ",
+  "word.quarter_to": "চারটে বাকি"
+ },
+ "YEAR": {
+  "20": "cardinal"
+ }
+}

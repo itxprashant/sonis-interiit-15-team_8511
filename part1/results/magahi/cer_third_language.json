@@ -1,0 +1,9 @@
+{
+  "reference_clips": 2074,
+  "CER_all": 0.14833923250744896,
+  "CER_top1_target_or_hindi": 0.14774706008634877,
+  "clips_top1_target_or_hindi": 1135,
+  "CER_top1_third_language": 0.14908953532300717,
+  "clips_top1_third_language": 939,
+  "pool_hours_third_language": 32.87959257666667
+}

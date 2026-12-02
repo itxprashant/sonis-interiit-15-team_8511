@@ -1,0 +1,226 @@
+{
+ "BLOCK": {
+  "$t": [
+   2688,
+   2815
+  ]
+ },
+ "ENGLISH_MARKS": {
+  "approx": {
+   "$t": [
+    "about",
+    ""
+   ]
+  },
+  "gt": {
+   "$t": [
+    "more than",
+    ""
+   ]
+  },
+  "lt": {
+   "$t": [
+    "less than",
+    ""
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "plus minus",
+    ""
+   ]
+  }
+ },
+ "JOINS": {},
+ "MARKS": {
+  "lt": {
+   "$t": [
+    "",
+    "ઓછું"
+   ]
+  }
+ },
+ "PARTS": {
+  "$m": [
+   [
+    1,
+    "morning"
+   ],
+   [
+    2,
+    "afternoon"
+   ],
+   [
+    4,
+    "morning"
+   ],
+   [
+    5,
+    "morning"
+   ],
+   [
+    6,
+    "morning"
+   ],
+   [
+    7,
+    "morning"
+   ],
+   [
+    8,
+    "morning"
+   ],
+   [
+    9,
+    "morning"
+   ],
+   [
+    10,
+    "morning"
+   ],
+   [
+    11,
+    "morning"
+   ],
+   [
+    12,
+    "afternoon"
+   ],
+   [
+    13,
+    "afternoon"
+   ],
+   [
+    14,
+    "afternoon"
+   ],
+   [
+    16,
+    "evening"
+   ],
+   [
+    17,
+    "evening"
+   ],
+   [
+    18,
+    "evening"
+   ],
+   [
+    19,
+    "evening"
+   ],
+   [
+    20,
+    "evening"
+   ],
+   [
+    21,
+    "night"
+   ],
+   [
+    22,
+    "night"
+   ]
+  ]
+ },
+ "PART_FIRST": [
+  "afternoon",
+  "evening",
+  "morning",
+  "night"
+ ],
+ "WORDS": {
+  "_ap": {
+   "am": [],
+   "pm": [
+    "ને"
+   ]
+  },
+  "_attr1": null,
+  "_da": {
+   "$t": [
+    "",
+    "મી"
+   ]
+  },
+  "_hour_suffix": null,
+  "_qw": {
+   "mode": "number",
+   "votes": {
+    "digits": 5,
+    "number": 18
+   }
+  },
+  "code.plus": "પ્લસ",
+  "currency.EUR": "યુરો",
+  "currency.GBP": "પાઉન્ડ",
+  "currency.USD": "ડોલર",
+  "month.1": "જાન્યુઆરી",
+  "month.10": "ઓક્ટોબર",
+  "month.11": "નવેમ્બર",
+  "month.12": "ડિસેમ્બર",
+  "month.2": "ફેબ્રુઆરી",
+  "month.3": "માર્ચ",
+  "month.4": "એપ્રિલ",
+  "month.5": "મે",
+  "month.6": "જૂન",
+  "month.7": "જુલાઈ",
+  "month.8": "ઓગસ્ટ",
+  "month.9": "સપ્ટેમ્બર",
+  "part.afternoon": "બપોરે",
+  "part.night": "રાત્રે",
+  "scale.billion": "બિલિયન",
+  "scale.hundred": "સો",
+  "scale.million": "દસ લાખ",
+  "sheet.and_": "અને",
+  "sheet.clock_word": "વાજે",
+  "sheet.crore": "કરોડ",
+  "sheet.currency_major": "રૂપિયા",
+  "sheet.currency_minor": "પૈસા",
+  "sheet.date_noun": "તારીખ",
+  "sheet.decimal_point": "અંતર",
+  "sheet.evening": "સાંજે",
+  "sheet.half": "અડધો",
+  "sheet.lakh": "લાખ",
+  "sheet.minus": "માઈનસ",
+  "sheet.morning": "સવારે",
+  "sheet.night_word": "રાત્રે",
+  "sheet.one_and_half": "દોઢ",
+  "sheet.ordinal_5": "પાંચમો",
+  "sheet.per_annum_amount": "લાખ રૂપિયા પ્રતિ વર્ષ",
+  "sheet.per_annum_pct": "વાર્ષિક",
+  "sheet.percent": "પ્રતિશત",
+  "sheet.plus": "પ્લસ",
+  "sheet.range_close": "સુધી",
+  "sheet.range_to": "થી",
+  "sheet.thousand": "હજાર",
+  "sheet.two_and_half": "અઢી",
+  "unit.cm": "સેન્ટીમીટર",
+  "unit.day": "દિવસ",
+  "unit.g": "ગ્રામ",
+  "unit.hour": "કલાક",
+  "unit.kg": "કિલોગ્રામ",
+  "unit.km": "કિલોમીટર",
+  "unit.l": "લિટર",
+  "unit.m": "મીટર",
+  "unit.minute": "મિનિટ",
+  "unit.month": "મહિના",
+  "unit.second": "સેકન્ડ",
+  "unit.year": "વર્ષ",
+  "weekday.1": "સોમવાર",
+  "weekday.2": "મંગળવાર",
+  "weekday.3": "બુધવાર",
+  "weekday.4": "ગુરુવાર",
+  "weekday.5": "શુક્રવાર",
+  "weekday.6": "શનિવાર",
+  "weekday.7": "રવિવાર",
+  "word.half_past": "અડધા",
+  "word.minutes": "મિનિટ",
+  "word.quarter_past": "ચોક્કસ પાંચ",
+  "word.quarter_to": "પંદર મિનિટ પહેલાં"
+ },
+ "YEAR": {
+  "20": "cardinal"
+ }
+}

@@ -1,0 +1,27 @@
+# Hindi fraction words. with_number: added to the following number (saade 4 = 4.5, paune 2 = 1.75: -0.25). alone: a whole
+# value (dedh = 1.5, dhai = 2.5), only before a scale / currency / clock word.
+word	value	use
+paune	-0.25	with_number
+pauney	-0.25	with_number
+pone	-0.25	with_number
+saade	0.5	with_number
+saadhe	0.5	with_number
+sade	0.5	with_number
+sadhe	0.5	with_number
+sarhe	0.5	with_number
+sava	0.25	with_number
+savva	0.25	with_number
+sawa	0.25	with_number
+पौने	-0.25	with_number
+सवा	0.25	with_number
+साढ़े	0.5	with_number
+साढे	0.5	with_number
+dedh	1.5	alone
+derh	1.5	alone
+dhaai	2.5	alone
+dhai	2.5	alone
+डेढ	1.5	alone
+डेढ़	1.5	alone
+ढ़ाई	2.5	alone
+ढाई	2.5	alone
+देढ़	1.5	alone

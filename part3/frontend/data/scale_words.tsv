@@ -1,0 +1,67 @@
+# Scale words (lakh, crore, hazaar, k, million ...) in every spelling. multiplier: value. in_amount: part of compound
+# amounts ('4 lakh 50 thousand'). in_number: allowed after a bare number ('2 lakh log', '5M users'). rewrite_to: the
+# English spelling the amount parser understands (lakh / crore / k), for native and romanised words.
+word	multiplier	in_amount	in_number	rewrite_to
+aayiram		0	0	k
+ayiram		0	0	k
+b	1000000000	0	1	
+billion	1000000000	0	1	
+billions	1000000000	0	1	
+अरब	1000000000	0	1	billion
+bn	1000000000	0	1	
+cr	10000000	1	1	
+crore	10000000	1	1	
+crores	10000000	1	1	
+hajar	1000	1	0	
+hazaar	1000	1	1	k
+hazar	1000	1	1	k
+k	1000	1	1	
+kodi		0	0	crore
+lac	100000	1	1	
+lacham		0	0	lakh
+lack	100000	1	1	
+lacks	100000	1	1	
+lacs	100000	1	1	
+lakh	100000	1	1	
+lakhs	100000	1	1	
+latcham		0	0	lakh
+latsam		0	0	lakh
+m	1000000	0	1	
+million	1000000	0	1	
+millions	1000000	0	1	
+mn	1000000	0	1	
+thousand	1000	1	1	k
+thousands	1000	1	0	k
+करोड	10000000	1	0	crore
+करोड़	10000000	1	1	crore
+बिलियन	1000000000	0	1	
+मिलियन	1000000	0	1	
+लाख	100000	1	1	lakh
+लाखों		0	0	lakh
+हज़ार	1000	1	1	k
+हजार	1000	1	1	k
+ஆயிரம்	1000	1	1	k
+இலட்சம்	100000	1	0	lakh
+கோடி	10000000	1	1	crore
+பில்லியன்	1000000000	0	1	
+மில்லியன்	1000000	0	1	
+லகரம்		0	0	lakh
+லட்சத்து		0	0	lakh
+லட்சம்	100000	1	1	lakh
+లక్షల	100000	1	1	lakh
+కోట్లు	10000000	1	1	crore
+కోట్లకు	10000000	1	1	crore
+కోట్ల	10000000	1	1	crore
+లక్షలు	100000	1	1	lakh
+కోటి	10000000	1	1	crore
+లక్ష	100000	1	1	lakh
+వెయ్యి	1000	1	1	k
+వేయి	1000	1	1	k
+వేల	1000	1	1	k
+వేలు	1000	1	1	k
+మిలియన్	1000000	0	0	
+బిలియన్	1000000000	0	0	
+ట్రిలియన్	1000000000000	0	0	
+cr.	10000000	1	1	
+crs	10000000	1	1	
+crs.	10000000	1	1	

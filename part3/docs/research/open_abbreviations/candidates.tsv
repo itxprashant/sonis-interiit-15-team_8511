@@ -1,0 +1,204 @@
+form	expansion	lang	ambiguous	other_expansions	domain	source_url	licence	notes
+bdrm	bedroom	en	no		address	https://en.wiktionary.org/wiki/bdrm	CC BY-SA 4.0 (Wiktionary text; also GFDL)	real-estate listings
+bsmt	basement	en	no		address	https://en.wiktionary.org/wiki/bsmt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+ctr	centre	en	no		address	https://en.wiktionary.org/wiki/ctr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	US "center"; Indian replies read "centre"
+flr	floor	en	no		address	https://en.wiktionary.org/wiki/flr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	floor numbers in addresses
+hwy	highway	en	no		address	https://en.wiktionary.org/wiki/hwy	CC BY-SA 4.0 (Wiktionary text; also GFDL)	NH-48 style road replies; NeMo address_word.tsv hwy -> Highway
+jct	junction	en	no		address	https://en.wiktionary.org/wiki/jct	CC BY-SA 4.0 (Wiktionary text; also GFDL)	jn exists; jct is the rail/road sign variant (NeMo address_word.tsv: jct -> Junction)
+nbhd	neighborhood	en	no		address	https://en.wiktionary.org/wiki/nbhd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+pkwy	parkway	en	no		address	https://en.wiktionary.org/wiki/pkwy	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+rm	room	en	yes	remove	address	https://en.wiktionary.org/wiki/rm	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+a/c number	account number	en	no		banking	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/whitelist/tts.tsv	Apache-2.0	multi-word key in tts.tsv; a/c alone already exists
+chg	charge	en	yes	change	banking	https://en.wiktionary.org/wiki/chg	CC BY-SA 4.0 (Wiktionary text; also GFDL)	in bank / telecom replies usually "charge(s)"; the sense hangs on context
+div.	division	en	yes	dividend; divorced	banking	https://en.wiktionary.org/wiki/div.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+exch	exchange	en	no		banking	https://en.wiktionary.org/wiki/exch	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+pmt	payment	en	no		banking	https://en.wiktionary.org/wiki/pmt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	pymt exists
+qtr	quarter	en	yes	quarterly	banking	https://en.wiktionary.org/wiki/qtr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+qtrly	quarterly	en	no		banking	https://en.wiktionary.org/wiki/qtrly	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+rcd	record	en	yes	received	banking	https://en.wiktionary.org/wiki/rcd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+rcpt	receipt	en	no		banking	https://en.wiktionary.org/wiki/rcpt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+rec'd	received	en	yes	recommended	banking	https://en.wiktionary.org/wiki/rec'd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+svc	service	en	no		banking	https://en.wiktionary.org/wiki/svc	CC BY-SA 4.0 (Wiktionary text; also GFDL)	banking "svc charge"
+xfer	transfer	en	no		banking	https://en.wiktionary.org/wiki/xfer	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+ytd	year to date	en	yes	yesterday	banking	https://en.wiktionary.org/wiki/ytd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary lists only the yesterday sense; "YTD" year-to-date is common in statements (not from this source)
+2day	today	en	no		chat	https://en.wiktionary.org/wiki/2day	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+2moro	tomorrow	en	no		chat	https://en.wiktionary.org/wiki/2moro	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+2morrow	tomorrow	en	no		chat	https://en.wiktionary.org/wiki/2morrow	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+2mrw	tomorrow	en	no		chat	https://en.wiktionary.org/wiki/2mrw	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+b/c	because	en	yes	backward compatibility	chat	https://en.wiktionary.org/wiki/b/c	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+b4	before	en	no		chat	https://en.wiktionary.org/wiki/b4	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+gr8	great	en	no		chat	https://en.wiktionary.org/wiki/gr8	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+ofc	of course	en	no		chat	https://en.wiktionary.org/wiki/ofc	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+r	are	en	yes	our	chat	https://en.wiktionary.org/wiki/r	CC BY-SA 4.0 (Wiktionary text; also GFDL)	single letter: only when tagged chat
+rn	right now	en	no		chat	https://en.wiktionary.org/wiki/rn	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary: internet slang / text messaging
+tbh	to be honest	en	no		chat	https://en.wiktionary.org/wiki/tbh	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+tks	thanks	en	no		chat	https://en.wiktionary.org/wiki/tks	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+tmr	tomorrow	en	no		chat	https://en.wiktionary.org/wiki/tmr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	tmrw exists
+tmw	tomorrow	en	no		chat	https://en.wiktionary.org/wiki/tmw	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+tnx	thanks	en	no		chat	https://en.wiktionary.org/wiki/tnx	CC BY-SA 4.0 (Wiktionary text; also GFDL)	thx/thnx exist
+ty	thank you	en	no		chat	https://en.wiktionary.org/wiki/ty	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary: internet slang / text messaging
+u	you	en	yes	underwater	chat	https://en.wiktionary.org/wiki/u	CC BY-SA 4.0 (Wiktionary text; also GFDL)	single letter: only when the tagger calls it a chat spelling
+wkend	weekend	en	no		chat	https://en.wiktionary.org/wiki/wkend	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+wknd	weekend	en	no		chat	https://en.wiktionary.org/wiki/wknd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+y	why	en	yes	year; yes	chat	https://en.wiktionary.org/wiki/y	CC BY-SA 4.0 (Wiktionary text; also GFDL)	single letter: only when tagged chat
+attn	attention	en	no		delivery	https://en.wiktionary.org/wiki/attn	CC BY-SA 4.0 (Wiktionary text; also GFDL)	letter / courier heading "Attn: Mr X"
+dlvy	delivery	en	no		delivery	https://en.wiktionary.org/wiki/dlvy	CC BY-SA 4.0 (Wiktionary text; also GFDL)	also "dlvy." in the Wiktionary category
+mdse	merchandise	en	no		delivery	https://en.wiktionary.org/wiki/mdse	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+pkg	package	en	yes	parking	delivery	https://en.wiktionary.org/wiki/pkg	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+shpmt	shipment	en	no		delivery	https://en.wiktionary.org/wiki/shpmt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	from the Wiktionary category listing (shpmt.)
+shpt	shipment	en	no		delivery	https://en.wiktionary.org/wiki/shpt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+acpt	acceptance	en	no		general	https://en.wiktionary.org/wiki/acpt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+add'l	additional	en	no		general	https://en.wiktionary.org/wiki/add'l	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+addnl	additional	en	no		general	https://en.wiktionary.org/wiki/addnl	CC BY-SA 4.0 (Wiktionary text; also GFDL)	addl exists
+arrgmt	arrangement	en	no		general	https://en.wiktionary.org/wiki/arrgmt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+asgmt	assignment	en	no		general	https://en.wiktionary.org/wiki/asgmt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+ass'n	association	en	no		general	https://en.wiktionary.org/wiki/ass'n	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+assoc	association	en	yes	associate	general	https://en.wiktionary.org/wiki/assoc	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+b/w	between	en	no		general	https://en.wiktionary.org/wiki/b/w	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+bk	book	en	yes	black	general	https://en.wiktionary.org/wiki/bk	CC BY-SA 4.0 (Wiktionary text; also GFDL)	low value
+chk	check	en	no		general	https://en.wiktionary.org/wiki/chk	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+comm	communication	en	yes	commission; committee; commandant	general	https://en.wiktionary.org/wiki/comm	CC BY-SA 4.0 (Wiktionary text; also GFDL)	low value, many senses
+cont'd	continued	en	no		general	https://en.wiktionary.org/wiki/cont'd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+contd	continued	en	no		general	https://en.wiktionary.org/wiki/contd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+dbl	double	en	no		general	https://en.wiktionary.org/wiki/dbl	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+defn	definition	en	no		general	https://en.wiktionary.org/wiki/defn	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+doz	dozen	en	no		general	https://en.wiktionary.org/wiki/doz	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+dwg	drawing	en	no		general	https://en.wiktionary.org/wiki/dwg	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+econ	economics	en	yes	economy; economic	general	https://en.wiktionary.org/wiki/econ	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+edu	education	en	yes	educational	general	https://en.wiktionary.org/wiki/edu	CC BY-SA 4.0 (Wiktionary text; also GFDL)	also the .edu domain
+eqpt	equipment	en	no		general	https://en.wiktionary.org/wiki/eqpt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+est.	established	en	yes	estimated	general	https://en.wiktionary.org/wiki/est.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	dotted form; NeMo tts.tsv has "est." -> estimated; Wiktionary "est" lists established first
+estd	established	en	yes	estimated	general	https://en.wiktionary.org/wiki/estd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	shop signs "Estd. 1950"
+freq	frequency	en	no		general	https://en.wiktionary.org/wiki/freq	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+fwd	forward	en	no		general	https://en.wiktionary.org/wiki/fwd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	also "Fwd:" in forwarded e-mail subjects
+fwdd	forwarded	en	no		general	https://en.wiktionary.org/wiki/fwdd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+hw	homework	en	yes	hardware	general	https://en.wiktionary.org/wiki/hw	CC BY-SA 4.0 (Wiktionary text; also GFDL)	low value
+int'l	international	en	no		general	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/whitelist/tts.tsv	Apache-2.0	apostrophe spelling; intl exists
+mfr	manufacturer	en	no		general	https://en.wiktionary.org/wiki/mfr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+mgr	manager	en	yes	monsignor	general	https://en.wiktionary.org/wiki/mgr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+mgt	management	en	no		general	https://en.wiktionary.org/wiki/mgt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	mgmt/mngmt exist
+misc	miscellaneous	en	no		general	https://en.wiktionary.org/wiki/misc	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+mktg	marketing	en	no		general	https://en.wiktionary.org/wiki/mktg	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+n.b.	nota bene	en	no		general	https://en.wiktionary.org/wiki/n.b.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	read as "nota bene" or "note"; Wiktionary gives nota bene
+ofcl	official	en	no		general	https://en.wiktionary.org/wiki/ofcl	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+orig	original	en	no		general	https://en.wiktionary.org/wiki/orig	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+p.s.	postscript	en	no		general	https://en.wiktionary.org/wiki/p.s.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary lists "PS" -> postscript
+pp	pages	en	yes	pee-pee; proton-proton	general	https://en.wiktionary.org/wiki/pp	CC BY-SA 4.0 (Wiktionary text; also GFDL)	before a page range "pp. 12-15"
+req	request	en	no		general	https://en.wiktionary.org/wiki/req	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+req'd	required	en	no		general	https://en.wiktionary.org/wiki/req'd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	reqd exists
+resp	response	en	yes	respectively; responsible; respiratory	general	https://en.wiktionary.org/wiki/resp	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+rgds	regards	en	no		general	https://en.wiktionary.org/wiki/rgds	CC BY-SA 4.0 (Wiktionary text; also GFDL)	letter closing
+rpm	revolution per minute	en	no		general	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/measure/unit.tsv	Apache-2.0	unit; check measure_units.tsv
+svcs	services	en	no		general	https://en.wiktionary.org/wiki/svcs	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+usr	user	en	no		general	https://en.wiktionary.org/wiki/usr	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+util	utility	en	yes	utilities; utilisation	general	https://en.wiktionary.org/wiki/util	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+w/	with	en	no		general	https://en.wiktionary.org/wiki/w/	CC BY-SA 4.0 (Wiktionary text; also GFDL)	form is w/ ; matched before a word
+w/out	without	en	no		general	https://en.wiktionary.org/wiki/w/out	CC BY-SA 4.0 (Wiktionary text; also GFDL)	w/o exists
+~	approximately	en	yes	tilde	general	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/whitelist/tts.tsv	Apache-2.0	symbol before a number ("~500 rs")
+admin	administration	en	yes	administrative	government	https://en.wiktionary.org/wiki/admin	CC BY-SA 4.0 (Wiktionary text; also GFDL)	dotted "admin." in the Wiktionary category
+amb.	ambassador	en	no		government	https://en.wiktionary.org/wiki/amb.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+cmte	committee	en	no		government	https://en.wiktionary.org/wiki/cmte	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+dec'd	deceased	en	no		government	https://en.wiktionary.org/wiki/dec'd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	death-claim / insurance text
+esq.	esquire	en	no		government	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/whitelist/tts.tsv	Apache-2.0	legal / court letters
+gov	governor	en	yes	government	government	https://en.wiktionary.org/wiki/gov	CC BY-SA 4.0 (Wiktionary text; also GFDL)	NeMo tts.tsv "Gov." -> governor; "gov" alone is usually "government"
+gov't	government	en	no		government	https://en.wiktionary.org/wiki/gov't	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+hdqrs	headquarters	en	no		government	https://en.wiktionary.org/wiki/hdqrs	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+lic	licence	en	yes	license; LIC (Life Insurance Corporation, spelled)	government	https://en.wiktionary.org/wiki/lic	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary: license/licence
+reg	registration	en	yes	registrar; regulation; registry; register; regular	government	https://en.wiktionary.org/wiki/reg	CC BY-SA 4.0 (Wiktionary text; also GFDL)	e.g. "Reg. no." vehicle / company registration
+sec'y	secretary	en	no		government	https://en.wiktionary.org/wiki/sec'y	CC BY-SA 4.0 (Wiktionary text; also GFDL)	secy exists
+sr. no.	serial number	en	no		government	none (suggested)	n/a	multi-word; sr. and no. exist separately
+a.c.	before meals	en	yes	air conditioner; alternating current	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	ante cibum
+appt	appointment	en	no		health	https://en.wiktionary.org/wiki/appt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	also hospital/clinic bookings
+b.d.	twice daily	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	listed with b.i.d.
+b.i.d.	twice daily	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	Latin bis in die; the Indian spelling BD is not in the table
+crm	cream	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	Wikipedia lists "cr., crm" for cream
+d/c	discharge	en	yes	discontinue	health	https://en.wiktionary.org/wiki/d/c	CC BY-SA 4.0 (Wiktionary text; also GFDL)	discharge summary / stop medicine
+dil.	dilute	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+drs.	doctors	en	no		health	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/whitelist/tts.tsv	Apache-2.0	NeMo tts.tsv: Drs. -> doctors (dr exists, plural does not)
+elix.	elixir	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+eod	every other day	en	yes	end of day	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	Wikipedia gives every other day; end-of-day is the common office reading (not from this source)
+gtt	drops	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	also gtts / gutt.
+gtts	drops	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+h.s.	at bedtime	en	yes	half-strength	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	hora somni
+hosp	hospital	en	no		health	https://en.wiktionary.org/wiki/hosp	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+ht	height	en	no		health	https://en.wiktionary.org/wiki/ht	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+i.m.	intramuscular	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	also IM
+i.v.	intravenous	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	also IV
+kcal	kilo calory	en	no		health	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/measure/unit.tsv	Apache-2.0	unit; NeMo spells "kilo calory"; Indian reading "kilo calorie"
+mcg	microgram	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	unit; check measure_units.tsv
+nmt	not more than	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+noct.	at night	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+npo	nothing by mouth	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	nil per os
+nte	not to exceed	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+o.d.	once daily	en	yes	right eye (oculus dexter)	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	Wikipedia lists both senses
+p.c.	after meals	en	yes	piece; percent; postcard	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	post cibum
+p.o.	by mouth	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	per os
+p.r.n.	as needed	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	pro re nata
+q.d.	every day	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	can be misread as q.i.d.; Wikipedia flags it
+q.i.d.	four times a day	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+s.o.s.	if there is a need	en	yes	distress call	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	Indian prescriptions read it "if required" (own knowledge)
+sol.	solution	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+stat	immediately	en	yes	statistics	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	also an English word; only in a dose line
+supp.	suppository	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+susp.	suspension	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+t.d.s.	three times a day	en	yes	TDS (tax deducted at source, spelled)	health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	dotted form is the dosage
+t.i.d.	three times a day	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	Latin ter in die; listed with t.d.
+temp	temperature	en	yes	temporary	health	https://en.wiktionary.org/wiki/temp	CC BY-SA 4.0 (Wiktionary text; also GFDL)	next to a number = temperature
+top.	topical	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+ung.	ointment	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+w/f	with food	en	no		health	https://en.wikipedia.org/wiki/List_of_abbreviations_used_in_medical_prescriptions	CC BY-SA 4.0 (Wikipedia text)	
+ppd	postpaid	en	yes	prepaid	telecom	https://en.wiktionary.org/wiki/ppd	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary gives postpaid; telecom use is also prepaid (not from this source)
+std	standard	en	yes	standard deviation	telecom	https://en.wiktionary.org/wiki/std	CC BY-SA 4.0 (Wiktionary text; also GFDL)	STD code (subscriber trunk dialling) is spelled; not from this source
+bkg	booking	en	no		travel	https://en.wiktionary.org/wiki/bkg	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+sched	schedule	en	no		travel	https://en.wiktionary.org/wiki/sched	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+tkt	ticket	en	no		travel	https://en.wiktionary.org/wiki/tkt	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+gwh	gigawatt hour	en	no		utilities	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/en/data/measure/unit.tsv	Apache-2.0	unit; check measure_units.tsv
+उप्र	उत्तर प्रदेश	hi	no		address	https://en.wiktionary.org/wiki/उप्र	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+उ॰प्र॰	उत्तर प्रदेश	hi	no		address	https://en.wiktionary.org/wiki/उ॰प्र॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+अक्टू॰	अक्टूबर	hi	no		dates	https://en.wiktionary.org/wiki/अक्टू॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	CLDR variant अक्तू॰ -> अक्तूबर
+अग॰	अगस्त	hi	no		dates	https://en.wiktionary.org/wiki/अग॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+गुरु	गुरुवार	hi	yes		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; also guru / teacher; only as a weekday cue
+जन॰	जनवरी	hi	no		dates	https://en.wiktionary.org/wiki/जन॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	month; abbreviation sign U+0970 (the sign, not a full stop)
+जुल॰	जुलाई	hi	no		dates	https://en.wiktionary.org/wiki/जुल॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+दिस॰	दिसंबर	hi	no		dates	https://en.wiktionary.org/wiki/दिस॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+नव॰	नवंबर	hi	no		dates	https://en.wiktionary.org/wiki/नव॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+फ़र॰	फ़रवरी	hi	no		dates	https://en.wiktionary.org/wiki/फ़र॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+बुध	बुधवार	hi	yes		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; also the planet; only as a weekday cue
+मंगल	मंगलवार	hi	yes		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; also the planet / auspicious; only as a weekday cue
+शनि	शनिवार	hi	yes		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; also Saturn; only as a weekday cue
+शुक्र	शुक्रवार	hi	yes		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; also Venus; only as a weekday cue
+सित॰	सितंबर	hi	no		dates	https://en.wiktionary.org/wiki/सित॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+सोम	सोमवार	hi	yes		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; also a word (Soma); only as a weekday cue
+इं.	इंजीनियर	hi	no		general	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/hi/data/whitelist/abbreviations.tsv	Apache-2.0	title
+कृबु	कृत्रिम बुद्धि	hi	no		general	https://en.wiktionary.org/wiki/कृबु	CC BY-SA 4.0 (Wiktionary text; also GFDL)	artificial intelligence (rare)
+ले.	लेफ्टिनेंट	hi	no		general	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/hi/data/whitelist/abbreviations.tsv	Apache-2.0	title
+वि॰	विश्वविद्यालय	hi	yes	विशेषण (adjective, grammar)	general	https://en.wiktionary.org/wiki/वि॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+वै.	वैज्ञानिक	hi	no		general	https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/text_normalization/hi/data/whitelist/abbreviations.tsv	Apache-2.0	title
+ज॰ने॰वि॰	जवाहरलाल नेहरू विश्वविद्यालय	hi	no		government	https://en.wiktionary.org/wiki/ज॰ने॰वि॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary initialism
+भाजपा	भारतीय जनता पार्टी	hi	no		government	https://en.wiktionary.org/wiki/भाजपा	CC BY-SA 4.0 (Wiktionary text; also GFDL)	party acronym, said as a word; low priority
+विवि	विश्वविद्यालय	hi	no		government	https://en.wiktionary.org/wiki/विवि	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary shows "university"
+सं॰रा॰	संयुक्त राष्ट्र	hi	yes	संयुक्त राज्य (United States)	government	https://en.wiktionary.org/wiki/सं॰रा॰	CC BY-SA 4.0 (Wiktionary text; also GFDL)	
+कि॰ग्रा॰	किलोग्राम	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+कि॰मी॰	किलोमीटर	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+ग्रा॰	ग्राम	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+घं॰	घंटे	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit for hour; only after a number
+मि॰	मिनट	hi	yes	मिस्टर (own knowledge, unchecked)	units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit for minute; only after a number
+मि॰ली॰	मिलीलीटर	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+ली॰	लीटर	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+सें॰मी॰	सेंटीमीटर	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+से॰	सेकंड	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit for second; only after a number
+हे॰	हेक्टेयर	hi	no		units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit; only after a number
+உபி	உத்தரப் பிரதேசம்	ta	yes	political slang	address	https://en.wiktionary.org/wiki/உபி	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary also lists a political slang sense (DMK supporter)
+ஒ.ப.நே.	ஒருங்கிணைக்கப்பட்ட பன்னாட்டு நேரம்	ta	no		dates	https://en.wiktionary.org/wiki/ஒ.ப.நே.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	UTC
+செவ்.	செவ்வாய்	ta	no		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; expansion is the short day name (add கிழமை as the table does)
+ஞாயி.	ஞாயிறு	ta	no		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; expansion is the short day name (add கிழமை as the table does)
+திங்.	திங்கள்	ta	no		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; expansion is the short day name (add கிழமை as the table does)
+புத.	புதன்	ta	no		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; expansion is the short day name (add கிழமை as the table does)
+மார்.	மார்ச்	ta	no		dates	https://en.wiktionary.org/wiki/மார்.	CC BY-SA 4.0 (Wiktionary text; also GFDL)	Wiktionary / CLDR month
+வியா.	வியாழன்	ta	no		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; expansion is the short day name (add கிழமை as the table does)
+வெள்.	வெள்ளி	ta	no		dates	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR abbreviated weekday; expansion is the short day name (add கிழமை as the table does)
+செநு	செயற்கை நுண்ணறிவு	ta	no		general	https://en.wiktionary.org/wiki/செநு	CC BY-SA 4.0 (Wiktionary text; also GFDL)	artificial intelligence (rare)
+ஐநா	ஐக்கிய நாடுகள்	ta	no		government	https://en.wiktionary.org/wiki/ஐநா	CC BY-SA 4.0 (Wiktionary text; also GFDL)	UN; initialism
+பாஜக	பாரதிய ஜனதா கட்சி	ta	no		government	https://en.wiktionary.org/wiki/பாஜக	CC BY-SA 4.0 (Wiktionary text; also GFDL)	party acronym; low priority
+கிமீ	கிலோமீட்டர்	ta	no		units	https://en.wiktionary.org/wiki/கிமீ	CC BY-SA 4.0 (Wiktionary text; also GFDL)	undotted variant of the existing கி.மீ.
+ம.	மணிநேரம்	ta	yes	other single-letter-dot forms	units	https://github.com/unicode-org/cldr-json (cldr-dates-full / cldr-units-full)	Unicode License v3 (CLDR data)	CLDR short unit for hour; only after a number

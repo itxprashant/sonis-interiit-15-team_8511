@@ -1,0 +1,23 @@
+# Pipeline environment (audio, ASR, language ID, spelling rules + ByT5, manifest, romanization clients, packaging,
+# reports). Versions are the ones every reported number was produced with (Python 3.13, CUDA 12.8 wheels).
+# The ASR checkpoints load their own model code (trust_remote_code); its imports are covered below.
+torch==2.11.0
+torchaudio==2.11.0
+transformers==5.16.1
+tokenizers==0.23.1
+safetensors==0.8.0
+accelerate==1.14.0
+huggingface_hub==1.29.0
+sentencepiece==0.2.2
+einops==0.8.2
+pytorch-metric-learning==2.9.0
+numpy==2.4.6
+scipy==1.18.1
+pandas==3.0.5
+pyarrow==25.0.1
+soundfile==0.14.0
+librosa==0.11.0
+rapidfuzz==3.14.6
+jiwer==4.0.0
+matplotlib==3.11.1
+requests==2.34.2

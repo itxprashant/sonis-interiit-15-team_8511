@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[fig]
+\node[cylinder, shape border rotate=90, aspect=.22, draw=fgray!80, fill=fgreen!10,
+  line width=.5pt, minimum width=12mm, minimum height=9mm, align=center, inner sep=1pt]
+  (pool) at (.75,.05) {Vaani\\490\,h};
+\node[blk, text width=16mm] (a1) at (2.85,0) {Amplitude\\gate};
+\node[our, text width=16mm] (a2) at (4.85,0) {Hindi vs\\Bhojpuri LID};
+\node[blk, text width=16mm] (a3) at (6.85,0) {Active speech\\over 2\,s};
+\node[frz, text width=16.5mm] (b1) at (6.85,-1.75) {IndicTranscribe\\10 beams};
+\node[our, text width=16mm] (b2) at (4.85,-1.75) {Spelling rules\\+ ByT5};
+\node[blk, text width=16mm] (b3) at (2.85,-1.75) {Rank by\\confidence};
+\node[blk, draw=fgreen, fill=fgreen!10, text width=10mm] (out) at (.75,-1.75) {TTS\\manifest};
+\node[blk, dashed, draw=fgray, text width=11mm, minimum height=6mm, font=\sffamily\tiny]
+  (refs) at (.75,-.85) {Vaani refs\\(train split)};
+\begin{scope}[on background layer]
+  \node[panel, fit=(a1)(a3), inner ysep=3pt, yshift=3pt, minimum height=13mm] (pa) {};
+  \node[panel, fit=(b1)(b3), inner ysep=3pt, yshift=3pt, minimum height=13mm] (pb) {};
+\end{scope}
+\node[ptitle] at (pa.north west) {audio gates};
+\node[ptitle] at (pb.north west) {text stages};
+\badge{a2}{flame}
+\badge{b1}{snow}
+\badge{b2}{flame}
+\draw[flow] (pool) -- (a1);
+\draw[flow] (a1) -- (a2);
+\draw[flow] (a2) -- (a3);
+\draw[flow] (a3) -- (b1);
+\draw[flow] (b1) -- (b2);
+\draw[flow] (b2) -- (b3);
+\draw[flow] (b3) -- (out);
+\draw[fitonly] (refs.east) -| node[note, pos=.3, above] {fit only} (b2.north);
+\node[note, below=1pt of out] {10{,}763 of 14{,}249\\transcribed kept};
+\end{tikzpicture}
+\caption{Part~1 pipeline. \snowicon{}~frozen released model, \flameicon{}~trained by us.}
+\label{fig:p1}
+\end{figure}

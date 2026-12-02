@@ -1,0 +1,47 @@
+# arm	scheme	train (FILE[:N] joined by ',', relative to $D = W/tagger_v5/data)	steps	alpha	extra args
+# E1 ladder (same MuRIL, seed 4, same step budget; one change per row)
+e1_v14_v1	v14	gemma_v1.jsonl.gz	6000	1.0	--lr-enc 3e-5
+e1_v14_v5	v14	v5_train.jsonl	15000	1.0
+e1_v16_real	v16	v5_real_train.jsonl	15000	1.0
+e1_v16_v5	v16	v5_train.jsonl	15000	1.0
+e1_v16_v5_a05	v16	v5_train.jsonl	15000	0.5
+e1_two_v5	two	v5_train.jsonl	15000	1.0
+e1_comp_v5	comp	v5_train.jsonl	15000	1.0
+# E2 scaling (v16 on v5_train, rows), log-spaced
+e2_n5k	v16	v5_train.jsonl:5000	4000	1.0
+e2_n10k	v16	v5_train.jsonl:10000	6000	1.0
+e2_n25k	v16	v5_train.jsonl:25000	10000	1.0
+e2_n50k	v16	v5_train.jsonl:50000	15000	1.0
+# E2 mix
+e2_synth_only	v16	v5_synth_train.jsonl	15000	1.0
+e2_real_synth10	v16	v5_real_train.jsonl,v5_synth_train.jsonl:6000	15000	1.0
+e2_real_synth25	v16	v5_real_train.jsonl,v5_synth_train.jsonl:18000	15000	1.0
+e2_v5_plus_v1	v16	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0
+e2_a03	v16	v5_train.jsonl	15000	0.3
+smoke_v14	v14	gemma_v1.jsonl.gz:3000	20	1.0
+smoke_two	two	gemma_v1.jsonl.gz:3000	20	1.0
+smoke_comp	comp	gemma_v1.jsonl.gz:3000	20	0.5
+e2_rule_real	v16	v1sub_rule16.jsonl	15000	1.0
+# E1 on rule-relabelled gemma_v1 (all train rows, no LLM relabel): scheme comparison before the v5a labels land
+e1_v16_rule_v1	v16	gemma_v1_rule16_all.jsonl.gz	6000	1.0	--lr-enc 3e-5
+e1_two_rule_v1	two	gemma_v1_rule16_all.jsonl.gz	6000	1.0	--lr-enc 3e-5
+e1_comp_rule_v1	comp	gemma_v1_rule16_all.jsonl.gz	6000	1.0	--lr-enc 3e-5
+# parity: v14 on gemma_v1 with more steps (V2 = 3 epochs of all gemma_v1 incl. claude_synth, ~33k steps, lr 5e-5)
+e1_v14_v1_15k	v14	gemma_v1.jsonl.gz	15000	1.0
+e1_v14_v1_30k	v14	gemma_v1.jsonl.gz	30000	1.0
+# E3 (03:50): seeds for the leaders, the best scheme on the v5+v1 mix, a longer budget
+e3_v16_v5_s5	v16	v5_train.jsonl	15000	1.0	--seed 5
+e3_v16_v5_s6	v16	v5_train.jsonl	15000	1.0	--seed 6
+e3_two_v5_s5	two	v5_train.jsonl	15000	1.0	--seed 5
+e3_two_v5_s6	two	v5_train.jsonl	15000	1.0	--seed 6
+e3_comp_v5_s5	comp	v5_train.jsonl	15000	1.0	--seed 5
+e3_comp_v5_s6	comp	v5_train.jsonl	15000	1.0	--seed 6
+e3_v5v1_s5	v16	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0	--seed 5
+e3_v5v1_s6	v16	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0	--seed 6
+e3_comp_v5v1	comp	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0
+e3_comp_v5v1_s5	comp	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0	--seed 5
+e3_comp_v5v1_s6	comp	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0	--seed 6
+e3_two_v5v1	two	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0
+e3_two_v5v1_s5	two	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0	--seed 5
+e3_two_v5v1_s6	two	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	20000	1.0	--seed 6
+e3_v5v1_30k	v16	v5_train.jsonl,gemma_v1_rule16.jsonl:100000	30000	1.0

@@ -1,0 +1,25 @@
+digraph runtime {
+  rankdir=TB; nodesep=0.25; ranksep=0.26;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f6fb", color="#5b6b8c", fontname="Helvetica", fontsize=10.5, margin="0.14,0.06"];
+  edge [color="#5b6b8c", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+  raw [label="Agent reply (text)\nHindi-English or Tamil-English: Latin, native or romanised script;\namounts, dates, times, IDs, phones, e-mails, names", fillcolor="#e8eef9"];
+  san [label="Input sanitizer (on by default)\nNFC, markdown, emoji, native and full-width digits, zero-width characters,\nglued punctuation, capitals; USSD codes, masked numbers and IDs untouched", fillcolor="#e8eef9"];
+  tag [label="Tagger  final_v7 B_s4  (tagger/v7.py)\nMuRIL encoder -> level-1 CRF (NUM / CODE / ABBR / NAME) + language head (native / English)\n-> per-span heads: leaf class (15) + context value (fem, as_number, by ...)", fillcolor="#fdf0e2", color="#b5793a"];
+  spans [label="Spans: (class, reading language, context value) per word run", shape=note, fillcolor="#fffaf0", color="#b5793a"];
+  plan [label="P1 planner  (frontend/planner)\nrewrites a span only when one meaning wins: clock-shaped durations (2:15 ghante),\nrace distances (5k run), short forms (Dr / St / Dt / min; MuRIL picks a meaning the rules leave, 2 nats),\nproduct / model / medicine numbers (iPhone 15, Dolo 650: ID.model)", fillcolor="#fdf0e2", color="#b5793a"];
+  subgraph cluster_r {
+    label="Span renderer  (frontend/renderer: engine + Starlark rule book; en, hi, ta, te)"; fontname="Helvetica-Bold"; fontsize=10.5; style="rounded"; color="#3c7a4a";
+    chain [label="Class chain per span\ngrammar -> resolver -> trim -> LLM fallback (on by default; parse-only) -> baseline", fillcolor="#e9f5ec", color="#3c7a4a"];
+    val [label="Value\n{kind: amount, n: 2.5, scale: lakh, cur: INR}", shape=note, fillcolor="#ffffff", color="#3c7a4a"];
+    reader [label="Reader of the reading language\n(cases: when / let / say; number words from the verbalisers;\ncodes and phones in English digit words by default, RIME_CODES=en)", fillcolor="#e9f5ec", color="#3c7a4a"];
+    plain [label="Plain words\nfunction-word table -> IndicXlit top-8 -> MuRIL rerank;\nnames: table -> IndicXlit; short forms expanded", fillcolor="#e9f5ec", color="#3c7a4a"];
+    comp [label="Compose language-tagged text  <hi>...</hi> <en>...</en>\nsweep (no digit left) + tidy hooks (sandhi)", fillcolor="#e9f5ec", color="#3c7a4a"];
+    chain -> val -> reader -> comp; plain -> comp;
+  }
+  guard [label="Voice guard (opt-in): format residue removed", style="rounded,dashed,filled", fillcolor="#ffffff"];
+  bridge [label="Voice bridge  (frontend/bridge; a study, used only with TTS_VOICE=omnivoice;\noff in the evaluation)\nper-voice delivery: where the calls are cut, silences held between them", style="rounded,dashed,filled", fillcolor="#ffffff"];
+  tts [label="TTS: Part 2's final system P_G_beta075_g_lf (long_generate), bridge off\n(the older path: base OmniVoice behind our bridge) -> speech", fillcolor="#e8eef9"];
+  raw -> san; san -> tag; tag -> spans; spans -> plan;
+  plan -> chain [label=" fact spans"]; plan -> plain [label=" plain words"];
+  comp -> guard [style=dashed]; guard -> tts [style=dashed]; comp -> tts; comp -> bridge [style=dashed]; bridge -> tts [style=dashed];
+}

@@ -1,0 +1,21 @@
+# local LaTeX build output (make)
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# editor / OS
+.DS_Store
+*~
+*.swp
+.vscode/
+
+# local Claude Code skills/settings
+.claude/
+main_final.tex

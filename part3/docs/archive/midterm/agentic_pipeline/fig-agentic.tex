@@ -1,0 +1,44 @@
+% Figure: the agentic builder for the rule renderer. Uses the report's figure styles (preamble.tex): our, blk, frz, plan,
+% panel, flow, fitonly, note. Orange dashed = next step, not yet in a run.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[fig,
+  data/.style={draw=black!55, line width=.5pt, fill=white, rounded corners=2pt, inner sep=2.5pt, align=center,
+    minimum height=7.5mm},
+  io/.style={font=\sffamily\tiny\bfseries, text=black!65, inner sep=1pt}]
+% ---- inputs, as data
+\node[data, text width=17mm] (c)  at (1.0,0) {raw corpus\\[-1pt]\tiny 166k lines};
+\node[data, text width=17mm] (t)  at (3.15,0) {tagged spans\\[-1pt]\tiny 13k, to cover};
+\node[data, text width=17mm] (o)  at (5.3,0) {known rules\\[-1pt]\tiny other languages only};
+\node[plan, text width=17mm] (rp) at (7.45,0) {reference pack\\[-1pt]\tiny Wikipedia, CLDR};
+\node[io, anchor=south west] at ([yshift=1pt]c.north west) {INPUT\,\textperiodcentered\,a new language, no rules for it};
+% ---- the sandboxed loop
+\node[our, text width=17mm] (w) at (1.0,-1.75) {Writer\\[-1pt]\tiny DeepSeek V4.1 Flash};
+\node[data, text width=19mm] (r) at (4.2,-1.75) {\texttt{rules/<tag>.py}\\[-1pt]\tiny + tests};
+\node[blk, text width=17mm] (k) at (7.45,-1.75) {Checks\\[-1pt]\tiny no ruler needed};
+\node[blk, draw=forange, fill=forange!8, text width=17mm] (rt) at (7.45,-3.25)
+  {Red team\\[-1pt]\tiny GLM-5.3\,\textcolor{forange!85!black}{+\,DeepSeek}};
+\node[blk, draw=fgreen, fill=fgreen!8, text width=17mm] (j) at (4.2,-3.25) {Judge\\[-1pt]\tiny Kimi K3.1 Pro};
+\node[frz, text width=17mm] (l) at (1.0,-3.25) {Ledger\\[-1pt]\tiny every change + evidence};
+\draw[flow] (w) -- node[note, above] {writes} (r);
+\draw[flow] (r) -- node[note, above] {runs} (k);
+\draw[flow] (k) -- node[note, left] {gates pass} (rt);
+\draw[flow] (rt) -- node[note, above] {findings} (j);
+\draw[flow] (j) -- node[note, above] {accepted} node[note, below] {= new tests} (l);
+\draw[flow] (l) -- node[note, right] {fix} (w);
+\begin{scope}[on background layer]
+  \node[panel, fit=(w)(r)(k)(rt)(j)(l), inner xsep=5pt, inner ysep=6pt, yshift=3pt] (sb) {};
+\end{scope}
+\node[io, anchor=north west] at ([xshift=2pt,yshift=-2pt]sb.north west) {SANDBOX\,\textperiodcentered\,own user, no network, no key};
+\foreach \n in {c,t,o} \draw[flow] (\n.south) -- (\n.south |- sb.north);
+\draw[flow, dashed, draw=forange] (rp.south) -- (rp.south |- sb.north);
+% ---- outside the sandbox: output, and the hidden ruler that only scores it
+\node[data, draw=fblue, fill=fblue!7, text width=22mm] (out) at (4.2,-4.95) {renderer for the language};
+\node[frz, text width=22mm] (h) at (7.45,-4.95) {our regex renderer\\[-1pt]\tiny hidden ruler, never shown};
+\draw[flow, draw=fblue] (j.south) -- node[note, right] {no new findings: freeze} (out.north);
+\draw[fitonly] (h.west) -- node[note, above] {scores} (out.east);
+\node[io, anchor=north west] at ([yshift=-1pt]out.south west) {OUTPUT};
+\end{tikzpicture}
+\caption{Next step for Part~3: agents write the rule renderer for a new language. Three models from different families write, attack and judge the rules in a sandbox; plain code runs the loop. Our hand-written renderer only scores the result. Orange dashed: next additions, not yet in a run.}
+\label{fig:agentic}
+\end{figure}

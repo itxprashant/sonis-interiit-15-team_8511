@@ -1,0 +1,29 @@
+{
+  "Bhojpuri": {
+    "clips": 287492,
+    "hours": 489.90443020379627,
+    "districts": 27,
+    "states": {
+      "UttarPradesh": 289.7,
+      "Bihar": 193.9,
+      "Jharkhand": 5.5,
+      "WestBengal": 0.6,
+      "Karnataka": 0.3
+    }
+  },
+  "Hindi": {
+    "clips": 644042,
+    "hours": 1251.0448997222225,
+    "districts": 26,
+    "states": {
+      "Maharashtra": 477.1,
+      "Jharkhand": 339.5,
+      "Rajasthan": 136.5,
+      "Uttarakhand": 116.0,
+      "Karnataka": 99.6,
+      "Goa": 71.5,
+      "Telangana": 10.7,
+      "UttarPradesh": 0.1
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "workers": 4,
+  "gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB",
+  "benchmark_passed": true,
+  "note": "Measured on pilot; timings include model loading",
+  "runs": [
+    {
+      "workers": 2,
+      "clips": 48,
+      "sample_audio_seconds": 513.245,
+      "status": "ok",
+      "parallel_inference_seconds_excluding_model_load": 34.92108743125573,
+      "full_input_asr_hours_by_clip_count": 58.09915085524636,
+      "full_input_asr_hours_by_audio_duration": 33.332999717690946,
+      "estimate_scope": "ASR only; all input clips assumed retained; stress sample includes long clips",
+      "elapsed_seconds_including_model_load": 97.22002197802067,
+      "peak_gpu_memory_mib": 6867.0
+    },
+    {
+      "workers": 4,
+      "clips": 48,
+      "sample_audio_seconds": 513.245,
+      "status": "ok",
+      "parallel_inference_seconds_excluding_model_load": 19.52693589637056,
+      "full_input_asr_hours_by_clip_count": 32.487487585181505,
+      "full_input_asr_hours_by_audio_duration": 18.63891982179559,
+      "estimate_scope": "ASR only; all input clips assumed retained; stress sample includes long clips",
+      "elapsed_seconds_including_model_load": 35.70043080858886,
+      "peak_gpu_memory_mib": 13596.0
+    },
+    {
+      "workers": 8,
+      "clips": 48,
+      "sample_audio_seconds": 513.245,
+      "status": "ok",
+      "parallel_inference_seconds_excluding_model_load": 18.215497154626064,
+      "full_input_asr_hours_by_clip_count": 30.305611735982385,
+      "full_input_asr_hours_by_audio_duration": 17.387120681966614,
+      "estimate_scope": "ASR only; all input clips assumed retained; stress sample includes long clips",
+      "elapsed_seconds_including_model_load": 39.71453593112528,
+      "peak_gpu_memory_mib": 26716.0
+    }
+  ]
+}

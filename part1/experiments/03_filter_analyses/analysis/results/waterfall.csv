@@ -1,0 +1,11 @@
+step,clips,hours,removed_clips,removed_hours,human_transcribed_clips,note
+0 Vaani Bhojpuri pool (pinned rev),287492,489.9,0,0.0,15368,
+1 ASR indic-transcribe-core (every clip),287492,489.9,0,-0.0,15368,nothing removed
+2 Vaani-LID_v0: drop vaani_s1 > 0.5 (Hindi),247192,418.9,40300,71.0,13585,
+3 Other-language clips (top-1 not Bhojpuri/Hindi),247192,418.9,0,0.0,13585,"kept: 63489 clips, 85.4 h"
+4 Amplitude step (clipping / too quiet),247192,418.9,0,0.0,13585,
+5 2 s active-speech gate,224538,408.4,22654,10.5,12590,
+6 Human transcripts: drop unusable/empty,223572,406.3,966,2.1,11624,
+7 Spelling rules + ByT5 on random 50% of ASR clips,223572,406.3,0,-0.0,11624,applied to 106058 clips (no removal)
+8 Confidence: ASR clips need mean logprob/token >= -0.28,202537,374.4,21035,31.9,11624,
+"9 Remove repeated audio (same bytes, two IDs)",202497,374.3,40,0.1,11624,

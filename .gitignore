@@ -1,0 +1,63 @@
+# environments and caches
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# run outputs and downloaded data/models (re-created by the commands in README.md); anchored so that
+# folders of the same name inside the parts' code stay tracked
+/outputs/
+# working files of the end-term runs and packing (items CSVs, reports, run folders) and the released inputs
+/scratch/
+/released/
+/part1/outputs/
+/part4/outputs/
+part1/work/
+part1/data/
+part1/models/
+part1/manifests/*/audio/
+part4/data/
+part4/logs/
+part4/pronunciation/.cache/
+part4/baselines/.cache/
+# team identity patterns for the scanner: kept on each machine, never committed
+**/identity_denylist.local.txt
+
+# too large for git (over 100 MiB): stored in S3, listed in large_files.tsv, restored by fetch_large_files.py
+/part1/manifests/maithili/pipeline_manifest_full.csv
+
+# Part 1 ByT5 correctors (1.2 GB each): in S3, listed in large_files.tsv, restored by fetch_large_files.py
+/part1/weights/byt5_*/byt5_best/model.safetensors
+
+# the variables file written by setup_all.sh (absolute paths of one machine)
+/env_setup.sh
+
+# Part 1: the P1_ENV_SETUP file written by part1/scripts/setup_env.sh (absolute paths of one machine)
+/part1/env_local.sh
+
+# Part 3: the site file and secrets of one machine, the local term list of the release scan, run outputs
+/part3/cluster.env
+**/.env
+**/.env.*
+/part3/docs/release/banned_terms.txt
+/part3/outputs/
+/part3/models/
+# Part 2 optional emotion research weights (experiments/31): in S3, listed in large_files.tsv, restored by fetch_large_files.py
+/part2/experiments/31_emotion_lora_ea4/weights/
+# Part 3 trained tagger (976 MB): in S3, listed in large_files.tsv, restored by fetch_large_files.py
+/part3/weights/tagger_v7_C8L/tagger_v7_C8L.pt
+/part3/weights/tagger_v7_C3/tagger_v7_C3.pt
+# Part 3 short-form reader L12: its files over 1 MB are in S3 (large_files.tsv), restored by fetch_large_files.py
+/part3/weights/sense_lora/*/pytorch_model.bin
+/part3/weights/sense_lora/*/adapter_model.safetensors
+/part3/weights/sense_lora/*/tokenizer.json
+/part3/weights/sense_lora/*/vocab.txt
+/part3/weights/sense_lora_large/*/adapter_model.safetensors
+/part3/weights/sense_lora_large/*/tokenizer.json
+/part3/weights/sense_lora_large_2/*/adapter_model.safetensors
+/part3/weights/sense_lora_large_2/*/tokenizer.json
+/part3/weights/sense_lora_large_2/*/vocab.txt
+/part3/weights/sense_lora_large/*/vocab.txt
+/part3/weights/tagger_lora_large/tagger_lora_large.pt
+/part3/weights/muril-large-cased/model.safetensors
+/part3/weights/spell_freq/adapter/adapter_model.safetensors

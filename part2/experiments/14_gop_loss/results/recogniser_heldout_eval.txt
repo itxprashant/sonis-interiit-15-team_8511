@@ -1,0 +1,1 @@
+token ASR: 51247 steps, 75 min; held-out speakers, greedy CER (normalised, main or alt script at random): {'bho': (np.float64(0.2014), 1174), 'en': (np.float64(0.3971), 127), 'hi': (np.float64(0.2367), 1235), 'ta': (np.float64(0.2744), 1178)}

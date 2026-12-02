@@ -1,0 +1,26 @@
+{
+ "margin": 2.4127831235527992,
+ "base": "../muril-large-cased",
+ "parts": [
+  {
+   "dir": "span_r1",
+   "head": "proto",
+   "mark": false,
+   "from": "sense_large/runs/p5b_span_2.5e-4_e3_r1/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r6",
+   "head": "cls",
+   "mark": true,
+   "from": "sense_large/runs/p5b_pair_1e-4_e3_r6/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  }
+ ],
+ "note": "2-adapter large L12: span run 1 (lr 2.5e-4, 3 ep) + pair run 6 (arm a: lr 1e-4, 3 ep), MuRIL-large-cased shared base (symlink). Rule (declared before reading): over all 36 span r1-6 x pair r1-6 pairs, mean of the two with dear dropped, margin by the study's rule on dev-R tune, keep tune >= 290, best dev-S (95.13), ties lower span then lower pair run. Read: tune 290, dev-S 95.13, hold 111, eval validation 2 wrong."
+}

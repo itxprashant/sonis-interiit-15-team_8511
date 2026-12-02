@@ -1,0 +1,31 @@
+# part2_codebook_train (2026-11-27), arm B-it: round-1 B-it ckpt-40000 continued (--init_from: weights + EMA,
+# fresh optimizer) on round-1 vc.parquet + this root's Bhojpuri vc_bho.parquet at natural share (no upsampling).
+# Same config for our system (cache/train_cbt) and the voice-gain baseline (P2C_TRAIN=cache/train_vg): only the
+# Bhojpuri manifest differs. Budget (team): <= 4.2 h -> 8000 steps at the measured real rate (round 1, bs 16:
+# B-ws 0.531, B-it 0.554 steps/s). Batch size: re-probed 2026-11-27 (logs/train_seedvc/bench_*), rule in README.
+# Track B, arm B-it: Seed-VC v1 with the indic-transcribe-flex encoder as content encoder (1024-d, 12.5 Hz).
+# The length regulator's content_in_proj becomes 1024 -> 512 (new, 10x lr); every other weight is the released one.
+base_config: configs/presets/config_dit_mel_seed_uvit_whisper_small_wavenet.yml   # relative to third_party/seed-vc
+model_overrides:
+  length_regulator.in_channels: 1024
+train:
+  content: it
+  it_layer: -1            # last encoder layer (32); a probe may pick an earlier one
+  # Measured 2026-10-29 (A100-80GB, worst case 10 s ref + 15 s target, s/step | samples/s | peak GB):
+  #   bs 8: 0.94 | 8.50 | 15.1   bs 16: 1.79 | 8.93 | 26.2   bs 24: 2.63 | 9.14 | 37.2   bs 32: 3.46 | 9.25 | 48.3
+  # Knee at 16. Real census clips at bs 16: 1.69 s/step (0.593 steps/s), data wait 0.09 %, peak 24.8 GB
+  # -> 70k steps ~33 h.
+  batch_size: 16
+  steps: 8000            # budget 4.2 h at the measured rate
+  lr: 5.0e-5
+  weight_decay: 0.01
+  warmup: 500             # continuation from round 1 (plan, team-approved)
+  grad_clip: 10.0
+  ema: 0.999
+  cross_prob: 0.5
+  ref_sec: [3.0, 10.0]
+  max_target_sec: 15.0
+  num_workers: 3
+  log_every: 50
+  save_every: 2000
+  seed: 0

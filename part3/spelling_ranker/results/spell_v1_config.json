@@ -1,0 +1,105 @@
+{
+ "mode": "train",
+ "tagger_dir": "/path/to/workdir/member_b/rime-train/out/models/v1/models/V2_s1234",
+ "out_dir": "/path/to/workdir/member_b/ranker_head/out/spell_v1",
+ "train": [
+  "/path/to/workdir/member_b/ranker_head/work/spell_hi_train.jsonl",
+  "/path/to/workdir/member_b/ranker_head/work/spell_ta_train.jsonl"
+ ],
+ "dev": [
+  "/path/to/workdir/member_b/ranker_head/work/spell_hi_dev.jsonl",
+  "/path/to/workdir/member_b/ranker_head/work/spell_ta_dev.jsonl"
+ ],
+ "steps": 20000,
+ "bs": 32,
+ "lr": 0.0002,
+ "rank": 16,
+ "cap": 0,
+ "dev_cap": 5000,
+ "group": "lang",
+ "pll": null,
+ "eval_every": 2000,
+ "log": [
+  {
+   "step": 2000,
+   "n": 5000,
+   "ranker": 96.52,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 4000,
+   "n": 5000,
+   "ranker": 96.72,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 6000,
+   "n": 5000,
+   "ranker": 96.88,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 8000,
+   "n": 5000,
+   "ranker": 97.14,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 10000,
+   "n": 5000,
+   "ranker": 97.28,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 12000,
+   "n": 5000,
+   "ranker": 97.32,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 14000,
+   "n": 5000,
+   "ranker": 97.42,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 16000,
+   "n": 5000,
+   "ranker": 97.42,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 18000,
+   "n": 5000,
+   "ranker": 97.42,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  },
+  {
+   "step": 20000,
+   "n": 5000,
+   "ranker": 97.46,
+   "chance": 12.5,
+   "first": 85.92,
+   "n_first": 5000
+  }
+ ],
+ "seconds": 1571
+}

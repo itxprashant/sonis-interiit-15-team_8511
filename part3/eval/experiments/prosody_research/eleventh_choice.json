@@ -1,0 +1,10 @@
+{
+ "hi": {
+  "_note": "Read on 22 Nov 2026 (layer_pilot.py over prosody_hi_promptup_01 with prosody_spk_34), before any audio of cases_hi_v11: HtW331 passes S1-S6 (similarity +0.000 [-0.008, +0.008]; unmarked pauses -0.682 [-0.968, -0.413]) and keeps more of the voice than the confirmed HtW421 (+0.019 [+0.012, +0.026]); by the eighth line's rule for Hindi, a candidate for a Hindi round in the three held-out slow voices on cases_hi_v11 (eleventh_confirm_slow_hi_v1; two of three).",
+  "slow": "HtW331"
+ },
+ "ta": {
+  "_note": "Read on 22 Nov 2026 (layer_pilot.py over prosody_ta_promptup_01 with prosody_spk_33), before any audio of cases_ta_v11: HtW431 and HtW331 pass S1-S6 (similarity -0.009 [-0.016, -0.002] and -0.005 [-0.013, +0.002]; unmarked pauses -1.889 and -1.841); the higher similarity: HtW331 (the tightened prompt, the plan's held silences, pushes 3 / 3 and a push towards the voice alone at 1.0 from the prompt as served), carried to the three held-out Tamil slow voices on cases_ta_v11 (eleventh_confirm_slow_ta_v1; two of three).",
+  "slow": "HtW331"
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "what": "Listener precision measured at the mid-term on the mid-term version of the Bhojpuri manifest, which was built from the 27 h human-transcribed part of the pool only (10,452 of the 14,249 transcribed clips kept), against the PS baseline manifest. Not a measurement of the final manifests in manifests/.",
+  "items": 200,
+  "listeners_per_item": 2,
+  "precision_pipeline_pct": {"low": 78.0, "high": 78.5},
+  "precision_baseline_pct": {"low": 77.0, "high": 77.5},
+  "difference_95ci_includes_zero": true,
+  "source": "team mid-term report"
+}

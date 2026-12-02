@@ -1,0 +1,21 @@
+{
+  "system": "Part 4 pronunciation baseline: MMS-1b-all ASR round trip (1 - CER, word in transcript)",
+  "model": "facebook/mms-1b-all@3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+  "decoding": "greedy argmax per frame, no language model",
+  "device": "cpu",
+  "manifest": "../PART_4_DS/inputs/manifest.csv",
+  "manifest_sha256": "869d188afd1aade6ee4e6d2b62a12b1db61a7418b86f4d1ac7eb564140a6e514",
+  "rows": 213,
+  "fallbacks": [],
+  "neutral_by_language": {
+    "Hindi": 0.9391304347826087,
+    "Tamil": 0.9404195240016135
+  },
+  "command": "python -m baselines.pron_mms_roundtrip --input_manifest ../PART_4_DS/inputs/manifest.csv --output_scores baselines/validation/part4ds_scores.csv --details baselines/validation/part4ds_details.csv",
+  "date_utc": "2026-11-27T11:28:18+00:00",
+  "python": "3.11.17",
+  "torch": "2.15.0",
+  "transformers": "4.46.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "seconds": 2438.5
+}

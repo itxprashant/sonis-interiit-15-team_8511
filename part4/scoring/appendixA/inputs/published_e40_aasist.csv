@@ -1,0 +1,26 @@
+model,ckpt,protocol,test,n,value,ci_lo,ci_hi,utmos22,e31_raw,real_flagged_bonafide,tts_flagged_bonafide
+SSL-AASIST DF (first 64600 samples),df,first,real_kathbath_hi,50 real / 426 TTS,0.889,0.8546,0.9233,0.2369,0.9543,0.86,0.174
+SSL-AASIST DF (first 64600 samples),df,first,real_kathbath_ta,50 real / 314 TTS,0.8303,0.7705,0.8842,0.2003,0.8177,0.66,0.124
+SSL-AASIST DF (first 64600 samples),df,first,real_lahaja_hi,50 real / 426 TTS,0.6707,0.606,0.7311,0.1262,0.9254,0.18,0.174
+SSL-AASIST DF (first 64600 samples),df,first,real_vaani_hi_hi,50 real / 426 TTS,0.6146,0.524,0.6964,0.0515,0.9466,0.22,0.174
+SSL-AASIST DF (first 64600 samples),df,first,arena_hi,129 pairs,0.5349,0.4496,0.6202,0.6667,0.5736,,0.174
+SSL-AASIST DF (first 64600 samples),df,first,vq_hi,117 pairs,0.5385,0.4444,0.6239,0.6496,0.5812,,0.174
+SSL-AASIST DF (first 64600 samples),df,first,arena_hi_system_srcc,"7 systems (descriptive, no CI)",-0.1429,,,,,,
+SSL-AASIST DF (first 64600 samples),df,first,arena_ta,120 pairs,0.5583,0.475,0.65,0.4167,0.6417,,0.124
+SSL-AASIST DF (first 64600 samples),df,first,vq_ta,112 pairs,0.5893,0.4911,0.6786,0.4643,0.6429,,0.124
+SSL-AASIST DF (first 64600 samples),df,first,arena_ta_system_srcc,"5 systems (descriptive, no CI)",0.3,,,,,,
+SSL-AASIST DF (first 64600 samples),df,first,blizzard_tts_sys_srcc,"6 tests, 1040 clips, 6-9 TTS systems per test",0.2071,-0.1518,0.5102,0.4326,-0.2829,,
+SSL-AASIST DF (first 64600 samples),df,first,blizzard_nat_auc,"6 tests, 1040 clips, 6-9 TTS systems per test",0.9938,0.9833,0.9999,0.9868,0.9013,,
+SSL-AASIST DF (first 64600 samples),df,first,GEN,,0.6148,,,0.4124,0.7088,0.48,
+SSL-AASIST DF (first; complete-window subset),df,first_subset,real_kathbath_hi,50 real / 117 of 426 TTS,0.9108,0.8647,0.9513,,,,
+SSL-AASIST DF (mean; complete-window subset),df,mean_subset,real_kathbath_hi,50 real / 117 of 426 TTS,0.9164,0.859,0.9574,,,,
+SSL-AASIST DF (first; complete-window subset),df,first_subset,real_lahaja_hi,50 real / 117 of 426 TTS,0.707,0.6263,0.7846,,,,
+SSL-AASIST DF (mean; complete-window subset),df,mean_subset,real_lahaja_hi,50 real / 117 of 426 TTS,0.7526,0.6742,0.8221,,,,
+SSL-AASIST DF (first; complete-window subset),df,first_subset,real_vaani_hi_hi,50 real / 117 of 426 TTS,0.6515,0.5612,0.7433,,,,
+SSL-AASIST DF (mean; complete-window subset),df,mean_subset,real_vaani_hi_hi,50 real / 117 of 426 TTS,0.6774,0.5707,0.7669,,,,
+SSL-AASIST DF (first; complete-window subset),df,first_subset,arena_hi,21 pairs (both clips complete),0.5238,0.2857,0.7619,,,,
+SSL-AASIST DF (mean; complete-window subset),df,mean_subset,arena_hi,21 pairs (both clips complete),0.5238,0.3333,0.7143,,,,
+SSL-AASIST DF (first; complete-window subset),df,first_subset,real_kathbath_ta,50 real / 290 of 314 TTS,0.8265,0.7594,0.881,,,,
+SSL-AASIST DF (mean; complete-window subset),df,mean_subset,real_kathbath_ta,50 real / 290 of 314 TTS,0.7851,0.7172,0.848,,,,
+SSL-AASIST DF (first; complete-window subset),df,first_subset,arena_ta,101 pairs (both clips complete),0.5446,0.4455,0.6436,,,,
+SSL-AASIST DF (mean; complete-window subset),df,mean_subset,arena_ta,101 pairs (both clips complete),0.5248,0.4257,0.6238,,,,

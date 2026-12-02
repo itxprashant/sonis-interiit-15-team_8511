@@ -1,0 +1,188 @@
+{
+  "best_epoch": 10,
+  "epochs_run": 30,
+  "selection": "best validation accuracy",
+  "hyperparameters": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch": 256,
+    "epochs": 200,
+    "patience": 20,
+    "seed": 42
+  },
+  "splits": {
+    "train": {
+      "clips": 7000,
+      "hindi": 3500,
+      "bhojpuri": 3500
+    },
+    "valid": {
+      "clips": 1500,
+      "hindi": 750,
+      "bhojpuri": 750
+    },
+    "test": {
+      "clips": 1500,
+      "hindi": 750,
+      "bhojpuri": 750
+    }
+  },
+  "train": {
+    "clips": 7000,
+    "accuracy": 0.8937142857142857,
+    "accuracy_95ci_wilson": [
+      0.8862771146032675,
+      0.9007195689179082
+    ],
+    "balanced_accuracy": 0.8937142857142857,
+    "macro_f1": 0.8936342639491066,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        3032,
+        468
+      ],
+      [
+        276,
+        3224
+      ]
+    ]
+  },
+  "valid": {
+    "clips": 1500,
+    "accuracy": 0.8313333333333334,
+    "accuracy_95ci_wilson": [
+      0.8115424654730142,
+      0.8494314651030789
+    ],
+    "balanced_accuracy": 0.8313333333333333,
+    "macro_f1": 0.8313296600681526,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        620,
+        130
+      ],
+      [
+        123,
+        627
+      ]
+    ]
+  },
+  "test": {
+    "clips": 1500,
+    "accuracy": 0.8153333333333334,
+    "accuracy_95ci_wilson": [
+      0.7948998866375717,
+      0.8341557857215672
+    ],
+    "balanced_accuracy": 0.8153333333333334,
+    "macro_f1": 0.8153096108789084,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        620,
+        130
+      ],
+      [
+        147,
+        603
+      ]
+    ]
+  },
+  "test_by_district": [
+    {
+      "label": "bhojpuri",
+      "district": "Deoria",
+      "size": 215,
+      "mean": 0.8744
+    },
+    {
+      "label": "bhojpuri",
+      "district": "EastChamparan",
+      "size": 40,
+      "mean": 1.0
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Ghazipur",
+      "size": 60,
+      "mean": 0.9667
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Gopalganj",
+      "size": 28,
+      "mean": 0.8571
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Gorakhpur",
+      "size": 214,
+      "mean": 0.7523
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Kaimur",
+      "size": 31,
+      "mean": 1.0
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Muzaffarpur",
+      "size": 60,
+      "mean": 0.9833
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Saran",
+      "size": 62,
+      "mean": 0.4355
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Sitamarhi",
+      "size": 20,
+      "mean": 0.7
+    },
+    {
+      "label": "bhojpuri",
+      "district": "Varanasi",
+      "size": 20,
+      "mean": 0.9
+    },
+    {
+      "label": "hindi",
+      "district": "Jamtara",
+      "size": 451,
+      "mean": 0.8248
+    },
+    {
+      "label": "hindi",
+      "district": "Sahebganj",
+      "size": 299,
+      "mean": 0.7726
+    }
+  ],
+  "sklearn_crosscheck": {
+    "C": 0.01,
+    "valid_macro_f1": 0.8166626739871223,
+    "test": {
+      "clips": 1500,
+      "accuracy": 0.804,
+      "accuracy_95ci_wilson": [
+        0.7831450956641699,
+        0.8233018104579599
+      ],
+      "balanced_accuracy": 0.804,
+      "macro_f1": 0.8039944247303035,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          599,
+          151
+        ],
+        [
+          143,
+          607
+        ]
+      ]
+    }
+  }
+}

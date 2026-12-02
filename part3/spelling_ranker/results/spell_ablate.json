@@ -1,0 +1,36 @@
+{
+ "a": 1.8416677713394165,
+ "agent": {
+  "n": 163,
+  "IndicXlit first choice": 68.7,
+  "full": 98.2,
+  "no IndicXlit score": 95.1,
+  "no sentence (word alone)": 89.6,
+  "no typed spelling": 98.2,
+  "no sentence, no score": 80.4,
+  "2 words each side": 98.8,
+  "LoRA off": 84.7
+ },
+ "hi": {
+  "n": 400,
+  "IndicXlit first choice": 75.5,
+  "full": 97.8,
+  "no IndicXlit score": 95.5,
+  "no sentence (word alone)": 93.5,
+  "no typed spelling": 97.2,
+  "no sentence, no score": 84.0,
+  "2 words each side": 97.0,
+  "LoRA off": 86.5
+ },
+ "ta": {
+  "n": 400,
+  "IndicXlit first choice": 93.2,
+  "full": 96.8,
+  "no IndicXlit score": 92.5,
+  "no sentence (word alone)": 94.2,
+  "no typed spelling": 96.8,
+  "no sentence, no score": 82.2,
+  "2 words each side": 97.2,
+  "LoRA off": 94.5
+ }
+}

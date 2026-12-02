@@ -1,0 +1,279 @@
+{
+  "clips": 4000,
+  "evaluation_target": "captioner_pseudo_labels_not_human_ground_truth",
+  "split_counts": {
+    "train": 2800,
+    "validation": 600,
+    "test": 600
+  },
+  "split_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "architecture": "frozen_encoder_masked_mean_std_2048_to_linear_heads",
+  "tasks": {
+    "speech_style": {
+      "classes": [
+        "conversational_speech",
+        "read_speech"
+      ],
+      "all_label_counts": {
+        "read_speech": 3014,
+        "conversational_speech": 982,
+        "unclear": 4
+      },
+      "split_label_counts": {
+        "train": {
+          "read_speech": 2108,
+          "conversational_speech": 689
+        },
+        "validation": {
+          "read_speech": 451,
+          "conversational_speech": 149
+        },
+        "test": {
+          "read_speech": 455,
+          "conversational_speech": 144
+        }
+      },
+      "best_epoch": 1,
+      "status": "trained",
+      "validation_macro_f1": 0.7045808208519744,
+      "validation": {
+        "accuracy": 0.73,
+        "balanced_accuracy": 0.779952082620277,
+        "macro_f1": 0.7045808208519744,
+        "majority_baseline_accuracy": 0.7516666666666667,
+        "classification_report": {
+          "conversational_speech": {
+            "precision": 0.4763636363636364,
+            "recall": 0.8791946308724832,
+            "f1-score": 0.6179245283018868,
+            "support": 149.0
+          },
+          "read_speech": {
+            "precision": 0.9446153846153846,
+            "recall": 0.6807095343680709,
+            "f1-score": 0.7912371134020618,
+            "support": 451.0
+          },
+          "accuracy": 0.73,
+          "macro avg": {
+            "precision": 0.7104895104895105,
+            "recall": 0.779952082620277,
+            "f1-score": 0.7045808208519744,
+            "support": 600.0
+          },
+          "weighted avg": {
+            "precision": 0.8283328671328671,
+            "recall": 0.73,
+            "f1-score": 0.7481978214355184,
+            "support": 600.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            131,
+            18
+          ],
+          [
+            144,
+            307
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.6844741235392321,
+        "balanced_accuracy": 0.7211080586080586,
+        "macro_f1": 0.65238257537376,
+        "majority_baseline_accuracy": 0.7595993322203672,
+        "classification_report": {
+          "conversational_speech": {
+            "precision": 0.4175824175824176,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.5467625899280576,
+            "support": 144.0
+          },
+          "read_speech": {
+            "precision": 0.9079754601226994,
+            "recall": 0.6505494505494506,
+            "f1-score": 0.7580025608194623,
+            "support": 455.0
+          },
+          "accuracy": 0.6844741235392321,
+          "macro avg": {
+            "precision": 0.6627789388525585,
+            "recall": 0.7211080586080586,
+            "f1-score": 0.65238257537376,
+            "support": 599.0
+          },
+          "weighted avg": {
+            "precision": 0.7900846452215298,
+            "recall": 0.6844741235392321,
+            "f1-score": 0.7072203307554185,
+            "support": 599.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            114,
+            30
+          ],
+          [
+            159,
+            296
+          ]
+        ]
+      }
+    },
+    "perceived_voice_gender": {
+      "classes": [
+        "male",
+        "female"
+      ],
+      "all_label_counts": {
+        "female": 1287,
+        "male": 2710,
+        "unclear": 3
+      },
+      "split_label_counts": {
+        "train": {
+          "female": 897,
+          "male": 1901
+        },
+        "validation": {
+          "female": 195,
+          "male": 405
+        },
+        "test": {
+          "female": 195,
+          "male": 404
+        }
+      },
+      "best_epoch": 59,
+      "status": "trained",
+      "validation_macro_f1": 0.8974358974358975,
+      "validation": {
+        "accuracy": 0.9066666666666666,
+        "balanced_accuracy": 0.9135802469135803,
+        "macro_f1": 0.8974358974358975,
+        "majority_baseline_accuracy": 0.675,
+        "classification_report": {
+          "male": {
+            "precision": 0.9653333333333334,
+            "recall": 0.8938271604938272,
+            "f1-score": 0.9282051282051282,
+            "support": 405.0
+          },
+          "female": {
+            "precision": 0.8088888888888889,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.8666666666666667,
+            "support": 195.0
+          },
+          "accuracy": 0.9066666666666666,
+          "macro avg": {
+            "precision": 0.8871111111111112,
+            "recall": 0.9135802469135803,
+            "f1-score": 0.8974358974358975,
+            "support": 600.0
+          },
+          "weighted avg": {
+            "precision": 0.914488888888889,
+            "recall": 0.9066666666666666,
+            "f1-score": 0.9082051282051282,
+            "support": 600.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            362,
+            43
+          ],
+          [
+            13,
+            182
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8931552587646077,
+        "balanced_accuracy": 0.9022213759837523,
+        "macro_f1": 0.8834318519059088,
+        "majority_baseline_accuracy": 0.674457429048414,
+        "classification_report": {
+          "male": {
+            "precision": 0.9619565217391305,
+            "recall": 0.8762376237623762,
+            "f1-score": 0.917098445595855,
+            "support": 404.0
+          },
+          "female": {
+            "precision": 0.7835497835497836,
+            "recall": 0.9282051282051282,
+            "f1-score": 0.8497652582159625,
+            "support": 195.0
+          },
+          "accuracy": 0.8931552587646077,
+          "macro avg": {
+            "precision": 0.872753152644457,
+            "recall": 0.9022213759837523,
+            "f1-score": 0.8834318519059088,
+            "support": 599.0
+          },
+          "weighted avg": {
+            "precision": 0.9038775335138841,
+            "recall": 0.8931552587646077,
+            "f1-score": 0.8951786266658398,
+            "support": 599.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            354,
+            50
+          ],
+          [
+            14,
+            181
+          ]
+        ]
+      }
+    },
+    "emotion": {
+      "classes": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry"
+      ],
+      "all_label_counts": {
+        "neutral": 3988,
+        "happy": 6,
+        "unclear": 3,
+        "sad": 3
+      },
+      "split_label_counts": {
+        "train": {
+          "neutral": 2792,
+          "happy": 4,
+          "sad": 2
+        },
+        "validation": {
+          "neutral": 598,
+          "happy": 1,
+          "sad": 1
+        },
+        "test": {
+          "neutral": 598,
+          "happy": 1
+        }
+      },
+      "status": "skipped_insufficient_classes_or_validation",
+      "missing_train_classes": [
+        "angry"
+      ]
+    }
+  }
+}

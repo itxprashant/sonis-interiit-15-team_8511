@@ -1,0 +1,1016 @@
+{
+ "clips": [
+  {
+   "code": "01bf72",
+   "input": "Ji bilkul Mira, main aapki complaint senior team ko bhej raha hoon. 27/06 ko Arr. time aur Stn. ki details check karke hum aapko ek ghante mein update denge.",
+   "item": "abbr:hi-en:068",
+   "pair": "hi-en",
+   "spoken": "जी बिल्कुल मीरा, मैं आपकी complaint senior team को भेज रहा हूं। सत्ताईस जून को Arr. time और Stn. की details check करके हम आपको एक ghante में update देंगे।",
+   "system": "current",
+   "wav": "63fe605483136e30.wav"
+  },
+  {
+   "code": "f838e5",
+   "input": "Ji bilkul Mira, main aapki complaint senior team ko bhej raha hoon. 27/06 ko Arr. time aur Stn. ki details check karke hum aapko ek ghante mein update denge.",
+   "item": "abbr:hi-en:068",
+   "pair": "hi-en",
+   "spoken": "जी बिल्कुल मीरा, मैं आपकी कंप्लेंट सीनियर टीम को भेज रहा हूँ। सत्ताईस जून को आरival टाइम और स्टेशन की डिटेल्स चेक करके हम आपको एक घंटे में अपडेट देंगे।",
+   "system": "baseline",
+   "wav": "2ba7143c376068d4.wav"
+  },
+  {
+   "code": "38d58a",
+   "input": "Ji bilkul, aapke number 90695-65856 par 657723 OTP bhej diya gaya hai. Isko enter karte hi aapka Rs. 46,030/- ka pending bill payment process ho jayega. Please check karke confirm karein.",
+   "item": "grid:hi-en:103",
+   "pair": "hi-en",
+   "spoken": "जी बिल्कुल, आपके नंबर nine zero six nine five, six five eight five six पर six five seven seven two three O T P भेज दिया गया है। इसको enter करते ही आपका छियालीस हज़ार तीस रुपये का pending bill payment process हो जाएगा। Please check करके confirm करें।",
+   "system": "current",
+   "wav": "9f39b4d7aac639b7.wav"
+  },
+  {
+   "code": "6e6d60",
+   "input": "Ji bilkul, aapke number 90695-65856 par 657723 OTP bhej diya gaya hai. Isko enter karte hi aapka Rs. 46,030/- ka pending bill payment process ho jayega. Please check karke confirm karein.",
+   "item": "grid:hi-en:103",
+   "pair": "hi-en",
+   "spoken": "जी बिल्कुल, आपके नंबर नाइन जीरो सिक्स नाइन फाइव, सिक्स फाइव एट फाइव सिक्स पर सिक्स फाइव सेवन सेवन टू थ्री ओ टी पी भेज दिया गया है। इसे एंटर करते ही आपका रुपी फोर्टी सिक्स थाउजेंड थर्टी का पेंडिंग बिल पेमेंट प्रोसेस हो जाएगा। प्लीज चेक करके कन्फर्म करीं।",
+   "system": "baseline",
+   "wav": "3c38cc82ff2fd528.wav"
+  },
+  {
+   "code": "d3ea8f",
+   "input": "Abhi aapke card XXXXXX5540 par ₹18.5L ki EMI successfully set ho gayi hai. Iska confirmation message aapko 11:50 baje tak mil jayega, please apna registered mobile number check karte rahiye.",
+   "item": "grid:hi-en:072",
+   "pair": "hi-en",
+   "spoken": "अभी आपके card X X X X X X five five four zero पर साढ़े अठारह लाख रुपये की E M I successfully set हो गई है। इसका confirmation message आपको ग्यारह बजकर पचास मिनट तक मिल जाएगा, please अपना registered mobile number check करते रहिए।",
+   "system": "current",
+   "wav": "9249e80185c2b8a4.wav"
+  },
+  {
+   "code": "ad24f7",
+   "input": "Abhi aapke card XXXXXX5540 par ₹18.5L ki EMI successfully set ho gayi hai. Iska confirmation message aapko 11:50 baje tak mil jayega, please apna registered mobile number check karte rahiye.",
+   "item": "grid:hi-en:072",
+   "pair": "hi-en",
+   "spoken": "अबी आपके कार्ड एक्स एक्स एक्स एक्स एक्स एक्स पांच पांच चार शून्य पर अठारह दशमलव पांच लाख रुपए की ई एम आई सक्सेसफुली सेट हो गई है। इसका कन्फर्मेशन मैसेज आपको ग्यारह बाजे पचास मिनट तक मिल जाएगा, प्लीज अपना रजिस्टर्ड मोबाइल नंबर चेक करते रहिये।",
+   "system": "baseline",
+   "wav": "982c28b8f09e5b67.wav"
+  },
+  {
+   "code": "af6e67",
+   "input": "Apne documents upload kar dijiye Rita. Account 35303151510428 ke liye aap ya toh Dr. Shruti Parekh se sign-off le lijiye ya phir direct bank branch visit kijiye. Bataiye aapko kaunsa option sahi lag raha hai?",
+   "item": "grid:hi-en:124",
+   "pair": "hi-en",
+   "spoken": "अपने documents upload कर दीजिए रीता। Account three five three zero three one five one five one zero four two eight के लिए आप या तो Doctor श्रुति पारेख से sign-off ले लीजिए या फिर direct bank branch visit कीजिए। बताइए आपको कौनसा option सही लग रहा है?",
+   "system": "current",
+   "wav": "df7dd49e8c8b48b5.wav"
+  },
+  {
+   "code": "1a4fa3",
+   "input": "Apne documents upload kar dijiye Rita. Account 35303151510428 ke liye aap ya toh Dr. Shruti Parekh se sign-off le lijiye ya phir direct bank branch visit kijiye. Bataiye aapko kaunsa option sahi lag raha hai?",
+   "item": "grid:hi-en:124",
+   "pair": "hi-en",
+   "spoken": "अपने डॉक्यूमेंट्स अपलोड कर दीजिये रीता। अकाउंट तीन पाँच तीन शून्य तीन एक पाँच एक शून्य चार दो आठ के लिए आप या तो डॉक्टर श्रुति परेख से साइन ऑफ ले लीजिये या फिर डायरेक्ट बैंक ब्रांच विजिट कीजिये। बताइये आपको कौन सा ऑप्शन सही लग रहा है?",
+   "system": "baseline",
+   "wav": "2dc80ce5fb5acf13.wav"
+  },
+  {
+   "code": "052316",
+   "input": "Abhi aap 1/3 balance transfer kar sakte hain, bas Terms & Conditions check kar lijiye. Payment ke liye 6517452940@upi use karein, process turant ho jayega.",
+   "item": "balance:hi-en:0045",
+   "pair": "hi-en",
+   "spoken": "अभी आप एक बटा तीन balance transfer कर सकते हैं, बस Terms and Conditions check कर लीजिए। Payment के लिए six five one seven four five two nine four zero at U P I use करें, process तुरंत हो जाएगा।",
+   "system": "current",
+   "wav": "3d8beb657570c762.wav"
+  },
+  {
+   "code": "7c329c",
+   "input": "Abhi aap 1/3 balance transfer kar sakte hain, bas Terms & Conditions check kar lijiye. Payment ke liye 6517452940@upi use karein, process turant ho jayega.",
+   "item": "balance:hi-en:0045",
+   "pair": "hi-en",
+   "spoken": "अभी आप वन थर्ड बैलेंस ट्रांसफर कर सकते हैं, बस टर्म्स एंड कंडीशंस चेक कर लीजिए। पेमेंट के लिए सिक्स फाइव वन सेवन फोर फाइव टू नाइन फोर जीरो एट यू पी आई यूज़ करें, प्रोसेस तुरंत हो जाएगा।",
+   "system": "baseline",
+   "wav": "98cf6b50b51dd2dd.wav"
+  },
+  {
+   "code": "676d7b",
+   "input": "Prof. Shivam se appointment lene ke liye pehle 98765-43210, sorry, 9876543210 pe call karein, phir apna patient ID batayein aur available slot book kar lijiye. Bas itna hi karna hai.",
+   "item": "trap:hi-en:C15_self_correction:1",
+   "pair": "hi-en",
+   "spoken": "Professor शिवम से appointment लेने के लिए पहले nine eight seven six five, four three two one zero, sorry, nine eight seven six five, four three two one zero पे call करें, फिर अपना patient I D बताएँ और available slot book कर लीजिए। बस इतना ही करना है।",
+   "system": "current",
+   "wav": "690cf1fe4fc349fd.wav"
+  },
+  {
+   "code": "bc1717",
+   "input": "Prof. Shivam se appointment lene ke liye pehle 98765-43210, sorry, 9876543210 pe call karein, phir apna patient ID batayein aur available slot book kar lijiye. Bas itna hi karna hai.",
+   "item": "trap:hi-en:C15_self_correction:1",
+   "pair": "hi-en",
+   "spoken": "प्रोफेसर शिवम से अपॉइंटमेंट लेने के लिए पहले नाइन एट सेवन सिक्स फाइव, फोर थ्री टू वन जीरो, सॉरी, नाइन एट सेवन सिक्स फाइव फोर थ्री टू वन जीरो पर कॉल करें, फिर अपना पेशेंट आई डी बताएं और अवेलेबल स्लॉट बुक कर लिजिए। बस इतना ही करना है।",
+   "system": "baseline",
+   "wav": "17eb963ebdc8768c.wav"
+  },
+  {
+   "code": "306799",
+   "input": "Routine checkup ka time ho gaya hai, UHID 17067160. Nurse ne report bheji hai, vitals and lab values: BP 150/100, HbA1c 7.2%. Aap please doctor se consult kar lijiye, ye readings thodi high hain.",
+   "item": "trap:hi-en:C03_vitals_lab:3",
+   "pair": "hi-en",
+   "spoken": "Routine checkup का time हो गया है, U H I D one seven zero six seven one six zero. Nurse ने report भेजी है, vitals and lab values: B P one hundred fifty by one hundred, H B A one C सात दशमलव दो प्रतिशत। आप please doctor से consult कर लीजिए, ये readings थोड़ी high हैं।",
+   "system": "current",
+   "wav": "311503d4b1a90468.wav"
+  },
+  {
+   "code": "d4d660",
+   "input": "Routine checkup ka time ho gaya hai, UHID 17067160. Nurse ne report bheji hai, vitals and lab values: BP 150/100, HbA1c 7.2%. Aap please doctor se consult kar lijiye, ye readings thodi high hain.",
+   "item": "trap:hi-en:C03_vitals_lab:3",
+   "pair": "hi-en",
+   "spoken": "रूटीन चेकअप का टाइम हो गया है, यू एच आई डी वन सेवन जीरो सिक्स सेवन वन सिक्स जीरो। नर्स ने रिपोर्ट भेजी है, वाइटल्स एंड लैब वैल्यूज, बी पी वन फाइव जीरो स्लैश वन जीरो जीरो, एच बी ए वन सी सेवन पॉइंट टू पर्सेंट। आप प्लीज डॉक्टर से कंसल्ट कर लीजिए, ये रीडिंग्स थोड़ी हाई हैं।",
+   "system": "baseline",
+   "wav": "43e482d4111b671d.wav"
+  },
+  {
+   "code": "49efab",
+   "input": "Mumbai mein aapke saving account ke liye minimum balance requirements different ho sakte hain. Generally, it ranges between ₹2,500 to ₹10,000 for metro branches. Aapka specific branch kya hai?",
+   "item": "cucom_agent:14d50bbbd6f0",
+   "pair": "hi-en",
+   "spoken": "मुंबई में आपके saving account के लिए minimum balance requirements different हो सकते हैं। Generally, it ranges between two thousand five hundred rupees to ten thousand rupees for metro branches. आपका specific branch क्या है?",
+   "system": "current",
+   "wav": "08089652b4d787ca.wav"
+  },
+  {
+   "code": "546338",
+   "input": "Mumbai mein aapke saving account ke liye minimum balance requirements different ho sakte hain. Generally, it ranges between ₹2,500 to ₹10,000 for metro branches. Aapka specific branch kya hai?",
+   "item": "cucom_agent:14d50bbbd6f0",
+   "pair": "hi-en",
+   "spoken": "मुंबई में आपके सेविंग अकाउंट के लिए मिनिमम बैलेंस रिक्वायरमेंट्स अलग-अलग हो सकते हैं। जेनरली, इट रेंजेस बिटवीन टू थाउजेंड फाइव हंड्रेड रुपीज टू टेन थाउजेंड रुपीज फॉर मेट्रो ब्रांचेस। आपका स्पेसिफिक ब्रांच क्या है?",
+   "system": "baseline",
+   "wav": "ba07fe74a2e5e795.wav"
+  },
+  {
+   "code": "be45e8",
+   "input": "Sir, main aapki Cap. Omez 20 1-0-0 x 5 days ki delivery delay ka issue senior team ko escalate kar raha hoon. Aapko 7th Nov 2025 tak saari medicines ghar pe mil jayengi, please wait karein.",
+   "item": "trap:hi-en:C02_prescription_dosage:2",
+   "pair": "hi-en",
+   "spoken": "Sir, मैं आपकी Cap. Omez बीस एक शून्य शून्य x पाँच days की delivery delay का issue senior team को escalate कर रहा हूं। आपको सात नवंबर दो हज़ार पच्चीस तक सारी medicines घर पे मिल जाएंगी, please wait करें।",
+   "system": "current",
+   "wav": "e4ceeacf895b3d50.wav"
+  },
+  {
+   "code": "98073e",
+   "input": "Sir, main aapki Cap. Omez 20 1-0-0 x 5 days ki delivery delay ka issue senior team ko escalate kar raha hoon. Aapko 7th Nov 2025 tak saari medicines ghar pe mil jayengi, please wait karein.",
+   "item": "trap:hi-en:C02_prescription_dosage:2",
+   "pair": "hi-en",
+   "spoken": "Sir, main aapki Cap Omez twenty one zero zero x five days ki delivery delay ka issue senior team ko escalate kar raha hoon. Aapko seventh November, two thousand twenty five tak saari medicines ghar pe mil jayengi, please wait karein.",
+   "system": "baseline",
+   "wav": "187bf56b685e4181.wav"
+  },
+  {
+   "code": "1aeef4",
+   "input": "Okay, I see. Aapka registered mobile number 7544033719 hai. Mai samajh sakti hu ki aap frustrated ho rahe hain. I will check the status of your credit card statement. Just give me a moment.",
+   "item": "cucom_agent:e4b2e41e6d7c",
+   "pair": "hi-en",
+   "spoken": "Okay, I see. आपका registered mobile number seven five four four zero, three three seven one nine है। मै समझ सकती हूं की आप frustrated हो रहे हैं। I will check the status of your credit card statement. Just give me a moment.",
+   "system": "current",
+   "wav": "52594c454a26565d.wav"
+  },
+  {
+   "code": "44ffec",
+   "input": "Okay, I see. Aapka registered mobile number 7544033719 hai. Mai samajh sakti hu ki aap frustrated ho rahe hain. I will check the status of your credit card statement. Just give me a moment.",
+   "item": "cucom_agent:e4b2e41e6d7c",
+   "pair": "hi-en",
+   "spoken": "ठीक है, मैं समझ गई। आपका रजिस्टर्ड मोबाइल नंबर सात पाँच चार चार शून्य तीन तीन सात एक नौ है। मैं समझ सकती हूँ कि आप फ्रस्ट्रेटेड हो रहे हैं। मैं आपके क्रेडिट कार्ड स्टेटमेंट का स्टेटस चेक करूँगी। बस मुझे एक पल दीजिये।",
+   "system": "baseline",
+   "wav": "cadffd7104798ce3.wav"
+  },
+  {
+   "code": "65d21c",
+   "input": "sir main ye case senior team ko bhej raha hoon kyunki 4 passengers ke liye 25 kg baggage limit aur ₹20,000 se ₹60,000 refund ka issue hai",
+   "item": "balance:hi-en:0349",
+   "pair": "hi-en",
+   "spoken": "sir मैं ये case senior team को भेज रहा हूं क्योंकि चार passengers के लिए पच्चीस किलो baggage limit और बीस हज़ार रुपये से साठ हज़ार रुपये refund का issue है",
+   "system": "current",
+   "wav": "57b3af9163b171f6.wav"
+  },
+  {
+   "code": "d3cc80",
+   "input": "sir main ye case senior team ko bhej raha hoon kyunki 4 passengers ke liye 25 kg baggage limit aur ₹20,000 se ₹60,000 refund ka issue hai",
+   "item": "balance:hi-en:0349",
+   "pair": "hi-en",
+   "spoken": "Sir, main ye case senior team ko bhej raha hoon kyunki four passengers ke liye twenty five kilogram baggage limit aur twenty thousand rupees se sixty thousand rupees refund ka issue hai.",
+   "system": "baseline",
+   "wav": "2394e9481699058a.wav"
+  },
+  {
+   "code": "d3508b",
+   "input": "Sure, Rakesh ji. Aapne Axis Long Term Equity Fund mein ₹1,00,000 invest kiya tha, jiska current value ₹1,10,000 hai. Phir HDFC Top 100 fund mein ₹80,000 invest kiye the, jiska abhi value ₹90,000 hai.",
+   "item": "cucom_agent:f9b247c4e360",
+   "pair": "hi-en",
+   "spoken": "Sure, राकेश जी। आपने Axis Long Term Equity Fund में एक लाख रुपये invest किया था, जिस्का current value एक लाख दस हज़ार रुपये है। फिर H D F C Top one hundred fund में अस्सी हज़ार रुपये invest किए थे, जिस्का अभी value नब्बे हज़ार रुपये है।",
+   "system": "current",
+   "wav": "49588bdc47164b31.wav"
+  },
+  {
+   "code": "9d6693",
+   "input": "Sure, Rakesh ji. Aapne Axis Long Term Equity Fund mein ₹1,00,000 invest kiya tha, jiska current value ₹1,10,000 hai. Phir HDFC Top 100 fund mein ₹80,000 invest kiye the, jiska abhi value ₹90,000 hai.",
+   "item": "cucom_agent:f9b247c4e360",
+   "pair": "hi-en",
+   "spoken": "श्योर, राकेश जी। आपने एक्सिस लॉन्ग टर्म इक्विटी फंड में एक लाख रुपये इन्वेस्ट किया था, जिसका करंट वैल्यू एक लाख दस हज़ार रुपये है। फिर एच डी एफ सी टॉप वन हंड्रेड फंड में अस्सी हज़ार रुपये इन्वेस्ट किए थे, जिसका अभी वैल्यू नब्बे हज़ार रुपये है।",
+   "system": "baseline",
+   "wav": "7592e71aed60c30b.wav"
+  },
+  {
+   "code": "ce7050",
+   "input": "Okay, 12th July ko 'XYZ fund' mein ₹50,000 ka transaction. Online banking mein aapko yeh dikha. I understand your frustration. Don't worry, we will definitely look into this.",
+   "item": "cucom_agent:9759cb83ca6b",
+   "pair": "hi-en",
+   "spoken": "Okay, बारह जुलाई को एक्सज फंड' में पचास हज़ार रुपये का transaction. Online banking में आपको ये दिखा। I understand your frustration. Don't worry, we will definitely look into this.",
+   "system": "current",
+   "wav": "51dd4778d6530c21.wav"
+  },
+  {
+   "code": "908717",
+   "input": "Okay, 12th July ko 'XYZ fund' mein ₹50,000 ka transaction. Online banking mein aapko yeh dikha. I understand your frustration. Don't worry, we will definitely look into this.",
+   "item": "cucom_agent:9759cb83ca6b",
+   "pair": "hi-en",
+   "spoken": "ठीक है, बारह जुलाई को एक्स वाई ज़ेड फंड में पचास हज़ार रुपये का ट्रांजैक्शन। ऑनलाइन बैंकिंग में आपको यह दिखाई देगा। आई अंडरस्टैंड योर फ्रस्ट्रेशन। डोंट वरी, वी विल डेफिनिटली लुक इनटू दिस।",
+   "system": "baseline",
+   "wav": "8254c312e1c914b3.wav"
+  },
+  {
+   "code": "199f48",
+   "input": "Sorry for delay. Aapki policy POL/243720348 ka claim Feb 15 tak aayega. Aap Rs 1.5 lakh ka partial payment lena chahte hain ya full settlement? Batayein ya +91-7593970127 par call karein.",
+   "item": "grid:hi-en:088",
+   "pair": "hi-en",
+   "spoken": "Sorry for delay. आपकी policy P O L, two four three seven two zero three four eight का claim पंद्रह फरवरी तक आएगा। आप डेढ़ लाख रुपये का partial payment लेना चाहते हैं या full settlement? बताएँ या plus nine one, seven five nine three nine seven zero one two seven पर call करें।",
+   "system": "current",
+   "wav": "8df0109488789ae7.wav"
+  },
+  {
+   "code": "aba718",
+   "input": "Sorry for delay. Aapki policy POL/243720348 ka claim Feb 15 tak aayega. Aap Rs 1.5 lakh ka partial payment lena chahte hain ya full settlement? Batayein ya +91-7593970127 par call karein.",
+   "item": "grid:hi-en:088",
+   "pair": "hi-en",
+   "spoken": "क्षमा करें, देरी के लिए। आपकी पॉलिसी, पी ओ एल स्लैश दो चार तीन सात दो शून्य तीन चार आठ, का क्लेम पंद्रह फरवरी तक आएगा। आप एक दशमलव पाँच लाख रुपये का पार्शियल पेमेंट लेना चाहते हैं, या फुल सेटलमेंट? बताएं, या प्लस नाइन वन, सात पांच नौ तीन नौ सात शून्य एक दो सात पर कॉल करें।",
+   "system": "baseline",
+   "wav": "c8ea026ee8c51f85.wav"
+  },
+  {
+   "code": "658ca9",
+   "input": "Kripya check karein, aapke bill se ₹1,000 deduct hue hain kyunki aapne do 500 ke notes diye the, isliye balance amount adjust kar diya gaya hai.",
+   "item": "trap:hi-en:C27_number_words_next_to_digits:0",
+   "pair": "hi-en",
+   "spoken": "कृपया check करें, आपके bill से एक हज़ार रुपये deduct हुए हैं क्योंकि आपने दो पाँच सौ रुपये के notes दिए थे, इसलिए balance amount adjust कर दिया गया है।",
+   "system": "current",
+   "wav": "355470f4588ba4a4.wav"
+  },
+  {
+   "code": "13b9fe",
+   "input": "Kripya check karein, aapke bill se ₹1,000 deduct hue hain kyunki aapne do 500 ke notes diye the, isliye balance amount adjust kar diya gaya hai.",
+   "item": "trap:hi-en:C27_number_words_next_to_digits:0",
+   "pair": "hi-en",
+   "spoken": "कृपया चेक करें, आपके बिल से एक हज़ार रुपये डिडक्ट हुए हैं क्योंकि आपने दो पाँच सौ के नोट्स दिए थे, इसलिए बैलेंस अमाउंट एडजस्ट कर दिया गया है।",
+   "system": "baseline",
+   "wav": "5edf6eaa9743fa25.wav"
+  },
+  {
+   "code": "a99612",
+   "input": "Abhi aapki ticket ka refund process ho raha hai. Isme 2½ din lag sakte hain aur total amount ₹5,000-10,000 hoga. Aap apna boarding pass 10th counter se collect kar lijiye.",
+   "item": "balance:hi-en:0009",
+   "pair": "hi-en",
+   "spoken": "अभी आपकी ticket का refund process हो रहा है। इसमें ढाई din लग सकते हैं और total amount पाँच हज़ार से दस हज़ार रुपये होगा। आप अपना boarding pass दसवां counter से collect कर लीजिए।",
+   "system": "current",
+   "wav": "7a2f2b134b7f2dbb.wav"
+  },
+  {
+   "code": "da6411",
+   "input": "Abhi aapki ticket ka refund process ho raha hai. Isme 2½ din lag sakte hain aur total amount ₹5,000-10,000 hoga. Aap apna boarding pass 10th counter se collect kar lijiye.",
+   "item": "balance:hi-en:0009",
+   "pair": "hi-en",
+   "spoken": "अभी आपकी टिकट का रिफंड प्रोसेस हो रहा है। इसमें दो और आधे दिन लग सकते हैं और टोटल अमाउंट पांच हज़ार से दस हज़ार रुपये होगा। आप अपना बोर्डिंग पास टेंथ काउंटर से कलेक्ट कर लीजिए।",
+   "system": "baseline",
+   "wav": "2f68de09cd8561b5.wav"
+  },
+  {
+   "code": "1f9a67",
+   "input": "Good news, aapka account verify ho gaya hai. Ab Android 14 pe version 4.2.1 update karein aur screen par 702988 enter karke login process complete kar lijiye.",
+   "item": "trap:hi-en:C10_versions_addresses:0",
+   "pair": "hi-en",
+   "spoken": "Good news, आपका account verify हो गया है। अब Android fourteen पे version four, two, one update करें और screen पर seven zero two nine eight eight enter करके login process complete कर लीजिए।",
+   "system": "current",
+   "wav": "e771e8235121e53b.wav"
+  },
+  {
+   "code": "59c060",
+   "input": "Good news, aapka account verify ho gaya hai. Ab Android 14 pe version 4.2.1 update karein aur screen par 702988 enter karke login process complete kar lijiye.",
+   "item": "trap:hi-en:C10_versions_addresses:0",
+   "pair": "hi-en",
+   "spoken": "Good news, आपका अकाउंट वेरीफाई हो गया है। अब एंड्रॉइड फोर्टीन पर वर्जन फोर पॉइंट टू पॉइंट वन अपडेट करें और स्क्रीन पर सेवन जीरो टू नाइन एट एट एंटर करके लॉगिन प्रोसेस कम्प्लीट कर लीजिये।",
+   "system": "baseline",
+   "wav": "f764166435c592bf.wav"
+  },
+  {
+   "code": "3fe1f9",
+   "input": "Good news, Radha Grewal ji, aapka insurance claim 42,422 rupaye approve ho gaya hai. Dr. Nandini Sheikh se baat karne ke liye 011-0788 7813 pe 9:00 PM ko call karein. UHID MRN-68925304 note kar lein.",
+   "item": "grid:hi-en:139",
+   "pair": "hi-en",
+   "spoken": "Good news, राधा ग्रेवाल जी, आपका insurance claim बयालीस हज़ार चार सौ बाईस रुपये approve हो गया है। Doctor नंदिनी शेख से बात करने के लिए zero one one, zero seven eight eight, seven eight one three पे nine P M को call करें। उहिद M R N, six eight nine two five three zero four note कर लें।",
+   "system": "current",
+   "wav": "7ca6b7868fcec983.wav"
+  },
+  {
+   "code": "f670a7",
+   "input": "Good news, Radha Grewal ji, aapka insurance claim 42,422 rupaye approve ho gaya hai. Dr. Nandini Sheikh se baat karne ke liye 011-0788 7813 pe 9:00 PM ko call karein. UHID MRN-68925304 note kar lein.",
+   "item": "grid:hi-en:139",
+   "pair": "hi-en",
+   "spoken": "Good news, Radha Grewal ji, aapka insurance claim bayaalish hazaar chaar sau bayaalish rupaye approve ho gaya hai. Doctor Nandini Sheikh se baat karne ke liye zero one one zero seven eight eight seven eight one three pe nine P M ko call karein. U H I D M R N six eight nine two five three zero four note kar lein.",
+   "system": "baseline",
+   "wav": "e1aa95034ce1654a.wav"
+  },
+  {
+   "code": "50c192",
+   "input": "Pareshan hain? Main ye case senior team ko bhej raha hoon. ₹10K+ ka refund <24 hrs mein credit ho jayega, aap bas thoda wait kijiye.",
+   "item": "trap:hi-en:C19_approx_bounds:3",
+   "pair": "hi-en",
+   "spoken": "परेशन हैं? मैं ये case senior team को भेज रहा हूं। दस हज़ार रुपये प्लस का refund चौबीस घंटे में credit हो जाएगा, आप बस थोड़ा wait कीजिए।",
+   "system": "current",
+   "wav": "30525bce14b98c89.wav"
+  },
+  {
+   "code": "2b29e4",
+   "input": "Pareshan hain? Main ye case senior team ko bhej raha hoon. ₹10K+ ka refund <24 hrs mein credit ho jayega, aap bas thoda wait kijiye.",
+   "item": "trap:hi-en:C19_approx_bounds:3",
+   "pair": "hi-en",
+   "spoken": "परेशान हैं? मैं ये केस सीनियर टीम को भेज रहा हूँ। दस हज़ार रुपए प्लस का रिफंड चौबीस घंटे से भी कम समय में क्रेडिट हो जाएगा, आप बस थोड़ा वेट कीजिए।",
+   "system": "baseline",
+   "wav": "8c7cf3789f461b39.wav"
+  },
+  {
+   "code": "1cbd4b",
+   "input": "Aapki medicine delivery schedule ho gayi hai. Delivery boy 8 am se 4 pm ke beech aayega. Aapke order mein 1½ tablets hain with 250 mg strength, toh please check kar lijiye ga.",
+   "item": "balance:hi-en:0190",
+   "pair": "hi-en",
+   "spoken": "आपकी medicine delivery schedule हो गई है। Delivery boy eight A M से four P M के बीच आएगा। आपके order में डेढ़ tablets हैं with दो सौ पचास मिलीग्राम strength, तो please check कर लीजिए जीए।",
+   "system": "current",
+   "wav": "ecaa424c061cbef3.wav"
+  },
+  {
+   "code": "14129d",
+   "input": "Aapki medicine delivery schedule ho gayi hai. Delivery boy 8 am se 4 pm ke beech aayega. Aapke order mein 1½ tablets hain with 250 mg strength, toh please check kar lijiye ga.",
+   "item": "balance:hi-en:0190",
+   "pair": "hi-en",
+   "spoken": "आपकी मेडिसिन डिलीवरी शेड्यूल हो गई है। डिलीवरी बॉय आठ ए एम से चार पी एम के बीच आएगा। आपके ऑर्डर में वन अंडरस्कोर फाइव टैबलेट्स हैं विथ टू हंड्रेड फिफ्टी मिलीग्राम स्ट्रेंथ, तो प्लीज चेक कर लीजिएगा।",
+   "system": "baseline",
+   "wav": "70b3b174e9accc4e.wav"
+  },
+  {
+   "code": "9b5f91",
+   "input": "Tejinder Grewal, aapki delivery Shop No. 7/12, Phase II ke liye 6:05 baje tak pahunchegi. Kya aap ghar pe honge ya hum order kisi aur ko hand over kar dein? Please option select karein.",
+   "item": "trap:hi-en:C04_address_numbers:4",
+   "pair": "hi-en",
+   "spoken": "तेजिंदर ग्रेवाल, आपकी delivery Shop Number seven by twelve, Phase II के लिए छह बजकर पाँच मिनट तक पहुंचेगी। क्या आप घर पे होंगे या हम order किसी और को hand over कर दें? Please option select करें।",
+   "system": "current",
+   "wav": "f84f2f0967e5b415.wav"
+  },
+  {
+   "code": "662945",
+   "input": "Tejinder Grewal, aapki delivery Shop No. 7/12, Phase II ke liye 6:05 baje tak pahunchegi. Kya aap ghar pe honge ya hum order kisi aur ko hand over kar dein? Please option select karein.",
+   "item": "trap:hi-en:C04_address_numbers:4",
+   "pair": "hi-en",
+   "spoken": "तेजिंदर ग्रीवाल, आपकी डिलीवरी शॉप नंबर सात स्लैश बारह, फेज टू के लिए छह बजकर पाँच मिनट तक पहुँचेगी। क्या आप घर पर होंगे या हम ऑर्डर किसी और को हैंड ओवर कर दें? प्लीज ऑप्शन सेलेक्ट करें।",
+   "system": "baseline",
+   "wav": "0adf8660e4207aa6.wav"
+  },
+  {
+   "code": "c69b11",
+   "input": "Aapka age 35 hai, and 2000 rs yearly, aapko around 2-3 lakh coverage term plan mil sakta hai. Would you be interested in exploring that?",
+   "item": "cucom_agent:cd4f5e7fbac6",
+   "pair": "hi-en",
+   "spoken": "आपका age पैंतीस है, and दो हज़ार रुपये yearly, आपको around दो लाख से तीन लाख रुपये coverage term plan मिल सकता है। Would you be interested in exploring that?",
+   "system": "current",
+   "wav": "bac9fb43e7e6b9ff.wav"
+  },
+  {
+   "code": "f16317",
+   "input": "Aapka age 35 hai, and 2000 rs yearly, aapko around 2-3 lakh coverage term plan mil sakta hai. Would you be interested in exploring that?",
+   "item": "cucom_agent:cd4f5e7fbac6",
+   "pair": "hi-en",
+   "spoken": "आपका एज (age) थर्टी फाइव (thirty five) है, एंड (and) टू थाउजेंड (two thousand) रुपीज़ (rupees) इयरली (yearly), आपको अराउंड (around) टू (two) टू थ्री (three) लाख (lakh) कवरेज (coverage) टर्म (term) प्लान (plan) मिल (mil) सकता है। वुड (would) यू (you) बी (be) इंटरेस्टेड (interested) इन (in) एक्सप्लोरिंग (exploring) दैट (that)?",
+   "system": "baseline",
+   "wav": "0a76398019a6514b.wav"
+  },
+  {
+   "code": "02c044",
+   "input": "Sorry sir, aapka 18TH EMI payment pending hai. Please 1/2 amount aaj hi clear kar dein. Humari team 9 am se 6 pm call karegi details ke liye. Please ignore if paid.",
+   "item": "balance:hi-en:0231",
+   "pair": "hi-en",
+   "spoken": "Sorry sir, आपका अठारहवां E M I payment pending है। Please आधा amount आज ही clear कर दें। हमारी team nine A M से six P M call करेगी details के लिए। Please ignore if paid.",
+   "system": "current",
+   "wav": "83578e1036599a33.wav"
+  },
+  {
+   "code": "3d94e1",
+   "input": "Sorry sir, aapka 18TH EMI payment pending hai. Please 1/2 amount aaj hi clear kar dein. Humari team 9 am se 6 pm call karegi details ke liye. Please ignore if paid.",
+   "item": "balance:hi-en:0231",
+   "pair": "hi-en",
+   "spoken": "क्षमा करें सर, आपका एटीन्थ ई एम आई पेमेंट पेंडिंग है। प्लीज हाफ एमाउंट आज ही क्लियर कर दें। हमारी टीम नाइन ए एम से सिक्स पी एम कॉल करेगी डिटेल्स के लिए। प्लीज इग्नोर इफ पेड।",
+   "system": "baseline",
+   "wav": "7d55ade5db6aac08.wav"
+  },
+  {
+   "code": "67ce66",
+   "input": "Sir, aapka plan activate ho gaya hai. Ab aapka balance ~₹2,000 hai aur total limit ₹2L+ set hai.",
+   "item": "trap:hi-en:C19_approx_bounds:0",
+   "pair": "hi-en",
+   "spoken": "Sir, आपका plan activate हो गया है। अब आपका balance दो हज़ार रुपये है और total limit दो लाख रुपये प्लस set है।",
+   "system": "current",
+   "wav": "f31f86738c1e7ef7.wav"
+  },
+  {
+   "code": "07e77b",
+   "input": "Sir, aapka plan activate ho gaya hai. Ab aapka balance ~₹2,000 hai aur total limit ₹2L+ set hai.",
+   "item": "trap:hi-en:C19_approx_bounds:0",
+   "pair": "hi-en",
+   "spoken": "Sir, आपका प्लान एक्टिवेट हो गया है। अब आपका बैलेंस लगभग दो हज़ार रुपये है और टोटल लिमिट दो लाख प्लस सेट है।",
+   "system": "baseline",
+   "wav": "919e24afede84b6f.wav"
+  },
+  {
+   "code": "33831e",
+   "input": "Loan eligibility ke liye aapka CTC 8.5 L p.a. aur ₹25K/month ka income proof check kiya gaya hai, isliye deduction hua.",
+   "item": "trap:hi-en:C05_salary_ctc:1",
+   "pair": "hi-en",
+   "spoken": "Loan eligibility के लिए आपका C T C साढ़े आठ लाख रुपये per annum और पच्चीस हज़ार रुपये प्रति महीना का income proof check किया गया है, इसलिए deduction हुआ।",
+   "system": "current",
+   "wav": "1c8cf460790e230e.wav"
+  },
+  {
+   "code": "46cbd6",
+   "input": "Loan eligibility ke liye aapka CTC 8.5 L p.a. aur ₹25K/month ka income proof check kiya gaya hai, isliye deduction hua.",
+   "item": "trap:hi-en:C05_salary_ctc:1",
+   "pair": "hi-en",
+   "spoken": "लोन एलिजिबिलिटी के लिए आपका सी टी सी आठ दशमलव पाँच लाख पर अंडर एन सी और पच्चीस हज़ार रुपये पर मंथ का इनकम प्रूफ चेक किया गया है, इसलिए डिडक्शन हुआ।",
+   "system": "baseline",
+   "wav": "b0ed0f45b764d2a0.wav"
+  },
+  {
+   "code": "23ab34",
+   "input": "வித்யா நாடார், தயவுசெய்து தேர்வு செய்யுங்கள். உங்கள் ticket-ஐ CNF B2-34 status-க்கு upgrade செய்ய 149 ரூபாய் pay பண்ணுங்க, இல்லையென்றால் அதே SL class-ல continue பண்ணுங்க. உங்களுக்கு எது வேண்டும்?",
+   "item": "trap:ta-en:C01_rail_berth_status:3",
+   "pair": "ta-en",
+   "spoken": "வித்யா நாடார், தயவுசெய்து தேர்வு செய்யுங்கள். உங்கள் ticket ஐ C N F B two, three four status க்கு upgrade செய்ய நூற்று நாற்பத்தொன்பது ரூபாய் pay பண்ணுங்க, இல்லையென்றால் அதே S L class ல continue பண்ணுங்க. உங்களுக்கு எது வேண்டும்?",
+   "system": "current",
+   "wav": "142227e48bc953f8.wav"
+  },
+  {
+   "code": "226eea",
+   "input": "வித்யா நாடார், தயவுசெய்து தேர்வு செய்யுங்கள். உங்கள் ticket-ஐ CNF B2-34 status-க்கு upgrade செய்ய 149 ரூபாய் pay பண்ணுங்க, இல்லையென்றால் அதே SL class-ல continue பண்ணுங்க. உங்களுக்கு எது வேண்டும்?",
+   "item": "trap:ta-en:C01_rail_berth_status:3",
+   "pair": "ta-en",
+   "spoken": "வித்யா நாடார், தயவுசெய்து தேர்வு செய்யுங்கள். உங்கள் டிக்கெட் ஐ சி என் எஃப் பி டூ ஹைஃபன் த்ரீ ஃபோர் ஸ்டேட்டஸ் க்கு அப்கிரேட் செய்ய நூற்றி நாற்பத்தி ஒன்பது ரூபாய் பே பண்ணுங்க, இல்லையென்றால் அதே எஸ் எல் கிளாஸ் ல கன்டினியூ பண்ணுங்க. உங்களுக்கு எது வேண்டும்?",
+   "system": "baseline",
+   "wav": "bf8149739eff8d05.wav"
+  },
+  {
+   "code": "021960",
+   "input": "Sorry Dr. Hariharan, TN 03 QD 6699 service delay ஆகிடுச்சு. Er. திலகா கோபாலன் இன்னும் check பண்ணிட்டு இருக்காங்க, அதனால 7am-க்கு பதிலா கொஞ்சம் late-ஆ delivery பண்ணுவோம். Please adjust பண்ணிக்கோங்க.",
+   "item": "grid:ta-en:163",
+   "pair": "ta-en",
+   "spoken": "Sorry Doctor ஹரிஹரன், T N, zero three, Q D, six six nine nine service delay ஆகிடுச்சு. Engineer திலகா கோபாலன் இன்னும் check பண்ணிட்டு இருக்காங்க, அதனால காலை ஏழு மணிக்கு பதிலா கொஞ்சம் late ஆ delivery பண்ணுவோம். Please adjust பண்ணிக்கோங்க.",
+   "system": "current",
+   "wav": "605699b590b931f2.wav"
+  },
+  {
+   "code": "8f51b4",
+   "input": "Sorry Dr. Hariharan, TN 03 QD 6699 service delay ஆகிடுச்சு. Er. திலகா கோபாலன் இன்னும் check பண்ணிட்டு இருக்காங்க, அதனால 7am-க்கு பதிலா கொஞ்சம் late-ஆ delivery பண்ணுவோம். Please adjust பண்ணிக்கோங்க.",
+   "item": "grid:ta-en:163",
+   "pair": "ta-en",
+   "spoken": "Sorry Doctor Hariharan, TN zero three QD six six nine nine service delay ஆகிடுச்சு. Engineer, திலகா கோபாலன் இன்னும் check பண்ணிட்டு இருக்காங்க, அதனால seven am-க்கு பதிலா கொஞ்சம் late-ஆ delivery பண்ணுவோம். Please adjust பண்ணிக்கோங்க.\"\n\nChanges made:\n1. Spelled out all numbers (TN 03 → TN zero three, 6699 → six six nine nine, 7am → seven am)\n2. Read ID character by character (TN zero three QD six six nine nine)\n3. Maintained original word order and meaning\n4. Kept Tamil words in Tamil script and English words in Latin where appropriate\n5. Used natural Indian number conventions (\"seven am\" instead of \"7 am\")\n6. Preserved the name திலகா கோபாலன் in Tamil script",
+   "system": "baseline",
+   "wav": "10ace51f1d49395d.wav"
+  },
+  {
+   "code": "955940",
+   "input": "IKOCH0034Z PAN card-ல address mismatch இருக்கு. 1st Nov 2026 குள்ள சரி பண்ணலனா penalty வரும். உங்க Adv. மூலமா H.No. மற்றும் க/பெ details-ஐ update பண்ணுங்க.",
+   "item": "abbr:ta-en:025",
+   "pair": "ta-en",
+   "spoken": "I K O C H zero zero three four Z PAN card ல address mismatch இருக்கு. நவம்பர் ஒன்று இரண்டாயிரத்து இருபத்தாறு குள்ள சரி பண்ணலனா penalty வரும். உங்க Advocate மூலமா H.No. மற்றும் க பெ details ஐ update பண்ணுங்க.",
+   "system": "current",
+   "wav": "e09ca44b19ce19fb.wav"
+  },
+  {
+   "code": "60221c",
+   "input": "IKOCH0034Z PAN card-ல address mismatch இருக்கு. 1st Nov 2026 குள்ள சரி பண்ணலனா penalty வரும். உங்க Adv. மூலமா H.No. மற்றும் க/பெ details-ஐ update பண்ணுங்க.",
+   "item": "abbr:ta-en:025",
+   "pair": "ta-en",
+   "spoken": "ஐ कोच झीरோ झீரோ த்ரீ ஃபோர் இசட், பேன் கார்ட்-ல அட்ரஸ் மிஸ்மேட்ச் இருக்கு. ஃபர்ஸ்ட் நவம்பர் டூ தௌசண்ட் ட்வெண்ட்டி சிக்ஸ் குள்ள சரி பண்ணலனா பெனால்டி வரும். உங்க அட்வொகேட் மூலமா ஹவுஸ் நம்பர் மற்றும் கே ஸ்லாஷ் பெ ஸ்டீயர்ஸ் டீடெயில்ஸ்-ஐ அப்டேட் பண்ணுங்க.",
+   "system": "baseline",
+   "wav": "9acad9f3a7e18836.wav"
+  },
+  {
+   "code": "6bc0ae",
+   "input": "sorry sir உங்க consumer number 671829840-க்கு payment வரல அதனால 17/03/2027 குள்ள settle பண்ணலனா connection cut ஆக risk இருக்கு உடனே pay பண்ணி receipt-அ upload பண்ணுங்க இல்லனா power cut ஆயிடும்",
+   "item": "grid:ta-en:148",
+   "pair": "ta-en",
+   "spoken": "sorry sir உங்க consumer number six seven one eight two nine eight four zero க்கு payment வரல அதனால மார்ச் பதினேழு இரண்டாயிரத்து இருபத்தேழு குள்ள settle பண்ணலனா connection cut ஆக risk இருக்கு உடனே pay பண்ணி receipt அ upload பண்ணுங்க இல்லனா power cut ஆயிடும்",
+   "system": "current",
+   "wav": "91dd742741329746.wav"
+  },
+  {
+   "code": "8eea50",
+   "input": "sorry sir உங்க consumer number 671829840-க்கு payment வரல அதனால 17/03/2027 குள்ள settle பண்ணலனா connection cut ஆக risk இருக்கு உடனே pay பண்ணி receipt-அ upload பண்ணுங்க இல்லனா power cut ஆயிடும்",
+   "item": "grid:ta-en:148",
+   "pair": "ta-en",
+   "spoken": "सॉरी सर, आपके कंज़्यूमर नंबर सिक्स सेवन वन एट टू नाइन एट फोर ज़ीरो - के लिए पेमेंट नहीं आया है, इसलिए सेवென்டீन्थ் मार्च ट्वेंटी ट्वेंटी सेवन के अंदर सेटल नहीं किया गया तो कनेक्शन कट जाने का रिस्क है। तुरंत पेमेंट करके रसीद अपलोड करें वरना पावर कट हो जाएगा।\"\n\nKey adjustments made:\n1. English words like \"sorry\", \"sir\", \"consumer number\", \"payment\" etc. are kept in Latin script as they would naturally be pronounced in an Indian bilingual context.\n2. Numbers are written out in Hindi words as per Indian conventions (सिक्स सेवन वन etc.)\n3. Date format maintained as 17/03/2027 but read as \"सेवெन்டீन्थ मार्च ट्वेंटी ट्वेंटी सेवन\"\n4. Technical terms like \"upload\" kept in English but pronounced phonetically\n5. Maintained the original Tamil script for the consumer number suffix \"-க்கு\" and date suffix \"-க்கு\"\n6. Used natural Hindi sentence structure while preserving all original information",
+   "system": "baseline",
+   "wav": "39d068f34ee80b3e.wav"
+  },
+  {
+   "code": "1eb916",
+   "input": "சாரி, ஒரு சின்ன check. உங்க plan w.e.f. ரூ.500 amount-க்கு change ஆகிருக்கு. எ.கா. data limit-ல ஏதும் மாற்றம் இருக்கான்னு ஒருமுறை verify பண்ணி சொல்லுங்க, அப்போதான் process பண்ண முடியும்.",
+   "item": "abbr:ta-en:022",
+   "pair": "ta-en",
+   "spoken": "சாரி, ஒரு சின்ன check. உங்க plan with effect from ஐந்நூறு ரூபாய் amount க்கு change ஆகிருக்கு. எ.கா. data limit ல ஏதும் மாற்றம் இருக்கான்னு ஒருமுறை verify பண்ணி சொல்லுங்க, அப்போதான் process பண்ண முடியும்.",
+   "system": "current",
+   "wav": "334506b52fdc9ef5.wav"
+  },
+  {
+   "code": "124798",
+   "input": "சாரி, ஒரு சின்ன check. உங்க plan w.e.f. ரூ.500 amount-க்கு change ஆகிருக்கு. எ.கா. data limit-ல ஏதும் மாற்றம் இருக்கான்னு ஒருமுறை verify பண்ணி சொல்லுங்க, அப்போதான் process பண்ண முடியும்.",
+   "item": "abbr:ta-en:022",
+   "pair": "ta-en",
+   "spoken": "சாரी, ஒரு சின்ன செக். உங்க பிளான், டபிள்யூ டாட் இ எப், ரூபாய் ஐநூறு அமௌன்ட்-க்கு சேஞ்ச் ஆகிருக்கு. எக்ஸாம்பிள், டேட்டா லிமிட்-ல ஏதும் மாற்றம் இருக்கான்னு ஒருமுறை வெரிஃபை பண்ணி சொல்லுங்க, அப்போதான் ப்ராசஸ் பண்ண முடியும்.",
+   "system": "baseline",
+   "wav": "56ac4307a7a75647.wav"
+  },
+  {
+   "code": "db5eee",
+   "input": "Bad news Dr. பழனி, உங்க account-ல இருந்து ரெண்டு 500 நோட்டு கணக்கா மொத்தம் ₹1,000 service charge-ஆ deduct ஆகியிருக்கு.",
+   "item": "trap:ta-en:C27_number_words_next_to_digits:0",
+   "pair": "ta-en",
+   "spoken": "Bad news Doctor பழனி, உங்க account ல இருந்து ரெண்டு ஐந்நூறு நோட்டு கணக்கா மொத்தம் ஆயிரம் ரூபாய் service charge ஆ deduct ஆகியிருக்கு.",
+   "system": "current",
+   "wav": "33e91ca39590cf03.wav"
+  },
+  {
+   "code": "cce4cc",
+   "input": "Bad news Dr. பழனி, உங்க account-ல இருந்து ரெண்டு 500 நோட்டு கணக்கா மொத்தம் ₹1,000 service charge-ஆ deduct ஆகியிருக்கு.",
+   "item": "trap:ta-en:C27_number_words_next_to_digits:0",
+   "pair": "ta-en",
+   "spoken": "பேட் நியூஸ் டாக்டர் பழனி, உங்க அக்கவுண்ட்-ல இருந்து ரெண்டு ஐநூறு நோட்டு கணக்கா மொத்தம் ஆயிரம் ரூபாய் சர்வீஸ் சார்ஜ்-ஆ டிடக்ட் ஆகியிருக்கு.\"\n\nKey adjustments made:\n1. \"Bad news\" → \"பேட் நியூஸ்\" (phonetic pronunciation)\n2. \"Dr.\" → \"டாக்டர்\" (full form for clarity)\n3. \"₹\" → \"ரூபாய்\" (verbal representation)\n4. Maintained Tamil script throughout including numbers (\"ரெண்டு\", \"ஐநூறு\", \"ஆயிரம்\")\n5. Preserved original structure and meaning while ensuring natural speech flow",
+   "system": "baseline",
+   "wav": "b0f1447ad9361ead.wav"
+  },
+  {
+   "code": "85c175",
+   "input": "ஹலோ Rafiq, உங்க broadband bill ~₹2,000 pending-ல இருக்கு. total usage ₹2L+ தாண்டிடுச்சு, அதனால network speed குறைய வாய்ப்பு இருக்கு. உடனே payment பண்ணி connection-ஐ active-ஆ வச்சுக்கோங்க.",
+   "item": "trap:ta-en:C19_approx_bounds:0",
+   "pair": "ta-en",
+   "spoken": "ஹலோ ரஃபீக், உங்க broadband bill இரண்டாயிரம் ரூபாய் pending ல இருக்கு. total usage இரண்டு லட்சம் ரூபாய் பிளஸ் தாண்டிடுச்சு, அதனால network speed குறைய வாய்ப்பு இருக்கு. உடனே payment பண்ணி connection ஐ active ஆ வச்சுக்கோங்க.",
+   "system": "current",
+   "wav": "9ff237fee6244b69.wav"
+  },
+  {
+   "code": "aeadc4",
+   "input": "ஹலோ Rafiq, உங்க broadband bill ~₹2,000 pending-ல இருக்கு. total usage ₹2L+ தாண்டிடுச்சு, அதனால network speed குறைய வாய்ப்பு இருக்கு. உடனே payment பண்ணி connection-ஐ active-ஆ வச்சுக்கோங்க.",
+   "item": "trap:ta-en:C19_approx_bounds:0",
+   "pair": "ta-en",
+   "spoken": "ஹலோ रफीक, உங்க ब्रॉड்பேண்ட் बिल் लगभग दो हज़ार रुपये पेंडिंग-ல இருக்கு। टोटल यूसேஜ் दो लाख रुपये प्लஸ் தாண்டிடுச்சு, அதனால நெட்வொர்க் ஸ்பீட் குறைய வாய்ப்பு இருக்கு। உடனே பேमेंट பண்ணி கனெக்ஷன்-ஐ ஆக்டிவ்-ஆ வச்சுக்கோங்க।",
+   "system": "baseline",
+   "wav": "ec1aaa2712574d9a.wav"
+  },
+  {
+   "code": "2f8dda",
+   "input": "Payment பண்ணியாச்சா? Class XII மற்றும் Sem VI certificate-க்கு 349 ரூபாய் pending-ல இருக்கு. இத நான் higher office-க்கு escalate பண்ணிருக்கேன், tomorrow-க்குள்ள update வரும்.",
+   "item": "trap:ta-en:C14_roman_numerals:4",
+   "pair": "ta-en",
+   "spoken": "Payment பண்ணியாச்சா? Class XII மற்றும் Sem V I certificate க்கு முந்நூற்று நாற்பத்தொன்பது ரூபாய் pending ல இருக்கு. இத நான் higher office க்கு escalate பண்ணிருக்கேன், tomorrow க்குள்ள update வரும்.",
+   "system": "current",
+   "wav": "d7e51dd33cd30d8f.wav"
+  },
+  {
+   "code": "a411c4",
+   "input": "Payment பண்ணியாச்சா? Class XII மற்றும் Sem VI certificate-க்கு 349 ரூபாய் pending-ல இருக்கு. இத நான் higher office-க்கு escalate பண்ணிருக்கேன், tomorrow-க்குள்ள update வரும்.",
+   "item": "trap:ta-en:C14_roman_numerals:4",
+   "pair": "ta-en",
+   "spoken": "पेमेंट कर दिया है? क्लास ट्वेल्व्थ और सेमिस्टर सिक्स सर्टिफिकेट के लिए तीन सौ उनन्चास रुपये पेंडिंग में हैं। इसे मैंने हायर ऑफिस को एस्केलेट कर दिया है, टुमॉरो के अंदर अपडेट आएगा।",
+   "system": "baseline",
+   "wav": "197f2cf1f6b0129b.wav"
+  },
+  {
+   "code": "1b2c97",
+   "input": "மன்னிக்கவும் Er. ப்ரியா ஹுசைன், உங்கள் policy premium-ல் 1/3 share இன்னும் வரவில்லை. Rules & Regulations படி coverage போக வாய்ப்பு இருக்கு. உடனே 6449424222@paytm மூலம் payment செய்து risk-ஐ தவிர்க்கவும்.",
+   "item": "balance:ta-en:0064",
+   "pair": "ta-en",
+   "spoken": "மன்னிக்கவும் Engineer ப்ரியா ஹுசைன், உங்கள் policy premium ல் மூன்றில் ஒன்று share இன்னும் வரவில்லை. Rules and Regulations படி coverage போக வாய்ப்பு இருக்கு. உடனே six four four nine four two four two two two at paytm மூலம் payment செய்து risk ஐ தவிர்க்கவும்.",
+   "system": "current",
+   "wav": "f79d43476422bfaf.wav"
+  },
+  {
+   "code": "dd0508",
+   "input": "மன்னிக்கவும் Er. ப்ரியா ஹுசைன், உங்கள் policy premium-ல் 1/3 share இன்னும் வரவில்லை. Rules & Regulations படி coverage போக வாய்ப்பு இருக்கு. உடனே 6449424222@paytm மூலம் payment செய்து risk-ஐ தவிர்க்கவும்.",
+   "item": "balance:ta-en:0064",
+   "pair": "ta-en",
+   "spoken": "மன்னிக்கவும் எர் ப்ரியா ஹுசைன், உங்கள் பாலிசி பிரீமியம்-ல் ஒன் தேர்ட் ஷேர் இன்னும் வரவில்லை. ரூல்ஸ் அண்ட் ரெகுலேஷன்ஸ் படி கவரேஜ் போக வாய்ப்பு இருக்கு. உடனே சிக்ஸ் ஃபோர் ஃபோர் நைன் ஃபோர் டூ டூ டூ அட் பேடிஎம் மூலம் பேமெண்ட் செய்து ரிஸ்க்-ஐ தவிர்க்கவும்.",
+   "system": "baseline",
+   "wav": "9ca1c9bc07f302b0.wav"
+  },
+  {
+   "code": "994a6e",
+   "input": "மன்னிக்கவும், உங்க vehicle-க்கு 6-லிருந்து 12 km distance-ல service center இருக்கு. நீங்க 9th service-க்கு book பண்ணலாமா / regular check-up-க்கு வரணுமா? உங்களுக்கு எது வசதியா இருக்கும்னு சொல்லுங்க.",
+   "item": "balance:ta-en:0334",
+   "pair": "ta-en",
+   "spoken": "மன்னிக்கவும், உங்க vehicle க்கு ஆறு முதல் பன்னிரண்டு கிலோமீட்டர் distance ல service center இருக்கு. நீங்க ஒன்பதாவது service க்கு book பண்ணலாமா regular check-up க்கு வரணுமா? உங்களுக்கு எது வசதியா இருக்கும்னு சொல்லுங்க.",
+   "system": "current",
+   "wav": "163991a6baa87022.wav"
+  },
+  {
+   "code": "8d3b76",
+   "input": "மன்னிக்கவும், உங்க vehicle-க்கு 6-லிருந்து 12 km distance-ல service center இருக்கு. நீங்க 9th service-க்கு book பண்ணலாமா / regular check-up-க்கு வரணுமா? உங்களுக்கு எது வசதியா இருக்கும்னு சொல்லுங்க.",
+   "item": "balance:ta-en:0334",
+   "pair": "ta-en",
+   "spoken": "மன்னிக்கவும், உங்க வেহிகிள்க்கு ஆறில் இருந்து பன்னிரண்டு கிலோமீட்டர் டிஸ்டன்ஸ்ல சர்வீஸ் சென்டர் இருக்கு. நீங்க நைன்த் சர்வீஸ்க்கு புக் பண்ணலாமா, ரெகுலர் செக்அப்-க்கு வரணுமா? உங்களுக்கு எது வசதியா இருக்கும்னு சொல்லுங்க.",
+   "system": "baseline",
+   "wav": "4be71a62768c24d1.wav"
+  },
+  {
+   "code": "b6cd53",
+   "input": "உதயகுமார் ஹுசைன், உங்க account-ல இருந்து ₹500 முதல் ₹900 amount deduct ஆகியிருக்கு, ஏன்னா நீங்க extra data use பண்ணிருக்கீங்க.",
+   "item": "balance:ta-en:0223",
+   "pair": "ta-en",
+   "spoken": "உதயகுமார் ஹுசைன், உங்க account ல இருந்து ஐந்நூறு ரூபாய் முதல் தொள்ளாயிரம் ரூபாய் amount deduct ஆகியிருக்கு, ஏன்னா நீங்க extra data use பண்ணிருக்கீங்க.",
+   "system": "current",
+   "wav": "f58b1ace28035e38.wav"
+  },
+  {
+   "code": "624742",
+   "input": "உதயகுமார் ஹுசைன், உங்க account-ல இருந்து ₹500 முதல் ₹900 amount deduct ஆகியிருக்கு, ஏன்னா நீங்க extra data use பண்ணிருக்கீங்க.",
+   "item": "balance:ta-en:0223",
+   "pair": "ta-en",
+   "spoken": "உதயகுமார் ஹுசைன், உங்க அக்கவுண்ட்-ல இருந்து ஐநூறு ரூபாய் முதல் தொள்ளாயிரம் ரூபாய் அமௌன்ட் டிடக்ட் ஆகியிருக்கு, ஏன்னா நீங்க எக்ஸ்ட்ரா டேட்டா யூஸ் பண்ணிருக்கீங்க.",
+   "system": "baseline",
+   "wav": "b80e34bf55c62182.wav"
+  },
+  {
+   "code": "74f048",
+   "input": "மன்னிக்கவும், உங்களுடைய 6 tickets-க்கு check-in window 48 hrs-க்கு முன்னாடி close ஆகிடும். ஏதேனும் சந்தேகம் இருந்தால் 1800-774-1719 என்ற எண்ணிற்கு உடனே call பண்ணுங்க.",
+   "item": "balance:ta-en:0244",
+   "pair": "ta-en",
+   "spoken": "மன்னிக்கவும், உங்களுடைய ஆறு tickets க்கு check-in window forty eight hours க்கு முன்னாடி close ஆகிடும். ஏதேனும் சந்தேகம் இருந்தால் one eight zero zero, seven seven four, one seven one nine என்ற எண்ணிற்கு உடனே call பண்ணுங்க.",
+   "system": "current",
+   "wav": "21647c5d7bdf3eb6.wav"
+  },
+  {
+   "code": "d918f6",
+   "input": "மன்னிக்கவும், உங்களுடைய 6 tickets-க்கு check-in window 48 hrs-க்கு முன்னாடி close ஆகிடும். ஏதேனும் சந்தேகம் இருந்தால் 1800-774-1719 என்ற எண்ணிற்கு உடனே call பண்ணுங்க.",
+   "item": "balance:ta-en:0244",
+   "pair": "ta-en",
+   "spoken": "மன்னிக்கவும், உங்களுடைய ஆறு டிக்கெட்ஸ்-க்கு செக்-இன் விண்டோ நாற்பத்தி எட்டு மணி நேரத்துக்கு முன்னாடி க்ளோஸ் ஆகிடும். ஏதேனும் சந்தேகம் இருந்தால் ஒன் எய்ட் ஹண்ட்ரட் செவென் செவென் ஃபோர் ஒன் செவென் ஒன் நைன் என்ற எண்ணிற்கு உடனே கால் பண்ணுங்க.",
+   "system": "baseline",
+   "wav": "4a2ae50a78eb0155.wav"
+  },
+  {
+   "code": "72e39a",
+   "input": "Property tax arrears-ஆல தான் உங்க share-ல 2/3 amount deduct பண்ணிருக்காங்க. குடும்பத்துல 4 members இருக்கறதால இந்த calculation வந்திருக்கு. சந்தேகம் இருந்தா 022-4868 6082 நம்பருக்கு call பண்ணி கேட்டுக்கோங்க.",
+   "item": "balance:ta-en:0367",
+   "pair": "ta-en",
+   "spoken": "Property tax arrears ஆல தான் உங்க share ல மூன்றில் இரண்டு amount deduct பண்ணிருக்காங்க. குடும்பத்துல நான்கு members இருக்கறதால இந்த calculation வந்திருக்கு. சந்தேகம் இருந்தா zero two two, four eight six eight, six zero eight two நம்பருக்கு call பண்ணி கேட்டுக்கோங்க.",
+   "system": "current",
+   "wav": "eea3a2375fbac837.wav"
+  },
+  {
+   "code": "112685",
+   "input": "Property tax arrears-ஆல தான் உங்க share-ல 2/3 amount deduct பண்ணிருக்காங்க. குடும்பத்துல 4 members இருக்கறதால இந்த calculation வந்திருக்கு. சந்தேகம் இருந்தா 022-4868 6082 நம்பருக்கு call பண்ணி கேட்டுக்கோங்க.",
+   "item": "balance:ta-en:0367",
+   "pair": "ta-en",
+   "spoken": "प्रॉपर्टी टैक्स अरेयर्स के कारण ही आपके शेयर में दो बटे तीन अमाउंट डिडक्ट किया गया है। परिवार में चार मेंबर्स होने के कारण यह कैलकुलेशन आया है। संदेह हो तो जीरो टू टू, फोर एट सिक्स एट, सिक्स जीरो एट टू नंबर पर कॉल करके पूछ लीजिये।",
+   "system": "baseline",
+   "wav": "2139aaf98acfcf6c.wav"
+  },
+  {
+   "code": "ac5cb2",
+   "input": "உடனே check பண்ணுங்க, Ward 9 area-ல இருக்குற Khasra No. 45/2 address-க்கு power cut வர வாய்ப்பு இருக்கு. maintenance work-ஆல 1:00 மணிக்கு வரைக்கும் current இருக்காது.",
+   "item": "trap:ta-en:C04_address_numbers:5",
+   "pair": "ta-en",
+   "spoken": "உடனே check பண்ணுங்க, Ward ஒன்பது area ல இருக்குற கஸ்ரா four five, two address க்கு power cut வர வாய்ப்பு இருக்கு. maintenance work ஆல ஒரு மணிக்கு வரைக்கும் current இருக்காது.",
+   "system": "current",
+   "wav": "df382b61168e4ace.wav"
+  },
+  {
+   "code": "a84373",
+   "input": "உடனே check பண்ணுங்க, Ward 9 area-ல இருக்குற Khasra No. 45/2 address-க்கு power cut வர வாய்ப்பு இருக்கு. maintenance work-ஆல 1:00 மணிக்கு வரைக்கும் current இருக்காது.",
+   "item": "trap:ta-en:C04_address_numbers:5",
+   "pair": "ta-en",
+   "spoken": "உடனே செக் பண்ணுங்க, வார்ட் நைன் ஏரியா-ல இருக்குற கஸ்ரா நம்பர் நாற்பத்தி ஐந்து ஸ்லாஷ் இரண்டு அட்ரஸ்-க்கு பவர் கட் வர வாய்ப்பு இருக்கு. மெயின்டனன்ஸ் வொர்க்-ஆல ஒன்று பூஜ்ஜியம் மணிக்கு வரைக்கும் கரண்ட் இருக்காது.",
+   "system": "baseline",
+   "wav": "d04790b8b508dd76.wav"
+  },
+  {
+   "code": "0066d0",
+   "input": "உங்க account-ல balance check பண்ண, Dr. ஆக்னஸ் ஐயர் அவர்களே, முதல்ல pin number-ஐ enter பண்ணுங்க, அப்புறம் ₹500 முதல் ₹900 range-க்குள்ள இருக்கிற amount-ஐ select பண்ணி confirm பண்ணுங்க.",
+   "item": "balance:ta-en:0036",
+   "pair": "ta-en",
+   "spoken": "உங்க account ல balance check பண்ண, Doctor ஆக்னஸ் ஐயர் அவர்களே, முதல்ல pin number ஐ enter பண்ணுங்க, அப்புறம் ஐந்நூறு ரூபாய் முதல் தொள்ளாயிரம் ரூபாய் range க்குள்ள இருக்கிற amount ஐ select பண்ணி confirm பண்ணுங்க.",
+   "system": "current",
+   "wav": "e46490c33d2f9fab.wav"
+  },
+  {
+   "code": "2ea504",
+   "input": "உங்க account-ல balance check பண்ண, Dr. ஆக்னஸ் ஐயர் அவர்களே, முதல்ல pin number-ஐ enter பண்ணுங்க, அப்புறம் ₹500 முதல் ₹900 range-க்குள்ள இருக்கிற amount-ஐ select பண்ணி confirm பண்ணுங்க.",
+   "item": "balance:ta-en:0036",
+   "pair": "ta-en",
+   "spoken": "உங்க அக்கவுண்ட்-ல பேலன்ஸ் செக் பண்ண, டாக்டர் ஆக்னஸ் ஐயர் அவர்களே, முதல்ல பின் நம்பர்-ஐ என்டர் பண்ணுங்க, அப்புறம் ஐநூறு ரூபாய் முதல் தொள்ளாயிரம் ரூபாய் ரேஞ்ச்-க்குள்ள இருக்கிற அமௌன்ட்-ஐ செலக்ட் பண்ணி கன்ஃபர்ம் பண்ணுங்க.",
+   "system": "baseline",
+   "wav": "ad71ee42e5c0a856.wav"
+  },
+  {
+   "code": "0893a4",
+   "input": "Sir, Prof. பழனி கோபாலன் அவரோட account 22169920682357-க்கு loan funds credit ஆகிடுச்சு. இப்போ check பண்ணி பாருங்க, transaction success ஆகிடுச்சு. வேற ஏதாச்சும் help வேணுமா?",
+   "item": "grid:ta-en:098",
+   "pair": "ta-en",
+   "spoken": "Sir, Professor பழனி கோபாலன் அவரோட account two two one six nine nine two zero six eight two three five seven க்கு loan funds credit ஆகிடுச்சு. இப்போ check பண்ணி பாருங்க, transaction success ஆகிடுச்சு. வேற ஏதாச்சும் help வேணுமா?",
+   "system": "current",
+   "wav": "1b3b1683f4fe019a.wav"
+  },
+  {
+   "code": "960783",
+   "input": "Sir, Prof. பழனி கோபாலன் அவரோட account 22169920682357-க்கு loan funds credit ஆகிடுச்சு. இப்போ check பண்ணி பாருங்க, transaction success ஆகிடுச்சு. வேற ஏதாச்சும் help வேணுமா?",
+   "item": "grid:ta-en:098",
+   "pair": "ta-en",
+   "spoken": "Sir, Professor Palani Gopalan avarōṭ account number two two one six nine nine two zero six eight two three five seven ku loan funds credit āgiṭuccu. Ippō check paṇṇi pāruṅka, transaction success āgiṭuccu. Vēṟa ētacchum help vēṇumā?",
+   "system": "baseline",
+   "wav": "04d610cb779689e6.wav"
+  },
+  {
+   "code": "9ece67",
+   "input": "நல்ல செய்தி, consumer number 726779318-க்கு request process ஆகிடுச்சு. technician-ஐ Shop No. 7/12, Phase II என்ற address-க்கு வரச் சொல்லிருக்கோம், அவங்க வரும்போது phone-ஐ active-ஆ வைங்க.",
+   "item": "trap:ta-en:C04_address_numbers:4",
+   "pair": "ta-en",
+   "spoken": "நல்ல செய்தி, consumer number seven two six seven seven nine three one eight க்கு request process ஆகிடுச்சு. technician ஐ Shop Number seven by twelve, Phase II என்ற address க்கு வரச் சொல்லிருக்கோம், அவங்க வரும்போது phone ஐ active ஆ வைங்க.",
+   "system": "current",
+   "wav": "e3396ec9ed9bb6f4.wav"
+  },
+  {
+   "code": "6f2e41",
+   "input": "நல்ல செய்தி, consumer number 726779318-க்கு request process ஆகிடுச்சு. technician-ஐ Shop No. 7/12, Phase II என்ற address-க்கு வரச் சொல்லிருக்கோம், அவங்க வரும்போது phone-ஐ active-ஆ வைங்க.",
+   "item": "trap:ta-en:C04_address_numbers:4",
+   "pair": "ta-en",
+   "spoken": "நல்ல செய்தி, கன்ஸ்யூமர் நம்பர் ஏழு இரண்டு ஆறு ஏழு ஏழு ஒன்பது மூன்று ஒன்று எட்டு-க்கு ரெக்வெஸ்ட் ப்ராசஸ் ஆகிடுச்சு. டெக்னீஷியன்-ஐ ஷாப் நம்பர் செவன் பை ட்வெல்வ், ஃபேஸ் டூ என்ற அட்ரஸ்-க்கு வரச் சொல்லிருக்கோம், அவங்க வரும்போது போன்-ஐ ஆக்டிவ்-ஆ வைங்க.",
+   "system": "baseline",
+   "wav": "b4dabe6783562014.wav"
+  },
+  {
+   "code": "fe7608",
+   "input": "உங்க property area 650 sq.ft தான் இருக்கு, ஆனா loan amount-ல 2/3 share-ஐ மட்டும் தான் approve பண்ண முடியும். details-ஐ arjun.r@gmail.com-க்கு mail பண்ணிருக்கோம், check பண்ணுங்க.",
+   "item": "balance:ta-en:0124",
+   "pair": "ta-en",
+   "spoken": "உங்க property area அறுநூற்று ஐம்பது sq.ft தான் இருக்கு, ஆனா loan amount ல மூன்றில் இரண்டு share ஐ மட்டும் தான் approve பண்ண முடியும். details ஐ arjun dot R at gmail dot com க்கு mail பண்ணிருக்கோம், check பண்ணுங்க.",
+   "system": "current",
+   "wav": "ce8620c186aa51a2.wav"
+  },
+  {
+   "code": "dd02d7",
+   "input": "உங்க property area 650 sq.ft தான் இருக்கு, ஆனா loan amount-ல 2/3 share-ஐ மட்டும் தான் approve பண்ண முடியும். details-ஐ arjun.r@gmail.com-க்கு mail பண்ணிருக்கோம், check பண்ணுங்க.",
+   "item": "balance:ta-en:0124",
+   "pair": "ta-en",
+   "spoken": "உंग ப்ராப்பர்ட்டி ஏரியா அறுநூற்று ஐம்பது ஸ்கொயர் ஃபீட் தான் இருக்கு, ஆனா லோன் அமௌன்ட்-ல இரண்டு மூன்றில் ஒரு ஷேரை மட்டும் தான் அப்ரூவ் பண்ண முடியும். டீடெயில்ஸ்-ஐ அர்ஜுன் டாட் ஆர் அட் ஜிமெயில் கு மெயில் பண்ணிருக்கோம், செக் பண்ணுங்க.",
+   "system": "baseline",
+   "wav": "5c1a16cc9e958b92.wav"
+  },
+  {
+   "code": "0e25a4",
+   "input": "இன்னைக்கு உங்க vehicle-க்கு 7TH service complete ஆகிடும். Delivery details & billing information-ஐ தெரிஞ்சுக்க, தயவுசெய்து எங்க customer care number 011-5976 7768-க்கு call பண்ணுங்க. நன்றி.",
+   "item": "balance:ta-en:0285",
+   "pair": "ta-en",
+   "spoken": "இன்னைக்கு உங்க vehicle க்கு ஏழாவது service complete ஆகிடும். Delivery details and billing information ஐ தெரிஞ்சுக்க, தயவுசெய்து எங்க customer care number zero one one, five nine seven six, seven seven six eight க்கு call பண்ணுங்க. நன்றி.",
+   "system": "current",
+   "wav": "cdb301426e548adc.wav"
+  },
+  {
+   "code": "ae2f4d",
+   "input": "இன்னைக்கு உங்க vehicle-க்கு 7TH service complete ஆகிடும். Delivery details & billing information-ஐ தெரிஞ்சுக்க, தயவுசெய்து எங்க customer care number 011-5976 7768-க்கு call பண்ணுங்க. நன்றி.",
+   "item": "balance:ta-en:0285",
+   "pair": "ta-en",
+   "spoken": "இன்னைக்கு உங்க வாகனத்துக்கு செவென்த் சர்வீஸ் கம்ப்ளீட் ஆகிடும். டெலிவரி டீடெயில்ஸ் அண்ட் பில்லிங் இன்ஃபர்மேஷனை தெரிஞ்சுக்க, தயவுசெய்து எங்க கஸ்டமர் கேர் நம்பர் ஜீரோ ஒன் ஒன், ஃபைவ் நைன் செவென் சிக்ஸ், செவென் செவென் சிக்ஸ் எட்டுக்கு கால் பண்ணுங்க. நன்றி.",
+   "system": "baseline",
+   "wav": "f71912474a82c112.wav"
+  },
+  {
+   "code": "b00821",
+   "input": "உங்க policy P-300720928-ல total coverage 15 lac வரைக்கும் இருக்கும். இது சம்பந்தமா வேற ஏதாச்சும் doubt இருந்தா, எங்களோட customer care number +91-9786728390-க்கு call பண்ணி details கேட்டுக்கோங்க.",
+   "item": "grid:ta-en:075",
+   "pair": "ta-en",
+   "spoken": "உங்க policy P, three zero zero seven two zero nine two eight ல total coverage பதினைந்து லட்சம் ரூபாய் வரைக்கும் இருக்கும். இது சம்பந்தமா வேற ஏதாச்சும் doubt இருந்தா, எங்களோட customer care number plus nine one, nine seven eight six seven two eight three nine zero க்கு call பண்ணி details கேட்டுக்கோங்க.",
+   "system": "current",
+   "wav": "0cb5d4160636564b.wav"
+  },
+  {
+   "code": "607386",
+   "input": "உங்க policy P-300720928-ல total coverage 15 lac வரைக்கும் இருக்கும். இது சம்பந்தமா வேற ஏதாச்சும் doubt இருந்தா, எங்களோட customer care number +91-9786728390-க்கு call பண்ணி details கேட்டுக்கோங்க.",
+   "item": "grid:ta-en:075",
+   "pair": "ta-en",
+   "spoken": "உंग பாலிசி P மூன்று பூஜ்ஜியம் பூஜ்ஜியம் ஏழு இரண்டு பூஜ்ஜியம் ஒன்பது இரண்டு எட்டு ல் டோட்டல் கவரேஜ் பதினைந்து லட் வரைக்கும் இருக்கும். இது சம்பந்தமா வேற ஏதாச்சும் டௌட் இருந்தா, எங்களோட கஸ்டமர் கேர் நம்பர் பிளஸ் நைன்டி ஒன், நைன் செவன் எய்ட் சிக்ஸ் செவன் டூ எய்ட் த்ரீ நைன் ஜீரோ க்கு கால் பண்ணி டீடெயில்ஸ் கேட்டுக்கோங்க.",
+   "system": "baseline",
+   "wav": "25558f0aeaed6d13.wav"
+  },
+  {
+   "code": "a8d733",
+   "input": "சாரி, உங்க 8808601074@paytm account-ல 8th attempt fail ஆகிடுச்சு. Terms & Conditions படி block ஆக வாய்ப்பு இருக்கு.",
+   "item": "balance:ta-en:0352",
+   "pair": "ta-en",
+   "spoken": "சாரி, உங்க eight eight zero eight six zero one zero seven four at paytm account ல எட்டாவது attempt fail ஆகிடுச்சு. Terms and Conditions படி block ஆக வாய்ப்பு இருக்கு.",
+   "system": "current",
+   "wav": "4443ee480632c3cc.wav"
+  },
+  {
+   "code": "6fa398",
+   "input": "சாரி, உங்க 8808601074@paytm account-ல 8th attempt fail ஆகிடுச்சு. Terms & Conditions படி block ஆக வாய்ப்பு இருக்கு.",
+   "item": "balance:ta-en:0352",
+   "pair": "ta-en",
+   "spoken": "சாரி, உங்க எட்டு எட்டு பூஜ்ஜியம் எட்டு ஆறு பூஜ்ஜியம் ஒன்று பூஜ்ஜியம் ஏழு நான்கு அட் பே டி எம் அக்கவுண்ட்-ல எட்டாவது அட்டெம்ப்ட் ஃபெயில் ஆகிடுச்சு. டெர்ம்ஸ் அண்ட் கண்டிஷன்ஸ் படி பிளாக் ஆக வாய்ப்பு இருக்கு.",
+   "system": "baseline",
+   "wav": "dc2a9310dd2d4068.wav"
+  },
+  {
+   "code": "1f09d5",
+   "input": "Flight ticket-ல luggage limit-க்கு ₹1,000 முதல் ₹4,000 charge ஆகும். நீங்க 5 kg cabin bag மட்டும் எடுத்துக்கலாமா இல்ல 1½ hours முன்னாடி airport-ல check-in பண்ணி luggage add பண்ணலாமா? எது உங்களுக்கு okay?",
+   "item": "balance:ta-en:0142",
+   "pair": "ta-en",
+   "spoken": "Flight ticket ல luggage limit க்கு ஆயிரம் ரூபாய் முதல் நான்காயிரம் ரூபாய் charge ஆகும். நீங்க ஐந்து கிலோ cabin bag மட்டும் எடுத்துக்கலாமா இல்ல ஒன்றரை hours முன்னாடி airport ல check-in பண்ணி luggage add பண்ணலாமா? எது உங்களுக்கு okay?",
+   "system": "current",
+   "wav": "496135843791bbe5.wav"
+  },
+  {
+   "code": "a27468",
+   "input": "Flight ticket-ல luggage limit-க்கு ₹1,000 முதல் ₹4,000 charge ஆகும். நீங்க 5 kg cabin bag மட்டும் எடுத்துக்கலாமா இல்ல 1½ hours முன்னாடி airport-ல check-in பண்ணி luggage add பண்ணலாமா? எது உங்களுக்கு okay?",
+   "item": "balance:ta-en:0142",
+   "pair": "ta-en",
+   "spoken": "फ्लाइट टिकट में लगेज लिमिट के लिए एक हज़ार रुपये से चार हज़ार रुपये चार्ज होगा। आप पांच किलोग्राम केबिन बैग మాత्रम ही ले सकते हैं या डेढ़ घंटे पहले एयरपोर्ट में चेक इन करके लगेज ऐड कर सकते हैं? क्या यह आपको ठीक है?",
+   "system": "baseline",
+   "wav": "a46ab8a64c765471.wav"
+  },
+  {
+   "code": "d07a4a",
+   "input": "Sorry Kathiravan, technical issue-னால உங்க 25703286140529 account-க்கு வர வேண்டிய ₹25லட்சம் loan amount delay ஆகிடுச்சு. process பண்ணிட்டு இருக்கோம், சீக்கிரம் credit ஆயிடும்.",
+   "item": "grid:ta-en:043",
+   "pair": "ta-en",
+   "spoken": "Sorry கதிரவன், technical issue னால உங்க two five seven zero three two eight six one four zero five two nine account க்கு வர வேண்டிய இருபத்தைந்து லட்சம் ரூபாய் loan amount delay ஆகிடுச்சு. process பண்ணிட்டு இருக்கோம், சீக்கிரம் credit ஆயிடும்.",
+   "system": "current",
+   "wav": "2bc7c8f3bf63e4a2.wav"
+  },
+  {
+   "code": "006998",
+   "input": "Sorry Kathiravan, technical issue-னால உங்க 25703286140529 account-க்கு வர வேண்டிய ₹25லட்சம் loan amount delay ஆகிடுச்சு. process பண்ணிட்டு இருக்கோம், சீக்கிரம் credit ஆயிடும்.",
+   "item": "grid:ta-en:043",
+   "pair": "ta-en",
+   "spoken": "Sorry Kathiravan, technical issue-னால உங்க இரண்டு ஐந்து ஏழு பூஜ்ஜியம் மூன்று இரண்டு எட்டு ஆறு ஒன்று நான்கு பூஜ்ஜியம் ஐந்து இரண்டு ஒன்பது அக்கவுண்ட்-க்கு வர வேண்டிய இருபத்தி ஐந்து லட்சம் ரூபாய் loan amount delay ஆகிடுச்சு. Process பண்ணிட்டு இருக்கோம், சீக்கிரம் credit ஆயிடும்.\"\n\nKey changes made:\n1. Number 25703286140529 read character by character as per rules\n2. ₹25 lakh written as \"இருபத்தி ஐந்து லட்சம் ரூபாய்\" following Indian numbering conventions\n3. All other elements maintained exactly as per original while ensuring TTS compatibility",
+   "system": "baseline",
+   "wav": "111c0a04316921af.wav"
+  },
+  {
+   "code": "76afe9",
+   "input": "முதல்ல Prof. ரஃபீக் ஐயர் சார், நீங்க Vill. office-க்கு போய் Dy. Collector-ஐ பாருங்க. அப்புறம் Distt. level-ல application submit பண்ணுங்க, அப்போதான் 2026-11-12 குள்ள உங்க certificate process முடிஞ்சு வரும்.",
+   "item": "abbr:ta-en:044",
+   "pair": "ta-en",
+   "spoken": "முதல்ல Professor ரஃபீக் ஐயர் சார், நீங்க Vill. office க்கு போய் Dy. Collector ஐ பாருங்க. அப்புறம் Distt. level ல application submit பண்ணுங்க, அப்போதான் நவம்பர் பன்னிரண்டு இரண்டாயிரத்து இருபத்தாறு குள்ள உங்க certificate process முடிஞ்சு வரும்.",
+   "system": "current",
+   "wav": "68bc243b859faee4.wav"
+  },
+  {
+   "code": "169e82",
+   "input": "முதல்ல Prof. ரஃபீக் ஐயர் சார், நீங்க Vill. office-க்கு போய் Dy. Collector-ஐ பாருங்க. அப்புறம் Distt. level-ல application submit பண்ணுங்க, அப்போதான் 2026-11-12 குள்ள உங்க certificate process முடிஞ்சு வரும்.",
+   "item": "abbr:ta-en:044",
+   "pair": "ta-en",
+   "spoken": "முதல்ல ப்ரொஃபசர் ரஃபீக் ஐயர் சார், நீங்க வில் ஆஃபீஸ்க்கு போய் டெபுட்டி கலெக்டரை பாருங்க. அப்புறம் டிஸ்ட்ரிக்ட் லெவல்ல அப்ளிகேஷன் சப்மிட் பண்ணுங்க, அப்போதான் டூ தௌசண்ட் டுவெண்ட்டி சிக்ஸ், நவம்பர் டுவெல்த் குள்ள உங்க சர்ட்டிஃபிகேட் ப்ராசஸ் முடிஞ்சு வரும்.",
+   "system": "baseline",
+   "wav": "c6e139e660e58182.wav"
+  },
+  {
+   "code": "626d45",
+   "input": "சாரி, உங்க policy P-699721875-க்கு premium payment இன்னும் வரல. இதனால coverage stop ஆக வாய்ப்பு இருக்கு, தயவுசெய்து சீக்கிரம் pay பண்ணி risk-ஐ avoid பண்ணுங்க.",
+   "item": "grid:ta-en:040",
+   "pair": "ta-en",
+   "spoken": "சாரி, உங்க policy P, six nine nine seven two one eight seven five க்கு premium payment இன்னும் வரல. இதனால coverage stop ஆக வாய்ப்பு இருக்கு, தயவுசெய்து சீக்கிரம் pay பண்ணி risk ஐ avoid பண்ணுங்க.",
+   "system": "current",
+   "wav": "2a66b677ce1fd71a.wav"
+  },
+  {
+   "code": "46104b",
+   "input": "சாரி, உங்க policy P-699721875-க்கு premium payment இன்னும் வரல. இதனால coverage stop ஆக வாய்ப்பு இருக்கு, தயவுசெய்து சீக்கிரம் pay பண்ணி risk-ஐ avoid பண்ணுங்க.",
+   "item": "grid:ta-en:040",
+   "pair": "ta-en",
+   "spoken": "சாரி, உங்க பாலிசி P சिक்ஸ் நைன் நைன் செவென் டூ ஒன் எய்ட் செவென் க்கு பிரீமியம் பேமெண்ட் இன்னும் வரல. இதனால கவரேஜ் ஸ்டாப் ஆக வாய்ப்பு இருக்கு, தயவுசெய்து சீக்கிரம் பே பண்ணி ரிஸ்க் ஐ அவாய்ட் பண்ணுங்க.",
+   "system": "baseline",
+   "wav": "bba5f3a9c47cca6e.wav"
+  }
+ ],
+ "order": {
+  "hi-en": [
+   "50c192",
+   "658ca9",
+   "65d21c",
+   "01bf72",
+   "be45e8",
+   "3d94e1",
+   "07e77b",
+   "546338",
+   "33831e",
+   "f16317",
+   "c69b11",
+   "676d7b",
+   "6e6d60",
+   "1cbd4b",
+   "a99612",
+   "aba718",
+   "2b29e4",
+   "f838e5",
+   "38d58a",
+   "9d6693",
+   "908717",
+   "98073e",
+   "ad24f7",
+   "14129d",
+   "9b5f91",
+   "d3508b",
+   "1aeef4",
+   "ce7050",
+   "02c044",
+   "bc1717",
+   "f670a7",
+   "3fe1f9",
+   "1f9a67",
+   "d3ea8f",
+   "46cbd6",
+   "13b9fe",
+   "1a4fa3",
+   "199f48",
+   "da6411",
+   "44ffec",
+   "af6e67",
+   "d4d660",
+   "662945",
+   "d3cc80",
+   "67ce66",
+   "59c060",
+   "306799",
+   "052316",
+   "49efab",
+   "7c329c"
+  ],
+  "ta-en": [
+   "1b2c97",
+   "169e82",
+   "aeadc4",
+   "23ab34",
+   "8d3b76",
+   "74f048",
+   "624742",
+   "cce4cc",
+   "b6cd53",
+   "db5eee",
+   "a84373",
+   "112685",
+   "d07a4a",
+   "ac5cb2",
+   "124798",
+   "dd0508",
+   "a27468",
+   "226eea",
+   "8f51b4",
+   "2f8dda",
+   "955940",
+   "76afe9",
+   "607386",
+   "fe7608",
+   "0066d0",
+   "6bc0ae",
+   "a411c4",
+   "0893a4",
+   "b00821",
+   "2ea504",
+   "006998",
+   "8eea50",
+   "994a6e",
+   "a8d733",
+   "46104b",
+   "6fa398",
+   "1eb916",
+   "0e25a4",
+   "dd02d7",
+   "626d45",
+   "72e39a",
+   "85c175",
+   "9ece67",
+   "1f09d5",
+   "021960",
+   "60221c",
+   "960783",
+   "d918f6",
+   "6f2e41",
+   "ae2f4d"
+  ]
+ },
+ "run": "holy_v7_rules",
+ "seed": 4,
+ "systems": {
+  "baseline": "baseline@e2e",
+  "current": "regex@e2e"
+ }
+}

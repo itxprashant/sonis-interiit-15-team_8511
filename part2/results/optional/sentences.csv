@@ -1,0 +1,201 @@
+sentence_id,lang,set,pair_id,form,text,enrollee,enroll_lang
+hi_p01_s,hi,pitch_question,hi_p01,statement,आप कल आ रहे हो.,hi_f_RANA_94119,hi
+hi_p01_q,hi,pitch_question,hi_p01,question,आप कल आ रहे हो?,hi_f_RANA_94119,hi
+hi_p02_s,hi,pitch_question,hi_p02,statement,तुमने खाना खा लिया.,ta_f_7500368723,ta
+hi_p02_q,hi,pitch_question,hi_p02,question,तुमने खाना खा लिया?,ta_f_7500368723,ta
+hi_p03_s,hi,pitch_question,hi_p03,statement,वो दिल्ली चला गया.,en_f_4976888866,en
+hi_p03_q,hi,pitch_question,hi_p03,question,वो दिल्ली चला गया?,en_f_4976888866,en
+hi_p04_s,hi,pitch_question,hi_p04,statement,आपको ये किताब पसंद आई.,hi_m_HSA_111805,hi
+hi_p04_q,hi,pitch_question,hi_p04,question,आपको ये किताब पसंद आई?,hi_m_HSA_111805,hi
+hi_p05_s,hi,pitch_question,hi_p05,statement,बारिश रुक गई.,ta_m_5030592953,ta
+hi_p05_q,hi,pitch_question,hi_p05,question,बारिश रुक गई?,ta_m_5030592953,ta
+hi_p06_s,hi,pitch_question,hi_p06,statement,तुम्हारी ट्रेन छूट गई.,en_m_4976884470,en
+hi_p06_q,hi,pitch_question,hi_p06,question,तुम्हारी ट्रेन छूट गई?,en_m_4976884470,en
+hi_p07_s,hi,pitch_question,hi_p07,statement,आप चाय पिएँगे.,hi_f__Soni92100,hi
+hi_p07_q,hi,pitch_question,hi_p07,question,आप चाय पिएँगे?,hi_f__Soni92100,hi
+hi_p08_s,hi,pitch_question,hi_p08,statement,उसने फ़ोन उठाया.,ta_f_7600313215,ta
+hi_p08_q,hi,pitch_question,hi_p08,question,उसने फ़ोन उठाया?,ta_f_7600313215,ta
+hi_p09_s,hi,pitch_question,hi_p09,statement,बच्चे स्कूल से लौट आए.,en_f_4976901105,en
+hi_p09_q,hi,pitch_question,hi_p09,question,बच्चे स्कूल से लौट आए?,en_f_4976901105,en
+hi_p10_s,hi,pitch_question,hi_p10,statement,आपने टिकट बुक कर लिया.,hi_m_TTE_108026,hi
+hi_p10_q,hi,pitch_question,hi_p10,question,आपने टिकट बुक कर लिया?,hi_m_TTE_108026,hi
+hi_p11_s,hi,pitch_question,hi_p11,statement,तुम आज रात यहीं रुकोगे.,ta_m_5600330365,ta
+hi_p11_q,hi,pitch_question,hi_p11,question,तुम आज रात यहीं रुकोगे?,ta_m_5600330365,ta
+hi_p12_s,hi,pitch_question,hi_p12,statement,माँ घर पर हैं.,en_m_4976900343,en
+hi_p12_q,hi,pitch_question,hi_p12,question,माँ घर पर हैं?,en_m_4976900343,en
+hi_p13_s,hi,pitch_question,hi_p13,statement,दुकान अभी खुली है.,hi_f_RANA_94119,hi
+hi_p13_q,hi,pitch_question,hi_p13,question,दुकान अभी खुली है?,hi_f_RANA_94119,hi
+hi_p14_s,hi,pitch_question,hi_p14,statement,आप हिंदी समझते हैं.,ta_f_7500368723,ta
+hi_p14_q,hi,pitch_question,hi_p14,question,आप हिंदी समझते हैं?,ta_f_7500368723,ta
+hi_p15_s,hi,pitch_question,hi_p15,statement,उन्होंने पैसे भेज दिए.,en_f_4976888866,en
+hi_p15_q,hi,pitch_question,hi_p15,question,उन्होंने पैसे भेज दिए?,en_f_4976888866,en
+hi_p16_s,hi,pitch_question,hi_p16,statement,तुम्हें नींद आ रही है.,hi_m_HSA_111805,hi
+hi_p16_q,hi,pitch_question,hi_p16,question,तुम्हें नींद आ रही है?,hi_m_HSA_111805,hi
+hi_p17_s,hi,pitch_question,hi_p17,statement,गाड़ी ठीक हो गई.,ta_m_5030592953,ta
+hi_p17_q,hi,pitch_question,hi_p17,question,गाड़ी ठीक हो गई?,ta_m_5030592953,ta
+hi_p18_s,hi,pitch_question,hi_p18,statement,आप मेरे साथ बाज़ार चलेंगे.,en_m_4976884470,en
+hi_p18_q,hi,pitch_question,hi_p18,question,आप मेरे साथ बाज़ार चलेंगे?,en_m_4976884470,en
+hi_p19_s,hi,pitch_question,hi_p19,statement,उसका रिज़ल्ट आ गया.,hi_f__Soni92100,hi
+hi_p19_q,hi,pitch_question,hi_p19,question,उसका रिज़ल्ट आ गया?,hi_f__Soni92100,hi
+hi_p20_s,hi,pitch_question,hi_p20,statement,तुमने दरवाज़ा बंद किया.,ta_f_7600313215,ta
+hi_p20_q,hi,pitch_question,hi_p20,question,तुमने दरवाज़ा बंद किया?,ta_f_7600313215,ta
+hi_p21_s,hi,pitch_question,hi_p21,statement,आपकी तबीयत अब ठीक है.,en_f_4976901105,en
+hi_p21_q,hi,pitch_question,hi_p21,question,आपकी तबीयत अब ठीक है?,en_f_4976901105,en
+hi_p22_s,hi,pitch_question,hi_p22,statement,वो लोग शादी में आएँगे.,hi_m_TTE_108026,hi
+hi_p22_q,hi,pitch_question,hi_p22,question,वो लोग शादी में आएँगे?,hi_m_TTE_108026,hi
+hi_p23_s,hi,pitch_question,hi_p23,statement,तुम कल ऑफ़िस जाओगे.,ta_m_5600330365,ta
+hi_p23_q,hi,pitch_question,hi_p23,question,तुम कल ऑफ़िस जाओगे?,ta_m_5600330365,ta
+hi_p24_s,hi,pitch_question,hi_p24,statement,आपने दवाई ले ली.,en_m_4976900343,en
+hi_p24_q,hi,pitch_question,hi_p24,question,आपने दवाई ले ली?,en_m_4976900343,en
+hi_p25_s,hi,pitch_question,hi_p25,statement,पानी गरम हो गया.,hi_f_RANA_94119,hi
+hi_p25_q,hi,pitch_question,hi_p25,question,पानी गरम हो गया?,hi_f_RANA_94119,hi
+hi_p26_s,hi,pitch_question,hi_p26,statement,राहुल अभी तक सो रहा है.,ta_f_7500368723,ta
+hi_p26_q,hi,pitch_question,hi_p26,question,राहुल अभी तक सो रहा है?,ta_f_7500368723,ta
+hi_p27_s,hi,pitch_question,hi_p27,statement,आप रविवार को घर पर रहेंगे.,en_f_4976888866,en
+hi_p27_q,hi,pitch_question,hi_p27,question,आप रविवार को घर पर रहेंगे?,en_f_4976888866,en
+hi_p28_s,hi,pitch_question,hi_p28,statement,तुमने उसे सब बता दिया.,hi_m_HSA_111805,hi
+hi_p28_q,hi,pitch_question,hi_p28,question,तुमने उसे सब बता दिया?,hi_m_HSA_111805,hi
+hi_p29_s,hi,pitch_question,hi_p29,statement,मीटिंग शुरू हो गई.,ta_m_5030592953,ta
+hi_p29_q,hi,pitch_question,hi_p29,question,मीटिंग शुरू हो गई?,ta_m_5030592953,ta
+hi_p30_s,hi,pitch_question,hi_p30,statement,आपका बेटा इंजीनियर है.,en_m_4976884470,en
+hi_p30_q,hi,pitch_question,hi_p30,question,आपका बेटा इंजीनियर है?,en_m_4976884470,en
+hi_p31_s,hi,pitch_question,hi_p31,statement,तुम मेरे लिए रुकोगे.,hi_f__Soni92100,hi
+hi_p31_q,hi,pitch_question,hi_p31,question,तुम मेरे लिए रुकोगे?,hi_f__Soni92100,hi
+hi_p32_s,hi,pitch_question,hi_p32,statement,बस स्टॉप यहीं पास में है.,ta_f_7600313215,ta
+hi_p32_q,hi,pitch_question,hi_p32,question,बस स्टॉप यहीं पास में है?,ta_f_7600313215,ta
+hi_p33_s,hi,pitch_question,hi_p33,statement,आपको घर का रास्ता याद है.,en_f_4976901105,en
+hi_p33_q,hi,pitch_question,hi_p33,question,आपको घर का रास्ता याद है?,en_f_4976901105,en
+hi_p34_s,hi,pitch_question,hi_p34,statement,उसने अपना वादा निभाया.,hi_m_TTE_108026,hi
+hi_p34_q,hi,pitch_question,hi_p34,question,उसने अपना वादा निभाया?,hi_m_TTE_108026,hi
+hi_p35_s,hi,pitch_question,hi_p35,statement,तुम्हारे पास छाता है.,ta_m_5600330365,ta
+hi_p35_q,hi,pitch_question,hi_p35,question,तुम्हारे पास छाता है?,ta_m_5600330365,ta
+hi_p36_s,hi,pitch_question,hi_p36,statement,आप अगले हफ़्ते गाँव जा रहे हैं.,en_m_4976900343,en
+hi_p36_q,hi,pitch_question,hi_p36,question,आप अगले हफ़्ते गाँव जा रहे हैं?,en_m_4976900343,en
+hi_p37_s,hi,pitch_question,hi_p37,statement,खाना तैयार हो गया.,hi_f_RANA_94119,hi
+hi_p37_q,hi,pitch_question,hi_p37,question,खाना तैयार हो गया?,hi_f_RANA_94119,hi
+hi_p38_s,hi,pitch_question,hi_p38,statement,तुमने वो गाना सुना.,ta_f_7500368723,ta
+hi_p38_q,hi,pitch_question,hi_p38,question,तुमने वो गाना सुना?,ta_f_7500368723,ta
+hi_p39_s,hi,pitch_question,hi_p39,statement,वो अब भी नाराज़ है.,en_f_4976888866,en
+hi_p39_q,hi,pitch_question,hi_p39,question,वो अब भी नाराज़ है?,en_f_4976888866,en
+hi_p40_s,hi,pitch_question,hi_p40,statement,आप लोग पहुँच गए.,hi_m_HSA_111805,hi
+hi_p40_q,hi,pitch_question,hi_p40,question,आप लोग पहुँच गए?,hi_m_HSA_111805,hi
+hi_x01,hi,particle,,particle,"हाँ जी, मैं कल सुबह आ जाऊँगा.",ta_m_5030592953,ta
+hi_x02,hi,particle,,particle,"अच्छा, तो आप दिल्ली से हो.",en_m_4976884470,en
+hi_x03,hi,particle,,particle,"चलो ना, थोड़ा जल्दी करो.",hi_f__Soni92100,hi
+hi_x04,hi,particle,,particle,"जी, मैं आपकी बात समझ गया.",ta_f_7600313215,ta
+hi_x05,hi,particle,,particle,"अरे सुनो ना, एक काम है.",en_f_4976901105,en
+hi_x06,hi,particle,,particle,"हाँ जी, पेमेंट हो गया है.",hi_m_TTE_108026,hi
+hi_x07,hi,particle,,particle,"अच्छा जी, फिर मिलते हैं.",ta_m_5600330365,ta
+hi_x08,hi,particle,,particle,"बताओ ना, उस दिन क्या हुआ था.",en_m_4976900343,en
+hi_x09,hi,particle,,particle,"जी हाँ, आपका ऑर्डर निकल चुका है.",hi_f_RANA_94119,hi
+hi_x10,hi,particle,,particle,"अच्छा अच्छा, ठीक है, मैं देख लेता हूँ.",ta_f_7500368723,ta
+hi_x11,hi,particle,,particle,"आओ ना, बैठो ना, चाय पी लो.",en_f_4976888866,en
+hi_x12,hi,particle,,particle,"हाँ जी, बोलिए, मैं सुन रहा हूँ.",hi_m_HSA_111805,hi
+hi_x13,hi,particle,,particle,"अच्छा, तो कल मिलते हैं ना.",ta_m_5030592953,ta
+hi_x14,hi,particle,,particle,"नहीं जी, ऐसी कोई बात नहीं है.",en_m_4976884470,en
+hi_x15,hi,particle,,particle,"देखो ना, कितनी सुंदर जगह है.",hi_f__Soni92100,hi
+hi_x16,hi,particle,,particle,"जी, आपका नंबर नोट कर लिया है.",ta_f_7600313215,ta
+hi_x17,hi,particle,,particle,"हाँ हाँ, मुझे याद है.",en_f_4976901105,en
+hi_x18,hi,particle,,particle,"अच्छा, एक मिनट रुकिए जी.",hi_m_TTE_108026,hi
+hi_x19,hi,particle,,particle,"सुनिए जी, गाड़ी बाहर खड़ी है.",ta_m_5600330365,ta
+hi_x20,hi,particle,,particle,"मान जाओ ना, प्लीज़.",en_m_4976900343,en
+ta_p01_s,ta,pitch_question,ta_p01,statement,நீங்க நாளைக்கு வர்றீங்க.,hi_f_RANA_94119,hi
+ta_p01_q,ta,pitch_question,ta_p01,question,நீங்க நாளைக்கு வர்றீங்க?,hi_f_RANA_94119,hi
+ta_p02_s,ta,pitch_question,ta_p02,statement,நீ சாப்பிட்டுட்ட.,ta_f_7500368723,ta
+ta_p02_q,ta,pitch_question,ta_p02,question,நீ சாப்பிட்டுட்ட?,ta_f_7500368723,ta
+ta_p03_s,ta,pitch_question,ta_p03,statement,அவன் சென்னைக்கு போயிட்டான்.,en_f_4976888866,en
+ta_p03_q,ta,pitch_question,ta_p03,question,அவன் சென்னைக்கு போயிட்டான்?,en_f_4976888866,en
+ta_p04_s,ta,pitch_question,ta_p04,statement,உங்களுக்கு இந்த புத்தகம் பிடிச்சிருக்கு.,hi_m_HSA_111805,hi
+ta_p04_q,ta,pitch_question,ta_p04,question,உங்களுக்கு இந்த புத்தகம் பிடிச்சிருக்கு?,hi_m_HSA_111805,hi
+ta_p05_s,ta,pitch_question,ta_p05,statement,மழை நின்னுடுச்சு.,ta_m_5030592953,ta
+ta_p05_q,ta,pitch_question,ta_p05,question,மழை நின்னுடுச்சு?,ta_m_5030592953,ta
+ta_p06_s,ta,pitch_question,ta_p06,statement,உன் ரயில் போயிடுச்சு.,en_m_4976884470,en
+ta_p06_q,ta,pitch_question,ta_p06,question,உன் ரயில் போயிடுச்சு?,en_m_4976884470,en
+ta_p07_s,ta,pitch_question,ta_p07,statement,நீங்க டீ குடிப்பீங்க.,hi_f__Soni92100,hi
+ta_p07_q,ta,pitch_question,ta_p07,question,நீங்க டீ குடிப்பீங்க?,hi_f__Soni92100,hi
+ta_p08_s,ta,pitch_question,ta_p08,statement,அவங்க போன் எடுத்தாங்க.,ta_f_7600313215,ta
+ta_p08_q,ta,pitch_question,ta_p08,question,அவங்க போன் எடுத்தாங்க?,ta_f_7600313215,ta
+ta_p09_s,ta,pitch_question,ta_p09,statement,பசங்க ஸ்கூல்ல இருந்து வந்துட்டாங்க.,en_f_4976901105,en
+ta_p09_q,ta,pitch_question,ta_p09,question,பசங்க ஸ்கூல்ல இருந்து வந்துட்டாங்க?,en_f_4976901105,en
+ta_p10_s,ta,pitch_question,ta_p10,statement,நீங்க டிக்கெட் புக் பண்ணிட்டீங்க.,hi_m_TTE_108026,hi
+ta_p10_q,ta,pitch_question,ta_p10,question,நீங்க டிக்கெட் புக் பண்ணிட்டீங்க?,hi_m_TTE_108026,hi
+ta_p11_s,ta,pitch_question,ta_p11,statement,நீ இன்னைக்கு ராத்திரி இங்கேயே தங்குவ.,ta_m_5600330365,ta
+ta_p11_q,ta,pitch_question,ta_p11,question,நீ இன்னைக்கு ராத்திரி இங்கேயே தங்குவ?,ta_m_5600330365,ta
+ta_p12_s,ta,pitch_question,ta_p12,statement,அம்மா வீட்டுல இருக்காங்க.,en_m_4976900343,en
+ta_p12_q,ta,pitch_question,ta_p12,question,அம்மா வீட்டுல இருக்காங்க?,en_m_4976900343,en
+ta_p13_s,ta,pitch_question,ta_p13,statement,கடை இப்போ திறந்திருக்கு.,hi_f_RANA_94119,hi
+ta_p13_q,ta,pitch_question,ta_p13,question,கடை இப்போ திறந்திருக்கு?,hi_f_RANA_94119,hi
+ta_p14_s,ta,pitch_question,ta_p14,statement,உங்களுக்கு தமிழ் புரியுது.,ta_f_7500368723,ta
+ta_p14_q,ta,pitch_question,ta_p14,question,உங்களுக்கு தமிழ் புரியுது?,ta_f_7500368723,ta
+ta_p15_s,ta,pitch_question,ta_p15,statement,அவங்க பணம் அனுப்பிட்டாங்க.,en_f_4976888866,en
+ta_p15_q,ta,pitch_question,ta_p15,question,அவங்க பணம் அனுப்பிட்டாங்க?,en_f_4976888866,en
+ta_p16_s,ta,pitch_question,ta_p16,statement,உனக்கு தூக்கம் வருது.,hi_m_HSA_111805,hi
+ta_p16_q,ta,pitch_question,ta_p16,question,உனக்கு தூக்கம் வருது?,hi_m_HSA_111805,hi
+ta_p17_s,ta,pitch_question,ta_p17,statement,வண்டி சரியாயிடுச்சு.,ta_m_5030592953,ta
+ta_p17_q,ta,pitch_question,ta_p17,question,வண்டி சரியாயிடுச்சு?,ta_m_5030592953,ta
+ta_p18_s,ta,pitch_question,ta_p18,statement,நீங்க என்கூட கடைக்கு வருவீங்க.,en_m_4976884470,en
+ta_p18_q,ta,pitch_question,ta_p18,question,நீங்க என்கூட கடைக்கு வருவீங்க?,en_m_4976884470,en
+ta_p19_s,ta,pitch_question,ta_p19,statement,அவனோட ரிசல்ட் வந்துடுச்சு.,hi_f__Soni92100,hi
+ta_p19_q,ta,pitch_question,ta_p19,question,அவனோட ரிசல்ட் வந்துடுச்சு?,hi_f__Soni92100,hi
+ta_p20_s,ta,pitch_question,ta_p20,statement,நீ கதவை மூடிட்ட.,ta_f_7600313215,ta
+ta_p20_q,ta,pitch_question,ta_p20,question,நீ கதவை மூடிட்ட?,ta_f_7600313215,ta
+ta_p21_s,ta,pitch_question,ta_p21,statement,உங்க உடம்பு இப்போ பரவாயில்லை.,en_f_4976901105,en
+ta_p21_q,ta,pitch_question,ta_p21,question,உங்க உடம்பு இப்போ பரவாயில்லை?,en_f_4976901105,en
+ta_p22_s,ta,pitch_question,ta_p22,statement,அவங்க கல்யாணத்துக்கு வருவாங்க.,hi_m_TTE_108026,hi
+ta_p22_q,ta,pitch_question,ta_p22,question,அவங்க கல்யாணத்துக்கு வருவாங்க?,hi_m_TTE_108026,hi
+ta_p23_s,ta,pitch_question,ta_p23,statement,நீ நாளைக்கு ஆபீஸ் போவ.,ta_m_5600330365,ta
+ta_p23_q,ta,pitch_question,ta_p23,question,நீ நாளைக்கு ஆபீஸ் போவ?,ta_m_5600330365,ta
+ta_p24_s,ta,pitch_question,ta_p24,statement,நீங்க மாத்திரை போட்டுட்டீங்க.,en_m_4976900343,en
+ta_p24_q,ta,pitch_question,ta_p24,question,நீங்க மாத்திரை போட்டுட்டீங்க?,en_m_4976900343,en
+ta_p25_s,ta,pitch_question,ta_p25,statement,தண்ணி சூடாயிடுச்சு.,hi_f_RANA_94119,hi
+ta_p25_q,ta,pitch_question,ta_p25,question,தண்ணி சூடாயிடுச்சு?,hi_f_RANA_94119,hi
+ta_p26_s,ta,pitch_question,ta_p26,statement,ராஜா இன்னும் தூங்கிட்டு இருக்கான்.,ta_f_7500368723,ta
+ta_p26_q,ta,pitch_question,ta_p26,question,ராஜா இன்னும் தூங்கிட்டு இருக்கான்?,ta_f_7500368723,ta
+ta_p27_s,ta,pitch_question,ta_p27,statement,நீங்க ஞாயிற்றுக்கிழமை வீட்டுல இருப்பீங்க.,en_f_4976888866,en
+ta_p27_q,ta,pitch_question,ta_p27,question,நீங்க ஞாயிற்றுக்கிழமை வீட்டுல இருப்பீங்க?,en_f_4976888866,en
+ta_p28_s,ta,pitch_question,ta_p28,statement,நீ அவன்கிட்ட எல்லாம் சொல்லிட்ட.,hi_m_HSA_111805,hi
+ta_p28_q,ta,pitch_question,ta_p28,question,நீ அவன்கிட்ட எல்லாம் சொல்லிட்ட?,hi_m_HSA_111805,hi
+ta_p29_s,ta,pitch_question,ta_p29,statement,மீட்டிங் ஆரம்பிச்சிடுச்சு.,ta_m_5030592953,ta
+ta_p29_q,ta,pitch_question,ta_p29,question,மீட்டிங் ஆரம்பிச்சிடுச்சு?,ta_m_5030592953,ta
+ta_p30_s,ta,pitch_question,ta_p30,statement,உங்க பையன் இன்ஜினியர்.,en_m_4976884470,en
+ta_p30_q,ta,pitch_question,ta_p30,question,உங்க பையன் இன்ஜினியர்?,en_m_4976884470,en
+ta_p31_s,ta,pitch_question,ta_p31,statement,நீ எனக்காக காத்திருப்ப.,hi_f__Soni92100,hi
+ta_p31_q,ta,pitch_question,ta_p31,question,நீ எனக்காக காத்திருப்ப?,hi_f__Soni92100,hi
+ta_p32_s,ta,pitch_question,ta_p32,statement,பஸ் ஸ்டாப் இங்க பக்கத்துல இருக்கு.,ta_f_7600313215,ta
+ta_p32_q,ta,pitch_question,ta_p32,question,பஸ் ஸ்டாப் இங்க பக்கத்துல இருக்கு?,ta_f_7600313215,ta
+ta_p33_s,ta,pitch_question,ta_p33,statement,உங்களுக்கு வீட்டுக்கு வழி ஞாபகம் இருக்கு.,en_f_4976901105,en
+ta_p33_q,ta,pitch_question,ta_p33,question,உங்களுக்கு வீட்டுக்கு வழி ஞாபகம் இருக்கு?,en_f_4976901105,en
+ta_p34_s,ta,pitch_question,ta_p34,statement,அவர் சொன்னதை செஞ்சுட்டார்.,hi_m_TTE_108026,hi
+ta_p34_q,ta,pitch_question,ta_p34,question,அவர் சொன்னதை செஞ்சுட்டார்?,hi_m_TTE_108026,hi
+ta_p35_s,ta,pitch_question,ta_p35,statement,உன்கிட்ட குடை இருக்கு.,ta_m_5600330365,ta
+ta_p35_q,ta,pitch_question,ta_p35,question,உன்கிட்ட குடை இருக்கு?,ta_m_5600330365,ta
+ta_p36_s,ta,pitch_question,ta_p36,statement,நீங்க அடுத்த வாரம் ஊருக்கு போறீங்க.,en_m_4976900343,en
+ta_p36_q,ta,pitch_question,ta_p36,question,நீங்க அடுத்த வாரம் ஊருக்கு போறீங்க?,en_m_4976900343,en
+ta_p37_s,ta,pitch_question,ta_p37,statement,சாப்பாடு ரெடியாயிடுச்சு.,hi_f_RANA_94119,hi
+ta_p37_q,ta,pitch_question,ta_p37,question,சாப்பாடு ரெடியாயிடுச்சு?,hi_f_RANA_94119,hi
+ta_p38_s,ta,pitch_question,ta_p38,statement,நீ அந்த பாட்டு கேட்ட.,ta_f_7500368723,ta
+ta_p38_q,ta,pitch_question,ta_p38,question,நீ அந்த பாட்டு கேட்ட?,ta_f_7500368723,ta
+ta_p39_s,ta,pitch_question,ta_p39,statement,அவளுக்கு இன்னும் கோபம் இருக்கு.,en_f_4976888866,en
+ta_p39_q,ta,pitch_question,ta_p39,question,அவளுக்கு இன்னும் கோபம் இருக்கு?,en_f_4976888866,en
+ta_p40_s,ta,pitch_question,ta_p40,statement,நீங்க எல்லாரும் வந்து சேர்ந்துட்டீங்க.,hi_m_HSA_111805,hi
+ta_p40_q,ta,pitch_question,ta_p40,question,நீங்க எல்லாரும் வந்து சேர்ந்துட்டீங்க?,hi_m_HSA_111805,hi
+ta_x01,ta,particle,,particle,"சரி, நான் நாளைக்கு காலையில வரேன்.",ta_m_5030592953,ta
+ta_x02,ta,particle,,particle,"ஆமாங்க, பணம் வந்துடுச்சு.",en_m_4976884470,en
+ta_x03,ta,particle,,particle,"வாங்க, உட்காருங்க, டீ குடிங்க.",hi_f__Soni92100,hi
+ta_x04,ta,particle,,particle,"சரி சரி, நான் பார்த்துக்கறேன்.",ta_f_7600313215,ta
+ta_x05,ta,particle,,particle,"ஆமா, அவங்க ஊருக்கு போயிட்டாங்க.",en_f_4976901105,en
+ta_x06,ta,particle,,particle,"சொல்லுங்க, நான் கேட்டுக்கிட்டு இருக்கேன்.",hi_m_TTE_108026,hi
+ta_x07,ta,particle,,particle,"அப்படியா, எனக்கு தெரியாது.",ta_m_5600330365,ta
+ta_x08,ta,particle,,particle,"ம்ம், புரிஞ்சுது, சரி.",en_m_4976900343,en
+ta_x09,ta,particle,,particle,"இல்லைங்க, அப்படி ஒண்ணும் இல்ல.",hi_f_RANA_94119,hi
+ta_x10,ta,particle,,particle,"சரிங்க, உங்க ஆர்டர் அனுப்பியாச்சு.",ta_f_7500368723,ta
+ta_x11,ta,particle,,particle,"ஆமா ஆமா, எனக்கு ஞாபகம் இருக்கு.",en_f_4976888866,en
+ta_x12,ta,particle,,particle,"கொஞ்சம் இருங்க, ஒரு நிமிஷம்.",hi_m_HSA_111805,hi
+ta_x13,ta,particle,,particle,"பாருங்க, எவ்வளவு அழகா இருக்கு.",ta_m_5030592953,ta
+ta_x14,ta,particle,,particle,"சரி, அப்புறம் பார்க்கலாம்.",en_m_4976884470,en
+ta_x15,ta,particle,,particle,"ஐயோ, மறந்துட்டேன் பாருங்க.",hi_f__Soni92100,hi
+ta_x16,ta,particle,,particle,"ஆமாங்க, நாளைக்கு லீவு தான்.",ta_f_7600313215,ta
+ta_x17,ta,particle,,particle,"வாங்க வாங்க, ரொம்ப நாளாச்சு.",en_f_4976901105,en
+ta_x18,ta,particle,,particle,"சரிங்க, நம்பர் நோட் பண்ணிட்டேன்.",hi_m_TTE_108026,hi
+ta_x19,ta,particle,,particle,"அட, சொல்லவே இல்லையே.",ta_m_5600330365,ta
+ta_x20,ta,particle,,particle,"போங்க, சீக்கிரம் கிளம்புங்க.",en_m_4976900343,en

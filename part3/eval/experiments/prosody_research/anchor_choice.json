@@ -1,0 +1,34 @@
+{
+ "hi": {
+  "_note_anchored": "Read on 21 Nov 2026 (layer_pilot.py over prosody_hi_anchor_fast_02 with prosody_spk_15), before any audio of cases_hi_v8: H4V42 passes K1-K4 and F3 (0.767, arm - A -0.007 [-0.015, -0.000]); against H4X42 +0.001 [-0.004, +0.006], a lower end not under -0.01, so by the ninth stage's rule it is carried beside H4X42. prosody_hi_anchor_confirm_01 (194542) was withdrawn while queued, before it made any audio, and the round sent again with H4V42 as a second judged arm; H4X42 stays the reference of L (and of N1). One call: no voice-anchored arm passes F1 (V42, V62, V82 hear 43, 40, 40 of 45 on the 15-25 s messages against X42's 44).",
+  "_note_architecture": "Read on 21 Nov 2026 (layer_pilot.py over prosody_hi_firstcap_01 with prosody_spk_14), before any audio of cases_hi_v8: S4X42p (one call per sentence, the plan's short holds inside each, text 4 / prompt 2, the first call no longer than 5 s of planned speech and under the package's own guidance) passes K1-K4, L and F3 (F3 0.785, +0.002 [-0.003, +0.007]; L 0.93 s); S4X42c also passes, S4X42p has the higher similarity. Carried to the held-out round (anchor_confirm_hi_v1: the Part 2 speaker and the FLEURS control, A, the plan and S4X42p). H4X42 (the same holds and pushes in one call) is in the round as the reference of L only; the arm judged is S4X42p.",
+  "_note_slow": "Hindi, the slow development prompt: read on 21 Nov 2026 (layer_pilot.py over prosody_hi_anchor_slow_01 with prosody_spk_12), before any audio of cases_hi_v8. HtV42 is the only voice-anchored arm for which S1-S6 hold (S6: 0.808, arm - A -0.006 [-0.013, -0.000]; unmarked pauses -0.540 [-0.825, -0.254]); AtV42 fails S4, V42 and V62 fail P2. N1 holds for every pair. Carried to the held-out slow voices (anchor_confirm_slow_hi_v1; two of three).",
+  "architecture": [
+   "S4X42p",
+   "H4V42",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "S4X42p",
+   "H4V42"
+  ],
+  "slow": "HtV42"
+ },
+ "ta": {
+  "_note_architecture": "Read on 21 Nov 2026 (layer_pilot.py over prosody_ta_firstcap_01 with prosody_spk_14), before any audio of cases_ta_v8: S4X42p (one call per sentence, the plan's short holds inside each, text 4 / prompt 2, the first call no longer than 5 s of planned speech and under the package's own guidance) passes K1-K4, L and F3 (F3 0.806, arm - A -0.000 [-0.011, +0.009]; L 1.04 s); S4X42c misses L (1.41 s). Carried to the held-out round (anchor_confirm_ta_v1: the Part 2 speaker and the FLEURS control, A, the plan and S4X42p). H4X42 (the same holds and pushes in one call) is in the round as the reference of L only; the arm judged is S4X42p.",
+  "_note_room": "Read on 21 Nov 2026 (layer_pilot.py over prosody_ta_room_01 with prosody_spk_16), before any audio of cases_ta_v8 was read: H4Lc41r (H4Lc41 with the one call's frames for its speech) passes K1-K4 and F3 (unmarked pauses -0.113 [-0.185, -0.041]; 0.793, arm - A -0.014 [-0.021, -0.008]) and has the higher similarity of the two room arms that pass (H4X42r 0.788). The Tamil round prosody_ta_anchor_confirm_01 (194541) was already running, so H4Lc41r goes to a supplement on the same replies and seeds, anchor_confirm_ta_v1b (A, the plan, H4Lc41r; the Part 2 speaker and the FLEURS control), sent before any clip of cases_ta_v8 was read.",
+  "_note_slow": "Tamil, the slow development prompt: no voice-anchored arm passes (HtV42 fails S1 by its codes, 13 against A's 15; AtV42 fails S1 and S4; V42 and V62 fail P2 and P3). N1 holds for every pair.",
+  "architecture": [
+   "S4X42p",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "S4X42p",
+   "H4Lc41r"
+  ],
+  "room_architecture": [
+   "H4Lc41r"
+  ],
+  "slow": null
+ }
+}

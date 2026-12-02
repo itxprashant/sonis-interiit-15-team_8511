@@ -1,0 +1,556 @@
+{
+ "all": [
+  "iv:S4256817100332074",
+  "iv:S4256828000337149",
+  "iv:S4256861000335736",
+  "iv:S4257033700342015",
+  "iv:S4257287400386217",
+  "iv:S4257385400369326",
+  "iv:S4257397100359014",
+  "iv:S4257980700304626",
+  "iv:S4257983900335642",
+  "iv:S4257999900326009",
+  "iv:S4258040800332887",
+  "iv:S4258125100302376",
+  "iv:S4258262800387709",
+  "iv:S4258506200384835",
+  "iv:S4258653000367064",
+  "iv:S4258707300341769",
+  "iv:S4258819100399698",
+  "iv:S4258855600301775",
+  "iv:S4258923800304669",
+  "iv:S4259080200350812",
+  "iv:S4259167000375559",
+  "iv:S4259206400388468",
+  "iv:S4259265700388517",
+  "iv:S4259290600339294",
+  "iv:S4259423000359609",
+  "iv:S4259482200344393",
+  "iv:S4259529900332425",
+  "iv:S4259684200360211",
+  "iv:S4259851400384360",
+  "iv:S4259857900387544",
+  "iv:S4259864100379022",
+  "iv:S4259877800346421",
+  "mucs:103085",
+  "mucs:103725",
+  "mucs:118638",
+  "mucs:124478",
+  "mucs:133511",
+  "mucs:137494",
+  "mucs:146881",
+  "mucs:161768",
+  "mucs:270589",
+  "mucs:318923",
+  "mucs:323507",
+  "mucs:347099",
+  "mucs:360746",
+  "mucs:388577",
+  "mucs:408467",
+  "mucs:453832",
+  "mucs:478254",
+  "mucs:508088",
+  "mucs:521245",
+  "mucs:598753",
+  "mucs:610773",
+  "mucs:628028",
+  "mucs:656144",
+  "mucs:656852",
+  "mucs:791308",
+  "mucs:834022",
+  "mucs:847066",
+  "mucs:918821",
+  "mucs:921151",
+  "mucs:957491"
+ ],
+ "mucs_rule": "every speaker of the MUCS 2021 test archive is in `bench` (hi); a train-archive speaker with the same id is dropped from P",
+ "pools": {
+  "hi": {
+   "bench": [
+    {
+     "clean_seconds": 470.9,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 101.3,
+     "scenario": "read",
+     "speaker": "iv:S4259529900332425",
+     "utterances": 73
+    },
+    {
+     "clean_seconds": 429.8,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 113.3,
+     "scenario": "read",
+     "speaker": "iv:S4256828000337149",
+     "utterances": 64
+    },
+    {
+     "clean_seconds": 362.8,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 31.9,
+     "scenario": "read",
+     "speaker": "iv:S4258707300341769",
+     "utterances": 66
+    },
+    {
+     "clean_seconds": 1022.4,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 86.4,
+     "scenario": "read",
+     "speaker": "iv:S4259684200360211",
+     "utterances": 136
+    },
+    {
+     "clean_seconds": 936.8,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 108.3,
+     "scenario": "read",
+     "speaker": "iv:S4259423000359609",
+     "utterances": 121
+    },
+    {
+     "clean_seconds": 743.5,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 53.1,
+     "scenario": "read",
+     "speaker": "iv:S4259206400388468",
+     "utterances": 96
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:103085"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:103725"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:118638"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:124478"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:133511"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:137494"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:146881"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:161768"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:270589"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:318923"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:323507"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:347099"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:360746"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:388577"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:408467"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:453832"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:478254"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:508088"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:521245"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:598753"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:610773"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:628028"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:656144"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:656852"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:791308"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:834022"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:847066"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:918821"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:921151"
+    },
+    {
+     "corpus": "mucs",
+     "gender": "?",
+     "scenario": "mucs test archive",
+     "speaker": "mucs:957491"
+    }
+   ],
+   "pack": [
+    {
+     "clean_seconds": 525.7,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 82.6,
+     "scenario": "read",
+     "speaker": "iv:S4259857900387544",
+     "utterances": 69
+    },
+    {
+     "clean_seconds": 442.8,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 88.1,
+     "scenario": "read",
+     "speaker": "iv:S4258819100399698",
+     "utterances": 88
+    },
+    {
+     "clean_seconds": 524.8,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 62.6,
+     "scenario": "read",
+     "speaker": "iv:S4258855600301775",
+     "utterances": 76
+    },
+    {
+     "clean_seconds": 651.3,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 117.5,
+     "scenario": "read",
+     "speaker": "iv:S4258506200384835",
+     "utterances": 88
+    }
+   ],
+   "router": [
+    {
+     "clean_seconds": 364.4,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 53.5,
+     "scenario": "read",
+     "speaker": "iv:S4258923800304669",
+     "utterances": 54
+    },
+    {
+     "clean_seconds": 538.1,
+     "corpus": "indicvoices_r",
+     "gender": "?",
+     "read_seconds": 59.6,
+     "scenario": "read",
+     "speaker": "iv:S4259290600339294",
+     "utterances": 72
+    },
+    {
+     "clean_seconds": 657.1,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 37.2,
+     "scenario": "read",
+     "speaker": "iv:S4257999900326009",
+     "utterances": 80
+    },
+    {
+     "clean_seconds": 582.2,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 88.6,
+     "scenario": "read",
+     "speaker": "iv:S4259265700388517",
+     "utterances": 82
+    },
+    {
+     "clean_seconds": 349.1,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 67.3,
+     "scenario": "read",
+     "speaker": "iv:S4258040800332887",
+     "utterances": 52
+    },
+    {
+     "clean_seconds": 287.4,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 62.5,
+     "scenario": "read",
+     "speaker": "iv:S4258262800387709",
+     "utterances": 67
+    }
+   ]
+  },
+  "ta": {
+   "bench": [
+    {
+     "clean_seconds": 50.1,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 31.7,
+     "scenario": "read",
+     "speaker": "iv:S4257983900335642",
+     "utterances": 9
+    },
+    {
+     "clean_seconds": 216.9,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 62.4,
+     "scenario": "read",
+     "speaker": "iv:S4259864100379022",
+     "utterances": 35
+    },
+    {
+     "clean_seconds": 57.0,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 57.0,
+     "scenario": "read",
+     "speaker": "iv:S4257033700342015",
+     "utterances": 12
+    },
+    {
+     "clean_seconds": 44.1,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 44.1,
+     "scenario": "read",
+     "speaker": "iv:S4259877800346421",
+     "utterances": 9
+    },
+    {
+     "clean_seconds": 35.4,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 35.4,
+     "scenario": "read",
+     "speaker": "iv:S4257980700304626",
+     "utterances": 6
+    },
+    {
+     "clean_seconds": 649.7,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 21.1,
+     "scenario": "read",
+     "speaker": "iv:S4257287400386217",
+     "utterances": 90
+    }
+   ],
+   "pack": [
+    {
+     "clean_seconds": 160.8,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 49.7,
+     "scenario": "read",
+     "speaker": "iv:S4259080200350812",
+     "utterances": 25
+    },
+    {
+     "clean_seconds": 200.8,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 86.0,
+     "scenario": "read",
+     "speaker": "iv:S4259167000375559",
+     "utterances": 32
+    },
+    {
+     "clean_seconds": 32.5,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 32.5,
+     "scenario": "read",
+     "speaker": "iv:S4256861000335736",
+     "utterances": 6
+    },
+    {
+     "clean_seconds": 82.4,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 68.0,
+     "scenario": "read",
+     "speaker": "iv:S4257397100359014",
+     "utterances": 10
+    }
+   ],
+   "router": [
+    {
+     "clean_seconds": 757.8,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 57.1,
+     "scenario": "read",
+     "speaker": "iv:S4257385400369326",
+     "utterances": 106
+    },
+    {
+     "clean_seconds": 100.9,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 55.8,
+     "scenario": "read",
+     "speaker": "iv:S4259482200344393",
+     "utterances": 19
+    },
+    {
+     "clean_seconds": 84.8,
+     "corpus": "indicvoices_r",
+     "gender": "F",
+     "read_seconds": 56.2,
+     "scenario": "read",
+     "speaker": "iv:S4258653000367064",
+     "utterances": 15
+    },
+    {
+     "clean_seconds": 38.8,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 38.8,
+     "scenario": "read",
+     "speaker": "iv:S4258125100302376",
+     "utterances": 11
+    },
+    {
+     "clean_seconds": 178.4,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 91.0,
+     "scenario": "read",
+     "speaker": "iv:S4256817100332074",
+     "utterances": 27
+    },
+    {
+     "clean_seconds": 363.7,
+     "corpus": "indicvoices_r",
+     "gender": "M",
+     "read_seconds": 54.7,
+     "scenario": "read",
+     "speaker": "iv:S4259851400384360",
+     "utterances": 47
+    }
+   ]
+  }
+ },
+ "rule": "Three disjoint pools of IndicVoices-R speakers for one language: ``router`` (6), ``bench`` (6), ``pack`` (4).\nA candidate has at least 20 s of read speech (utterances of 3-15 s, SNR column >= 30 dB); if fewer than 16 have,\nspeakers with 40 s of any such speech fill the rest (marked ``scenario: any``). Candidates are ordered by the hash\nof their id; a pool takes read-speech candidates first, half women and half men while both are left.",
+ "scope": "in no Track P split; the L3 fine-tune pool and the natural-frames fit must drop `all` by the same speaker keys",
+ "seed": 4
+}

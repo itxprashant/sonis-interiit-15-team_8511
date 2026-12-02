@@ -1,0 +1,110 @@
+\section{Summary}
+
+The Part 3 frontend turns an agent's reply (Hinglish or Tamil-English, often in Latin letters) into the text a TTS voice reads.
+Three parts of it decide how a word is \emph{pronounced} rather than what it means as a fact:
+
+\begin{enumerate}
+\item \textbf{The name tables and the name reader} (the "pronunciation dataset"). A word the tagger marks as a name read in Hindi or
+  Tamil is looked up in hand-written tables, then in two large tables built from Wikidata, Wikipedia and Gemma 4 31B
+  (\code{name_lexicon.tsv}, 79,364 words; \code{name_phrases.tsv}, 314,771 multi-word titles), and only then sent to the
+  IndicXlit transliterator. Default since 2 Dec (\code{RIME_NAMES=reader}).
+\item \textbf{The short-form meaning ranker} (the "abbreviation reranker"). For 9 short forms with several meanings
+  (Dr, St, Dt, Cr, Sec, Pt, Col, Sr, min; 24 meanings), the rules read the reply first; then LoRA adapters on one frozen MuRIL
+  score each meaning in context and overrule the rules only when sure (\code{RIME_SENSE=lora}). Since 2 Dec 17:40 the default is two
+  adapters (one span, one pair) on the shared MuRIL-large, margin 2.41 nats. Before that it was twelve adapters (the system called L12):
+  on MuRIL-base from 1 Dec 22:40 (margin 1.361), on MuRIL-large from 2 Dec 15:50 (margin 1.68).
+\item \textbf{The spelling ranker} (context for the other two). A plain Hindi or Tamil word typed in Latin letters is spelled by
+  IndicXlit; its top 8 candidates are reranked by MuRIL-base's masked-LM score (\code{RIME_XLIT=rerank}, the default) or, opt-in,
+  by a trained head on the shared MuRIL-large (\code{RIME_XLIT=head}).
+\end{enumerate}
+
+\paragraph{The numbers that matter.}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+What & Result & Where measured \\
+\midrule
+Name tables & held-out Wikipedia titles, exact title: Hindi 0.443 (old path) $\to$ 0.479 (reader + reference tables) $\to$ \textbf{0.508} (+ Gemma); Tamil 0.321 (reader, no tables) $\to$ 0.353 $\to$ \textbf{0.362} & 1,500 titles per language, held out of the tables \\
+Name tables & dev-R names, eval pool removed from the hand table: exact 0.887 $\to$ \textbf{0.912} (said right 0.991 either way) & 442 gold name words, real tagger \\
+Name reader & validation names 90.8 $\to$ \textbf{91.1} (e2e), 90.9 $\to$ \textbf{91.3} (decode); Tamil-English 87.5 $\to$ 88.2 & validation, aggregates \\
+Gemma rows & 0 validation replies changed (the hand table already holds the eval names, see \S\ref{sec:f1}) & validation \\
+Meaning ranker & dev-S macro: rules 73.4, rules + MuRIL l2r 79.6, six full fine-tunes (B) 94.97, L12 base 95.27, L12 large 97.39 (94.71 without Dear), \textbf{2 adapters 95.13} & 1,928 Qwen-written forms \\
+Meaning ranker & validation forms read wrong: rules 7, l2r 5, B 1, L12 base 2, L12 large 3, L12 large without Dear 1, \textbf{2 adapters 2} (of 99) & validation, aggregates \\
+Meaning ranker & L12 base: 1.1 GB, 35.6 ms per form (A100); B: 5.7 GB, 51 ms; 2 adapters: about 62 ms on the shared base & \\
+Spelling ranker & spelling dev, right pick: rerank 92.09 / 96.55 (hi / ta), \textbf{head 98.30 / 98.45} & 2,351 / 4,523 decisions \\
+Spelling ranker & validation: head and rerank give identical scores; 63 / 59 of 1,187 replies spelled differently & validation, aggregates \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Decided on 2 Dec.} \code{RIME_XLIT} stays \code{rerank} (Member A, \S\ref{sec:spell-results}). The meaning
+ranker runs on MuRIL-large: twelve adapters from 15:50; Dr.\ lost its Dear meaning at 16:40; two adapters (span run 1 and pair run 6)
+since 17:40 (Member A: \say{pick 1 span + 1 pair}). The two read level with the twelve on dev-R (290 / 294 tune, 111 / 113 hold),
+above them on dev-S (95.13 against 94.71) and one form worse on validation (2 wrong against 1) (\S\ref{sec:sense-large}). The 433 name-table rows
+that match the release scrub list stay as they are: not a concern (Member A, \S\ref{sec:provenance}). The full-name table stays.
+
+\paragraph{How to read this report.} Section~\ref{sec:where} shows where each part sits and which words reach it.
+Sections~\ref{sec:reader}--\ref{sec:name-results} cover names: the reader, how the tables were built, and the results.
+Section~\ref{sec:sense} covers the meaning ranker, Section~\ref{sec:spell} the spelling ranker, and Section~\ref{sec:provenance}
+onward the data rules, open items and switches. All eval numbers on the validation split are aggregates; no test-split row was read.
+Numbers are quoted from \path{docs/results.md}, \path{docs/LOGBOOK.md} and the study READMEs named in each section.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Where the three parts sit}\label{sec:where}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, proc/.append style={font=\footnotesize}, data/.append style={font=\footnotesize}, model/.append style={font=\footnotesize}]
+\node[data, text width=15mm] (raw) {agent reply\\(raw text)};
+\node[proc, right=of raw, text width=14mm] (san) {sanitizer};
+\node[model, right=of san, text width=19mm] (tag) {tagger: LoRA on\\MuRIL-large};
+\node[proc, right=of tag, text width=16mm] (plan) {P1 planner\\+ rules};
+\node[proc, right=of plan, text width=15mm] (ren) {span\\renderer};
+\node[proc, right=of ren, text width=17mm] (fb) {fallback\\(Gemma E4B)};
+\node[data, right=of fb, text width=13mm] (out) {spoken\\text};
+\draw[arr] (raw) -- (san); \draw[arr] (san) -- (tag); \draw[arr] (tag) -- (plan); \draw[arr] (plan) -- (ren);
+\draw[arr] (ren) -- (fb); \draw[arr] (fb) -- (out);
+
+\node[model, below=12mm of tag, text width=42mm] (xl) {\textbf{transliteration} (\code{LiveXlit})\\\code{NAME.hi/.ta} $\to$ \textbf{name reader}\\\code{HI} / \code{TA} word $\to$ function words,\\then IndicXlit + \textbf{spelling ranker}};
+\node[data, below=6mm of xl, text width=42mm] (tabs) {\code{names.tsv}, \code{name_lexicon.tsv},\\\code{name_phrases.tsv}, \code{name_titles.tsv},\\\code{function_words.tsv}, \code{acronyms.tsv}};
+\node[model, anchor=north west, text width=40mm] (sense) at ([yshift=-12mm, xshift=-1mm]ren.south) {\textbf{meaning ranker} (2 LoRA)\\9 short-form families; if it picks, the reply is rendered again};
+\node[proc, below=6mm of sense, text width=40mm] (tidy) {\code{render.tidy}, at the end of every render: per-language hooks, \code{words_said} (English paise $\to$ \hi{पैसे})};
+\draw[arr] (tag) -- node[note, right]{labels} (xl);
+\draw[arr] (xl.east) -| node[note, pos=0.75, left]{spellings} ([xshift=-4mm]ren.south);
+\draw[darr] (tabs) -- (xl);
+\draw[arr] ([xshift=2mm]ren.south) -- node[note, right, pos=0.45]{first rendering} ([xshift=2mm]ren.south |- sense.north);
+\draw[darr] (tidy) -- (sense);
+\end{tikzpicture}
+\caption{The frontend (\code{build_frontend} in \code{frontend/renderer/pipeline.py}) and where the three parts hook in.
+Transliteration runs on the tagger's labels before the renderer looks a word up; the meaning ranker runs after the rules' first
+rendering and, if it picks, the reply is rendered again.}
+\label{fig:pipeline}
+\end{figure}
+
+The tagger (since 2 Dec evening a LoRA adapter on the shared frozen MuRIL-large; before that C8L, a full fine-tune of MuRIL-large) gives every whitespace word a label: a class (\code{NAME}, \code{SHORT},
+\code{MONEY}, \ldots) with the language it is read in (\code{.hi}, \code{.ta}, \code{.en}), or a plain-word label (\code{HI},
+\code{TA}, \code{EN}). The label decides which part reads the word. Table~\ref{tab:triggers} is the full trigger map for a
+Hindi-English (hi-en) or Tamil-English (ta-en) reply.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Which part reads a Latin-script word, by the tagger's label. "Rules" means the Starlark rule book in
+\code{frontend/renderer/rules/}.}
+\label{tab:triggers}
+\begin{tabularx}{\linewidth}{@{}p{33mm}Xp{38mm}@{}}
+\toprule
+Tagger label & What reads it & Switch \\
+\midrule
+\code{HI} / \code{TA} (plain word of the reply's language) & \code{function_words.tsv} first (a hit skips IndicXlit: ji, ke, pe); else IndicXlit top 8, reranked & \code{RIME_XLIT} (rerank, head, top1, none) \\
+\code{EN} (plain English word) & stays in Latin letters, the voice reads it as English; \code{words_said} replaces paise and paisa & none (\code{words_said} in \path{rules/en/language.star}) \\
+\code{B/I-NAME.hi}, \code{NAME.ta} & name reader (\S\ref{sec:reader}): hand rows, names table, titles, short forms, lexicon, phrases, then IndicXlit top 1 & \code{RIME_NAMES} (reader, table) \\
+\code{NAME.en} (brand, foreign place) & stays Latin; only a company ending is said in full (Ltd $\to$ Limited) & reader mode only \\
+\code{SHORT}, \code{TITLE}, \code{ABBREVIATION}; \code{LETTERS} with a dot & rules (\code{short_forms.tsv}, \code{short_sense} reader, planner D13); for the 9 families the meaning ranker may overrule & \code{RIME_SENSE} (lora, pair, l2r, off) \\
+fact classes (\code{MONEY.en}, \code{DATETIME.hi}, \ldots) & rule-book readers; English readings then pass \code{words_said} (fifty \hi{पैसे}) & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two reply hints change this. An English-only reply (\code{"en"}) transliterates nothing: every word and name stays in Latin letters.
+A Bhojpuri reply (\code{"bho"}) is tagged and transliterated as Hindi.

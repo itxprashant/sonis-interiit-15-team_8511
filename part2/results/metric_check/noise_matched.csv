@@ -1,0 +1,133 @@
+source,measure,label,lang,comparison,diff,lo,hi,n,verdict
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),hi,final - zero_shot,-0.00783294637997945,-0.012976754469176139,-0.002699569662412015,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),hi,zero_shot_denoised - zero_shot,-0.0023910219470660004,-0.004168885337809733,-0.0006805250296990278,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),hi,final - zero_shot_denoised,-0.005441924432913448,-0.010407031948367748,-0.0005090744545062352,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),ta,final - zero_shot,-0.010871781408786777,-0.014964321615795305,-0.006710812697807945,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),ta,zero_shot_denoised - zero_shot,-0.004265302419662478,-0.006513678568104896,-0.002396628335118289,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),ta,final - zero_shot_denoised,-0.0066064789891243005,-0.010658163925011956,-0.0026409571493665332,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),en,final - zero_shot,-0.013009569048881515,-0.017697831963499364,-0.008416973004738478,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),en,zero_shot_denoised - zero_shot,-0.001043194035689025,-0.002678526565432549,0.00045659362028044434,120,n.s.
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),en,final - zero_shot_denoised,-0.011966375013192492,-0.016799664571881295,-0.007494149307409919,120,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),bho,final - zero_shot,-0.005998426013522672,-0.00809117167774173,-0.004059666912588805,360,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),bho,zero_shot_denoised - zero_shot,-0.003032806515693656,-0.003920273064739158,-0.0021686130058434267,360,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),bho,final - zero_shot_denoised,-0.002965619497829016,-0.005005498035914379,-0.0008180463769369676,360,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),all,final - zero_shot,-0.008284929146369293,-0.00998519951477646,-0.006636225523220159,720,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),all,zero_shot_denoised - zero_shot,-0.002799656324916412,-0.0035105425388448734,-0.002133808107011846,720,worse
+PS (v4b),sim,WavLM-SV vs original enrollment (PS),all,final - zero_shot_denoised,-0.005485272821452882,-0.007160163407938345,-0.0038342956267297277,720,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,hi,final - zero_shot,-0.05245213657617569,-0.06425093354036411,-0.04060474053025246,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,hi,zero_shot_denoised - zero_shot,-0.008660763005415599,-0.013653379504879316,-0.003900621111194295,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,hi,final - zero_shot_denoised,-0.04379137357076009,-0.05549112729728222,-0.0318545390168826,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,ta,final - zero_shot,-0.0657223234574,-0.07866527377317349,-0.05277619159470004,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,ta,zero_shot_denoised - zero_shot,-0.020116692781448363,-0.027104962145288784,-0.013880398285885656,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,ta,final - zero_shot_denoised,-0.04560563067595164,-0.05998955006400744,-0.030750986722608415,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,en,final - zero_shot,-0.064712555706501,-0.0751285344734788,-0.054708202096323176,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,en,zero_shot_denoised - zero_shot,-0.011255222558975219,-0.01527978760500749,-0.00713172326485316,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,en,final - zero_shot_denoised,-0.053457333147525786,-0.0633199378848076,-0.04362952792396149,120,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,bho,final - zero_shot,-0.04814485907554626,-0.054791804324421614,-0.04115314138846265,360,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,bho,zero_shot_denoised - zero_shot,-0.015044166644414266,-0.017822963611947164,-0.012282683923840524,360,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,bho,final - zero_shot_denoised,-0.033100692431132,-0.03995293357306057,-0.026169767375621534,360,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,all,final - zero_shot,-0.05455359882778592,-0.05951491485039393,-0.049521008235298924,720,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,all,zero_shot_denoised - zero_shot,-0.014194196379846997,-0.016280094743188884,-0.012156599542746943,720,worse
+PS (v4b),ecapa,ECAPA vs original enrollment,all,final - zero_shot_denoised,-0.04035940244793892,-0.04501249430287216,-0.035653914215250146,720,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,hi,final - zero_shot,-0.004133872191111251,-0.008897431207199902,0.0006621268019080111,120,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,hi,zero_shot_denoised - zero_shot,0.000414999822775533,-0.0012098647033174758,0.0018761014317472834,120,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,hi,final - zero_shot_denoised,-0.004548872013886785,-0.009558949843049055,0.00012694677958883559,120,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,ta,final - zero_shot,-0.005413375298182179,-0.009229387082159533,-0.0014050706600149728,120,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,ta,zero_shot_denoised - zero_shot,-0.0008758862813313811,-0.0023870833590626662,0.0004736398532986763,120,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,ta,final - zero_shot_denoised,-0.004537489016850798,-0.008308437218268726,-0.0009074027712146637,120,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,en,final - zero_shot,-0.0073744952678680385,-0.011195506080985069,-0.003751670705775427,120,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,en,zero_shot_denoised - zero_shot,0.0007120678822199485,-0.000752194710075868,0.002140219596525038,120,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,en,final - zero_shot_denoised,-0.008086563150087987,-0.01212660538653533,-0.004331735384960971,120,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,bho,final - zero_shot,-0.0024873995118670947,-0.004486437464753778,-0.0005283620208501718,360,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,bho,zero_shot_denoised - zero_shot,0.00022695793045891994,-0.0006351632417904066,0.0011217615422275417,360,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,bho,final - zero_shot_denoised,-0.0027143574423260145,-0.004954453392161271,-0.0005021371899379658,360,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,all,final - zero_shot,-0.0040639902154604585,-0.0056263745327790595,-0.0024141085334122145,720,worse
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,all,zero_shot_denoised - zero_shot,0.00015534253584014338,-0.0004540348322027189,0.000752281894286471,720,n.s.
+PS (v4b),sim_den,WavLM-SV vs denoised enrollment,all,final - zero_shot_denoised,-0.004219332751300603,-0.0058219487282137146,-0.0026113676569528123,720,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,hi,final - zero_shot,-0.018697312225898106,-0.031127840069433053,-0.00609119282414516,120,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,hi,zero_shot_denoised - zero_shot,0.0102827121814092,0.00579036441942056,0.015250230419139066,120,better
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,hi,final - zero_shot_denoised,-0.028980024407307306,-0.04039470463991165,-0.017164148781448604,120,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,ta,final - zero_shot,-0.024600516508022943,-0.035992099301268655,-0.013159695615371073,120,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,ta,zero_shot_denoised - zero_shot,0.007057200620571771,0.0005200764909386621,0.01387682690595587,120,better
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,ta,final - zero_shot_denoised,-0.03165771712859471,-0.044073955013106264,-0.019403759731600682,120,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,en,final - zero_shot,-0.027555243919293086,-0.0372715203029414,-0.01701647143810988,120,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,en,zero_shot_denoised - zero_shot,0.008180441459019978,0.0037674556672573087,0.01312319107353687,120,better
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,en,final - zero_shot_denoised,-0.035735685378313065,-0.04612284223859509,-0.02605866711586714,120,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,bho,final - zero_shot,-0.01340584870841768,-0.020568457218921848,-0.006464415287805929,360,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,bho,zero_shot_denoised - zero_shot,0.009408589286936653,0.006497633210900757,0.012514793804536262,360,better
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,bho,final - zero_shot_denoised,-0.022814437995354334,-0.02920254583987925,-0.016544544274608292,360,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,all,final - zero_shot,-0.018511769796411195,-0.023561076768156556,-0.013432708193237589,720,worse
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,all,zero_shot_denoised - zero_shot,0.008957687020301818,0.00673600897917317,0.011260783998295663,720,better
+PS (v4b),ecapa_den,ECAPA vs denoised enrollment,all,final - zero_shot_denoised,-0.027469456816713016,-0.032280290323413084,-0.022612353013828402,720,worse
+PS (v4b),cer,Whisper-large-v3 CER (PS),hi,final - zero_shot,-0.023522272662609207,-0.04044721798254893,-0.007426411482114004,120,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),hi,zero_shot_denoised - zero_shot,0.008382129322172752,-0.0043984285745904276,0.021557874766525664,120,n.s.
+PS (v4b),cer,Whisper-large-v3 CER (PS),hi,final - zero_shot_denoised,-0.03190440198478196,-0.048018337438480545,-0.014970781379195655,120,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),ta,final - zero_shot,-0.004611808895187518,-0.025980378257371848,0.017064671882057247,120,n.s.
+PS (v4b),cer,Whisper-large-v3 CER (PS),ta,zero_shot_denoised - zero_shot,0.018518339627484375,0.004771846288069169,0.03385462554991695,120,worse
+PS (v4b),cer,Whisper-large-v3 CER (PS),ta,final - zero_shot_denoised,-0.02313014852267189,-0.043588217329928056,-0.0033388605186113565,120,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),en,final - zero_shot,-0.006067887168042446,-0.012471478790791678,3.828737687433333e-05,120,n.s.
+PS (v4b),cer,Whisper-large-v3 CER (PS),en,zero_shot_denoised - zero_shot,0.001847935880544576,-0.0014152887571365835,0.006353063241106717,120,n.s.
+PS (v4b),cer,Whisper-large-v3 CER (PS),en,final - zero_shot_denoised,-0.007915823048587022,-0.014825627616000281,-0.0012453393182042275,120,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),bho,final - zero_shot,-0.02555283645017981,-0.0349313021544854,-0.017108289101748733,360,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),bho,zero_shot_denoised - zero_shot,0.0013378341187024008,-0.003892079260547604,0.006380386891739977,360,n.s.
+PS (v4b),cer,Whisper-large-v3 CER (PS),bho,final - zero_shot_denoised,-0.026890670568882218,-0.03610011168936102,-0.017328708705685685,360,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),all,final - zero_shot,-0.0184767463460631,-0.024887509981149785,-0.011841447994395238,720,better
+PS (v4b),cer,Whisper-large-v3 CER (PS),all,zero_shot_denoised - zero_shot,0.005460317864384818,0.0012486885056242237,0.009745826032469578,720,worse
+PS (v4b),cer,Whisper-large-v3 CER (PS),all,final - zero_shot_denoised,-0.02393706421044792,-0.030342425858713218,-0.01783513005585845,720,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),hi,final - zero_shot,0.07022298177083333,-0.020658976236979164,0.16468485514322911,120,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),hi,zero_shot_denoised - zero_shot,0.08408203125,0.044962158203125,0.1282716878255208,120,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),hi,final - zero_shot_denoised,-0.013859049479166666,-0.09540262858072916,0.06986104329427081,120,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),ta,final - zero_shot,0.049886067708333336,-0.03229085286458333,0.13590799967447914,120,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),ta,zero_shot_denoised - zero_shot,0.1188720703125,0.08026387532552083,0.16119852701822915,120,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),ta,final - zero_shot_denoised,-0.06898600260416667,-0.15459025065104168,0.015685628255208313,120,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),en,final - zero_shot,0.06346842447916666,-0.0200567626953125,0.1523968505859375,120,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),en,zero_shot_denoised - zero_shot,0.08248697916666667,0.04240498860677083,0.12192647298177081,120,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),en,final - zero_shot_denoised,-0.0190185546875,-0.10273844401041667,0.06410542805989582,120,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),bho,final - zero_shot,0.02646755642361111,-0.02234734429253472,0.07629957411024305,360,n.s.
+PS (v4b),utmos,UTMOSv2 (predicted MOS),bho,zero_shot_denoised - zero_shot,0.13355305989583333,0.10979519314236111,0.15945183648003472,360,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),bho,final - zero_shot_denoised,-0.10708550347222222,-0.15170193142361113,-0.06209988064236115,360,worse
+PS (v4b),utmos,UTMOSv2 (predicted MOS),all,final - zero_shot,0.043830023871527776,0.007885233561197918,0.08100016276041665,720,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),all,zero_shot_denoised - zero_shot,0.11435004340277778,0.09670250786675347,0.1318631320529514,720,better
+PS (v4b),utmos,UTMOSv2 (predicted MOS),all,final - zero_shot_denoised,-0.07052001953125,-0.10398379855685763,-0.038416375054253486,720,worse
+Part 4 (v4b hi / ta),nat_e31_raw,Part 4 naturalness e31_raw (headline),hi,final - zero_shot,-0.031959999999999995,-0.052677666666666616,-0.010765874999999965,120,worse
+Part 4 (v4b hi / ta),nat_e31_raw,Part 4 naturalness e31_raw (headline),hi,zero_shot_denoised - zero_shot,-0.047398333333333285,-0.06120908333333332,-0.03430918749999996,120,worse
+Part 4 (v4b hi / ta),nat_e31_raw,Part 4 naturalness e31_raw (headline),hi,final - zero_shot_denoised,0.015438333333333295,-0.0037752708333333397,0.036333937499999934,120,n.s.
+Part 4 (v4b hi / ta),nat_e31_raw,Part 4 naturalness e31_raw (headline),ta,final - zero_shot,-0.0847333333333334,-0.12034506250000004,-0.05009912500000007,120,worse
+Part 4 (v4b hi / ta),nat_e31_raw,Part 4 naturalness e31_raw (headline),ta,zero_shot_denoised - zero_shot,-0.12807666666666676,-0.1531639791666667,-0.10421912500000008,120,worse
+Part 4 (v4b hi / ta),nat_e31_raw,Part 4 naturalness e31_raw (headline),ta,final - zero_shot_denoised,0.04334333333333333,0.010048979166666671,0.07607468749999997,120,better
+Part 4 (v4b hi / ta),nat_e52,Part 4 naturalness E52,hi,final - zero_shot,-0.22974166666666665,-0.27785087500000005,-0.18225902083333337,120,worse
+Part 4 (v4b hi / ta),nat_e52,Part 4 naturalness E52,hi,zero_shot_denoised - zero_shot,-0.14539333333333332,-0.18499554166666665,-0.11098462499999998,120,worse
+Part 4 (v4b hi / ta),nat_e52,Part 4 naturalness E52,hi,final - zero_shot_denoised,-0.08434833333333337,-0.12586479166666667,-0.04453366666666676,120,worse
+Part 4 (v4b hi / ta),nat_e52,Part 4 naturalness E52,ta,final - zero_shot,-0.11369333333333337,-0.14952887500000003,-0.08014108333333339,120,worse
+Part 4 (v4b hi / ta),nat_e52,Part 4 naturalness E52,ta,zero_shot_denoised - zero_shot,-0.13483500000000007,-0.1586062291666667,-0.11037229166666672,120,worse
+Part 4 (v4b hi / ta),nat_e52,Part 4 naturalness E52,ta,final - zero_shot_denoised,0.02114166666666667,-0.013317916666666678,0.055964416666666676,120,n.s.
+Part 4 (v4b hi / ta),base_nat_utmos,Part 4 baseline naturalness UTMOS22,hi,final - zero_shot,0.1940933333333333,0.12297681249999999,0.2677230833333332,120,better
+Part 4 (v4b hi / ta),base_nat_utmos,Part 4 baseline naturalness UTMOS22,hi,zero_shot_denoised - zero_shot,0.05834000000000002,0.03219056250000003,0.08729333333333332,120,better
+Part 4 (v4b hi / ta),base_nat_utmos,Part 4 baseline naturalness UTMOS22,hi,final - zero_shot_denoised,0.1357533333333333,0.07107902083333334,0.19833541666666663,120,better
+Part 4 (v4b hi / ta),base_nat_utmos,Part 4 baseline naturalness UTMOS22,ta,final - zero_shot,0.22193,0.1602082708333333,0.28987024999999994,120,better
+Part 4 (v4b hi / ta),base_nat_utmos,Part 4 baseline naturalness UTMOS22,ta,zero_shot_denoised - zero_shot,0.08881,0.06523908333333334,0.11338797916666664,120,better
+Part 4 (v4b hi / ta),base_nat_utmos,Part 4 baseline naturalness UTMOS22,ta,final - zero_shot_denoised,0.13312,0.07350985416666668,0.19478677083333334,120,better
+Part 4 (v4b hi / ta),spk_campp_ecapa,Part 4 speaker similarity CAM++,hi,final - zero_shot,-0.68280575,-0.8457753633333333,-0.5212192572916668,120,worse
+Part 4 (v4b hi / ta),spk_campp_ecapa,Part 4 speaker similarity CAM++,hi,zero_shot_denoised - zero_shot,-0.09890785000000003,-0.1774302637500001,-0.022773430625000125,120,worse
+Part 4 (v4b hi / ta),spk_campp_ecapa,Part 4 speaker similarity CAM++,hi,final - zero_shot_denoised,-0.5838979000000001,-0.7517291991666665,-0.4230398999999999,120,worse
+Part 4 (v4b hi / ta),spk_campp_ecapa,Part 4 speaker similarity CAM++,ta,final - zero_shot,-0.6901204083333333,-0.8746000347916668,-0.5147469097916668,120,worse
+Part 4 (v4b hi / ta),spk_campp_ecapa,Part 4 speaker similarity CAM++,ta,zero_shot_denoised - zero_shot,-0.19534385833333331,-0.29481592104166665,-0.10139717187500015,120,worse
+Part 4 (v4b hi / ta),spk_campp_ecapa,Part 4 speaker similarity CAM++,ta,final - zero_shot_denoised,-0.4947765500000001,-0.66364463875,-0.33691987083333347,120,worse
+Part 4 (v4b hi / ta),base_spk_wavlm_sv,Part 4 baseline speaker similarity WavLM-SV,hi,final - zero_shot,-0.008650658333333337,-0.013947174374999996,-0.0034139802083333376,120,worse
+Part 4 (v4b hi / ta),base_spk_wavlm_sv,Part 4 baseline speaker similarity WavLM-SV,hi,zero_shot_denoised - zero_shot,-0.0027545750000000082,-0.0049279470833333405,-0.0006750416666666691,120,worse
+Part 4 (v4b hi / ta),base_spk_wavlm_sv,Part 4 baseline speaker similarity WavLM-SV,hi,final - zero_shot_denoised,-0.005896083333333329,-0.01113437104166666,-0.0008367670833333465,120,worse
+Part 4 (v4b hi / ta),base_spk_wavlm_sv,Part 4 baseline speaker similarity WavLM-SV,ta,final - zero_shot,-0.009701199999999997,-0.013615057083333326,-0.005632180833333336,120,worse
+Part 4 (v4b hi / ta),base_spk_wavlm_sv,Part 4 baseline speaker similarity WavLM-SV,ta,zero_shot_denoised - zero_shot,-0.004757249999999996,-0.006873123333333329,-0.0028508472916666627,120,worse
+Part 4 (v4b hi / ta),base_spk_wavlm_sv,Part 4 baseline speaker similarity WavLM-SV,ta,final - zero_shot_denoised,-0.004943950000000001,-0.008624528958333324,-0.0012817891666666718,120,worse
+Part 4 (v4b hi / ta),pron,Part 4 pronunciation,hi,final - zero_shot,0.015591016666666669,-0.009898840833333334,0.04209946187500001,120,n.s.
+Part 4 (v4b hi / ta),pron,Part 4 pronunciation,hi,zero_shot_denoised - zero_shot,-0.007364374999999995,-0.017426746249999996,0.0015512287500000065,120,n.s.
+Part 4 (v4b hi / ta),pron,Part 4 pronunciation,hi,final - zero_shot_denoised,0.022955391666666665,-0.0031286660416666653,0.05213884062499999,120,n.s.
+Part 4 (v4b hi / ta),pron,Part 4 pronunciation,ta,final - zero_shot,0.0512237,0.002713156875000006,0.10131596249999997,120,better
+Part 4 (v4b hi / ta),pron,Part 4 pronunciation,ta,zero_shot_denoised - zero_shot,-0.001459716666666662,-0.013623568749999988,0.011577256875000004,120,n.s.
+Part 4 (v4b hi / ta),pron,Part 4 pronunciation,ta,final - zero_shot_denoised,0.052683416666666656,0.0022675018749999847,0.10185430062499995,120,better
+Part 4 (v4b hi / ta),base_pron_icgop,Part 4 baseline pronunciation GOP,hi,final - zero_shot,0.008836991666666663,-0.004185895416666668,0.02243069791666666,120,n.s.
+Part 4 (v4b hi / ta),base_pron_icgop,Part 4 baseline pronunciation GOP,hi,zero_shot_denoised - zero_shot,-0.0006291000000000056,-0.0018992033333333478,0.0005106062499999886,120,n.s.
+Part 4 (v4b hi / ta),base_pron_icgop,Part 4 baseline pronunciation GOP,hi,final - zero_shot_denoised,0.00946609166666667,-0.0035088308333333304,0.023776928541666673,120,n.s.
+Part 4 (v4b hi / ta),base_pron_icgop,Part 4 baseline pronunciation GOP,ta,final - zero_shot,0.004063991666666658,0.0020366539583333244,0.0064742799999999885,120,better
+Part 4 (v4b hi / ta),base_pron_icgop,Part 4 baseline pronunciation GOP,ta,zero_shot_denoised - zero_shot,-0.0010476833333333305,-0.002746972916666664,0.00013980645833333574,120,n.s.
+Part 4 (v4b hi / ta),base_pron_icgop,Part 4 baseline pronunciation GOP,ta,final - zero_shot_denoised,0.005111674999999988,0.0024988524999999817,0.007997847916666658,120,better

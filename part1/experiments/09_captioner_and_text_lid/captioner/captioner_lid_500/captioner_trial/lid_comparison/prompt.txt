@@ -1,0 +1,8 @@
+Listen to the entire audio and identify its predominant spoken language: Hindi or Bhojpuri. Neither language should be assumed in advance. Base the judgment on audible pronunciation, grammar and connected speech, not a dataset name, recording location or isolated vocabulary shared by both languages.
+
+If both Hindi and Bhojpuri are audible, choose the language that predominates and set contains_both to yes. If neither clearly predominates, or the audio does not provide enough evidence to distinguish them, choose unclear. Use other for a clearly different language and no_speech when no intelligible speech is audible. Do not force uncertain recordings into Hindi or Bhojpuri.
+
+Return only this JSON object, without markdown:
+{"audio_caption":"short description relevant to the audible language","language":"hindi|bhojpuri|unclear|other|no_speech","contains_both":"yes|no|unclear","confidence":0.0,"evidence":"brief audible linguistic evidence; do not invent words or transcribe the whole clip"}
+
+Confidence must be a number from 0 to 1 describing your confidence in the language label, not the percentage of speech in that language.

@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{tikz}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{Pauses and pace in the spoken reply\\[4pt]\large What the audio-prosody study and the goal run tested, and what they found}
+\author{Rime, Part 3 (Inter-IIT Tech Meet)}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+
+Part 3 hands its text to the Part 2 voice, which is OmniVoice with the Part 2 speaker's prompt. Listeners judge each
+mixed-language reply with three yes/no questions, and a reply passes only if all three are yes. One question is
+``Natural'', and the problem statement defines a no as unnatural pauses at language changes, stress in the wrong place,
+or a flat reading. A second score asks listeners to write down the facts they heard. So a dropped word costs points
+twice.
+
+Two pieces of work looked at this. Member C's study (branch \code{research/part3-audio-prosody}, 18 to 24 November)
+found the cause and built several delivery arrangements. The goal run (branch \code{research/prosody-goal}, 27 and
+28 November) tried to make the remedy learned and automatic, and to find automatic measures that can stand in for
+listeners.
+
+The cause is clear and both pieces of work agree on it. OmniVoice \cite{omnivoice} fixes a reply's length before it speaks. It counts
+characters and multiplies by the speed of the voice prompt. The Part 2 speaker's prompt is fast, so replies get too
+few frames, commas get no pause, and words inside long numbers are dropped. Slower prompts get up to twice the frames,
+and the model fills the spare time with the prompt's own pauses, including pauses inside numbers.
+
+What can be used today, opt-in and with nothing changed by default:
+
+\begin{itemize}
+\item For slow Hindi voices, the study's arrangement \code{StW331pkc}. It has held on three separate sets of unread
+replies.
+\item For the Part 2 speaker, the study's phrase plan, which brought back most dropped facts. In Hindi the sentence
+architecture \code{S4X42p} gives the same facts with audio starting in about one second.
+\item For slow Tamil voices, \code{HtW331}, confirmed twice in the study. In the goal run's final test the same
+arrangement with the generator's \code{speed} set to 1.1 removed one to two more unmarked pauses per reply. It held in
+two of three slow voices, which falls short of the declared rule for the whole language.
+\end{itemize}
+
+The goal run's learned components did not pass their gates: the pause predictor in real audio (not decided), the
+learned length (fails), and the pause tokens (fail). Two raters, one per language, have scored the Part 2 speaker's pages. Every other number
+is a measured silence, a recogniser's transcript, or a model score. Five listening pages are ready for scoring
+(Section~\ref{sec:packs}).
+
+\section*{Current best}
+
+As of 28 November 2026 the best delivery is B, the study's arrangement for each voice type. For the Part 2 speaker it
+is the phrase plan (\code{Pj}, Tamil) or one call per sentence with short held silences (\code{S4X42p}, Hindi). For slow
+voices it is \code{StW331pkc} (Hindi) or \code{HtW331} (Tamil). B is the only arrangement that fixed dropped words. On the
+sealed replies both raters liked it best: Hindi rated 5 of 7 clips natural against 4 of 6 for the current handoff, and
+Tamil 3 of 7 against 2 of 7. The learned pause plan was rated unnatural on all 6 Hindi clips, and the speed change was
+rated worst in Tamil. These ratings come from one rater per language, 7 replies, and the Part 2 speaker only. B is
+opt-in and nothing changes by default.
+
+\section{The problem}
+
+\subsection{How the voice decides the pace}
+
+OmniVoice sets the length of a reply before it generates any audio. Each character has a weight: a Latin letter 1.0,
+an Indic letter 1.8, a vowel sign 0, a punctuation mark 0.5, and a space 0.2. The reply's total weight times the
+prompt's seconds per unit of weight gives its length. Three things follow from this rule alone.
+
+\begin{itemize}
+\item A comma is worth half a letter, about 30\,ms with the Part 2 prompt. A native reader pauses about 320\,ms at a
+comma.
+\item A spelled letter (\code{U P I}) gets about half the time of an ordinary syllable.
+\item The prompt sets the speed of everything. The Part 2 speaker's prompt needs 0.060 seconds per unit of weight. The
+other development prompts need 0.081 to 0.120. The same reply can get twice the frames.
+\end{itemize}
+
+\subsection{What goes wrong}
+
+With the fast Part 2 prompt, Tamil came out at 6.5 and Hindi at 6.7 syllables a second. That is faster than nine in ten
+native read utterances. Fewer than half the Tamil commas were followed by a pause. A recogniser missed 6 of 63 facts in
+short Tamil replies and 10 of 45 in messages of 15 to 25 seconds. A new seed did not bring them back.
+
+With slower prompts the opposite happens. The slowest made six unmarked pauses in a short Tamil reply and paused at 68
+of 163 places inside a number, with every fact still heard. Those prompts are slow mostly because the speaker paused
+in them, and the more a prompt pauses, the more its replies pause where the text has no mark.
+
+\section{How the fixes work}
+\label{sec:how}
+
+The study's arrangements combine a few simple mechanisms. Each name is a code for which mechanisms are switched on.
+This section explains each mechanism once, with a picture, and then decodes the names.
+
+\subsection{The length rule decides the pace}
+
+OmniVoice does not decide how fast to speak while it speaks. It first computes a length for the whole reply, and then
+fills exactly that many frames (25 per second) with audio. Figure~\ref{fig:length} shows the rule. The same text gets a
+short canvas from a fast prompt and a long one from a slow prompt. A short canvas forces the model to rush and drop
+words. A long canvas leaves spare time, and the model fills it with the kind of pauses it heard in the prompt.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners=2pt, minimum height=0.8cm, align=center}]
+\node[box] (t) at (0,0) {Reply text};
+\node[box] (w) at (3.3,0) {Weight\\{\footnotesize letter 1.0, Indic 1.8,}\\{\footnotesize mark 0.5, space 0.2}};
+\node[box] (r) at (7.2,0) {$\times$ seconds per unit\\of the voice prompt};
+\node[box] (f) at (10.9,0) {Length, fixed\\before speaking};
+\draw[->] (t) -- (w); \draw[->] (w) -- (r); \draw[->] (r) -- (f);
+\node[anchor=west] at (0,-1.4) {Fast prompt (0.060):};
+\fill[blue!25] (4.00,-1.6) rectangle (8.00,-1.2); \node[font=\footnotesize] at (6.00,-1.4) {words squeezed, commas lost};
+\node[anchor=west] at (0,-2.1) {Slow prompt (0.120):};
+\fill[blue!25] (4.00,-2.3) rectangle (10.00,-1.9); \fill[orange!40] (5.60,-2.3) rectangle (6.20,-1.9); \fill[orange!40] (7.80,-2.3) rectangle (8.50,-1.9);
+\node[font=\footnotesize] at (11.90,-2.1) {spare time becomes};
+\node[font=\footnotesize] at (11.90,-2.45) {copied pauses (orange)};
+\end{tikzpicture}
+\caption{The length rule. The same reply gets about twice the frames from a slow prompt as from a fast one.}
+\label{fig:length}
+\end{figure}
+
+\subsection{The phrase plan: one call per phrase}
+
+The current handoff gives the whole reply to one call. The phrase plan cuts the reply at the commas and full stops the
+author wrote, never inside a fact, and makes one call per phrase. Each call gets a length computed for its own short
+text. Between calls the plan inserts a fixed silence: 0.30\,s after a comma and 0.50\,s after a full stop
+(Figure~\ref{fig:plan}).
+
+This fixes two things at once. A comma now always gets a real pause, because the pause is inserted, not left to the
+model. A long number can no longer be squeezed by the rest of the reply, because its phrase gets its own length. The
+costs are two to four times the generation time, and a small jump in pitch where each new phrase starts.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[anchor=west] at (0,0.9) {Current handoff:};
+\fill[blue!25] (3,0.7) rectangle (12,1.1);
+\node[font=\footnotesize] at (7.5,0.9) {one call; comma gets about 30\,ms; words in numbers may drop};
+\node[anchor=west] at (0,0) {Phrase plan:};
+\fill[blue!25] (3,-0.2) rectangle (5.6,0.2); \node[font=\footnotesize] at (4.3,0) {call 1};
+\fill[gray!35] (5.6,-0.2) rectangle (6.4,0.2); \node[font=\footnotesize] at (6.0,0) {0.30\,s};
+\fill[blue!25] (6.4,-0.2) rectangle (9.4,0.2); \node[font=\footnotesize] at (7.9,0) {call 2 (a fact)};
+\fill[gray!35] (9.4,-0.2) rectangle (10.6,0.2); \node[font=\footnotesize] at (10.0,0) {0.50\,s};
+\fill[blue!25] (10.6,-0.2) rectangle (12.6,0.2); \node[font=\footnotesize] at (11.6,0) {call 3};
+\node[font=\footnotesize, anchor=west] at (3,-0.6) {comma \hspace{3.6cm} full stop};
+\end{tikzpicture}
+\caption{One call for the whole reply, against one call per phrase with fixed silences (grey).}
+\label{fig:plan}
+\end{figure}
+
+\subsection{Held silences: pauses written in before generation}
+
+OmniVoice generates by filling a grid of audio tokens over 32 steps. Each step fills some empty cells and never
+changes a filled one. The study used this: before generation starts, it writes silence into the cells where the plan
+wants a pause (Figure~\ref{fig:grid}). The model then has to place the words around those pauses. One call can then
+keep the plan's pauses, which is cheaper than one call per phrase. The silence must be a pause the model itself
+produced for this voice, measured from a few calibration clips. Digital silence made whole phrases go unspoken.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \i in {0,...,23} { \draw (\i*0.45,0) rectangle ++(0.45,0.45); }
+\foreach \i in {7,8,16,17,18} { \fill[gray!45] (\i*0.45,0) rectangle ++(0.45,0.45); }
+\node[anchor=west, font=\footnotesize] at (0,-0.35) {Before step 1: silence pre-filled where the plan wants pauses (grey); all other cells empty.};
+\foreach \i in {0,...,23} { \draw (\i*0.45,-1.4) rectangle ++(0.45,0.45); }
+\foreach \i in {0,...,6,9,10,...,15,19,20,...,23} { \fill[blue!25] (\i*0.45,-1.4) rectangle ++(0.45,0.45); }
+\foreach \i in {7,8,16,17,18} { \fill[gray!45] (\i*0.45,-1.4) rectangle ++(0.45,0.45); }
+\node[anchor=west, font=\footnotesize] at (0,-1.75) {After 32 steps: the model filled the speech (blue) around the held silences, which it may not change.};
+\end{tikzpicture}
+\caption{Held silences in the generator's token grid.}
+\label{fig:grid}
+\end{figure}
+
+\subsection{Sentence calls with a capped first call}
+
+A middle path between one call and one call per phrase: one call per sentence, with held silences at the commas inside
+it. The first call is capped at 5\,s, so audio can start playing after about one second. The next sentences are
+generated while the first one plays. The study measured that later sentences were always ready in time.
+
+\subsection{The tightened prompt, for slow voices}
+
+A slow voice is slow mostly because its prompt recording has many long pauses. The model copies them into the reply,
+including into numbers. The study cut every pause inside the prompt recording to 0.10\,s and kept the prompt's
+transcript unchanged (Figure~\ref{fig:tight}). Two things follow. The model has no long pauses left to copy. And the
+length rule now reads a faster prompt, so the reply gets fewer spare frames.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[anchor=west] at (0,0) {Prompt as served:};
+\fill[green!30] (3.60,-0.2) rectangle (5.00,0.2); \fill[orange!40] (5.00,-0.2) rectangle (6.00,0.2);
+\fill[green!30] (6.00,-0.2) rectangle (7.60,0.2); \fill[orange!40] (7.60,-0.2) rectangle (8.80,0.2);
+\fill[green!30] (8.80,-0.2) rectangle (10.20,0.2); \fill[orange!40] (10.20,-0.2) rectangle (10.90,0.2);
+\fill[green!30] (10.90,-0.2) rectangle (12.10,0.2);
+\node[anchor=west] at (0,-0.8) {Tightened prompt:};
+\fill[green!30] (3.60,-1.0) rectangle (5.00,-0.6); \fill[orange!40] (5.00,-1.0) rectangle (5.15,-0.6);
+\fill[green!30] (5.15,-1.0) rectangle (6.75,-0.6); \fill[orange!40] (6.75,-1.0) rectangle (6.90,-0.6);
+\fill[green!30] (6.90,-1.0) rectangle (8.30,-0.6); \fill[orange!40] (8.30,-1.0) rectangle (8.45,-0.6);
+\fill[green!30] (8.45,-1.0) rectangle (9.65,-0.6);
+\node[font=\footnotesize, anchor=west] at (3.60,-1.4) {speech (green) kept; each pause (orange) cut to 0.10\,s; transcript unchanged};
+\end{tikzpicture}
+\caption{The tightened prompt.}
+\label{fig:tight}
+\end{figure}
+
+\subsection{Split guidance: three pushes instead of two}
+
+At each step OmniVoice mixes predictions made with and without the text and the prompt, and pushes toward the text and
+the prompt by fixed weights. The study set the pushes apart: one toward the text, one toward the tightened prompt, and,
+for slow voices, a third toward the prompt as served. A stronger push toward the text keeps words from being dropped.
+The push toward the tightened prompt keeps its faster pace. The third push keeps the speaker's voice, which the
+tightened prompt alone can lose. The digits in a name are these weights: \code{X42} is text 4, prompt 2; \code{W331} is
+text 3, tightened prompt 3, served voice 1.
+
+\subsection{The carried phrase, and the code floor}
+
+When a reply is spoken one sentence per call, each call starts fresh, so pitch jumps at the join, and a call sometimes
+opens with stray words. The carried phrase gives each call after the first a head start: the last phrase of the
+previous call is written into the start of its grid, and its audio is cut off afterwards (Figure~\ref{fig:carry}). The
+new call continues an utterance instead of starting a new one.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small]
+\fill[blue!25] (0,0) rectangle (4.5,0.4); \node[font=\footnotesize] at (1.6,0.2) {call 1: sentence 1};
+\fill[blue!45] (3.2,0) rectangle (4.5,0.4);
+\fill[blue!45] (5.2,-0.8) rectangle (6.5,-0.4); \node[font=\footnotesize] at (5.85,-0.6) {carried};
+\fill[blue!25] (6.5,-0.8) rectangle (10.5,-0.4); \node[font=\footnotesize] at (8.5,-0.6) {call 2: sentence 2};
+\draw[->] (3.85,0) to[out=-90,in=180] (5.2,-0.6);
+\draw[dashed] (6.5,-1.0) -- (6.5,0.6); \node[font=\footnotesize, anchor=west] at (6.6,0.45) {audio before this line is dropped};
+\end{tikzpicture}
+\caption{The carried phrase: call 2 starts with the end of call 1 already in place.}
+\label{fig:carry}
+\end{figure}
+
+The code floor protects spelled codes when the prompt is tightened. A tightened prompt reads as faster, so a phrase
+with a code gets fewer frames and a digit can drop. The floor gives any phrase that holds a spelled code at least the
+seconds the untightened prompt would have given it.
+
+\subsection{The generator's speed setting}
+
+The generator's \code{speed} argument scales the length rule's answer. At 1.1 a slow voice gets about 10\% fewer frames,
+so it has less spare time to fill with pauses. The goal run found this removes more than one unmarked pause per reply
+in a slow Tamil voice with no facts lost. At 0.9 the fast Part 2 speaker gets more time, but the Tamil rater heard wrong
+stress and odd pauses, so speed only helps slow voices.
+
+\subsection{The names decoded}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lLL}
+\toprule
+Name & Mechanisms switched on & Used for \\
+\midrule
+\code{A} & None: the current handoff in one call & The baseline \\
+\code{Pj} & Phrase plan with fixed silences & Tamil Part 2 speaker (study's best) \\
+\code{Fj} & Phrase plan, plus a minimum time per phrase & Hindi Part 2 speaker \\
+\code{S4X42p} & Sentence calls (\code{S}); short held silences (\code{4}); guidance text 4, prompt 2 (\code{X42}); first call capped (\code{p}) & Hindi Part 2 speaker, audio in about 1\,s (study's best) \\
+\code{HtW331} & Held silences (\code{H}); tightened prompt (\code{t}); split guidance 3, 3, 1 (\code{W331}); one call per reply & Slow voices (Tamil: study's best) \\
+\code{StW331pkc} & As \code{HtW331}, but sentence calls (\code{S}), first call capped (\code{p}), carried phrase (\code{k}), code floor (\code{c}) & Slow Hindi voices (study's best) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\section{Member C's study}
+
+The study ran 151 jobs, generated 57,262 clips, and used 26.7 GPU-hours. Every comparison was declared before its audio
+and judged on replies that no rule was tuned on.
+
+\subsection{Measures}
+
+A pause is at least 150\,ms of silence between two words. The silence detector marks 20\,ms frames that are at least
+35\,dB below the clip's speech level. Word times come from forced alignment with MMS-1b-all. The aligner first failed
+its own admission test, because every separately generated piece starts with a faint sound before its first word. The
+study recorded the failure and then amended the measure: a gap is all silent time between two aligned words, and a
+boundary next to a low-confidence word is left out. Facts heard come from the benchmark's own fact judge applied to an
+Indic recogniser's transcript. Speaker similarity is Part 2's ECAPA cosine to the enrollment.
+
+\subsection{The phrase plan}
+
+The first remedy speaks a reply phrase by phrase. It cuts only at marks the source wrote, never inside a fact. It fixes
+the silence after each phrase at 0.30\,s after a comma and 0.50\,s after a full stop. On fresh replies in the Part 2
+speaker's voice every written criterion held:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lLL}
+\toprule
+& Phrase plan & Current handoff \\
+\midrule
+Tamil, facts on short replies & 59 of 60 & 54 \\
+Tamil, facts on 15--25\,s messages & 37 of 39 & 26 \\
+Tamil, marks followed by a pause & 0.93 & 0.48 \\
+Hindi, facts on longer messages & 114 of 114 & 101 \\
+Second fresh set, Tamil / Hindi long messages & 39 of 39 / 50 of 51 & 30 / 37 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The plan costs two to four times the generation time, and each phrase starts afresh in pitch. In Tamil the next phrase
+starts 1.0 to 1.4 semitones higher. The same extra seconds given to one call did not recover the facts, so the
+structure matters, not only the time.
+
+\subsection{Slow voices}
+
+The phrase plan did not fix slow voices. It kept their pauses. A ceiling on a phrase's length removed pauses in the one
+voice that already spoke near native pace and lost facts in the two slower ones. The study then edited the prompt
+itself: it cut every pause inside the prompt audio to 0.10\,s and kept the transcript. Together with held silences in
+the generator's grid and adjusted guidance weights, this arrangement is \code{HtW331}. It was confirmed twice on unread
+replies: in Tamil in three of three held-out slow voices both times, and in Hindi in three of three and then two of
+three.
+
+\subsection{Spelled codes}
+
+Part of the code losses turned out to be the study's own reading of the transcript. Once corrected, the losses were
+small: 3 of 72 Tamil and 6 of 90 Hindi codes. What stays fragile is a code with doubled symbols (\code{K A, zero five,
+M M, two two eight one}) left alone in a short phrase or squeezed for time. A rule that kept such codes with their
+neighbours brought them back, failed its test in Tamil, and cost half the comma pauses. Nothing was carried. Reading
+``double two'' instead of ``two two'' would avoid the repeat, but that is a reading choice for the renderer, not a voice
+change.
+
+\subsection{Timing inside one call}
+
+The study then wrote held silences directly into the generator's token grid, so one call could keep the plan's pauses.
+In Hindi, one call per sentence with short held silences (\code{S4X42p}) heard every fact and code, paused at every
+mark, kept the voice, and started audio in about one second. It held on two sets of unread replies. In Tamil the same
+arrangement added pauses after the first word of a phrase and held on only one set of five.
+
+For slow prompts generated one sentence at a time, the study added a ``carried phrase'': each call starts with the last
+phrase of the call before it. With an extra floor on the time a spelled code gets, this became \code{StW331pkc}. It held
+in two of three held-out slow voices in both languages on one fresh set (the study's twelfth line).
+
+\subsection{What the study left open}
+
+No listener had scored anything. Forty-two blinded packs and two code sheets were built and never rated. No model weight
+was changed and nothing was learned. Nothing was wired into Part 2 serving, and no automatic choice of arrangement
+existed for an unknown voice. A small learned pause predictor was tried and dropped, because ``pause at the comma''
+already scored 0.95 in Hindi.
+
+\section{The goal run}
+
+The goal run asked five questions. Can automatic measures say a reply has an unnatural pause or is flat? Can an
+audio-layer change, or an automatic choice of arrangement, replace per-voice tuning? Can a learned model of where
+native speakers pause replace ``pause at every mark''? Can a learned length replace the character rule? Can pause tokens
+trained into the voice model control pauses?
+
+\subsection{How the run worked}
+
+Every rule was written into \code{eval/experiments/prosody\_goal/README.md} and committed before the audio it judges.
+A separate reviewer attacked the rules before the first stage, and later the code of each learned component before it
+ran on the GPU. Amendments are dated and say what had been seen when they were made. Each reply set has one use. Gates
+are applied per voice and per language. Fresh reply sets v17 to v22 were written for the run, and v17 was sealed for
+the final test.
+
+Two definitions changed from the study. An \emph{unplanned pause} is a pause at a boundary where the text has no mark
+and the arm's own plan placed no cut, so a deliberate cut is not counted as a defect. Facts heard are non-inferior when
+the paired lower bound is at least $-0.02$ (one fact in fifty). For the pause predictor's audio test the margin was
+widened to $-0.05$ by Member A's decision, because the stored variance showed $-0.02$ needed 150 to 900 replies per voice.
+
+Before starting, the run recovered Member C's unpushed work from a cluster snapshot. That included the outcome of his
+twelfth line and a replication on his own set v16 that nobody had read. Applied with his declared rule,
+\code{StW331pkc} held in three of three slow Hindi voices and in one of three slow Tamil voices. Slow Hindi is therefore
+confirmed twice, and slow Tamil did not replicate.
+
+\subsection{Which automatic measures can be trusted}
+
+The run built a defect bench: 1,488 clean clips (408 native read clips and 1,080 study clips) and 40,396 damaged
+versions. Each damaged clip has one defect at a known place and size: a pause inserted at a language switch or inside a
+number (150, 300, or 600\,ms of the clip's own room tone), a comma pause removed, the first third sped up, the pitch range
+flattened, or a pitch and level step at a join. Each clean clip also passes through the same editing path with nothing
+changed, so the editing itself is not mistaken for the defect. Harmless edits (a codec round trip, $\pm 1$\,dB, a 3\%
+stretch) must not move a measure.
+
+A measure is admitted for a defect if it ranks the clean clip above its damaged twin at least 75\% of the time, its
+response grows with the size of the defect, harmless edits leave it near chance, and, for pauses, the same silence at a
+comma does not move it.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lLl}
+\toprule
+Measure & Result & Verdict \\
+\midrule
+Switch-pause excess & Pause at a language switch: 0.86 (Hindi), 0.81 (Tamil); comma control 0.50 & admitted \\
+Unmarked-pause rate & Pause at a switch, Tamil: 0.80 & admitted \\
+Rushed-start index & Native Hindi: 0.99 & admitted \\
+Team's ridge head & Pauses 0.96, but comma control 0.91; rushed start 0.89 & pause amount only \\
+UTMOSv2, Audiobox, IndicMOS & Near or below chance, or moved by harmless edits & rejected \\
+WavLM defect head & Detects the editing itself (3\% stretch 0.93) & rejected \\
+Qwen as a pairwise judge & Answered ``B'' in both orders on 98\% of pairs & rejected \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Nothing detects a flat reading, a pause inside a number as such, or a pitch step at a join. One correction needs
+stating. The first scoring left the pause measures out, because they were tagged as continuous and failed the rule that
+their response grows with dose. A share of pauses longer than 150\,ms is a thresholded measure, and the README's rule
+names it as such. The tag was corrected after the first scoring, and both readings are kept in the results.
+
+\subsection{Audio-layer changes}
+
+A probe on 60 replies per language, with one seed, varied things the study never varied. Swapping the comma for a
+semicolon, an ellipsis, or a doubled comma added pauses but lost facts: in Hindi an ellipsis cost 0.35 of the facts.
+Writing the English words in Tamil script lost facts in both voices. The generator's \code{speed} argument did help:
+
+\begin{itemize}
+\item A slow Tamil voice at 1.1 made 1.23 fewer unplanned pauses per reply (interval $-1.60$ to $-0.85$) and lost no
+facts.
+\item The Part 2 speaker in Hindi at 0.9 paused after 0.34 more of the marks (interval $+0.17$ to $+0.50$), with facts
+unchanged.
+\end{itemize}
+
+The router was meant to pick the fast or slow arrangement from features of the prompt. It was tested on three held-out
+slow voices and six native voices built from read speech per language. In Hindi it failed: the threshold chosen on
+development voices sent nearly every voice to the fast path, but the slow arrangement \code{HtW331} scored better on
+eight of nine held-out Hindi voices. In Tamil most voices showed no difference, so the router could not be tested.
+
+\subsection{A learned pause predictor}
+
+Two aligners labelled where native speakers pause: MMS for word edges, and Whisper for which boundary each silence
+belongs to. Whisper's word edges run 0.1 to 0.3\,s early, which at first made it miss almost every pause. The fix
+assigns each detected silence to Whisper's nearest boundary. A label is kept only where both aligners agree on the pause
+size. The run aligned about 157 hours (Rasa, IndicTTS, IndicVoices, MUCS for Hindi-English code-switching, and Vaani)
+and kept about 575,000 labelled boundaries. A quality filter chose the cleanest studio speech for fine-tuning, and its
+check passed: clips that listeners rated highly passed the filter more often (+0.19, interval $+0.03$ to $+0.35$).
+
+The model is a two-layer transformer over the reply's boundaries, reading frozen features from the team's tagger. On
+held-out speakers it passed in Hindi. It was more accurate than ``pause at every mark'' at marks (+0.034), and better than
+both the class prior and the study's logistic model at unmarked boundaries and at language switches. It failed in
+Tamil. Fine-tuning on studio speech made it slightly worse than pretraining alone, and a simpler per-boundary model was
+slightly better at unmarked boundaries.
+
+In real Hindi audio (120 replies, four voices, three seeds), the phrase plan with the predictor's pauses lost no facts.
+It removed 0.3 to 1.1 unplanned pauses per reply in the slow voices. It also paused after slightly fewer marks (0.03 to
+0.05) and cost about 2.7\,s more generation per reply, because it cut almost twice as many phrases. The verdict is ``not
+decided'': at 120 replies some criteria were underpowered in every voice.
+
+A related idea added one break, placed by the predictor, inside each run of twelve or more unmarked words. It removed
+0.6 to 1.4 unplanned pauses per reply in every voice and lost no facts. It still failed its rule, which required facts
+to rise, because facts were already at or near 100\%.
+
+\subsection{A learned length}
+
+The length model predicts the time a phrase needs for all its facts to be heard, learned from 66,803 stored phrases.
+Its predictions are calibrated, though it separates heard from missed phrases only weakly. In audio it removed many
+unplanned pauses in slow voices (up to 6.4 per reply in Tamil) and lost facts, worst for the Part 2 speaker in Hindi
+(0.15 of the facts). It failed in both languages. This is the trade-off the study found: taking time away removes pauses
+and words together.
+
+\subsection{Pause tokens in the voice model}
+
+The run added five pause tokens to OmniVoice through a small adapter that sits beside the model and is never merged
+into it. Removing the adapter gives output that is identical, sample for sample, to Part 2's model, on 20 of 20
+replies. After a 500-step pilot the tokens barely changed where pauses fell: placing a long-pause token raised the
+pause rate by 0.05 in Hindi and 0.24 in Tamil, against the 0.5 the rule required. The work stopped at that gate.
+
+\subsection{The final test on sealed replies}
+
+The last stage compared three things on the sealed set v17, in the Part 2 speaker and three held-out slow voices per
+language: the current handoff, the study's best arrangement for each voice type, and one candidate per language. The
+Hindi candidate was the predictor's pause plan. The Tamil candidate was the study's arrangement with \code{speed} at 1.1
+for slow voices and 0.9 for the Part 2 speaker. A path is confirmed for a language only if it holds for the Part 2
+speaker and for at least two of three slow voices.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lLl}
+\toprule
+Arm & Result against the current handoff & Verdict \\
+\midrule
+Hindi, study's best & Slow voices hold in 3 of 3; the Part 2 speaker fails on unplanned pauses (+0.13), though it hears more facts (81 of 81 against 64 on long messages) & not confirmed \\
+Hindi, pause plan & Part 2 speaker holds; slow voices 1 of 3; better than the study's best on nothing & not confirmed \\
+Tamil, study's best & Part 2 speaker holds; slow voices 1 of 3 & not confirmed \\
+Tamil, with \code{speed} & Slow voices 2 of 3, with 1.0 to 1.9 fewer unplanned pauses than the study's best; the Part 2 speaker misses the margin by 0.006 & not confirmed \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Nothing was confirmed for a whole language, so no new path was wired. The router's selection function exists in
+\code{frontend/handoff/delivery.py} and is off.
+
+\subsection{Probes after the first ratings (29 November)}
+
+Four small probes followed the first two listeners. Each reports measured effects and builds its own listening page.
+None is adopted without a listener.
+
+\begin{itemize}
+\item \textbf{Questions.} The voice reads the question mark weakly. A Hindi question ends 0.6 to 0.9 semitones higher
+than the same text ending in a full stop, but still below the clip's median pitch, so it never rises. Tamil shows no
+reliable difference, and doubling the mark does not help. A question rise will need more than punctuation.
+\item \textbf{Readings.} Saying ``double two'' for repeated digits changed nothing measurable, because the codes were
+already heard. Writing long Tamil numbers as separate words was slightly worse.
+\item \textbf{Tamil phrase shape.} Cutting only at full stops lost facts and added pauses. A minimum of three words per
+phrase changed too few replies to measure. The pitch reset at joins is large: 3.8 semitones for the Part 2 speaker and
+9.4 for a slow voice.
+\item \textbf{Prompt.} Using only the speaker's enrollment as the prompt made the voice closer to the speaker and heard
+more Tamil facts, but read Tamil flatter. Whether it keeps a native accent is for the listeners.
+\end{itemize}
+
+On the first 40 rated clips, the automatic measures barely track the ratings. In Hindi, more unmarked pauses and a
+rushed start go with lower ratings. B is now available behind an off-by-default flag that picks the arrangement from
+the prompt's speed (\code{choose\_arrangement} in \code{frontend/handoff/delivery.py}).
+
+\subsection{Two research-only checks}
+
+The run's decision D3 treats editing the finished audio and regenerating after a check as forbidden, so neither can be
+recommended. Both were measured anyway.
+
+Cutting unmarked silences in the finished waveform to 70\,ms removed more pauses than \code{HtW331} in all six slow
+voices: 0.5 to 2.2 per reply. Between 3\% and 7\% of the edits produced an audible jump in the spectrum, which fails the
+click check.
+
+Regenerating with the phrase plan only when the recogniser misses a fact, simulated on stored runs, escalated 20\% of
+Hindi and 38\% of Tamil replies for the Part 2 speaker. It heard 647 of 648 and 161 of 162 facts, at about half the
+plan's generation time. Audio starts later than with the plan, because an escalated reply waits for the whole first
+call.
+
+\section{Failures, fixed and open}
+\label{sec:failures}
+
+This section lists every failure the study, the goal run, and the first two listeners found. Each row says where the
+failure was seen and where it stands now. ``Fixed'' means a declared rule held on unread replies. ``Partly'' means it
+improved but did not pass everywhere. ``Open'' means nothing tried so far has fixed it. The study's numbers come from
+its findings note \cite{handoff}. The text defects are tracked as open cases in the team's case log \cite{wrongcases}.
+The listener results come from the E5 pages scored on 28 and 29 November \cite{e5scores}.
+
+\subsection{Delivery failures}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.5cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+\# & Failure & Status & What fixed it, or what is left \\
+\midrule
+\endhead
+1 & Fast Part 2 voice: no pause at commas & Fixed, held twice & The phrase plan in both languages. In Hindi, one call per sentence (\code{S4X42p}) also held twice, with audio starting in about 1\,s \cite{handoff}. Tamil only has the slower phrase plan confirmed. \\
+2 & Fast Part 2 voice: words inside numbers and codes dropped & Fixed, held twice & Same fixes as \#1. The listeners agree: only the current handoff drew ``word missing'', in both languages (``application number nine two seven one five zero was not read out''). \\
+3 & Slow voices copy their prompt's long pauses, including pauses inside numbers & Fixed in Hindi; partly in Tamil & Hindi: \code{StW331pkc} held on three sets of unread replies, the third being the sealed set. Tamil: \code{HtW331} held twice on single replies but in only 1 of 3 voices on the sealed set. Adding \code{speed} 1.1 for slow Tamil voices held in 2 of 3 and removed 1.0 to 1.9 more pauses per reply. \\
+4 & The voice drifts away from the speaker in one long call (slow Hindi voice) & Fixed, held twice & \code{StW331pkc} keeps the voice where one call loses it \cite{handoff}. \\
+5 & A two-word phrase left silent & Fixed at its cause & Giving each phrase a ``middle room'' left none silent in 450 clips. The arrangement that used it failed for another reason (\#11). \\
+6 & A sentence call opens with stray words and cuts a code short (Tamil, slow voice) & Partly & The carried phrase fixed it on development replies. On fresh Tamil replies it held once in two rounds. \\
+7 & Pitch and loudness jump at the join between calls (Tamil) & Partly & The carried phrase lowers the jump at sentence ends by 0.4 to 1.05 semitones, but not at a cut inside the first sentence. \\
+8 & A code digit is dropped when the prompt's pauses are cut & Partly & A minimum time for phrases that hold a code helped in one Hindi voice. Tamil still loses codes in one voice. \\
+9 & A pause right after a phrase's first word (Tamil) & Partly & One call per sentence reduces it (13 to 8 of 327 clips), but the Tamil sentence arrangement is not confirmed. \\
+10 & The prompt's own words are read into the reply (Tamil, slow voices) & Open & The current handoff does it too, and the cause is unknown. Trimming of the reference audio by the package was ruled out. The carried phrase removes it from later calls only. \\
+11 & Pauses inside long Tamil number words & Open & This blocks the fast Tamil sentence arrangement (held on 1 of 5 fresh sets). The phrase plan pauses there too, and the frames a phrase gets do not explain it. \\
+12 & The Part 2 speaker under the study's best Hindi arrangement still adds some unmarked pauses & Open & On the sealed set \code{S4X42p} left 0.13 more unplanned pauses per reply than the current handoff, while hearing more facts (81 of 81 against 64 on long messages). \\
+13 & A question read as a statement & Open, new & Found by both raters independently. Probe N1: the question mark raises the ending only 0.6 to 0.9 semitones against a full stop in Hindi, still below the median, and does nothing reliable in Tamil. \\
+14 & Wrong stress, flat reading (Tamil) & Open, new & The most common Tamil reason on the E5 page: current handoff 4 of 7 clips, study's best 2 of 7. No admitted measure detects it (Section~\ref{sec:measures-failed}). \\
+15 & Pauses at language switches added by a learned pause plan & Closed by not using it & The learned plan cut almost twice as many phrases, and the predictor had learned from native speech that people pause at switches. The Hindi rater marked all 6 of its clips unnatural and ticked ``pause at a change of language'' on every one. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Text failures}
+
+These come from Part 3's own text, before the voice sees it. They are open cases in the case log \cite{wrongcases}.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{4.95cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{5.9cm}}
+\toprule
+Case & Failure & Status & Detail \\
+\midrule
+\endhead
+\mbox{WC-P1} & A Tamil ending glued to an English word is split off (``loan'' + ending becomes two words) & Open in the renderer & The phrase plan writes the ending back onto its stem. With the Part 2 voice the recogniser finds the split ending in 28 of 63 cases, against 4 of 63 when it is joined. The Tamil rater flagged the same kind of word on the E5 page. \\
+\mbox{WC-P2} & Brackets dropped & Open in the renderer & Restored only under the handoff's \code{source} and \code{joined} text policies. \\
+\mbox{WC-P3} & A line break, the only sentence boundary in the source, becomes a space & Open in the renderer & Two sentences run together with nothing between them. \\
+\mbox{WC-P4} & A time before a Tamil ``by'' ending is read with the hour word twice & Open & The time reading folds in one ending and not the other. \\
+\mbox{WC-P5} & The last digit group of a spelled ID is read as a number & Open & The rule labeller ends the ID early. \\
+--- & Codes with doubled symbols are fragile & Open & A rule keeping such codes with their neighbours failed in Tamil \cite{handoff}. Reading ``double two'' instead of ``two two'' would avoid the repeat but was never tested. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Measurement failures}
+\label{sec:measures-failed}
+
+Some failures were in the measuring, not in the voice. They matter because each one changed a result.
+
+\begin{itemize}
+\item \textbf{The study's aligner failed its first admission test.} Every generated piece starts with a faint sound
+before its first word, so the known cut was not where speech started. The study kept the failure on record and
+amended the measure before comparing any arms \cite{handoff}.
+\item \textbf{The second aligner placed word edges 0.1 to 0.3\,s early.} Whisper's cross-attention timings found only 9 of
+the 229 pauses the first aligner found in the first goal-run test. Assigning each silence to Whisper's nearest boundary fixed it, and both
+aligners then agreed on about 73\% of boundaries.
+\item \textbf{A metric was mis-tagged.} The pause-share measures were tagged as continuous and first failed admission.
+The rule names them as thresholded. The tag was corrected after the first scoring, and both readings are kept.
+\item \textbf{Mean-opinion-score predictors do not hear pauses.} UTMOSv2 scored near chance on inserted pauses and on
+a rushed start, and Audiobox and IndicMOS failed too. The team's earlier naturalness work found that such predictors
+agreed poorly with human ratings. TTSDS2 argues for distances between prosody distributions instead of one score per
+clip \cite{ttsds2}.
+\item \textbf{An audio language model as a pairwise judge showed position bias.} Qwen2.5-Omni answered ``B'' in both
+orders on 98\% of pairs, so under the rule that both orders must agree almost every pair was a tie.
+EmergentTTS-Eval \cite{emergent} uses the same pairwise design with stronger judges. The open model available here
+was not good enough for it.
+\item \textbf{Nothing measures flatness, stress, or question intonation.} The pitch-span measure was not admitted.
+The listeners' most common Tamil reason has no automatic check.
+\item \textbf{Unplanned pauses hid planned ones.} The goal run counted only pauses the plan did not ask for. So the
+learned pause plan looked better on paper while its own cuts sounded wrong (failure 15). Future rules must score
+planned cuts too.
+\end{itemize}
+
+\subsection{What has worked}
+
+\begin{itemize}
+\item \textbf{Speaking phrase by phrase or sentence by sentence for the fast Part 2 voice.} This recovers dropped
+facts and gives commas their pauses \cite{handoff}. Listeners confirm the dropped words.
+\item \textbf{Cutting the pauses out of a slow prompt (the ``tightened'' prompt) together with held silences.}
+\code{HtW331} and \code{StW331pkc} are the only arrangements that stopped slow voices copying their prompt's pauses
+\cite{handoff}.
+\item \textbf{The generator's \code{speed} argument for slow voices.} At 1.1 it removed more than one unmarked pause
+per reply in a slow Tamil voice with no facts lost. On the sealed set it beat \code{HtW331} alone in Tamil.
+\item \textbf{Writing pauses into the generator's grid in advance.} This lets one call keep the plan's pauses, which
+cuts the generation cost and the time to first audio \cite{handoff}.
+\item \textbf{Declaring every rule before its audio and testing on sealed replies.} This exposed results that did not
+replicate (Tamil sentence arrangement, Tamil \code{StW331pkc}) before anyone relied on them.
+\item \textbf{The defect bench} for choosing which automatic measures to trust. Two measures passed: pause at a
+language switch, and rushed start.
+\item \textbf{A removable adapter.} Pause tokens can be added to the served model and removed with output identical
+sample for sample. That makes training on top of Part 2's model safe to try again later.
+\end{itemize}
+
+\subsection{What has not worked}
+
+\begin{itemize}
+\item \textbf{Giving one call more time.} The same extra seconds without phrase structure did not recover facts
+\cite{handoff}.
+\item \textbf{Ceilings on phrase length for slow voices.} These removed pauses but lost facts in the two slowest
+voices \cite{handoff}.
+\item \textbf{Re-seeding.} A new seed does not bring dropped words back \cite{handoff}.
+\item \textbf{Punctuation tricks.} A semicolon, an ellipsis, or a doubled comma adds pauses but loses facts. In Hindi an
+ellipsis cost 0.35 of the facts.
+\item \textbf{English words written in Tamil script.} This lost facts in both voices.
+\item \textbf{A learned pause predictor used to place cuts.} It passed its intrinsic test in Hindi and lost no facts in
+audio, but the listener rated it unnatural on every clip (failure 15). Simpler predictors were dropped in the study
+for a different reason: ``pause at the comma'' was already right 95\% of the time \cite{handoff}. Phrase-break
+prediction from forced-alignment labels works for English read speech \cite{vadapalli}. Code-mixed TTS seems to need
+a constraint against cuts at language switches.
+\item \textbf{A learned length per phrase.} Less time removed pauses and dropped words together, which is the study's
+trade-off again.
+\item \textbf{Pause tokens after a short pilot.} The tokens barely moved pauses after 500 steps. The public English
+checkpoint that showed pause and duration tokens can be trained into OmniVoice used 40,000 steps on 2,138 hours, and
+it keeps the length fixed before generation \cite{wordcontrol}. WordVoice \cite{wordvoice} and MAGIC-TTS \cite{magic}
+control word timing with duration labels in the model. Our pilot was too short to rule the idea out, only to stop it
+under the declared gate.
+\item \textbf{An automatic router from prompt features.} Development voices offered too little to set a threshold. On
+unknown Hindi voices the slow arrangement simply won almost everywhere.
+\item \textbf{Editing the finished waveform.} It removed pauses but some edits clicked. It is also treated as forbidden
+by the competition rules (decision D3).
+\item \textbf{Regenerating after a failed check.} It recovered facts at half the plan's cost but delays the first audio,
+and is also treated as forbidden under D3.
+\end{itemize}
+
+\subsection{Outside work that still applies}
+
+Reward tuning against a recogniser or a quality predictor exists only for autoregressive codec models \cite{diffro}.
+OmniVoice is not one, so that route is closed for now. MUSHRA-style listening, as revisited in MANGO \cite{mango},
+remains the most direct way to score naturalness. The E5 pages follow the problem statement's own yes/no form instead.
+
+\section{What is not known}
+
+Only the Part 2 speaker's pages have been rated, by one rater per language on 7 replies. Every other claim above about
+pauses or pace is about measured silence, not about what a listener hears as natural. The replies were written by a model and not reviewed by a native speaker. The study used one
+team speaker and three studio artists as voices, and the goal run added six native read voices per language only for
+the router. The goal run did not run the reading-choice test, the Part 4 judge, or Member D's defect operators, and it
+did not recover the study's old listening packs, which exist only on Member C's laptop. A stalled background check cost
+about eleven hours of the run's 24-hour block. The run used about 28.5 of its 34 GPU-hours, and the study used 26.7.
+
+\section{Listening pages to score}
+\label{sec:packs}
+
+Each page is a single offline HTML file. Audio is embedded, answers stay in the page, and a button exports them as
+JSON. The answer keys are kept apart and must not be opened before scoring.
+
+\begin{itemize}
+\item \code{/path/to/rime/outputs/prosody\_goal/packs/e5/e5\_hi\_1.html}: Hindi, Part 2 speaker, the
+problem statement's three yes/no questions with reason ticks.
+\item \code{/path/to/rime/outputs/prosody\_goal/packs/e5/e5\_hi\_2.html}: Hindi, a slow voice.
+\item \code{/path/to/rime/outputs/prosody\_goal/packs/e5/e5\_ta\_1.html}: Tamil, Part 2 speaker.
+\item \code{/path/to/rime/outputs/prosody\_goal/packs/e5/e5\_ta\_2.html}: Tamil, a slow voice.
+\item \code{/path/to/rime/outputs/prosody\_goal/packs/p7\_hi.html}: Hindi, blinded A/B, the predictor's
+pauses against the comma rule.
+\end{itemize}
+
+Keys: \code{/path/to/rime/outputs/prosody\_goal/private/}.
+
+\section{Where everything is}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+What & Where \\
+\midrule
+Study findings & \code{docs/research/prosody\_handoff.md} on \code{research/part3-audio-prosody} \\
+Study code and rules & \code{eval/experiments/prosody\_research/} \\
+Goal run rules & \code{eval/experiments/prosody\_goal/README.md} \\
+Goal run results & \code{eval/experiments/prosody\_goal/results/} \\
+Full report & \code{docs/reports/prosody\_goal.md} \\
+Opt-in delivery code & \code{frontend/handoff/} \\
+Run history & \code{docs/LOGBOOK.md} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\begin{thebibliography}{99}
+\bibitem{handoff} Member C. \emph{How the Part 2 voice speaks Part 3's text: pace, pauses and punctuation.} Findings note, \code{docs/research/prosody\_handoff.md}, branch \code{research/part3-audio-prosody}, 18--24 November 2026.
+\bibitem{wrongcases} Rime team. \emph{Wrong cases}, entries WC-P1 to WC-P5. \code{docs/wrong\_cases.md}.
+\bibitem{e5scores} E5 listener scores, \code{eval/experiments/prosody\_goal/results/e5\_hi\_1\_scores.md} and \code{e5\_ta\_1\_scores.md}.
+\bibitem{omnivoice} OmniVoice. arXiv:2604.00688, and repository \code{k2-fsa/OmniVoice}.
+\bibitem{wordcontrol} \code{multimodalart/omnivoice-word-control}, model card (pause and duration tokens fine-tuned into OmniVoice, English).
+\bibitem{wordvoice} WordVoice. arXiv:2607.06461.
+\bibitem{magic} MAGIC-TTS. arXiv:2604.21164.
+\bibitem{emergent} EmergentTTS-Eval. arXiv:2505.23009.
+\bibitem{ttsds2} TTSDS2. arXiv:2506.19441.
+\bibitem{diffro} DiffRO. arXiv:2507.05911.
+\bibitem{mango} Rethinking MUSHRA (MANGO). arXiv:2411.12719.
+\bibitem{vadapalli} Vadapalli. BERT phrase-break prediction trained on forced-alignment pause labels (English).
+\end{thebibliography}
+
+\end{document}

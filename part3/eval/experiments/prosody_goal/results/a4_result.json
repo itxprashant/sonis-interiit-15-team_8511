@@ -1,0 +1,646 @@
+{
+ "hi": {
+  "dev_voices": [
+   "fleurs_hi",
+   "member_k_pvcmix_hi",
+   "v3_gu_female_gu_hi"
+  ],
+  "features": {
+   "fleurs_hi": {
+    "articulation_rate": 4.7138,
+    "kind": "study",
+    "pause_share": 0.0,
+    "pauses": 0,
+    "seconds": 5.94,
+    "seconds_per_weight": 0.09627,
+    "seconds_per_weight_wav": 0.09627,
+    "set": "dev",
+    "source": "wav duration",
+    "syllables": 28,
+    "weight": 61.7
+   },
+   "member_k_pvcmix_hi": {
+    "articulation_rate": 6.0222,
+    "kind": "study",
+    "pause_share": 0.1358,
+    "pauses": 9,
+    "seconds": 22.207,
+    "seconds_per_weight": 0.06547,
+    "seconds_per_weight_wav": 0.06547,
+    "set": "dev",
+    "source": "wav duration",
+    "syllables": 114,
+    "weight": 339.2
+   },
+   "rt_hi_1": {
+    "articulation_rate": 4.1969,
+    "kind": "router",
+    "pause_share": 0.1565,
+    "pauses": 7,
+    "seconds": 14.789,
+    "seconds_per_weight": 0.11178,
+    "seconds_per_weight_wav": 0.11178,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 52,
+    "weight": 132.3
+   },
+   "rt_hi_2": {
+    "articulation_rate": 3.972,
+    "kind": "router",
+    "pause_share": 0.1003,
+    "pauses": 6,
+    "seconds": 21.032,
+    "seconds_per_weight": 0.10937,
+    "seconds_per_weight_wav": 0.10937,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 75,
+    "weight": 192.3
+   },
+   "rt_hi_3": {
+    "articulation_rate": 3.6493,
+    "kind": "router",
+    "pause_share": 0.0643,
+    "pauses": 4,
+    "seconds": 21.294,
+    "seconds_per_weight": 0.12402,
+    "seconds_per_weight_wav": 0.12402,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 72,
+    "weight": 171.7
+   },
+   "rt_hi_4": {
+    "articulation_rate": 3.0737,
+    "kind": "router",
+    "pause_share": 0.0562,
+    "pauses": 3,
+    "seconds": 20.107,
+    "seconds_per_weight": 0.14331,
+    "seconds_per_weight_wav": 0.14331,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 58,
+    "weight": 140.3
+   },
+   "rt_hi_5": {
+    "articulation_rate": 3.225,
+    "kind": "router",
+    "pause_share": 0.1305,
+    "pauses": 9,
+    "seconds": 21.878,
+    "seconds_per_weight": 0.13156,
+    "seconds_per_weight_wav": 0.13156,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 61,
+    "weight": 166.3
+   },
+   "rt_hi_6": {
+    "articulation_rate": 4.8335,
+    "kind": "router",
+    "pause_share": 0.0677,
+    "pauses": 7,
+    "seconds": 21.786,
+    "seconds_per_weight": 0.08925,
+    "seconds_per_weight_wav": 0.08925,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 98,
+    "weight": 244.1
+   },
+   "v3_bn_male_bn_hi": {
+    "articulation_rate": 1.6159,
+    "kind": "study",
+    "pause_share": 0.2052,
+    "pauses": 10,
+    "seconds": 23.884,
+    "seconds_per_weight": 0.092,
+    "seconds_per_weight_wav": 0.092,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 30,
+    "weight": 259.6
+   },
+   "v3_gu_female_en_hi": {
+    "articulation_rate": 3.8368,
+    "kind": "study",
+    "pause_share": 0.3132,
+    "pauses": 18,
+    "seconds": 24.323,
+    "seconds_per_weight": 0.12708,
+    "seconds_per_weight_wav": 0.12708,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 63,
+    "weight": 191.4
+   },
+   "v3_gu_female_gu_hi": {
+    "articulation_rate": 1.7825,
+    "kind": "study",
+    "pause_share": 0.313,
+    "pauses": 12,
+    "seconds": 25.923,
+    "seconds_per_weight": 0.13425,
+    "seconds_per_weight_wav": 0.13425,
+    "set": "dev",
+    "source": "wav duration",
+    "syllables": 30,
+    "weight": 193.1
+   },
+   "v3_gu_male_en_hi": {
+    "articulation_rate": 2.9659,
+    "kind": "study",
+    "pause_share": 0.0788,
+    "pauses": 8,
+    "seconds": 27.346,
+    "seconds_per_weight": 0.11936,
+    "seconds_per_weight_wav": 0.11936,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 74,
+    "weight": 229.1
+   }
+  },
+  "held_out": {
+   "better_constant": 8,
+   "constants": {
+    "always_fast": 0,
+    "always_slow": 8
+   },
+   "correct": 1,
+   "either": 1,
+   "fast_labelled": 0,
+   "labelled": 8,
+   "per_voice": {
+    "rt_hi_1": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "rt_hi_2": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "rt_hi_3": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "rt_hi_4": {
+     "label": "slow",
+     "router": "slow"
+    },
+    "rt_hi_5": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "v3_bn_male_bn_hi": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "v3_gu_female_en_hi": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "v3_gu_male_en_hi": {
+     "label": "slow",
+     "router": "fast"
+    }
+   },
+   "reason": "wrong on 7 labelled voices (> 1); right on 1, not more than the better constant router (8)",
+   "slow_labelled": 8,
+   "verdict": "FAIL",
+   "wrong": 7
+  },
+  "held_out_voices": [
+   "rt_hi_1",
+   "rt_hi_2",
+   "rt_hi_3",
+   "rt_hi_4",
+   "rt_hi_5",
+   "rt_hi_6",
+   "v3_bn_male_bn_hi",
+   "v3_gu_female_en_hi",
+   "v3_gu_male_en_hi"
+  ],
+  "labels": {
+   "fleurs_hi": {
+    "hi": 0.01,
+    "label": "either",
+    "lo": -0.0267,
+    "mean": -0.0067,
+    "n": 30,
+    "set": "dev"
+   },
+   "member_k_pvcmix_hi": {
+    "hi": 0.02,
+    "label": "either",
+    "lo": -0.0067,
+    "mean": 0.0067,
+    "n": 30,
+    "set": "dev"
+   },
+   "rt_hi_1": {
+    "hi": 0.0733,
+    "label": "slow",
+    "lo": 0.0133,
+    "mean": 0.0433,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_hi_2": {
+    "hi": 0.12,
+    "label": "slow",
+    "lo": 0.05,
+    "mean": 0.0833,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_hi_3": {
+    "hi": 0.1067,
+    "label": "slow",
+    "lo": 0.0033,
+    "mean": 0.0533,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_hi_4": {
+    "hi": 0.09,
+    "label": "slow",
+    "lo": 0.0133,
+    "mean": 0.0467,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_hi_5": {
+    "hi": 0.09,
+    "label": "slow",
+    "lo": 0.0267,
+    "mean": 0.0567,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_hi_6": {
+    "hi": 0.0133,
+    "label": "either",
+    "lo": -0.0467,
+    "mean": -0.0167,
+    "n": 30,
+    "set": "held_out"
+   },
+   "v3_bn_male_bn_hi": {
+    "hi": 0.0833,
+    "label": "slow",
+    "lo": 0.0167,
+    "mean": 0.05,
+    "n": 30,
+    "set": "held_out"
+   },
+   "v3_gu_female_en_hi": {
+    "hi": 0.2567,
+    "label": "slow",
+    "lo": 0.1233,
+    "mean": 0.1867,
+    "n": 30,
+    "set": "held_out"
+   },
+   "v3_gu_female_gu_hi": {
+    "hi": 0.26,
+    "label": "slow",
+    "lo": 0.0833,
+    "mean": 0.1633,
+    "n": 30,
+    "set": "dev"
+   },
+   "v3_gu_male_en_hi": {
+    "hi": 0.07,
+    "label": "slow",
+    "lo": 0.0067,
+    "mean": 0.0367,
+    "n": 30,
+    "set": "held_out"
+   }
+  },
+  "lang": "hi",
+  "missing": [],
+  "reason": "wrong on 7 labelled voices (> 1); right on 1, not more than the better constant router (8)",
+  "rule": {
+   "constant": true,
+   "correct": 1,
+   "feature": "seconds_per_weight",
+   "labelled": 1,
+   "threshold": 0.132908
+  },
+  "verdict": "FAIL"
+ },
+ "ta": {
+  "dev_voices": [
+   "fleurs_ta",
+   "member_k_pvcmix_ta",
+   "v3_gu_female_gu_ta"
+  ],
+  "features": {
+   "fleurs_ta": {
+    "articulation_rate": 6.3018,
+    "kind": "study",
+    "pause_share": 0.0,
+    "pauses": 0,
+    "seconds": 6.12,
+    "seconds_per_weight": 0.06931,
+    "seconds_per_weight_wav": 0.06931,
+    "set": "dev",
+    "source": "wav duration",
+    "syllables": 38,
+    "weight": 88.3
+   },
+   "member_k_pvcmix_ta": {
+    "articulation_rate": 6.1035,
+    "kind": "study",
+    "pause_share": 0.1951,
+    "pauses": 10,
+    "seconds": 25.445,
+    "seconds_per_weight": 0.0686,
+    "seconds_per_weight_wav": 0.0686,
+    "set": "dev",
+    "source": "wav duration",
+    "syllables": 125,
+    "weight": 370.9
+   },
+   "rt_ta_1": {
+    "articulation_rate": 5.1407,
+    "kind": "router",
+    "pause_share": 0.0514,
+    "pauses": 5,
+    "seconds": 23.789,
+    "seconds_per_weight": 0.07985,
+    "seconds_per_weight_wav": 0.07985,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 116,
+    "weight": 297.9
+   },
+   "rt_ta_2": {
+    "articulation_rate": 5.022,
+    "kind": "router",
+    "pause_share": 0.0996,
+    "pauses": 5,
+    "seconds": 23.442,
+    "seconds_per_weight": 0.08165,
+    "seconds_per_weight_wav": 0.08165,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 106,
+    "weight": 287.1
+   },
+   "rt_ta_3": {
+    "articulation_rate": 5.2632,
+    "kind": "router",
+    "pause_share": 0.1741,
+    "pauses": 9,
+    "seconds": 23.004,
+    "seconds_per_weight": 0.086,
+    "seconds_per_weight_wav": 0.086,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 100,
+    "weight": 267.5
+   },
+   "rt_ta_4": {
+    "articulation_rate": 4.7561,
+    "kind": "router",
+    "pause_share": 0.1263,
+    "pauses": 6,
+    "seconds": 23.344,
+    "seconds_per_weight": 0.08766,
+    "seconds_per_weight_wav": 0.08766,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 97,
+    "weight": 266.3
+   },
+   "rt_ta_5": {
+    "articulation_rate": 4.3223,
+    "kind": "router",
+    "pause_share": 0.0824,
+    "pauses": 7,
+    "seconds": 23.917,
+    "seconds_per_weight": 0.09822,
+    "seconds_per_weight_wav": 0.09822,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 92,
+    "weight": 243.5
+   },
+   "rt_ta_6": {
+    "articulation_rate": 5.567,
+    "kind": "router",
+    "pause_share": 0.0325,
+    "pauses": 3,
+    "seconds": 20.444,
+    "seconds_per_weight": 0.07437,
+    "seconds_per_weight_wav": 0.07437,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 108,
+    "weight": 274.9
+   },
+   "v3_bn_male_bn_ta": {
+    "articulation_rate": 2.0775,
+    "kind": "study",
+    "pause_share": 0.2672,
+    "pauses": 12,
+    "seconds": 27.121,
+    "seconds_per_weight": 0.0931,
+    "seconds_per_weight_wav": 0.0931,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 41,
+    "weight": 291.3
+   },
+   "v3_gu_female_en_ta": {
+    "articulation_rate": 3.9256,
+    "kind": "study",
+    "pause_share": 0.3843,
+    "pauses": 19,
+    "seconds": 24.044,
+    "seconds_per_weight": 0.14278,
+    "seconds_per_weight_wav": 0.14278,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 57,
+    "weight": 168.4
+   },
+   "v3_gu_female_gu_ta": {
+    "articulation_rate": 1.6048,
+    "kind": "study",
+    "pause_share": 0.3629,
+    "pauses": 12,
+    "seconds": 25.644,
+    "seconds_per_weight": 0.15076,
+    "seconds_per_weight_wav": 0.15076,
+    "set": "dev",
+    "source": "wav duration",
+    "syllables": 24,
+    "weight": 170.1
+   },
+   "v3_gu_male_en_ta": {
+    "articulation_rate": 3.2449,
+    "kind": "study",
+    "pause_share": 0.121,
+    "pauses": 10,
+    "seconds": 30.584,
+    "seconds_per_weight": 0.11727,
+    "seconds_per_weight_wav": 0.11727,
+    "set": "held_out",
+    "source": "wav duration",
+    "syllables": 85,
+    "weight": 260.8
+   }
+  },
+  "held_out": {
+   "better_constant": 2,
+   "constants": {
+    "always_fast": 0,
+    "always_slow": 2
+   },
+   "correct": 0,
+   "either": 7,
+   "fast_labelled": 0,
+   "labelled": 2,
+   "per_voice": {
+    "v3_bn_male_bn_ta": {
+     "label": "slow",
+     "router": "fast"
+    },
+    "v3_gu_female_en_ta": {
+     "label": "slow",
+     "router": "fast"
+    }
+   },
+   "reason": "2 slow-labelled held-out voices (< 3)",
+   "slow_labelled": 2,
+   "verdict": "NOT TESTABLE",
+   "wrong": 2
+  },
+  "held_out_voices": [
+   "rt_ta_1",
+   "rt_ta_2",
+   "rt_ta_3",
+   "rt_ta_4",
+   "rt_ta_5",
+   "rt_ta_6",
+   "v3_bn_male_bn_ta",
+   "v3_gu_female_en_ta",
+   "v3_gu_male_en_ta"
+  ],
+  "labels": {
+   "fleurs_ta": {
+    "hi": 0.0,
+    "label": "either",
+    "lo": -0.05,
+    "mean": -0.0167,
+    "n": 30,
+    "set": "dev"
+   },
+   "member_k_pvcmix_ta": {
+    "hi": 0.06,
+    "label": "either",
+    "lo": -0.12,
+    "mean": -0.0233,
+    "n": 30,
+    "set": "dev"
+   },
+   "rt_ta_1": {
+    "hi": 0.0733,
+    "label": "either",
+    "lo": -0.0067,
+    "mean": 0.0333,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_ta_2": {
+    "hi": 0.0133,
+    "label": "either",
+    "lo": -0.02,
+    "mean": -0.0033,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_ta_3": {
+    "hi": 0.0533,
+    "label": "either",
+    "lo": -0.0033,
+    "mean": 0.0233,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_ta_4": {
+    "hi": 0.0067,
+    "label": "either",
+    "lo": -0.04,
+    "mean": -0.0167,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_ta_5": {
+    "hi": 0.0367,
+    "label": "either",
+    "lo": -0.05,
+    "mean": -0.0033,
+    "n": 30,
+    "set": "held_out"
+   },
+   "rt_ta_6": {
+    "hi": 0.0633,
+    "label": "either",
+    "lo": -0.1267,
+    "mean": -0.04,
+    "n": 30,
+    "set": "held_out"
+   },
+   "v3_bn_male_bn_ta": {
+    "hi": 0.1,
+    "label": "slow",
+    "lo": 0.01,
+    "mean": 0.0567,
+    "n": 30,
+    "set": "held_out"
+   },
+   "v3_gu_female_en_ta": {
+    "hi": 0.3689,
+    "label": "slow",
+    "lo": 0.26,
+    "mean": 0.3156,
+    "n": 30,
+    "set": "held_out"
+   },
+   "v3_gu_female_gu_ta": {
+    "hi": 0.1867,
+    "label": "slow",
+    "lo": 0.0467,
+    "mean": 0.12,
+    "n": 30,
+    "set": "dev"
+   },
+   "v3_gu_male_en_ta": {
+    "hi": 0.1533,
+    "label": "either",
+    "lo": -0.0067,
+    "mean": 0.07,
+    "n": 30,
+    "set": "held_out"
+   }
+  },
+  "lang": "ta",
+  "missing": [],
+  "reason": "2 slow-labelled held-out voices (< 3)",
+  "rule": {
+   "constant": true,
+   "correct": 1,
+   "feature": "seconds_per_weight",
+   "labelled": 1,
+   "threshold": 0.149252
+  },
+  "verdict": "NOT TESTABLE"
+ }
+}

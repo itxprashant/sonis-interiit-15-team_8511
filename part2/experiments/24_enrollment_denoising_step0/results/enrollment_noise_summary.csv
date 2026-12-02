@@ -1,0 +1,5 @@
+measure,n_enrollments,mean,median,min,max
+noise_floor_db_before,36,-45.5,-43.3,-70.6,-31.1
+noise_floor_db_after,36,-58.9,-56.2,-90.2,-39.5
+speech_to_noise_db_before,36,29.0,28.1,16.4,54.6
+speech_to_noise_db_after,36,40.6,37.2,23.8,68.8

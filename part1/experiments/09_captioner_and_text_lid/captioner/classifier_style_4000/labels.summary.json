@@ -1,0 +1,10 @@
+{
+  "clips": 4000,
+  "new_clips_this_invocation": 4000,
+  "model_and_processor_load_seconds_this_invocation": 97.42684427462518,
+  "elapsed_seconds_this_invocation": 24126.5462744236,
+  "summed_clip_inference_seconds": 23998.81951136887,
+  "mean_clip_inference_seconds": 5.999704877842218,
+  "parse_errors": 7,
+  "prompt_sha256": "b7ac714ed2321146e554d27d9689f5dfaa332ecdf3806c135c33620e9b337e18"
+}

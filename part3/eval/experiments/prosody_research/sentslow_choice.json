@@ -1,0 +1,11 @@
+{
+ "hi": {
+  "_note": "The tenth line's Hindi round (README), written on 22 Nov 2026 after sentslow_hi_v1 was read and before any audio of cases_hi_v13: StW331pm passes every criterion (StW331p too; level on similarity to three decimals and on facts, StW331pm by the tie-breaks of the architecture's pick and of the slow line); HtW331 is M1's and L's reference.",
+  "reference": "HtW331",
+  "slow_sentence": "StW331pm"
+ },
+ "ta": {
+  "_note": "The tenth line in Tamil carries nothing: StW331p and StW331pm fail M1 (40 and 42 of 45 against 45).",
+  "slow_sentence": null
+ }
+}

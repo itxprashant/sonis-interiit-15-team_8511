@@ -1,0 +1,41 @@
+{
+ "_doc": "Prompt voices of the input-robustness audio check: the Part 2 development speaker's pvc_mix prompts, copied from eval/experiments/prosody_research/voices.json (same files, same digests; the audio is a team member's voice: team cluster and ignored local outputs only, never committed, never published). sha256 is checked before any synthesis.",
+ "voices": {
+  "fleurs_hi": {
+   "file": "eval/runner/ref_voices/ref_hi.wav",
+   "language": "hi",
+   "provenance": "The Part 3 benchmark's Hindi reference voice: Google FLEURS hi_in test clip, CC-BY-4.0 (eval/runner/ref_voices/README.md). A control, not the Part 2 speaker.",
+   "role": "part3_benchmark_control",
+   "root": "code",
+   "sha256": "07c4fea8d48fb7d486fda59304bc64c2e2b2cddafe7a4f2c12b20bcdd8d29c30",
+   "text": "ऐसा माना जाता है कि पेरिस के निवासी अहंकारी, असभ्य और अभिमानी होते हैं।"
+  },
+  "fleurs_ta": {
+   "file": "eval/runner/ref_voices/ref_ta.wav",
+   "language": "ta",
+   "provenance": "The Part 3 benchmark's Tamil reference voice: Google FLEURS ta_in test clip, CC-BY-4.0 (eval/runner/ref_voices/README.md). A control, not the Part 2 speaker.",
+   "role": "part3_benchmark_control",
+   "root": "code",
+   "sha256": "bb781248edd777e3c18e5356ffd68a30bc6bdbe44cf5a9f44e9d941d6884bfbd",
+   "text": "கண்டுபிடிப்பானது பறவைகளில் இறகுகளின் பரிணாம வளர்ச்சியைப் பற்றிய நுண்ணறிவை வழங்குகிறது."
+  },
+  "member_k_pvcmix_hi": {
+   "file": "member_k_pvcmix_hi.wav",
+   "language": "hi",
+   "provenance": "Part 2 prompt-side cascade (pvc_mix) for the team's development speaker: the real enrollment, 0.3 s of silence, then IndicTTS clips of the target language converted into the speaker's voice by Seed-VC v1 (parent repo tools/part2_cascade/cluster/member_k_pvc.py, built 27 Oct 2026). Copied byte for byte from workdir/member_c/outputs/member_k_pvc/pvc_prompts/hi_mix.wav; native clip hi_male_hi_0000.",
+   "role": "part2_pvc_mix",
+   "root": "voices",
+   "sha256": "f09193105171f34c571db27fdaecd03508a995eef8b028f681c778ef63e9f7df",
+   "text": "From a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning. Most traditional machine learning and deep learning algorithms can be described as empirical risk minimisation under this framework. प्रसिद्द कबीर अध्येता, पुरुषोत्तम अग्रवाल का यह शोध आलेख, उस रामानंद की खोज करता है"
+  },
+  "member_k_pvcmix_ta": {
+   "file": "member_k_pvcmix_ta.wav",
+   "language": "ta",
+   "provenance": "Part 2 prompt-side cascade (pvc_mix) for the team's development speaker: the real enrollment, 0.3 s of silence, then IndicTTS clips of the target language converted into the speaker's voice by Seed-VC v1 (parent repo tools/part2_cascade/cluster/member_k_pvc.py, built 27 Oct 2026). Copied byte for byte from workdir/member_c/outputs/member_k_pvc/pvc_prompts/ta_mix.wav; native clips ta_male_ta_0001, ta_male_ta_0002.",
+   "role": "part2_pvc_mix",
+   "root": "voices",
+   "sha256": "c29126c44ed4cc880bab632b653c67b42cf066153dff8fe005e48180e6a82d3e",
+   "text": "From a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning. Most traditional machine learning and deep learning algorithms can be described as empirical risk minimisation under this framework. அதற்குத் தகுந்தபடி ஏதாவது கொஞ்சம் பேசி வேஷம் போட்டால் போகிறது. ஆனால் அவன் எதிர்பார்த்த சந்தர்ப்பம் ஒன்றும் கிட்டவில்லை."
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Days of the week: number (Monday = 1), spoken name per language, written surfaces (| separated, lower-case). The first
+# surfaces are short forms, read on their own inside a DATETIME or RANGE span (Sat -> Saturday); a full English name is a
+# plain word unless it is an end of a range (Monday-Friday). Loader: tables.weekdays().
+day	en	hi	ta	short	full	te
+1	Monday	सोमवार	திங்கட்கிழமை	mon	monday	సోమవారం
+2	Tuesday	मंगलवार	செவ்வாய்க்கிழமை	tue|tues	tuesday	మంగళవారం
+3	Wednesday	बुधवार	புதன்கிழமை	wed	wednesday	బుధవారం
+4	Thursday	गुरुवार	வியாழக்கிழமை	thu|thur|thurs	thursday	గురువారం
+5	Friday	शुक्रवार	வெள்ளிக்கிழமை	fri	friday	శుక్రవారం
+6	Saturday	शनिवार	சனிக்கிழமை	sat	saturday	శనివారం
+7	Sunday	रविवार	ஞாயிற்றுக்கிழமை	sun	sunday	ఆదివారం

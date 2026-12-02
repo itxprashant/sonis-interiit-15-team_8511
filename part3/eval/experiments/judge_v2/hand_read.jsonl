@@ -1,0 +1,160 @@
+{"hand_ok": true, "key": "regex@e2e|abbr:hi-en:001|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:hi-en:034|fact|0", "why": "digits by one"}
+{"hand_ok": true, "key": "regex@e2e|abbr:hi-en:042|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:050|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0058|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0094|fact|0", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|balance:hi-en:0137|fact|0", "why": "'to' read as Hindi तो"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0167|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0177|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0249|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0307|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0355|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0098|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0178|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0179|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0199|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0205|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0324|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0358|fact|0", "why": "English 'to' in Tamil ok"}
+{"hand_ok": false, "key": "regex@e2e|comi:a41acf15719b|fact|1", "why": "duplicate stray word ruppes after reading"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:1cfa66a7ebc0|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:1cfa66a7ebc0|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:248ac0244575|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|cucom_agent:925ea4d16660|fact|1", "why": "digits right, judge wrong"}
+{"hand_ok": true, "key": "regex@e2e|cucom_user:b916990d95f6|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|cucom_user:b916990d95f6|fact|2", "why": "rupees added ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:017|fact|1", "why": "IFSC read separately"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:078|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:078|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:034|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:077|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|legacy:488|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|sangraha_ta:1f01535fc385|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|sangraha_ta:6822e3a6faa0|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C02_prescription_dosage:4|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C19_approx_bounds:4|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C26_dense:0|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C26_dense:0|fact|4", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C06_ussd_ivr:1|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C12_odd_units:0|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:002|fact|1", "why": "unlisted but right"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:012|fact|0", "why": "sandhi form right"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:016|fact|1", "why": "unlisted but right"}
+{"hand_ok": false, "key": "regex@e2e|balance:hi-en:0035|fact|0", "why": "handle 'ybl' left unspelled"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0090|fact|0", "why": "dash for hyphen ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0165|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0088|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0090|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0097|fact|0", "why": "month on second end only, understandable"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0339|fact|0", "why": "mixed ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:134|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:000|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:018|fact|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:026|fact|3", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:069|fact|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:089|fact|1", "why": "digits after point ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:092|fact|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|legacy:080|fact|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|legacy:437|fact|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|sangraha_ta:4ff3ddda7d7f|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|sangraha_ta:89be6de52252|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|tanglish:8d92336dc5a0|fact|0", "why": "to as டோ ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C14_roman_numerals:3|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C23_tamil_conventions:4|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C26_dense:0|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:hi-en:042|other|1", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|abbr:ta-en:020|other|2", "why": "p.a. left written, not expanded"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0015|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0031|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0077|other|2", "why": "slash as pause ok (Appendix B)"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0177|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0289|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0071|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0072|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0243|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0255|other|3", "why": "input word kept"}
+{"hand_ok": false, "key": "regex@e2e|balance:ta-en:0338|other|0", "why": "ID left as a word, not I D"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0338|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:248ac0244575|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:54cf2a8ac1f3|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:54cf2a8ac1f3|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:7f55b34f88ae|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:950c5e12b530|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi_lid_test:f30e392f4447|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:024|other|1", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|sangraha_ta:c8c3d98c04e9|other|3", "why": "ரூ. left unread"}
+{"hand_ok": true, "key": "regex@e2e|tanglish:84ff755171f0|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C02_prescription_dosage:0|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C06_ussd_ivr:1|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C06_ussd_ivr:1|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:040|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0002|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0022|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0025|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0025|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0035|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0041|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0082|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0108|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0219|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0248|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0308|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0008|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0029|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0045|other|0", "why": "one अरை = one and half"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0088|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0106|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0137|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0164|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0203|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0217|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0231|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0256|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0298|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0335|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0341|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|legacy:120|other|0", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|legacy:148|other|0", "why": "COD lowercased 'cod', not spelled"}
+{"hand_ok": true, "key": "regex@e2e|sangraha_ta:b1a80be951ff|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:ta-en:C07_product_model_numbers:2|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:hi-en:000|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:hi-en:029|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:032|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|comi:acbd849ff150|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|cucom_user:37977d90bba5|fact|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:020|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:hi-en:052|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:090|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:167|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:167|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|legacy:063|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|legacy:146|fact|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C04_address_numbers:2|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|trap:hi-en:C15_self_correction:2|fact|0", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|balance:hi-en:0029|fact|0", "why": "handle 'oksbi' unspelled"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0040|fact|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0261|fact|0", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|comi:88d21ab172f1|fact|0", "why": "'to' read as बाई (by)"}
+{"hand_ok": false, "key": "regex@e2e|grid:hi-en:076|fact|0", "why": "train number read as a number, not digits"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:135|fact|1", "why": "valid sandhi form of 51,290, judge wrong"}
+{"hand_ok": true, "key": "regex@e2e|sangraha_ta:3b37efa84cfa|fact|0", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|trap:ta-en:C18_wordlike_emails_urls:1|fact|1", "why": "'pmkisan' unsplit"}
+{"hand_ok": true, "key": "regex@e2e|abbr:ta-en:039|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0021|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0260|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0292|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0032|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0046|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0125|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0250|other|2", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0304|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:ta-en:0344|other|1", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:056|other|0", "why": "ok"}
+{"hand_ok": true, "key": "regex@e2e|grid:ta-en:167|other|0", "why": "ok"}
+{"hand_ok": false, "key": "regex@e2e|abbr:hi-en:048|other|0", "why": "Syp. not expanded"}
+{"hand_ok": false, "key": "regex@e2e|abbr:hi-en:055|other|1", "why": "M/s read as M s"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0034|other|1", "why": "slash as pause ok"}
+{"hand_ok": true, "key": "regex@e2e|balance:hi-en:0075|other|1", "why": "3/4 as पौन is right, judge wrong"}
+{"hand_ok": false, "key": "regex@e2e|legacy:485|other|0", "why": "A/C read as letters A C"}
+{"hand_ok": false, "key": "regex@e2e|trap:hi-en:C12_odd_units:3|other|0", "why": "km/h read 'km h'"}

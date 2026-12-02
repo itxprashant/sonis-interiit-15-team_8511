@@ -1,0 +1,38 @@
+{
+  "language": "Maithili",
+  "model": "google/gemma-4-31B-it @ 3548789868c5356dbf307c98e6f609007b82b3eb",
+  "lexicon": {
+    "vocab_words": 69406,
+    "pass1_english": 13493,
+    "pass2_targets": 13493,
+    "pass2_labelled": 13493,
+    "final_english": 12323
+  },
+  "eval_clips": 8015,
+  "before_romanization": {
+    "CER": 0.2828253480246608,
+    "WER": 0.5790142115089092,
+    "english_recall": 0.0,
+    "english_precision": 0.0,
+    "latin_words_out": 0,
+    "latin_words_human": 12917
+  },
+  "after_romanization": {
+    "CER": 0.20432468169696394,
+    "WER": 0.5331411371747165,
+    "english_recall": 0.6450414182859797,
+    "english_precision": 0.75029266096353,
+    "latin_words_out": 11105,
+    "latin_words_human": 12917
+  },
+  "manifest": {
+    "rows": 183190,
+    "rows_changed": 130792
+  },
+  "asr_vs_vaani_devanagari": {
+    "clips": 8015,
+    "clips_left_out_empty": 0,
+    "CER": 0.19272682106321717,
+    "WER": 0.5310272989418325
+  }
+}

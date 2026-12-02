@@ -1,0 +1,25 @@
+{
+ "hi": {
+  "_note": "Hindi, Part 2 speaker: read on 21 Nov 2026 (layer_pilot.py over prosody_hi_layer_fast_01 and prosody_layer_extra_01 with prosody_spk_06 to _09). The architecture: H4X42 is the only arm for which K1-K4 and F3 hold. One call: X42 and L1c41 pass F1-F3 (X42 the higher similarity, 0.773 against 0.768); X62 passes F1-F2 and its F3 waits for prosody_spk_10. Both X42 and X62 are in the frozen table; the one-call arm the round judges is chosen by the pilot's rule from pilot data alone when prosody_spk_10 is read. The slow arm is chosen separately.",
+  "_note_judged": "Read on 21 Nov 2026 from prosody_spk_10, before any audio of cases_hi_v7 (prosody_hi_layer_confirm_01, 194251, queued): X62 fails F3 on the pilot's development replies (0.613, arm - A -0.161 [-0.219, -0.106], 30 clips under 0.5), so the one-call arm the Hindi held-out round judges is X42; X62's clips in that run are reported only. 'one_call' is left as frozen because the submitted table is built from it.",
+  "architecture": [
+   "H4X42"
+  ],
+  "judged_one_call": "X42",
+  "one_call": [
+   "X42",
+   "X62"
+  ],
+  "slow": null
+ },
+ "ta": {
+  "_note": "Tamil, Part 2 speaker: by the eighth stage's rules read on 21 Nov 2026 (layer_pilot.py over prosody_ta_layer_fast_01 and prosody_ta_sampler_02 with prosody_spk_06 and prosody_spk_07). One call: X42 is the only arm for which F1-F3 hold (carried by step 2 as well). The architecture: H4Lc41 is the only arm for which K1-K4 and F3 hold (H4X41 fails F3; H4X42 fails K1 and K3 on prosody_layer_extra_01). The slow arm is chosen when the slow speaker checks are read.",
+  "architecture": [
+   "H4Lc41"
+  ],
+  "one_call": [
+   "X42"
+  ],
+  "slow": null
+ }
+}

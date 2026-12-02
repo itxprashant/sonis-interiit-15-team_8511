@@ -1,0 +1,4 @@
+{
+  "model_final/text_lid_indicbert/best.pt": "b7c3e4068a3745f0a9aa720e3ab304aa56dd68f5d6bf0f3f8b86787616670dab",
+  "model_final/byt5/byt5_best/model.safetensors": "b24b1dfbf743c9b084aba6050a01732f4fe7232572be0288b38538796476a0b2"
+}

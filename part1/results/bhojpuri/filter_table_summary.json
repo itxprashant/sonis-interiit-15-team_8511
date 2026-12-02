@@ -1,0 +1,35 @@
+{
+  "clips": 287492,
+  "hours": 489.9,
+  "active_s_source_counts": {
+    "full_1gpu8 duration_report": 217786,
+    "computed here": 69706
+  },
+  "passes_2s_gate": {
+    "clips": 260137,
+    "hours": 477.3
+  },
+  "missing_vaani_lid (amplitude-rejected clips)": 36,
+  "combos": {
+    "vaani_s1<=0.5 & gate": {
+      "clips": 224538,
+      "hours": 408.4
+    },
+    "vaani_s1<=0.7 & gate": {
+      "clips": 230336,
+      "hours": 417.3
+    },
+    "ref_v3<=0.7 & gate": {
+      "clips": 217204,
+      "hours": 392.1
+    },
+    "old filter & gate (old pipeline)": {
+      "clips": 199891,
+      "hours": 366.8
+    },
+    "vaani_s1<=0.5 & gate & top1 in {Bhojpuri,Hindi}": {
+      "clips": 172907,
+      "hours": 328.5
+    }
+  }
+}

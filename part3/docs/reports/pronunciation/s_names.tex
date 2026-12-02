@@ -1,0 +1,157 @@
+%----------------------------------------------------------------------------------------------------------------------
+\section{The name reader}\label{sec:reader}
+
+Code: \path{frontend/common/name_reader.py} (the reader), \path{frontend/renderer/pipeline.py} (\code{LiveXlit}, which calls it),
+\path{frontend/settings.py} (the switch). Tests: \path{frontend/common/tests/test_name_reader.py},
+\path{frontend/renderer/tests/test_name_lang.py}.
+
+\subsection{When it runs}
+
+\begin{enumerate}
+\item The tagger labels a word \code{B-NAME.hi}, \code{I-NAME.ta} and so on. The suffix is the language the name is read in.
+\item \code{LiveXlit} keys every \code{NAME} word that has a Latin letter and whose label does \emph{not} end in \code{.en}, after
+  stripping edge punctuation (\code{.,!?;:()} and quotes). A \code{NAME.en} word (Swiggy, a foreign city) keeps its Latin spelling.
+\item Each key is read by \code{name_translit}. Under \code{RIME_NAMES=reader} (the default) that is the reader of this section;
+  under \code{RIME_NAMES=table} (the 1 Dec path, kept as the ablation) it is \code{names.tsv} and then IndicXlit top 1 for every
+  other word, with no lexicon, phrases, runs or endings.
+\item In reader mode three extras run over the reply (\code{_name_extras}): a glued ending's stem gets its own key
+  (\code{Kamal-kku} also keys \code{Kamal}); consecutive name words are read as a run against the phrase table; and a
+  \code{NAME.en} company ending is said in full.
+\item The renderer looks a \code{NAME} word up word by word in the resulting dict. Keys are per word, not per span, so two runs in
+  one reply that read the same word differently share one key and the later one wins.
+\end{enumerate}
+
+Names are \emph{not} reranked by MuRIL. \code{Transliterator.name} takes IndicXlit's first candidate with no context, so
+\code{RIME_XLIT=rerank}, \code{top1} and \code{head} read names the same way. Only \code{RIME_XLIT=none} changes them: no
+transliterator is loaded and names stay in Latin letters (test names text 91.2 $\to$ 78.5 in that ablation).
+
+\subsection{The step order}
+
+The reader works on whitespace words, splits them into pieces, and reads each piece with the first step that answers.
+Figure~\ref{fig:steps} shows the order; Table~\ref{tab:steps} gives the rule and an example for each step.
+Every step can be switched off for an ablation (\code{make_reader(steps=...)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.6mm, every node/.style={font=\footnotesize}]
+\node[step=56mm] (w1) {\textbf{w1 possessive}: \code{'s} off, read the stem, add s};
+\node[step=56mm, below=of w1] (w2) {\textbf{w2 apostrophe}: McDonald's $\to$ McDonalds};
+\node[step=56mm, below=of w2] (w3) {\textbf{w3 split} on - . / between letters};
+\node[step=56mm, below=4mm of w3] (p0) {\textbf{p0 native}: Devanagari or Tamil letter $\to$ as written};
+\node[step=56mm, below=of p0] (p1) {\textbf{p1 fold}: José $\to$ Jose};
+\node[step=56mm, below=of p1] (p2) {\textbf{p2 letter}: one letter $\to$ capital initial};
+\node[step=56mm, below=of p2] (p3) {\textbf{p3 acronym table} (\code{acronyms.tsv})};
+\node[step=56mm, below=of p3] (p4) {\textbf{p4 hand words} (\code{function_words.tsv}, hand rows)};
+
+\node[step=56mm, right=14mm of p0] (p5) {\textbf{p5 names table} (\code{names.tsv}) and aliases};
+\node[step=56mm, below=of p5] (p6) {\textbf{p6 title} (\code{name_titles.tsv}): Dr, Smt};
+\node[step=56mm, below=of p6] (p7) {\textbf{p7 English function word}: of, the, \&};
+\node[step=56mm, below=of p7] (p8) {\textbf{p8 English short form}: Pvt, Ltd, Govt};
+\node[step=56mm, below=of p8] (p9) {\textbf{p9 lexicon} (\code{name_lexicon.tsv})};
+\node[step=56mm, below=of p9] (p10) {\textbf{p10 no vowel} $\to$ letters (MG)};
+\node[step=56mm, below=of p10] (p11) {\textbf{p11 letter guard}: short piece, skip a candidate that spells letters};
+\node[hit, below=of p11, text width=54mm] (p12) {\textbf{p12 IndicXlit top 1}};
+
+\draw[arr] (w1) -- (w2); \draw[arr] (w2) -- (w3);
+\draw[arr] (w3) -- node[note, right]{each piece} (p0);
+\foreach \a/\b in {p0/p1,p1/p2,p2/p3,p3/p4,p5/p6,p6/p7,p7/p8,p8/p9,p9/p10,p10/p11,p11/p12}{\draw[arr] (\a) -- (\b);}
+\draw[arr] (p4.east) -- ++(3mm,0) |- ([yshift=1mm]p5.west);
+\node[above=2mm of w1, font=\footnotesize\bfseries] {per word};
+\node[above=2mm of p5, font=\footnotesize\bfseries] {per piece (first hit wins)};
+\node[note, below=1mm of p4, text width=56mm] {Arrows are misses. A hit returns at once; pieces of a\\split word are joined with a space.};
+\end{tikzpicture}
+\caption{Order of the reader's steps (\code{read_word} and \code{read_piece} in \code{frontend/common/name_reader.py}).}
+\label{fig:steps}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The reader's steps with their rule and an example from the tests or the name study.}
+\label{tab:steps}
+\begin{tabularx}{\linewidth}{@{}p{22mm}Xp{48mm}@{}}
+\toprule
+Step & Rule & Example \\
+\midrule
+w1 possessive & word ends in \code{'s}, is not a table word or title or lexicon key (Domino's): read the stem, add s in the reply's script; no s after s, sh, ch, z, x, ce, ge, j & Rahul's $\to$ \hi{राहुल्स} (IndicXlit alone: Kumar's $\to$ \hi{कुमारों}) \\
+w2 apostrophe & an apostrophe between letters is dropped unless the word is a title or a table word & McDonald's $\to$ \hi{मैकडोनाल्ड्स}; D'Souza $\to$ \hi{डिसूजा}; Hon'ble stays \\
+w3 split & a hyphen, dot or slash between letters splits the word; a dot before com, in, org, net, co, io, ai, app is said "dot" & R.Karthik; Rahul-ji; Shaadi.com $\to$ \hi{शादी डॉट कॉम} \\
+p0 native & a piece with a native letter is kept & \hi{राहुल} $\to$ \hi{राहुल} \\
+p1 fold & diacritics folded to plain Latin when that leaves ASCII & José $\to$ Jose; Müller $\to$ Muller \\
+p2 letter & a single Latin letter is a capital initial, said as an English letter & A. $\to$ A (IndicXlit: \hi{आ}) \\
+p3 acronym table & all-capital piece in \code{acronyms.tsv} (184 rows): spelled, or read as its word; checked before the hand words so JEE is not \hi{जी} & ICICI $\to$ I C I C I; AIIMS $\to$ \hi{एम्स} \\
+p4 hand words & \code{function_words.tsv} rows marked \code{hand} for the reply's language, read before the names table since round 7 & ji, ko, abhi; Tamil Anna $\to$ \ta{அண்ணா}; Paise $\to$ \hi{पैसे} (2 Dec) \\
+p5 names table & \code{names.tsv} hit; a spelling that is only an alias defers to the lexicon (4 of 141 aliases were another name) & Rahul $\to$ \hi{राहुल}, \ta{ராகுல்}; Basu $\to$ lexicon \\
+p6 title & capitalised word in \code{name_titles.tsv}, except St, Rd, Mt, Ave (read by position, \S\ref{sec:runs}); English titles stay English & Dr $\to$ Doctor; Smt $\to$ \hi{श्रीमती} \\
+p7 English function word & of, the, and, for, at, on, in, by, to, with, from, an, \&, sir, madam stay English & Bank of Baroda $\to$ Bank of \hi{बड़ौदा} (IndicXlit: of $\to$ \hi{ओएफ}) \\
+p8 English short form & \code{short_forms.tsv} abbreviation rows; Bros, Corp, Co count only as a whole word inside a name & Pvt $\to$ Private; Ltd $\to$ Limited \\
+p9 lexicon & \code{name_lexicon.tsv} hit for the lower-case piece in the reply's language; no IndicXlit gate (round 3) & Nagar $\to$ \hi{नगर} (IndicXlit \hi{नागर}); Salai $\to$ \ta{சாலை} \\
+p10 no vowel & ASCII letters, no a e i o u y, and IndicXlit does not read it as letters $\to$ capitals spaced & MG $\to$ M G \\
+p11 letter guard & piece of at most 3 letters, not all capitals, with a vowel: if IndicXlit's top 1 spells the English letter names, take the first of its 8 candidates that does not & om: [\hi{ओएम}, \hi{ओम}] $\to$ \hi{ओम}; Sai stays \hi{साई} \\
+p12 IndicXlit & the first candidate of AI4Bharat IndicXlit (11M parameters), no context & any unknown name \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Runs of name words}\label{sec:runs}
+
+After each word has a reading, \code{run_readings} reads runs of two or more consecutive non-English name words together.
+
+\begin{itemize}
+\item \textbf{Phrases.} The longest match in \code{name_phrases.tsv} wins. The key is the lower-case words with edge dots and
+  apostrophes removed, and the match must have the same number of words. So Tamil \emph{Anna Nagar} reads \ta{அண்ணா நகர்} even though
+  \emph{Anna} alone reads \ta{அன்னா} from the names table.
+\item \textbf{Words read by position.} St, Rd, Mt and Ave are read by where they stand: before a capitalised word St is Saint and Mt
+  is Mount (\emph{St. Mary's}); after a word St is Street, Rd is Road and Ave is Avenue (\emph{Park St.}). A lone St stays open.
+\item \textbf{A short form before a number.} When the next word starts with a digit and the word is an English abbreviation, it is
+  said in full: \emph{Gate No. 4} $\to$ Gate Number 4, \emph{Vol 2} $\to$ Volume 2.
+\end{itemize}
+
+\subsection{Endings: Tamil case endings, company endings and the dot}
+
+\begin{description}
+\item[Glued endings.] The renderer splits a case ending glued to a name (\code{Kamal-kku}, \code{Rahul}\hi{जी},
+  \code{4:30}\ta{க்கு}) before it looks the name up, so \code{LiveXlit} also keys the stem. The ending itself is still not joined
+  properly: \code{Kamal-kku} reads \ta{கமல்}kku, where a speaker says \ta{கமலுக்கு} (open case WC-N11).
+\item[Company endings.] On a \code{NAME.en} word the reader says a short form that is no English word in full (Pvt, Ltd, Govt;
+  Co and Corp at the end), while a brand word that is also a short form stays (Galaxy \emph{Tab}, Google \emph{Docs}). This exists
+  because the tagger sometimes puts \code{Ltd.} inside an English name span (2 of 13 in a check of 14 hand-written company
+  replies), where it used to stay Latin and its dot was read as a full stop.
+\item[The dot.] \code{own_dot} keeps the dot of Ltd., Co., Jr. or St. from ending the sentence when the next word does not start
+  one: \emph{Reliance Industries Ltd. ka dividend} keeps going; \emph{Infosys Ltd. Next baat} ends at Ltd.
+\end{description}
+
+\subsection{Words said in another form, whatever the label}\label{sec:words-said}
+
+Two small hand-kept mechanisms fix a word's pronunciation outside the large tables.
+
+\begin{itemize}
+\item \textbf{Hand rows} in \path{frontend/data/function_words.tsv} (column 4 = \code{hand}). The transliterator reads them for a
+  plain Hindi or Tamil word, and the name reader reads them at step p4, before the names table. A hand row wins over every learned
+  or voted spelling.
+\item \textbf{\code{words_said}} in a language's \code{language()} block (\path{frontend/renderer/rules/en/language.star}),
+  applied by \code{render.say_words} at the end of every render. Each listed Latin word is replaced, as a whole word in any case,
+  everywhere inside a span of that language: a money reading, a plain word, or the fallback's text. It does not touch a word inside
+  a longer word, a handle or e-mail address, or a word glued to digits (\code{paisewala}, \code{paise@okaxis}, \code{PAISE2024}).
+\end{itemize}
+
+Added 2 Dec (Member A): \emph{paise is always said} \hi{पैसे}, \emph{also in English}. English spans list
+\code{paise} $\to$ \hi{पैसे} and \code{paisa} $\to$ \hi{पैसा}; \code{paise} is a hand row in Hindi, so a name-tagged
+\emph{Paise} reads \hi{पैसे} too.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Input & Labels & Pair & Spoken \\
+\midrule
+50 paise & \code{MONEY.en} & en-en & fifty \hi{पैसे} \\
+Rs. 0.01 & \code{MONEY.en} & en-en & one \hi{पैसा} \\
+\hi{₹}12.50 debit hua & \code{MONEY.en EN HI} & hi-en & twelve rupees fifty \hi{पैसे} debit hua \\
+Your paise will come back & all \code{EN} & en-en & Your \hi{पैसे} will come back \\
+PAISE refund hoga & \code{EN EN HI} & hi-en & \hi{पैसे} refund hoga \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Effect on the bench: none of the span renderer's validation outputs contains Latin paise (only the raw-text and oracle systems do),
+so no validation reply changes; the fact scorer counts paise and \hi{पैसे} the same. In a Tamil-English reply an English money
+reading now also says \hi{पैसे}; a reading in Tamil still says \ta{பைசா}. Tests: \path{frontend/renderer/tests/test_words_said.py}.

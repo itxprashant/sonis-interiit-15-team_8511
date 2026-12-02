@@ -1,0 +1,15 @@
+# Pinned for the frozen Part 4 pronunciation scorer (Python 3.11).
+# These are the versions every validated pronunciation experiment ran on.
+torch==2.15.0
+transformers==4.46.1
+tokenizers==0.20.3
+safetensors==0.8.0
+huggingface_hub==0.36.2
+numpy==2.4.6
+pandas==3.1.0
+scipy==1.17.1
+soundfile==0.14.0
+onnxruntime==1.20.1      # IndicConformer (Hindi ear), same as the declared baseline
+sentencepiece==0.2.0     # IndicConformer tokenizers
+regex==2026.9.29
+pytest==8.4.2

@@ -1,0 +1,11 @@
+# Separators inside URLs, e-mails and UPI IDs and how they are read.
+char	spoken
+.	dot
+/	slash
+:	colon
+-	dash
+_	underscore
+?	question mark
+=	equals
+&	and
+%	percent

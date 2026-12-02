@@ -1,0 +1,16 @@
+# Count words after a number inside a MEASURE span ('15 minutes', '24 ghante', '2 acres'): spoken in the number's language,
+# so the number and the unit are one language. Not used for parsing (a RANGE keeps its words). Columns as units.tsv.
+written	hi	en_singular	en_plural	ta	ta_plural	te	te_plural
+minute	मिनट	minute	minutes	நிமிடம்	நிமிடங்கள்	నిమిషాలు	నిమిషాలు
+minutes	मिनट	minute	minutes	நிமிடம்	நிமிடங்கள்	నిమిషాలు	నిమిషాలు
+hour	घंटे	hour	hours	மணி நேரம்	மணி நேரம்	గంటలు	గంటలు
+hours	घंटे	hour	hours	மணி நேரம்	மணி நேரம்	గంటలు	గంటలు
+ghanta	घंटे	hour	hours	மணி நேரம்	மணி நேரம்	గంటలు	గంటలు
+ghante	घंटे	hour	hours	மணி நேரம்	மணி நேரம்	గంటలు	గంటలు
+day	दिन	day	days	நாள்	நாட்கள்	రోజులు	రోజులు
+days	दिन	day	days	நாள்	நாட்கள்	రోజులు	రోజులు
+month	महीने	month	months	மாதம்	மாதங்கள்	నెలలు	నెలలు
+months	महीने	month	months	மாதம்	மாதங்கள்	నెలలు	నెలలు
+acre	एकड़	acre	acres	ஏக்கர்	ஏக்கர்	ఎకరాలు	ఎకరాలు
+acres	एकड़	acre	acres	ஏக்கர்	ஏக்கர்	ఎకరాలు	ఎకరాలు
+quintal	क्विंटल	quintal	quintals	குவிண்டால்	குவிண்டால்	క్వింటాల్	క్వింటాల్

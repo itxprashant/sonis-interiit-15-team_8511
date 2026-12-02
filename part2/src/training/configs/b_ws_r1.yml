@@ -1,0 +1,27 @@
+# Seed-VC stage 1: the released Seed-VC v1 (whisper-small content encoder) fine-tuned on the shared hi/ta/en Seed-VC
+# clips (shared/manifests/vc.parquet). Its ckpt-40000.pt initialises both systems' b_ws_cbt / b_ws_vg.
+# Measured (A100-80GB, worst case 10 s ref + 15 s target): bs 16 = 2.25 s/step, 25 GB; knee at 16.
+base_config: configs/presets/config_dit_mel_seed_uvit_whisper_small_wavenet.yml   # relative to P2_SEEDVC_CODE
+model_overrides: {}
+run:
+  output_dir: "{WORK}/shared/runs/b_ws_r1"
+  init_from: null                  # the released checkpoint (models/seed-vc)
+  manifests: "{WORK}/shared/manifests/vc.parquet"
+  clean_map: null
+train:
+  content: ws
+  it_layer: -1
+  batch_size: 16
+  steps: 40000
+  lr: 5.0e-5              # below upstream's 1e-4: fine-tuning from the released checkpoint
+  weight_decay: 0.01
+  warmup: 2000
+  grad_clip: 10.0         # upstream
+  ema: 0.999
+  cross_prob: 0.5         # share of [other clip of the speaker | target] samples
+  ref_sec: [3.0, 10.0]
+  max_target_sec: 15.0
+  num_workers: 3          # 4 cpus per GPU
+  log_every: 50
+  save_every: 5000
+  seed: 0

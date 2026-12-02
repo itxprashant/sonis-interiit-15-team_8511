@@ -1,0 +1,11 @@
+{
+  "clips": 15368,
+  "hours": 26.60009161055556,
+  "usable_references": 14249,
+  "source_rows_examined": 287492,
+  "flag_text_mismatches": 0,
+  "untranscribed_included": 0,
+  "audio_dir": "<earlier_run>/vaani_490h/prepared/audio",
+  "metadata": "<earlier_run>/vaani_transcribed_text_lid/transcribed_input/metadata.csv",
+  "selection": "flag_yes_and_nonempty_transcript"
+}

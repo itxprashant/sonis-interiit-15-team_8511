@@ -1,0 +1,38 @@
+{
+  "language": "Bhojpuri",
+  "model": "google/gemma-4-31B-it @ 3548789868c5356dbf307c98e6f609007b82b3eb",
+  "lexicon": {
+    "vocab_words": 58943,
+    "pass1_english": 9235,
+    "pass2_targets": 9235,
+    "pass2_labelled": 9235,
+    "final_english": 8470
+  },
+  "eval_clips": 11624,
+  "before_romanization": {
+    "CER": 0.2172541709899272,
+    "WER": 0.4095287473758584,
+    "english_recall": 0.0,
+    "english_precision": 0.0,
+    "latin_words_out": 0,
+    "latin_words_human": 16138
+  },
+  "after_romanization": {
+    "CER": 0.1387892881082024,
+    "WER": 0.3500566763753552,
+    "english_recall": 0.7843598958978808,
+    "english_precision": 0.7505929791271347,
+    "latin_words_out": 16864,
+    "latin_words_human": 16138
+  },
+  "manifest": {
+    "rows": 202497,
+    "rows_changed": 147623
+  },
+  "asr_vs_vaani_devanagari": {
+    "clips": 11624,
+    "clips_left_out_empty": 0,
+    "CER": 0.1273491931196356,
+    "WER": 0.3458363217408555
+  }
+}

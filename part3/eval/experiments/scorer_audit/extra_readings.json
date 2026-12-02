@@ -1,0 +1,470 @@
+{
+ "_doc": "Readings that follow Appendix B but are not on the answer list, found by reading misses by hand. Used only with REVIEWED=1, and for every system alike: a reading belongs to the fact, not to whoever said it. Not native-reviewed for Tamil.",
+ "cucom_agent:707aae55338d#1": {
+  "add": [
+   "fifth of last month"
+  ],
+  "why": "the without 'the'"
+ },
+ "grid:ta-en:044#2": {
+  "add": [
+   "பத்து மணி பதினைந்து நிமிட"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "grid:ta-en:123#2": {
+  "add": [
+   "july பத்தொன்பது இரண்டாயிரத்து இருபத்தேழு",
+   "ஜூலை பத்தொன்பது இரண்டாயிரத்து இருபத்தேழு"
+  ],
+  "why": "month before day"
+ },
+ "grid:ta-en:148#1": {
+  "add": [
+   "march பதினேழு இரண்டாயிரத்து இருபத்தேழு",
+   "மார்ச் பதினேழு இரண்டாயிரத்து இருபத்தேழு"
+  ],
+  "why": "month before day"
+ },
+ "legacy:449#1": {
+  "add": [
+   "september முப்பது இரண்டாயிரத்து இருபத்தைந்து",
+   "செப்டம்பர் முப்பது இரண்டாயிரத்து இருபத்தைந்து"
+  ],
+  "why": "month before day"
+ },
+ "trap:ta-en:C23_tamil_conventions:0#0": {
+  "add": [
+   "முதலாவது தேதி",
+   "ஃபர்ஸ்ட் தேதி"
+  ],
+  "why": "day as an ordinal"
+ },
+ "grid:hi-en:135#3": {
+  "add": [
+   "छह तीस p m",
+   "छह तीस पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "trap:hi-en:C02_prescription_dosage:3#0": {
+  "add": [
+   "तेरह बजकर पचास मिनट"
+  ],
+  "why": "24-hour time said as written"
+ },
+ "sangraha_ta:8094da06426c#0": {
+  "add": [
+   "இரண்டாயிரத்துப் பதினெட்டு P N two two"
+  ],
+  "why": "digits one at a time"
+ },
+ "legacy:093#0": {
+  "add": [
+   "यूके नाइन फोर फाइव",
+   "यूके नौ चार पाँच"
+  ],
+  "why": "letter names written as one word"
+ },
+ "grid:ta-en:042#0": {
+  "add": [
+   "ओआरडी seven zero six zero one seven zero eight one three"
+  ],
+  "why": "letter names written as one word"
+ },
+ "comi:527d62e60914#1": {
+  "add": [
+   "एक लाख पंचानवे हज़ार एक सौ अस्सी"
+  ],
+  "why": "source has no currency word"
+ },
+ "comi:527d62e60914#2": {
+  "add": [
+   "एक हज़ार नौ सौ निन्यानवे",
+   "उन्नीस सौ निन्यानवे"
+  ],
+  "why": "source has no currency word"
+ },
+ "legacy:133#1": {
+  "add": [
+   "एक दशमलव दो लाख रुपये"
+  ],
+  "why": "decimal reading in Hindi"
+ },
+ "grid:hi-en:072#1": {
+  "add": [
+   "साढ़े अठारह लाख रुपये"
+  ],
+  "why": "saade fraction"
+ },
+ "grid:hi-en:133#1": {
+  "add": [
+   "साढ़े अठारह लाख रुपये",
+   "अठारह point five lakh rupees"
+  ],
+  "why": "saade fraction"
+ },
+ "grid:hi-en:141#1": {
+  "add": [
+   "साढ़े अठारह लाख रुपये"
+  ],
+  "why": "saade fraction"
+ },
+ "trap:hi-en:C19_approx_bounds:3#0": {
+  "add": [
+   "दस हज़ार रुपये प्लस"
+  ],
+  "why": "currency word before the plus"
+ },
+ "legacy:274#0": {
+  "add": [
+   "पौने दो लाख रुपये",
+   "one point seven five lakh",
+   "पौने दो लाख"
+  ],
+  "why": "fraction; source has no currency word"
+ },
+ "grid:hi-en:126#1": {
+  "add": [
+   "सात लाख"
+  ],
+  "why": "source has no currency word"
+ },
+ "trap:hi-en:C05_salary_ctc:1#0": {
+  "add": [
+   "aath point paanch lakh"
+  ],
+  "why": "script does not matter"
+ },
+ "grid:ta-en:020#0": {
+  "add": [
+   "மூன்று புள்ளி இரண்டு ஐந்து லட்சம் ரூபாய்"
+  ],
+  "why": "decimal reading"
+ },
+ "grid:ta-en:176#1": {
+  "add": [
+   "மூன்று புள்ளி இரண்டு ஐந்து லட்சம்"
+  ],
+  "why": "decimal reading"
+ },
+ "grid:ta-en:048#0": {
+  "add": [
+   "மூன்று புள்ளி இரண்டு ஐந்து கோடி ரூபாய்"
+  ],
+  "why": "decimal reading"
+ },
+ "grid:ta-en:058#2": {
+  "add": [
+   "நான்கு புள்ளி ஏழு ஐந்து கோடி ரூபாய்"
+  ],
+  "why": "decimal reading"
+ },
+ "grid:ta-en:072#1": {
+  "add": [
+   "மூன்று புள்ளி இரண்டு ஐந்து கோடி"
+  ],
+  "why": "decimal reading"
+ },
+ "cucom_agent:cd4f5e7fbac6#0": {
+  "add": [
+   "दो लाख से तीन लाख"
+  ],
+  "why": "unit said on both ends"
+ },
+ "balance:ta-en:0152#0": {
+  "add": [
+   "காலை பதினொரு மணி முதல் மதியம் ஒரு மணி வரை"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "tanglish:0950963c3978#1": {
+  "add": [
+   "பதினான்கு hour பதினைந்து hours",
+   "fourteen hour fifteen hours"
+  ],
+  "why": "the source says both ends this way"
+ },
+ "balance:hi-en:0190#0": {
+  "add": [
+   "सुबह आठ से चार पीएम"
+  ],
+  "why": "letter names written as one word"
+ },
+ "balance:hi-en:0266#0": {
+  "add": [
+   "चार पांच दिनों"
+  ],
+  "why": "plural ending"
+ },
+ "cucom_user:62d4b460cc74#1": {
+  "add": [
+   "r a m one two three at yes bank"
+  ],
+  "why": "a name may be spelled as letter names"
+ },
+ "comi_lid_test:53e85c463e20#0": {
+  "add": [
+   "छह बीस a m",
+   "छह बीस ए एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "comi_lid_test:53e85c463e20#1": {
+  "add": [
+   "एक पचास p m",
+   "एक पचास पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:113#1": {
+  "add": [
+   "तीन बजकर तीस p m",
+   "तीन बजकर तीस पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "comi_lid_test:04c85e4b6d56#1": {
+  "add": [
+   "चार तीस p m",
+   "चार तीस पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "comi_lid_test:19608847079e#0": {
+  "add": [
+   "आठ p m",
+   "आठ पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:219#1": {
+  "add": [
+   "सात तीस बजे"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "grid:hi-en:093#1": {
+  "add": [
+   "दस तीस बजे"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:288#1": {
+  "add": [
+   "चार p m",
+   "चार पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "comi_lid_test:19608847079e#1": {
+  "add": [
+   "ग्यारह तीस a m",
+   "ग्यारह तीस ए एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "trap:hi-en:C26_dense:2#3": {
+  "add": [
+   "छह पैंतालीस p m",
+   "छह पैंतालीस पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "comi_lid_test:04c85e4b6d56#0": {
+  "add": [
+   "एक पैंतालीस p m",
+   "एक पैंतालीस पी एम"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:193#1": {
+  "add": [
+   "तीन बजे तीस मिनट दोपहर"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "grid:hi-en:109#0": {
+  "add": [
+   "चार बजे पांच मिनट"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:099#4": {
+  "add": [
+   "ग्यारह एएम"
+  ],
+  "why": "letter names written as one word"
+ },
+ "hinglish_top:d7b47d2f0702#0": {
+  "add": [
+   "सोलह बजे"
+  ],
+  "why": "24-hour time said as written"
+ },
+ "grid:ta-en:115#2": {
+  "add": [
+   "பத்து முப்பது மணி"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "trap:ta-en:C25_glued_and_spaced:3#0": {
+  "add": [
+   "ஆறு நாற்பத்தைந்து a m",
+   "ஆறு நாற்பத்தைந்து ஏ எம்"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "grid:ta-en:163#1": {
+  "add": [
+   "seven am",
+   "seven a m"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:340#0": {
+  "add": [
+   "பதினொரு p m",
+   "பதினொரு பி எம்"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:413#1": {
+  "add": [
+   "ஆறு p m",
+   "ஆறு பி எம்"
+  ],
+  "why": "clock time as a speaker says it"
+ },
+ "legacy:401#0": {
+  "add": [
+   "பதினெட்டாம் தேதி october",
+   "பதினெட்டாம் தேதி அக்டோபர்"
+  ],
+  "why": "month after the day"
+ },
+ "grid:ta-en:093#2": {
+  "add": [
+   "பதினான்கு july",
+   "பதினான்கு ஜூலை"
+  ],
+  "why": "month after the day"
+ },
+ "abbr:hi-en:065#1": {
+  "add": [
+   "i n r thirty one thousand seven hundred twenty three",
+   "आई एन आर thirty one thousand seven hundred twenty three"
+  ],
+  "why": "currency code read as letter names"
+ },
+ "abbr:hi-en:063#1": {
+  "add": [
+   "i n r fifty seven lakh fifteen हज़ार छह सौ उन्नीस",
+   "आई एन आर fifty seven lakh fifteen हज़ार छह सौ उन्नीस"
+  ],
+  "why": "currency code read as letter names, languages mixed"
+ },
+ "grid:hi-en:039#1": {
+  "add": [
+   "बारह लाख"
+  ],
+  "why": "source has no currency word"
+ },
+ "sangraha_ta:54473401b96a#2": {
+  "add": [
+   "இருநூற்றேழு கோடி"
+  ],
+  "why": "source has no currency word"
+ },
+ "legacy:405#2": {
+  "add": [
+   "one thousand eight hundred அண்ட் fifty ரூபாய்"
+  ],
+  "why": "'and' inside the amount"
+ },
+ "legacy:086#3": {
+  "add": [
+   "rupees twenty one hundred eighty"
+  ],
+  "why": "hundreds said as a speaker does"
+ },
+ "balance:hi-en:0027#0": {
+  "add": [
+   "तीन से ग्यारह percent"
+  ],
+  "why": "language mixed"
+ },
+ "comi:ef574f8c556c#1": {
+  "add": [
+   "सात आठ"
+  ],
+  "why": "range said without a connector, as the source does"
+ },
+ "trap:hi-en:C24_spoken_approx_ranges:2#0": {
+  "add": [
+   "दस बारह"
+  ],
+  "why": "range said without a connector, as the source does"
+ },
+ "balance:ta-en:0200#0": {
+  "add": [
+   "seven eight"
+  ],
+  "why": "range said without a connector, as the source does"
+ },
+ "balance:ta-en:0189#0": {
+  "add": [
+   "எட்டு மணி முதல் பதினான்கு மணி வரை"
+  ],
+  "why": "unit said on both ends"
+ },
+ "balance:ta-en:0284#0": {
+  "add": [
+   "second to eleventh november"
+  ],
+  "why": "month after the day"
+ },
+ "balance:ta-en:0101#0": {
+  "add": [
+   "fifteen லிருந்து nineteen january"
+  ],
+  "why": "month after the day"
+ },
+ "balance:ta-en:0092#0": {
+  "add": [
+   "ஒன்பது முதல் பத்தொன்பது august",
+   "ஒன்பது முதல் பத்தொன்பது ஆகஸ்ட்"
+  ],
+  "why": "month after the day"
+ },
+ "trap:ta-en:C28_weekday_patterns:3#0": {
+  "add": [
+   "ஒன்பது முப்பது to ஐந்து முப்பது"
+  ],
+  "why": "English connector"
+ },
+ "abbr:ta-en:029#0": {
+  "add": [
+   "आरईजी eight four one nine eight six zero seven"
+  ],
+  "why": "letter names written as one word"
+ },
+ "abbr:ta-en:065#0": {
+  "add": [
+   "आरईजी seven seven one four four nine one three"
+  ],
+  "why": "letter names written as one word"
+ },
+ "trap:hi-en:C18_wordlike_emails_urls:2#1": {
+  "add": [
+   "बीआईटी dot एलवाई slash three x y z nine"
+  ],
+  "why": "letter names written as one word"
+ },
+ "grid:hi-en:130#1": {
+  "add": [
+   "चौदह नौ एक तीन"
+  ],
+  "why": "natural group of two"
+ }
+}

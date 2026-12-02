@@ -1,0 +1,79 @@
+# Bhojpuri / Awadhi function words (Devanagari): pronouns, adverbs, auxiliaries, postpositions and plural / count nouns. None is ever a
+# person's name, so the planner (frontend/planner/plan.py, D16) turns a NAME label on one of them into plain text. Only words that cannot
+# be a name belong here: leave out anything that is also a given name (आशा, किरण, ...). Match is exact on the written word (punctuation
+# stripped). Add rows; one word per row. source: hand = written by us from the languages' grammars.
+word	kind	gloss	source
+रउआ	pronoun	you (respectful)	hand
+रउरा	pronoun	you (respectful)	hand
+रउवा	pronoun	you (respectful)	hand
+हमनी	pronoun	we	hand
+हमनि	pronoun	we	hand
+हमरा	pronoun	me, my	hand
+हमार	pronoun	my	hand
+हमनीं	pronoun	we	hand
+तोहरा	pronoun	you, your	hand
+तोहार	pronoun	your	hand
+तोहनी	pronoun	you (plural)	hand
+तहरा	pronoun	you, your	hand
+ओकर	pronoun	his, her, its	hand
+ओकरा	pronoun	him, her	hand
+एकर	pronoun	of this	hand
+एकरा	pronoun	to this	hand
+ओह	pronoun	that	hand
+एह	pronoun	this	hand
+ओहिजा	adverb	there	hand
+एहिजा	adverb	here	hand
+इहवाँ	adverb	here	hand
+उहवाँ	adverb	there	hand
+आजु	adverb	today	hand
+काल्हु	adverb	tomorrow, yesterday	hand
+काल्ह	adverb	tomorrow, yesterday	hand
+अबहीं	adverb	just now	hand
+अबहिं	adverb	just now	hand
+कहाँ	adverb	where	hand
+कहवाँ	adverb	where	hand
+काहे	adverb	why	hand
+कइसे	adverb	how	hand
+कइसन	adjective	what kind	hand
+केतना	adjective	how much	hand
+कवन	pronoun	which	hand
+कवनो	pronoun	any	hand
+केहू	pronoun	someone	hand
+कुछु	pronoun	something	hand
+कुछो	pronoun	anything	hand
+सभे	pronoun	everyone	hand
+बा	auxiliary	is	hand
+बाटे	auxiliary	is	hand
+बाटी	auxiliary	am, is (f)	hand
+बाटें	auxiliary	are	hand
+बाड़े	auxiliary	is	hand
+बाड़ी	auxiliary	is (f)	hand
+बाड़न	auxiliary	are	hand
+नइखे	auxiliary	is not	hand
+नइखी	auxiliary	am not	hand
+नइखन	auxiliary	are not	hand
+रहे	auxiliary	was	hand
+रहल	auxiliary	was	hand
+रहलन	auxiliary	were	hand
+रहेला	auxiliary	stays	hand
+रहेले	auxiliary	stay	hand
+होई	auxiliary	will be	hand
+होखे	auxiliary	be	hand
+होला	auxiliary	is (habitual)	hand
+गइल	verb	went	hand
+आइल	verb	came	hand
+भइल	verb	became	hand
+कइल	verb	did	hand
+देखल	verb	saw	hand
+सुनल	verb	heard	hand
+लोगन	noun	people	hand
+जाना	noun	persons (count)	hand
+नाहीं	particle	not	hand
+ना	particle	not	hand
+आ	conjunction	and	hand
+अउर	conjunction	and	hand
+आउर	conjunction	and	hand
+खातिर	postposition	for	hand
+साथे	postposition	with	hand
+संगे	postposition	with	hand
+बदे	postposition	for	hand

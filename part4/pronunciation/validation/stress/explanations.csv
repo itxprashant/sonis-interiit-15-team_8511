@@ -1,0 +1,6 @@
+clip_id,rank,word,intended,closer_to,contrast,gop,start_s,end_s
+digits_latin_hi,1,गईं,ईं,ई,nasal,-6.24,10.38,10.5
+normal_ta,1,பாத்திரங்கள்,பா,ப,length,-2.53,3.46,3.56
+lang_upper_ta,1,பாத்திரங்கள்,பா,ப,length,-2.53,3.46,3.56
+lang_native_ta,1,பாத்திரங்கள்,பா,ப,length,-2.53,3.46,3.56
+dup_id,1,பாத்திரங்கள்,பா,ப,length,-2.53,3.46,3.56

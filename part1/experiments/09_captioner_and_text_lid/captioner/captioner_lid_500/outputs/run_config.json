@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "fa05d6ddc1e5c646266a08756d3e991d2c41fffae17298503a9dce8e56557136",
+  "prompt": "Listen to the entire audio and identify its predominant spoken language: Hindi or Bhojpuri. Neither language should be assumed in advance. Base the judgment on audible pronunciation, grammar and connected speech, not a dataset name, recording location or isolated vocabulary shared by both languages.\n\nIf both Hindi and Bhojpuri are audible, choose the language that predominates and set contains_both to yes. If neither clearly predominates, or the audio does not provide enough evidence to distinguish them, choose unclear. Use other for a clearly different language and no_speech when no intelligible speech is audible. Do not force uncertain recordings into Hindi or Bhojpuri.\n\nReturn only this JSON object, without markdown:\n{\"audio_caption\":\"short description relevant to the audible language\",\"language\":\"hindi|bhojpuri|unclear|other|no_speech\",\"contains_both\":\"yes|no|unclear\",\"confidence\":0.0,\"evidence\":\"brief audible linguistic evidence; do not invent words or transcribe the whole clip\"}\n\nConfidence must be a number from 0 to 1 describing your confidence in the language label, not the percentage of speech in that language.\n",
+  "model": "<models>/qwen3-omni-30b-a3b-captioner",
+  "dtype": "bfloat16",
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "transcripts_and_lid_predictions_sent_to_model": false
+}

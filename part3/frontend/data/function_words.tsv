@@ -1,0 +1,1034 @@
+# Romanised function words -> one native spelling, for words whose chat spelling is never anything else.
+# A hit skips IndicXlit + the MuRIL rerank (frontend/common/xlit_rerank.py). Ambiguous spellings (main, me, the, to) stay
+# OUT: the reranker decides them from context. source: hand = written by us; dakshina = Dakshina lexicon (Google, CC BY-SA 4.0,
+# human romanisations, attestation counts); pool = frequency in gemma_v1 real rows. Add rows, never edit a reading without a check.
+roman	lang	native	source	note
+ji	hi	जी	hand	
+jee	hi	जी	hand	
+ke	hi	के	hand	
+ki	hi	की	hand	
+ka	hi	का	hand	
+ko	hi	को	hand	
+se	hi	से	hand	
+pe	hi	पे	hand	
+par	hi	पर	hand	
+hai	hi	है	hand	
+h	hi	है	hand	chat short form of hai
+he	hi	है	hand	
+hain	hi	हैं	hand	
+aa	hi	आ	hand	
+ab	hi	अब	hand	
+to	hi	तो	hand	
+toh	hi	तो	hand	
+bhi	hi	भी	hand	
+nahi	hi	नहीं	hand	
+nahin	hi	नहीं	hand	
+nhi	hi	नहीं	hand	
+kya	hi	क्या	hand	
+kyaa	hi	क्या	hand	
+aap	hi	आप	hand	
+aapka	hi	आपका	hand	
+aapko	hi	आपको	hand	
+apka	hi	आपका	hand	
+apko	hi	आपको	hand	
+mein	hi	में	hand	
+ho	hi	हो	hand	
+hi	hi	ही	hand	
+na	hi	ना	hand	
+ya	hi	या	hand	
+aur	hi	और	hand	
+kar	hi	कर	hand	
+kr	hi	कर	hand	
+ye	hi	ये	hand	
+yeh	hi	ये	hand	
+wo	hi	वो	hand	
+woh	hi	वो	hand	
+haan	hi	हाँ	hand	
+han	hi	हाँ	hand	
+ek	hi	एक	hand	
+do	hi	दो	hand	
+kab	hi	कब	hand	
+kaise	hi	कैसे	hand	
+kyun	hi	क्यों	hand	
+kyu	hi	क्यों	hand	
+kyon	hi	क्यों	hand	
+abhi	hi	अभी	hand	
+sab	hi	सब	hand	
+bhai	hi	भाई	hand	
+yaar	hi	यार	hand	
+theek	hi	ठीक	hand	
+thik	hi	ठीक	hand	
+accha	hi	अच्छा	hand	
+acha	hi	अच्छा	hand	
+achha	hi	अच्छा	hand	
+liye	hi	लिए	hand	
+lie	hi	लिए	hand	
+tak	hi	तक	hand	
+wala	hi	वाला	hand	
+wali	hi	वाली	hand	
+wale	hi	वाले	hand	
+raha	hi	रहा	hand	
+rahi	hi	रही	hand	
+rahe	hi	रहे	hand	
+gaya	hi	गया	hand	
+gayi	hi	गई	hand	
+hua	hi	हुआ	hand	
+hue	hi	हुए	hand	
+hui	hi	हुई	hand	
+mujhe	hi	मुझे	hand	
+muje	hi	मुझे	hand	
+humko	hi	हमको	hand	
+hum	hi	हम	hand	
+tum	hi	तुम	hand	
+aapke	hi	आपके	hand	
+apke	hi	आपके	hand	
+aapki	hi	आपकी	hand	
+apki	hi	आपकी	hand	
+kuch	hi	कुछ	hand	
+kal	hi	कल	hand	
+aaj	hi	आज	hand	
+jab	hi	जब	hand	
+tab	hi	तब	hand	
+fir	hi	फिर	hand	
+phir	hi	फिर	hand	
+bahut	hi	बहुत	hand	
+bohot	hi	बहुत	hand	
+bht	hi	बहुत	hand	
+enna	ta	என்ன	hand	
+illa	ta	இல்ல	hand	
+illai	ta	இல்லை	hand	
+sari	ta	சரி	hand	
+seri	ta	சரி	hand	
+romba	ta	ரொம்ப	hand	
+naan	ta	நான்	hand	
+neenga	ta	நீங்க	hand	
+unga	ta	உங்க	hand	
+enga	ta	எங்க	hand	
+inga	ta	இங்க	hand	
+anga	ta	அங்க	hand	
+ippo	ta	இப்போ	hand	
+appo	ta	அப்போ	hand	
+aana	ta	ஆனா	hand	
+konjam	ta	கொஞ்சம்	hand	
+vanakkam	ta	வணக்கம்	hand	
+nandri	ta	நன்றி	hand	
+thaan	ta	தான்	hand	
+than	ta	தான்	hand	
+dhaan	ta	தான்	hand	
+aamaa	ta	ஆமா	hand	
+aama	ta	ஆமா	hand	
+pannunga	ta	பண்ணுங்க	hand	
+sollunga	ta	சொல்லுங்க	hand	
+irukku	ta	இருக்கு	hand	
+iruku	ta	இருக்கு	hand	
+oru	ta	ஒரு	hand	
+rendu	ta	ரெண்டு	hand	
+anna	ta	அண்ணா	hand	
+akka	ta	அக்கா	hand	
+naalaikku	ta	நாளைக்கு	hand	
+nalaiku	ta	நாளைக்கு	hand	
+inniki	ta	இன்னிக்கு	hand	
+innaikku	ta	இன்னைக்கு	hand	
+aise	hi	ऐसे	pool+review	Dakshina-checked or hand-written 2026-11-06
+subah	hi	सुबह	pool+review	Dakshina-checked or hand-written 2026-11-06
+subha	hi	सुबह	pool+review	Dakshina-checked or hand-written 2026-11-06
+gussa	hi	गुस्सा	pool+review	Dakshina-checked or hand-written 2026-11-06
+gusse	hi	गुस्से	pool+review	Dakshina-checked or hand-written 2026-11-06
+usse	hi	उससे	pool+review	Dakshina-checked or hand-written 2026-11-06
+upar	hi	ऊपर	pool+review	Dakshina-checked or hand-written 2026-11-06
+tumhare	hi	तुम्हारे	pool+review	Dakshina-checked or hand-written 2026-11-06
+tumhe	hi	तुम्हें	pool+review	Dakshina-checked or hand-written 2026-11-06
+muh	hi	मुँह	pool+review	Dakshina-checked or hand-written 2026-11-06
+chai	hi	चाय	pool+review	Dakshina-checked or hand-written 2026-11-06
+insan	hi	इंसान	pool+review	Dakshina-checked or hand-written 2026-11-06
+banne	hi	बनने	pool+review	Dakshina-checked or hand-written 2026-11-06
+samjhate	hi	समझाते	pool+review	Dakshina-checked or hand-written 2026-11-06
+samjhane	hi	समझाने	pool+review	Dakshina-checked or hand-written 2026-11-06
+samjh	hi	समझ	pool+review	Dakshina-checked or hand-written 2026-11-06
+dikhata	hi	दिखाता	pool+review	Dakshina-checked or hand-written 2026-11-06
+dikhane	hi	दिखाने	pool+review	Dakshina-checked or hand-written 2026-11-06
+dikhate	hi	दिखाते	pool+review	Dakshina-checked or hand-written 2026-11-06
+sikhate	hi	सिखाते	pool+review	Dakshina-checked or hand-written 2026-11-06
+sikhane	hi	सिखाने	pool+review	Dakshina-checked or hand-written 2026-11-06
+lagate	hi	लगाते	pool+review	Dakshina-checked or hand-written 2026-11-06
+lagata	hi	लगाता	pool+review	Dakshina-checked or hand-written 2026-11-06
+lagao	hi	लगाओ	pool+review	Dakshina-checked or hand-written 2026-11-06
+lagaoge	hi	लगाओगे	pool+review	Dakshina-checked or hand-written 2026-11-06
+mataram	hi	मातरम्	pool+review	Dakshina-checked or hand-written 2026-11-06
+gadi	hi	गाड़ी	pool+review	Dakshina-checked or hand-written 2026-11-06
+jakar	hi	जाकर	pool+review	Dakshina-checked or hand-written 2026-11-06
+tarif	hi	तारीफ़	pool+review	Dakshina-checked or hand-written 2026-11-06
+tareef	hi	तारीफ़	pool+review	Dakshina-checked or hand-written 2026-11-06
+bich	hi	बीच	pool+review	Dakshina-checked or hand-written 2026-11-06
+bhala	hi	भला	pool+review	Dakshina-checked or hand-written 2026-11-06
+ghum	hi	घूम	pool+review	Dakshina-checked or hand-written 2026-11-06
+om	hi	ओम	pool+review	Dakshina-checked or hand-written 2026-11-06
+huin	hi	हुईं	pool+review	Dakshina-checked or hand-written 2026-11-06
+godi	hi	गोदी	pool+review	Dakshina-checked or hand-written 2026-11-06
+zameen	hi	ज़मीन	pool+review	Dakshina-checked or hand-written 2026-11-06
+allah	hi	अल्लाह	pool+review	Dakshina-checked or hand-written 2026-11-06
+ped	hi	पेड़	pool+review	Dakshina-checked or hand-written 2026-11-06
+kon	hi	कौन	pool+review	Dakshina-checked or hand-written 2026-11-06
+konsa	hi	कौनसा	pool+review	Dakshina-checked or hand-written 2026-11-06
+konsi	hi	कौनसी	pool+review	Dakshina-checked or hand-written 2026-11-06
+tu	hi	तू	pool+review	Dakshina-checked or hand-written 2026-11-06
+maa	hi	माँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+maine	hi	मैंने	pool+review	Dakshina-checked or hand-written 2026-11-06
+mene	hi	मैंने	pool+review	Dakshina-checked or hand-written 2026-11-06
+rasta	hi	रास्ता	pool+review	Dakshina-checked or hand-written 2026-11-06
+doon	hi	दूँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+hein	hi	हैं	pool+review	Dakshina-checked or hand-written 2026-11-06
+chaiye	hi	चाहिए	pool+review	Dakshina-checked or hand-written 2026-11-06
+khatam	hi	खत्म	pool+review	Dakshina-checked or hand-written 2026-11-06
+sakun	hi	सुकून	pool+review	Dakshina-checked or hand-written 2026-11-06
+kyo	hi	क्यों	pool+review	Dakshina-checked or hand-written 2026-11-06
+kyuki	hi	क्योंकि	pool+review	Dakshina-checked or hand-written 2026-11-06
+shakal	hi	शक्ल	pool+review	Dakshina-checked or hand-written 2026-11-06
+gae	hi	गए	pool+review	Dakshina-checked or hand-written 2026-11-06
+gye	hi	गए	pool+review	Dakshina-checked or hand-written 2026-11-06
+gayee	hi	गई	pool+review	Dakshina-checked or hand-written 2026-11-06
+gyi	hi	गई	pool+review	Dakshina-checked or hand-written 2026-11-06
+karne	hi	करने	pool+review	Dakshina-checked or hand-written 2026-11-06
+krne	hi	करने	pool+review	Dakshina-checked or hand-written 2026-11-06
+krna	hi	करना	pool+review	Dakshina-checked or hand-written 2026-11-06
+krte	hi	करते	pool+review	Dakshina-checked or hand-written 2026-11-06
+krta	hi	करता	pool+review	Dakshina-checked or hand-written 2026-11-06
+krni	hi	करनी	pool+review	Dakshina-checked or hand-written 2026-11-06
+krke	hi	करके	pool+review	Dakshina-checked or hand-written 2026-11-06
+kre	hi	करे	pool+review	Dakshina-checked or hand-written 2026-11-06
+kru	hi	करूँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+karu	hi	करूँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+karoon	hi	करूँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+karein	hi	करें	pool+review	Dakshina-checked or hand-written 2026-11-06
+kariye	hi	करिए	pool+review	Dakshina-checked or hand-written 2026-11-06
+kariyega	hi	करिएगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+kardo	hi	कर दो	pool+review	Dakshina-checked or hand-written 2026-11-06
+karwa	hi	करवा	pool+review	Dakshina-checked or hand-written 2026-11-06
+karwana	hi	करवाना	pool+review	Dakshina-checked or hand-written 2026-11-06
+karungi	hi	करूँगी	pool+review	Dakshina-checked or hand-written 2026-11-06
+laga	hi	लगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+lga	hi	लगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+lgta	hi	लगता	pool+review	Dakshina-checked or hand-written 2026-11-06
+lagtha	hi	लगता	pool+review	Dakshina-checked or hand-written 2026-11-06
+yar	hi	यार	pool+review	Dakshina-checked or hand-written 2026-11-06
+yrr	hi	यार	pool+review	Dakshina-checked or hand-written 2026-11-06
+yaaar	hi	यार	pool+review	Dakshina-checked or hand-written 2026-11-06
+paas	hi	पास	pool+review	Dakshina-checked or hand-written 2026-11-06
+pas	hi	पास	pool+review	Dakshina-checked or hand-written 2026-11-06
+zyada	hi	ज़्यादा	pool+review	Dakshina-checked or hand-written 2026-11-06
+zaroor	hi	ज़रूर	pool+review	Dakshina-checked or hand-written 2026-11-06
+zarur	hi	ज़रूर	pool+review	Dakshina-checked or hand-written 2026-11-06
+zaruri	hi	ज़रूरी	pool+review	Dakshina-checked or hand-written 2026-11-06
+gya	hi	गया	pool+review	Dakshina-checked or hand-written 2026-11-06
+kaafi	hi	काफ़ी	pool+review	Dakshina-checked or hand-written 2026-11-06
+arre	hi	अरे	pool+review	Dakshina-checked or hand-written 2026-11-06
+arrey	hi	अरे	pool+review	Dakshina-checked or hand-written 2026-11-06
+rhe	hi	रहे	pool+review	Dakshina-checked or hand-written 2026-11-06
+rhi	hi	रही	pool+review	Dakshina-checked or hand-written 2026-11-06
+rehta	hi	रहता	pool+review	Dakshina-checked or hand-written 2026-11-06
+rehte	hi	रहते	pool+review	Dakshina-checked or hand-written 2026-11-06
+rahein	hi	रहें	pool+review	Dakshina-checked or hand-written 2026-11-06
+rahiye	hi	रहिए	pool+review	Dakshina-checked or hand-written 2026-11-06
+hogaya	hi	हो गया	pool+review	Dakshina-checked or hand-written 2026-11-06
+hogya	hi	हो गया	pool+review	Dakshina-checked or hand-written 2026-11-06
+horaha	hi	हो रहा	pool+review	Dakshina-checked or hand-written 2026-11-06
+horha	hi	हो रहा	pool+review	Dakshina-checked or hand-written 2026-11-06
+araha	hi	आ रहा	pool+review	Dakshina-checked or hand-written 2026-11-06
+bataye	hi	बताए	pool+review	Dakshina-checked or hand-written 2026-11-06
+batayein	hi	बताएँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+batayenge	hi	बताएँगे	pool+review	Dakshina-checked or hand-written 2026-11-06
+batayiye	hi	बताइए	pool+review	Dakshina-checked or hand-written 2026-11-06
+batau	hi	बताऊँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+bta	hi	बता	pool+review	Dakshina-checked or hand-written 2026-11-06
+batado	hi	बता दो	pool+review	Dakshina-checked or hand-written 2026-11-06
+kia	hi	किया	pool+review	Dakshina-checked or hand-written 2026-11-06
+dia	hi	दिया	pool+review	Dakshina-checked or hand-written 2026-11-06
+isme	hi	इसमें	pool+review	Dakshina-checked or hand-written 2026-11-06
+usme	hi	उसमें	pool+review	Dakshina-checked or hand-written 2026-11-06
+jisme	hi	जिसमें	pool+review	Dakshina-checked or hand-written 2026-11-06
+mereko	hi	मेरेको	pool+review	Dakshina-checked or hand-written 2026-11-06
+mujhey	hi	मुझे	pool+review	Dakshina-checked or hand-written 2026-11-06
+mje	hi	मुझे	pool+review	Dakshina-checked or hand-written 2026-11-06
+dono	hi	दोनों	pool+review	Dakshina-checked or hand-written 2026-11-06
+ham	hi	हम	pool+review	Dakshina-checked or hand-written 2026-11-06
+hm	hi	हम	pool+review	Dakshina-checked or hand-written 2026-11-06
+humari	hi	हमारी	pool+review	Dakshina-checked or hand-written 2026-11-06
+humesha	hi	हमेशा	pool+review	Dakshina-checked or hand-written 2026-11-06
+bahot	hi	बहुत	pool+review	Dakshina-checked or hand-written 2026-11-06
+bohut	hi	बहुत	pool+review	Dakshina-checked or hand-written 2026-11-06
+bohat	hi	बहुत	pool+review	Dakshina-checked or hand-written 2026-11-06
+bhaut	hi	बहुत	pool+review	Dakshina-checked or hand-written 2026-11-06
+keh	hi	कह	pool+review	Dakshina-checked or hand-written 2026-11-06
+kah	hi	कह	pool+review	Dakshina-checked or hand-written 2026-11-06
+kehna	hi	कहना	pool+review	Dakshina-checked or hand-written 2026-11-06
+voh	hi	वो	pool+review	Dakshina-checked or hand-written 2026-11-06
+wohi	hi	वही	pool+review	Dakshina-checked or hand-written 2026-11-06
+yehi	hi	यही	pool+review	Dakshina-checked or hand-written 2026-11-06
+cheez	hi	चीज़	pool+review	Dakshina-checked or hand-written 2026-11-06
+chiz	hi	चीज़	pool+review	Dakshina-checked or hand-written 2026-11-06
+bolte	hi	बोलते	pool+review	Dakshina-checked or hand-written 2026-11-06
+bolne	hi	बोलने	pool+review	Dakshina-checked or hand-written 2026-11-06
+waha	hi	वहाँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+jaha	hi	जहाँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+ache	hi	अच्छे	pool+review	Dakshina-checked or hand-written 2026-11-06
+achhe	hi	अच्छे	pool+review	Dakshina-checked or hand-written 2026-11-06
+kabse	hi	कब से	pool+review	Dakshina-checked or hand-written 2026-11-06
+firse	hi	फिर से	pool+review	Dakshina-checked or hand-written 2026-11-06
+apse	hi	आपसे	pool+review	Dakshina-checked or hand-written 2026-11-06
+skte	hi	सकते	pool+review	Dakshina-checked or hand-written 2026-11-06
+skta	hi	सकता	pool+review	Dakshina-checked or hand-written 2026-11-06
+sakein	hi	सकें	pool+review	Dakshina-checked or hand-written 2026-11-06
+saku	hi	सकूँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+pta	hi	पता	pool+review	Dakshina-checked or hand-written 2026-11-06
+haanji	hi	हाँ जी	pool+review	Dakshina-checked or hand-written 2026-11-06
+haa	hi	हाँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+naa	hi	ना	pool+review	Dakshina-checked or hand-written 2026-11-06
+sunno	hi	सुनो	pool+review	Dakshina-checked or hand-written 2026-11-06
+bakwaas	hi	बकवास	pool+review	Dakshina-checked or hand-written 2026-11-06
+unhe	hi	उन्हें	pool+review	Dakshina-checked or hand-written 2026-11-06
+sb	hi	सब	pool+review	Dakshina-checked or hand-written 2026-11-06
+milne	hi	मिलने	pool+review	Dakshina-checked or hand-written 2026-11-06
+milti	hi	मिलती	pool+review	Dakshina-checked or hand-written 2026-11-06
+jaanna	hi	जानना	pool+review	Dakshina-checked or hand-written 2026-11-06
+janne	hi	जानने	pool+review	Dakshina-checked or hand-written 2026-11-06
+ayega	hi	आएगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+warna	hi	वरना	pool+review	Dakshina-checked or hand-written 2026-11-06
+banao	hi	बनाओ	pool+review	Dakshina-checked or hand-written 2026-11-06
+bajao	hi	बजाओ	pool+review	Dakshina-checked or hand-written 2026-11-06
+dedo	hi	दे दो	pool+review	Dakshina-checked or hand-written 2026-11-06
+hisaab	hi	हिसाब	pool+review	Dakshina-checked or hand-written 2026-11-06
+huaa	hi	हुआ	pool+review	Dakshina-checked or hand-written 2026-11-06
+huwa	hi	हुआ	pool+review	Dakshina-checked or hand-written 2026-11-06
+huva	hi	हुआ	pool+review	Dakshina-checked or hand-written 2026-11-06
+kee	hi	की	pool+review	Dakshina-checked or hand-written 2026-11-06
+hee	hi	ही	pool+review	Dakshina-checked or hand-written 2026-11-06
+bhee	hi	भी	pool+review	Dakshina-checked or hand-written 2026-11-06
+padta	hi	पड़ता	pool+review	Dakshina-checked or hand-written 2026-11-06
+pade	hi	पड़े	pool+review	Dakshina-checked or hand-written 2026-11-06
+parega	hi	पड़ेगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+nehi	hi	नहीं	pool+review	Dakshina-checked or hand-written 2026-11-06
+pooch	hi	पूछ	pool+review	Dakshina-checked or hand-written 2026-11-06
+poochni	hi	पूछनी	pool+review	Dakshina-checked or hand-written 2026-11-06
+shukriya	hi	शुक्रिया	pool+review	Dakshina-checked or hand-written 2026-11-06
+badiya	hi	बढ़िया	pool+review	Dakshina-checked or hand-written 2026-11-06
+leke	hi	लेके	pool+review	Dakshina-checked or hand-written 2026-11-06
+es	hi	इस	pool+review	Dakshina-checked or hand-written 2026-11-06
+ese	hi	ऐसे	pool+review	Dakshina-checked or hand-written 2026-11-06
+uss	hi	उस	pool+review	Dakshina-checked or hand-written 2026-11-06
+phle	hi	पहले	pool+review	Dakshina-checked or hand-written 2026-11-06
+jldi	hi	जल्दी	pool+review	Dakshina-checked or hand-written 2026-11-06
+jaunga	hi	जाऊँगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+paunga	hi	पाऊँगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+lunga	hi	लूँगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+faida	hi	फ़ायदा	pool+review	Dakshina-checked or hand-written 2026-11-06
+tumlog	hi	तुम लोग	pool+review	Dakshina-checked or hand-written 2026-11-06
+roz	hi	रोज़	pool+review	Dakshina-checked or hand-written 2026-11-06
+isiliye	hi	इसीलिए	pool+review	Dakshina-checked or hand-written 2026-11-06
+thora	hi	थोड़ा	pool+review	Dakshina-checked or hand-written 2026-11-06
+dilaayen	hi	दिलाएँ	pool+review	Dakshina-checked or hand-written 2026-11-06
+dijiyega	hi	दीजिएगा	pool+review	Dakshina-checked or hand-written 2026-11-06
+jese	hi	जैसे	pool+review	Dakshina-checked or hand-written 2026-11-06
+waah	hi	वाह	pool+review	Dakshina-checked or hand-written 2026-11-06
+chota	hi	छोटा	pool+review	Dakshina-checked or hand-written 2026-11-06
+rakhiye	hi	रखिए	pool+review	Dakshina-checked or hand-written 2026-11-06
+lijiye	hi	लीजिए	pool+review	unambiguous imperative; the reranker flipped lijiye in context
+lijiyega	hi	लीजिएगा	pool+review	unambiguous imperative; the reranker flipped lijiye in context
+dijiye	hi	दीजिए	pool+review	unambiguous imperative; the reranker flipped lijiye in context
+kijiye	hi	कीजिए	pool+review	unambiguous imperative; the reranker flipped lijiye in context
+kijiyega	hi	कीजिएगा	pool+review	unambiguous imperative; the reranker flipped lijiye in context
+bataiye	hi	बताइए	pool+review	unambiguous imperative; the reranker flipped lijiye in context
+mera	hi	मेरा	pool+review	
+tha	hi	था	pool+review	
+koi	hi	कोई	pool+review	
+hu	hi	हूं	pool+review	
+sakte	hi	सकते	pool+review	
+chahiye	hi	चाहिए	pool+review	
+mere	hi	मेरे	pool+review	
+jaldi	hi	जल्दी	pool+review	
+karo	hi	करो	pool+review	
+karna	hi	करना	pool+review	
+kiya	hi	किया	pool+review	
+hoga	hi	होगा	pool+review	
+itna	hi	इतना	pool+review	
+sakta	hi	सकता	pool+review	
+hoon	hi	हूं	pool+review	
+bata	hi	बता	pool+review	
+agar	hi	अगर	pool+review	
+baat	hi	बात	pool+review	
+paise	hi	पैसे	hand	always पैसे, also in an English span (Member A, 2 Dec)
+samajh	hi	समझ	pool+review	
+kitna	hi	कितना	pool+review	
+paisa	hi	पैसा	pool+review	
+namaste	hi	नमस्ते	pool+review	
+jo	hi	जो	pool+review	
+is	hi	इस	pool+review	
+thoda	hi	थोड़ा	pool+review	
+batao	hi	बताओ	pool+review	
+log	hi	लोग	pool+review	
+diya	hi	दिया	pool+review	
+lekin	hi	लेकिन	pool+review	
+de	hi	दे	pool+review	
+gaye	hi	गए	pool+review	
+ne	hi	ने	pool+review	
+jayega	hi	जाएगा	pool+review	
+aapne	hi	आपने	pool+review	
+bas	hi	बस	pool+review	
+mil	hi	मिल	pool+review	
+lag	hi	लग	pool+review	
+hota	hi	होता	pool+review	
+madad	hi	मदद	pool+review	
+karenge	hi	करेंगे	pool+review	
+pehle	hi	पहले	pool+review	
+lagega	hi	लगेगा	pool+review	
+kaam	hi	काम	pool+review	
+sahi	hi	सही	pool+review	
+kare	hi	करे	pool+review	
+yaad	hi	याद	pool+review	
+karte	hi	करते	pool+review	
+apna	hi	अपना	pool+review	
+naam	hi	नाम	pool+review	
+meri	hi	मेरी	pool+review	
+thi	hi	थी	pool+review	
+baad	hi	बाद	pool+review	
+lagta	hi	लगता	pool+review	
+har	hi	हर	pool+review	
+or	hi	और	pool+review	
+dena	hi	देना	pool+review	
+baare	hi	बारे	pool+review	
+kripya	hi	कृपया	pool+review	
+wapas	hi	वापस	pool+review	
+apne	hi	अपने	pool+review	
+karta	hi	करता	pool+review	
+sakti	hi	सकती	pool+review	
+mila	hi	मिला	pool+review	
+milega	hi	मिलेगा	pool+review	
+rha	hi	रहा	pool+review	
+baar	hi	बार	pool+review	
+kisi	hi	किसी	pool+review	
+liya	hi	लिया	pool+review	
+kabhi	hi	कभी	pool+review	
+saath	hi	साथ	pool+review	
+jai	hi	जय	pool+review	
+bare	hi	बारे	pool+review	
+aaya	hi	आया	pool+review	
+pareshan	hi	परेशान	pool+review	
+din	hi	दिन	pool+review	
+dikha	hi	दिखा	pool+review	
+mat	hi	मत	pool+review	
+sirf	hi	सिर्फ	pool+review	
+hone	hi	होने	pool+review	
+itni	hi	इतनी	pool+review	
+kitne	hi	कितने	pool+review	
+dekho	hi	देखो	pool+review	
+hogi	hi	होगी	pool+review	
+dekh	hi	देख	pool+review	
+pass	hi	पास	pool+review	
+jaise	hi	जैसे	pool+review	
+apni	hi	अपनी	pool+review	
+koshish	hi	कोशिश	pool+review	
+karke	hi	करके	pool+review	
+ghar	hi	घर	pool+review	
+chal	hi	चल	pool+review	
+jaye	hi	जाए	pool+review	
+aisa	hi	ऐसा	pool+review	
+desh	hi	देश	pool+review	
+arey	hi	अरे	pool+review	
+dikh	hi	दिख	pool+review	
+bol	hi	बोल	pool+review	
+bharat	hi	भारत	pool+review	
+chahte	hi	चाहते	pool+review	
+hona	hi	होना	pool+review	
+sath	hi	साथ	pool+review	
+karni	hi	करनी	pool+review	
+hun	hi	हूं	pool+review	
+dhanyavaad	hi	धन्यवाद	pool+review	
+samay	hi	समय	pool+review	
+bilkul	hi	बिल्कुल	pool+review	
+galat	hi	गलत	pool+review	
+bhej	hi	भेज	pool+review	
+kis	hi	किस	pool+review	
+bakwas	hi	बकवास	pool+review	
+band	hi	बंद	pool+review	
+padega	hi	पड़ेगा	pool+review	
+raat	hi	रात	pool+review	
+denge	hi	देंगे	pool+review	
+bina	hi	बिना	pool+review	
+pasand	hi	पसंद	pool+review	
+uske	hi	उसके	pool+review	
+bana	hi	बना	pool+review	
+iske	hi	इसके	pool+review	
+kuchh	hi	कुछ	pool+review	
+hoti	hi	होती	pool+review	
+isko	hi	इसको	pool+review	
+pareshani	hi	परेशानी	pool+review	
+karunga	hi	करूंगा	pool+review	
+pareshaan	hi	परेशान	pool+review	
+itne	hi	इतने	pool+review	
+hamare	hi	हमारे	pool+review	
+dekha	hi	देखा	pool+review	
+dekhna	hi	देखना	pool+review	
+pura	hi	पूरा	pool+review	
+jata	hi	जाता	pool+review	
+dete	hi	देते	pool+review	
+puri	hi	पूरी	pool+review	
+naya	hi	नया	pool+review	
+alag	hi	अलग	pool+review	
+iska	hi	इसका	pool+review	
+matlab	hi	मतलब	pool+review	
+logo	hi	लोगों	pool+review	
+lage	hi	लगे	pool+review	
+hote	hi	होते	pool+review	
+ja	hi	जा	pool+review	
+ap	hi	आप	pool+review	
+der	hi	देर	pool+review	
+aya	hi	आया	pool+review	
+karega	hi	करेगा	pool+review	
+mahine	hi	महीने	pool+review	
+honge	hi	होंगे	pool+review	
+number	hi	नंबर	pool+review	
+ni	hi	नहीं	pool+review	
+sahayata	hi	सहायता	pool+review	
+lena	hi	लेना	pool+review	
+kitni	hi	कितनी	pool+review	
+sa	hi	सा	pool+review	
+jyada	hi	ज्यादा	pool+review	
+shuru	hi	शुरू	pool+review	
+chinta	hi	चिंता	pool+review	
+uska	hi	उसका	pool+review	
+mile	hi	मिले	pool+review	
+hamesha	hi	हमेशा	pool+review	
+vo	hi	वो	pool+review	
+janna	hi	जानना	pool+review	
+deta	hi	देता	pool+review	
+tarah	hi	तरह	pool+review	
+jald	hi	जल्द	pool+review	
+hamari	hi	हमारी	pool+review	
+pahle	hi	पहले	pool+review	
+rahega	hi	रहेगा	pool+review	
+us	hi	उस	pool+review	
+di	hi	दी	pool+review	
+turant	hi	तुरंत	pool+review	
+aapse	hi	आपसे	pool+review	
+swagat	hi	स्वागत	pool+review	
+chala	hi	चला	pool+review	
+chahenge	hi	चाहेंगे	pool+review	
+yah	hi	यह	pool+review	
+karti	hi	करती	pool+review	
+aayega	hi	आएगा	pool+review	
+sabse	hi	सबसे	pool+review	
+shaam	hi	शाम	pool+review	
+hume	hi	हमें	pool+review	
+sabhi	hi	सभी	pool+review	
+bhut	hi	बहुत	pool+review	
+lagenge	hi	लगेंगे	pool+review	
+gadbad	hi	गड़बड़	pool+review	
+bataya	hi	बताया	pool+review	
+bola	hi	बोला	pool+review	
+isse	hi	इससे	pool+review	
+are	hi	अरे	pool+review	
+sarkar	hi	सरकार	pool+review	
+karen	hi	करें	pool+review	
+kiye	hi	किए	pool+review	
+khud	hi	खुद	pool+review	
+isliye	hi	इसलिए	pool+review	
+jana	hi	जाना	pool+review	
+poori	hi	पूरी	pool+review	
+dene	hi	देने	pool+review	
+bhaiya	hi	भैया	pool+review	
+jayegi	hi	जाएगी	pool+review	
+time	hi	टाइम	pool+review	
+chahta	hi	चाहता	pool+review	
+kaun	hi	कौन	pool+review	
+chalega	hi	चलेगा	pool+review	
+jay	hi	जय	pool+review	
+bada	hi	बड़ा	pool+review	
+milta	hi	मिलता	pool+review	
+dikkat	hi	दिक्कत	pool+review	
+bhejo	hi	भेजो	pool+review	
+yahi	hi	यही	pool+review	
+kaisa	hi	कैसा	pool+review	
+kahan	hi	कहां	pool+review	
+yaha	hi	यहां	pool+review	
+dil	hi	दिल	pool+review	
+pahunch	hi	पहुंच	pool+review	
+maaf	hi	माफ	pool+review	
+jankari	hi	जानकारी	pool+review	
+batana	hi	बताना	pool+review	
+kaat	hi	काट	pool+review	
+logon	hi	लोगों	pool+review	
+jayenge	hi	जाएंगे	pool+review	
+karoge	hi	करोगे	pool+review	
+pr	hi	पर	pool+review	
+wajah	hi	वजह	pool+review	
+shayad	hi	शायद	pool+review	
+milenge	hi	मिलेंगे	pool+review	
+diye	hi	दिए	pool+review	
+likha	hi	लिखा	pool+review	
+walo	hi	वालों	pool+review	
+jaankari	hi	जानकारी	pool+review	
+humare	hi	हमारे	pool+review	
+wahan	hi	वहां	pool+review	
+taki	hi	ताकि	pool+review	
+jama	hi	जमा	pool+review	
+yahan	hi	यहां	pool+review	
+iss	hi	इस	pool+review	
+dhanyawad	hi	धन्यवाद	pool+review	
+mazak	hi	मज़ाक	pool+review	
+ise	hi	इसे	pool+review	
+achhi	hi	अच्छी	pool+review	
+lene	hi	लेने	pool+review	
+mushkil	hi	मुश्किल	pool+review	
+aaiye	hi	आइए	pool+review	
+delhi	hi	दिल्ली	pool+review	
+dekhne	hi	देखने	pool+review	
+intezaar	hi	इंतज़ार	pool+review	
+jaisa	hi	जैसा	pool+review	
+kharab	hi	खराब	pool+review	
+hmm	hi	हम्म	pool+review	
+humne	hi	हमने	pool+review	
+lagte	hi	लगते	pool+review	
+aaye	hi	आए	pool+review	
+sach	hi	सच	pool+review	
+sham	hi	शाम	pool+review	
+rakha	hi	रखा	pool+review	
+aage	hi	आगे	pool+review	
+chuka	hi	चुका	pool+review	
+gayab	hi	गायब	pool+review	
+taraf	hi	तरफ	pool+review	
+unka	hi	उनका	pool+review	
+jagah	hi	जगह	pool+review	
+jaanch	hi	जांच	pool+review	
+use	hi	उसे	pool+review	
+aane	hi	आने	pool+review	
+chahie	hi	चाहिए	pool+review	
+karun	hi	करूं	pool+review	
+lete	hi	लेते	pool+review	
+shubh	hi	शुभ	pool+review	
+kro	hi	करो	pool+review	
+galti	hi	गलती	pool+review	
+bhar	hi	भर	pool+review	
+leta	hi	लेता	pool+review	
+baaki	hi	बाकी	pool+review	
+thodi	hi	थोड़ी	pool+review	
+saal	hi	साल	pool+review	
+samajhte	hi	समझते	pool+review	
+jaana	hi	जाना	pool+review	
+kyunki	hi	क्योंकि	pool+review	
+duniya	hi	दुनिया	pool+review	
+bhagwan	hi	भगवान	pool+review	
+poora	hi	पूरा	pool+review	
+tumhara	hi	तुम्हारा	pool+review	
+badi	hi	बड़ी	pool+review	
+dunga	hi	दूंगा	pool+review	
+hame	hi	हमें	pool+review	
+walon	hi	वालों	pool+review	
+zaroori	hi	ज़रूरी	pool+review	
+andar	hi	अंदर	pool+review	
+lagbhag	hi	लगभग	pool+review	
+sampark	hi	संपर्क	pool+review	
+achcha	hi	अच्छा	pool+review	
+kha	hi	खा	pool+review	
+humein	hi	हमें	pool+review	
+banaya	hi	बनाया	pool+review	
+jaa	hi	जा	pool+review	
+zaroorat	hi	ज़रूरत	pool+review	
+aana	hi	आना	pool+review	
+bolo	hi	बोलो	pool+review	
+chalo	hi	चलो	pool+review	
+kara	hi	करा	pool+review	
+jaane	hi	जाने	pool+review	
+chahe	hi	चाहे	pool+review	
+wapis	hi	वापस	pool+review	
+sare	hi	सारे	pool+review	
+milte	hi	मिलते	pool+review	
+vah	hi	वह	pool+review	
+li	hi	ली	pool+review	
+khed	hi	खेद	pool+review	
+hindi	hi	हिंदी	pool+review	
+khushi	hi	खुशी	pool+review	
+soch	hi	सोच	pool+review	
+aate	hi	आते	pool+review	
+kafi	hi	काफी	pool+review	
+taaki	hi	ताकि	pool+review	
+agle	hi	अगले	pool+review	
+rahegi	hi	रहेगी	pool+review	
+puchna	hi	पूछना	pool+review	
+bahar	hi	बाहर	pool+review	
+note	hi	नोट	pool+review	
+uski	hi	उसकी	pool+review	
+usko	hi	उसको	pool+review	
+aj	hi	आज	pool+review	
+dein	hi	दें	pool+review	
+unke	hi	उनके	pool+review	
+sake	hi	सके	pool+review	
+chalta	hi	चलता	pool+review	
+beech	hi	बीच	pool+review	
+iski	hi	इसकी	pool+review	
+achi	hi	अच्छी	pool+review	
+batata	hi	बताता	pool+review	
+dekhte	hi	देखते	pool+review	
+jis	hi	जिस	pool+review	
+zarurat	hi	ज़रूरत	pool+review	
+jao	hi	जाओ	pool+review	
+jaaye	hi	जाए	pool+review	
+rakhna	hi	रखना	pool+review	
+banana	hi	बनाना	pool+review	
+aas	hi	आस	pool+review	
+wahi	hi	वही	pool+review	
+kai	hi	कई	pool+review	
+waise	hi	वैसे	pool+review	
+hindu	hi	हिंदू	pool+review	
+banaye	hi	बनाए	pool+review	
+lein	hi	लें	pool+review	
+bna	hi	बना	pool+review	
+hamara	hi	हमारा	pool+review	
+samasya	hi	समस्या	pool+review	
+acchi	hi	अच्छी	pool+review	
+jaiye	hi	जाइए	pool+review	
+aati	hi	आती	pool+review	
+hamein	hi	हमें	pool+review	
+banane	hi	बनाने	pool+review	
+lekar	hi	लेकर	pool+review	
+sun	hi	सुन	pool+review	
+dekhi	hi	देखी	pool+review	
+badhai	hi	बधाई	pool+review	
+aisi	hi	ऐसी	pool+review	
+saare	hi	सारे	pool+review	
+sawal	hi	सवाल	pool+review	
+tumne	hi	तुमने	pool+review	
+dekhta	hi	देखता	pool+review	
+jisse	hi	जिससे	pool+review	
+jaata	hi	जाता	pool+review	
+baki	hi	बाकी	pool+review	
+lagaya	hi	लगाया	pool+review	
+rahenge	hi	रहेंगे	pool+review	
+wah	hi	वाह	pool+review	
+pa	hi	पा	pool+review	
+tarika	hi	तरीका	pool+review	
+vapas	hi	वापस	pool+review	
+darj	hi	दर्ज	pool+review	
+chale	hi	चले	pool+review	
+bus	hi	बस	pool+review	
+lagegi	hi	लगेगी	pool+review	
+khana	hi	खाना	pool+review	
+honi	hi	होनी	pool+review	
+milegi	hi	मिलेगी	pool+review	
+chakkar	hi	चक्कर	pool+review	
+pyar	hi	प्यार	pool+review	
+jane	hi	जाने	pool+review	
+jaega	hi	जाएगा	pool+review	
+suna	hi	सुना	pool+review	
+khush	hi	खुश	pool+review	
+janana	hi	जानना	pool+review	
+fayda	hi	फायदा	pool+review	
+milna	hi	मिलना	pool+review	
+chalu	hi	चालू	pool+review	
+in	hi	इन	pool+review	
+kese	hi	कैसे	pool+review	
+unko	hi	उनको	pool+review	
+bhot	hi	बहुत	pool+review	
+pakka	hi	पक्का	pool+review	
+loge	hi	लोगे	pool+review	
+jarur	hi	जरूर	pool+review	
+jaan	hi	जान	pool+review	
+mujhse	hi	मुझसे	pool+review	
+oh	hi	ओह	pool+review	
+tk	hi	तक	pool+review	
+lenge	hi	लेंगे	pool+review	
+man	hi	मन	pool+review	
+waqt	hi	वक्त	pool+review	
+pareshaani	hi	परेशानी	pool+review	
+baje	hi	बजे	pool+review	
+aayenge	hi	आएंगे	pool+review	
+raho	hi	रहो	pool+review	
+jate	hi	जाते	pool+review	
+bane	hi	बने	pool+review	
+yr	hi	यार	pool+review	
+unhone	hi	उन्होंने	pool+review	
+bura	hi	बुरा	pool+review	
+hisab	hi	हिसाब	pool+review	
+lagti	hi	लगती	pool+review	
+alawa	hi	अलावा	pool+review	
+dukh	hi	दुख	pool+review	
+badalne	hi	बदलने	pool+review	
+hafte	hi	हफ्ते	pool+review	
+shree	hi	श्री	pool+review	
+dobara	hi	दोबारा	pool+review	
+jaate	hi	जाते	pool+review	
+banate	hi	बनाते	pool+review	
+bole	hi	बोले	pool+review	
+sahab	hi	साहब	pool+review	
+bade	hi	बड़े	pool+review	
+ladki	hi	लड़की	pool+review	
+bheja	hi	भेजा	pool+review	
+kshama	hi	क्षमा	pool+review	
+haha	hi	हाहा	pool+review	
+deti	hi	देती	pool+review	
+dikhao	hi	दिखाओ	pool+review	
+tumhari	hi	तुम्हारी	pool+review	
+humse	hi	हमसे	pool+review	
+usne	hi	उसने	pool+review	
+bhool	hi	भूल	pool+review	
+pichle	hi	पिछले	pool+review	
+dusre	hi	दूसरे	pool+review	
+jitna	hi	जितना	pool+review	
+vote	hi	वोट	pool+review	
+lagaye	hi	लगाए	pool+review	
+mehnat	hi	मेहनत	pool+review	
+dala	hi	डाला	pool+review	
+badh	hi	बढ़	pool+review	
+bhul	hi	भूल	pool+review	
+pranam	hi	प्रणाम	pool+review	
+dopahar	hi	दोपहर	pool+review	
+lagayega	hi	लगाएगा	pool+review	
+dhyan	hi	ध्यान	pool+review	
+door	hi	दूर	pool+review	
+sabko	hi	सबको	pool+review	
+acche	hi	अच्छे	pool+review	
+tujhe	hi	तुझे	pool+review	
+app	hi	ऐप	pool+review	
+aadmi	hi	आदमी	pool+review	
+rakh	hi	रख	pool+review	
+asuvidha	hi	असुविधा	pool+review	
+unki	hi	उनकी	pool+review	
+payenge	hi	पाएंगे	pool+review	
+sara	hi	सारा	pool+review	
+lakh	hi	लाख	pool+review	
+jarurat	hi	जरूरत	pool+review	
+dusra	hi	दूसरा	pool+review	
+mausam	hi	मौसम	pool+review	
+yaa	hi	या	pool+review	
+si	hi	सी	pool+review	
+lagi	hi	लगी	pool+review	
+bharna	hi	भरना	pool+review	
+pada	hi	पड़ा	pool+review	
+baap	hi	बाप	pool+review	
+papa	hi	पापा	pool+review	
+tere	hi	तेरे	pool+review	
+jada	hi	ज्यादा	pool+review	
+karegi	hi	करेगी	pool+review	
+jaayega	hi	जाएगा	pool+review	
+haal	hi	हाल	pool+review	
+gai	hi	गई	pool+review	
+lamba	hi	लंबा	pool+review	
+aayi	hi	आई	pool+review	
+padegi	hi	पड़ेगी	pool+review	
+mandir	hi	मंदिर	pool+review	
+saaf	hi	साफ	pool+review	
+aadhaar	hi	आधार	pool+review	
+party	hi	पार्टी	pool+review	
+jismein	hi	जिसमें	pool+review	
+pure	hi	पूरे	pool+review	
+tabhi	hi	तभी	pool+review	
+du	hi	दूं	pool+review	
+badhiya	hi	बढ़िया	pool+review	
+seedha	hi	सीधा	pool+review	
+mili	hi	मिली	pool+review	
+neta	hi	नेता	pool+review	
+aam	hi	आम	pool+review	
+taiyaar	hi	तैयार	pool+review	
+prapt	hi	प्राप्त	pool+review	
+zara	hi	ज़रा	pool+review	
+jinka	hi	जिनका	pool+review	
+paani	hi	पानी	pool+review	
+kaunsa	hi	कौनसा	pool+review	
+loot	hi	लूट	pool+review	
+rakhe	hi	रखे	pool+review	
+dekhiye	hi	देखिए	pool+review	
+beta	hi	बेटा	pool+review	
+ruko	hi	रुको	pool+review	
+shaadi	hi	शादी	pool+review	
+naye	hi	नए	pool+review	
+khane	hi	खाने	pool+review	
+naman	hi	नमन	pool+review	
+dega	hi	देगा	pool+review	
+jahan	hi	जहां	pool+review	
+beti	hi	बेटी	pool+review	
+kahin	hi	कहीं	pool+review	
+anusaar	hi	अनुसार	pool+review	
+didi	hi	दीदी	pool+review	
+socha	hi	सोचा	pool+review	
+shri	hi	श्री	pool+review	
+gaadi	hi	गाड़ी	pool+review	
+jaruri	hi	जरूरी	pool+review	
+pyaar	hi	प्यार	pool+review	
+lega	hi	लेगा	pool+review	
+tareeka	hi	तरीका	pool+review	
+nikla	hi	निकला	pool+review	
+lagana	hi	लगाना	pool+review	
+pagal	hi	पागल	pool+review	
+prakar	hi	प्रकार	pool+review	
+mast	hi	मस्त	pool+review	
+behtar	hi	बेहतर	pool+review	
+badalna	hi	बदलना	pool+review	
+saari	hi	सारी	pool+review	
+pahunchenge	hi	पहुंचेंगे	pool+review	
+chahti	hi	चाहती	pool+review	
+puch	hi	पूछ	pool+review	
+magar	hi	मगर	pool+review	
+chuki	hi	चुकी	pool+review	
+utha	hi	उठा	pool+review	
+roop	hi	रूप	pool+review	
+haath	hi	हाथ	pool+review	
+nam	hi	नाम	pool+review	
+rakhein	hi	रखें	pool+review	
+jaati	hi	जाती	pool+review	
+btao	hi	बताओ	pool+review	
+baarish	hi	बारिश	pool+review	
+pradesh	hi	प्रदेश	pool+review	
+un	hi	उन	pool+review	
+sawaal	hi	सवाल	pool+review	
+pehli	hi	पहली	pool+review	
+intezar	hi	इंतजार	pool+review	
+dilaye	hi	दिलाए	pool+review	
+dost	hi	दोस्त	pool+review	
+dhanyavad	hi	धन्यवाद	pool+review	
+dwara	hi	द्वारा	pool+review	
+maafi	hi	माफी	pool+review	
+dukaan	hi	दुकान	pool+review	
+guru	hi	गुरु	pool+review	
+bekar	hi	बेकार	pool+review	
+batayen	hi	बताएं	pool+review	
+jeet	hi	जीत	pool+review	
+aajkal	hi	आजकल	pool+review	
+kholne	hi	खोलने	pool+review	
+garib	hi	गरीब	pool+review	
+re	hi	रे	pool+review	
+bani	hi	बनी	pool+review	
+agr	hi	अगर	pool+review	
+chuke	hi	चुके	pool+review	
+vajah	hi	वजह	pool+review	
+batane	hi	बताने	pool+review	
+bolna	hi	बोलना	pool+review	
+mumkin	hi	मुमकिन	pool+review	
+bhara	hi	भरा	pool+review	
+rehne	hi	रहने	pool+review	
+tang	hi	तंग	pool+review	
+bhejne	hi	भेजने	pool+review	
+chori	hi	चोरी	pool+review	
+aao	hi	आओ	pool+review	
+rehna	hi	रहना	pool+review	
+daaliye	hi	डालिए	pool+review	
+bolta	hi	बोलता	pool+review	
+samjha	hi	समझा	pool+review	
+yad	hi	याद	pool+review	
+insaan	hi	इंसान	pool+review	
+chhod	hi	छोड़	pool+review	
+jawab	hi	जवाब	pool+review	
+nivedan	hi	निवेदन	pool+review	
+yadi	hi	यदि	pool+review	
+sunkar	hi	सुनकर	pool+review	
+dekhe	hi	देखे	pool+review	
+lagna	hi	लगना	pool+review	
+kisne	hi	किसने	pool+review	
+sabji	hi	सब्जी	pool+review	
+purana	hi	पुराना	pool+review	
+pet	hi	पेट	pool+review	
+byaaj	hi	ब्याज	pool+review	
+huye	hi	हुए	pool+review	
+thode	hi	थोड़े	pool+review	
+mamle	hi	मामले	pool+review	
+shikayat	hi	शिकायत	pool+review	
+khatm	hi	खत्म	pool+review	
+chalti	hi	चलती	pool+review	
+padh	hi	पढ़	pool+review	
+teri	hi	तेरी	pool+review	
+bete	hi	बेटे	pool+review	
+tera	hi	तेरा	pool+review	
+kehte	hi	कहते	pool+review	
+dusri	hi	दूसरी	pool+review	
+batate	hi	बताते	pool+review	
+vikas	hi	विकास	pool+review	
+idhar	hi	इधर	pool+review	
+paya	hi	पाया	pool+review	
+poore	hi	पूरे	pool+review	
+inko	hi	इनको	pool+review	
+hon	hi	हों	pool+review	
+dalna	hi	डालना	pool+review	
+khol	hi	खोल	pool+review	
+anurodh	hi	अनुरोध	pool+review	
+yaani	hi	यानी	pool+review	
+isi	hi	इसी	pool+review	
+dur	hi	दूर	pool+review	
+bheje	hi	भेजे	pool+review	
+zindagi	hi	ज़िंदगी	pool+review	
+hata	hi	हटा	pool+review	
+maar	hi	मार	pool+review	
+mahan	hi	महान	pool+review	
+tarike	hi	तरीके	pool+review	
+reh	hi	रह	pool+review	
+gyan	hi	ज्ञान	pool+review	
+kyonki	hi	क्योंकि	pool+review	
+inka	hi	इनका	pool+review	
+deri	hi	देरी	pool+review	
+usi	hi	उसी	pool+review	
+jaakar	hi	जाकर	pool+review	
+hahaha	hi	हाहाहा	pool+review	
+kisko	hi	किसको	pool+review	
+lambi	hi	लंबी	pool+review	
+nayi	hi	नई	pool+review	
+karaye	hi	कराए	pool+review	
+dino	hi	दिनों	pool+review	
+lia	hi	लिया	pool+review	
+dimag	hi	दिमाग	pool+review	
+agla	hi	अगला	pool+review	
+maza	hi	मज़ा	pool+review	
+minute	hi	मिनट	pool+review	
+preshan	hi	परेशान	pool+review	
+sidha	hi	सीधा	pool+review	
+tumko	hi	तुमको	pool+review	
+mantri	hi	मंत्री	pool+review	
+seva	hi	सेवा	pool+review	
+inke	hi	इनके	pool+review	
+payega	hi	पाएगा	pool+review	
+khul	hi	खुल	pool+review	
+pichhle	hi	पिछले	pool+review	
+bacche	hi	बच्चे	pool+review	
+bachche	hi	बच्चे	pool+review	
+achchha	hi	अच्छा	pool+review	
+dharm	hi	धर्म	pool+review	
+lagne	hi	लगने	pool+review	
+suno	hi	सुनो	pool+review	
+bs	hi	बस	pool+review	
+jiske	hi	जिसके	pool+review	
+khali	hi	खाली	pool+review	
+karana	hi	कराना	pool+review	
+banega	hi	बनेगा	pool+review	
+hongi	hi	होंगी	pool+review	
+rok	hi	रोक	pool+review	
+sunna	hi	सुनना	pool+review	
+dikhta	hi	दिखता	pool+review	
+jaake	hi	जाके	pool+review	
+mafi	hi	माफी	pool+review	
+jb	hi	जब	pool+review	
+ak	hi	एक	pool+review	
+shadi	hi	शादी	pool+review	
+pahunchne	hi	पहुंचने	pool+review	
+hey	hi	हे	pool+review	
+vala	hi	वाला	pool+review	
+likh	hi	लिख	pool+review	
+rah	hi	रह	pool+review	
+itnaa	hi	इतना	pool+review	
+aayegi	hi	आएगी	pool+review	
+rakhte	hi	रखते	pool+review	
+garmi	hi	गर्मी	pool+review	
+abe	hi	अबे	pool+review	
+utna	hi	उतना	pool+review	
+konse	hi	कौनसे	pool+review	
+philm	hi	फिल्म	pool+review	
+garv	hi	गर्व	pool+review	
+jude	hi	जुड़े	pool+review	
+jud	hi	जुड़	pool+review	
+bhejiye	hi	भेजिए	pool+review	
+chalegi	hi	चलेगी	pool+review	
+bhejna	hi	भेजना	pool+review	
+suraksha	hi	सुरक्षा	pool+review	
+ker	hi	कर	pool+review	
+hanji	hi	हांजी	pool+review	
+nikalo	hi	निकालो	pool+review	
+dekhti	hi	देखती	pool+review	
+sunne	hi	सुनने	pool+review	
+teen	hi	तीन	pool+review	
+aye	hi	आए	pool+review	
+gehu	hi	गेहूं	pool+review	
+kisht	hi	किस्त	pool+review

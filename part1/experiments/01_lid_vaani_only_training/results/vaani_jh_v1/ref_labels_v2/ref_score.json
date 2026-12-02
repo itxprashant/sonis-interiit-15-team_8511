@@ -1,0 +1,188 @@
+{
+  "markers": "v2",
+  "bhojpuri_markers": [
+    "कइल",
+    "गइल",
+    "देखत",
+    "नइखे",
+    "बा",
+    "बाटे",
+    "बाड़सन",
+    "बाड़ी",
+    "बाड़े",
+    "बानी",
+    "बिया",
+    "रउआ",
+    "रहल",
+    "रहली",
+    "रहेला",
+    "लगावल",
+    "लागल",
+    "लोकत",
+    "लौकत",
+    "हउए",
+    "हमनी",
+    "हमार",
+    "हव",
+    "हवे"
+  ],
+  "hindi_markers": [
+    "किया",
+    "की",
+    "गए",
+    "गया",
+    "गयी",
+    "था",
+    "थी",
+    "थे",
+    "नहीं",
+    "मेरा",
+    "मैं",
+    "यह",
+    "रहा",
+    "रही",
+    "रहे",
+    "लगा",
+    "हुआ",
+    "हुई",
+    "हुए",
+    "है",
+    "हैं"
+  ],
+  "clips": 13138,
+  "ref_label_counts": {
+    "bhojpuri": 6475,
+    "unclear": 5400,
+    "hindi": 1263
+  },
+  "hindi_share_among_clear": 0.1632204704057896,
+  "old_filter_vs_ref": {
+    "clips": 7738,
+    "accuracy": 0.7562677694494702,
+    "hindi_recall": 0.30641330166270786,
+    "hindi_precision": 0.2770221904080172,
+    "bhojpuri_recall": 0.844015444015444,
+    "bhojpuri_precision": 0.8618514429900647,
+    "balanced_accuracy": 0.575214372839076,
+    "cohen_kappa": 0.14426836981122237,
+    "confusion_rows_ref_cols_filter": {
+      "bhojpuri": {
+        "bhojpuri": 5465,
+        "hindi": 876
+      },
+      "hindi": {
+        "bhojpuri": 1010,
+        "hindi": 387
+      }
+    }
+  },
+  "new_filter_vs_ref": {
+    "clips": 7738,
+    "accuracy": 0.8609459808736107,
+    "hindi_recall": 0.6397466349960411,
+    "hindi_precision": 0.5654303708887334,
+    "bhojpuri_recall": 0.9040926640926641,
+    "bhojpuri_precision": 0.9278808051989221,
+    "balanced_accuracy": 0.7719196495443525,
+    "cohen_kappa": 0.5165165963824951,
+    "confusion_rows_ref_cols_filter": {
+      "bhojpuri": {
+        "bhojpuri": 5854,
+        "hindi": 455
+      },
+      "hindi": {
+        "bhojpuri": 621,
+        "hindi": 808
+      }
+    }
+  },
+  "old_p_hindi_by_ref_label": {
+    "bhojpuri": 0.0895778770916924,
+    "hindi": 0.198934566567491,
+    "unclear": 0.1085768108500921
+  },
+  "new_p_hindi_by_ref_label": {
+    "bhojpuri": 0.0919470605231959,
+    "hindi": 0.6578897836636,
+    "unclear": 0.15891236684863735
+  },
+  "corpus_CER_by_ref_label": {
+    "bhojpuri": 0.11881902610441768,
+    "hindi": 0.08119788029412973,
+    "unclear": 0.1446895181015731
+  },
+  "by_district": {
+    "UttarPradesh_Gorakhpur": {
+      "clips": 2622.0,
+      "ref_hindi": 0.141,
+      "ref_bhojpuri": 0.509,
+      "ref_unclear": 0.35
+    },
+    "UttarPradesh_Deoria": {
+      "clips": 2440.0,
+      "ref_hindi": 0.055,
+      "ref_bhojpuri": 0.557,
+      "ref_unclear": 0.388
+    },
+    "UttarPradesh_Ghazipur": {
+      "clips": 2412.0,
+      "ref_hindi": 0.023,
+      "ref_bhojpuri": 0.582,
+      "ref_unclear": 0.395
+    },
+    "Bihar_Muzaffarpur": {
+      "clips": 1560.0,
+      "ref_hindi": 0.006,
+      "ref_bhojpuri": 0.547,
+      "ref_unclear": 0.447
+    },
+    "Bihar_Saran": {
+      "clips": 1194.0,
+      "ref_hindi": 0.452,
+      "ref_bhojpuri": 0.212,
+      "ref_unclear": 0.336
+    },
+    "Bihar_Gopalganj": {
+      "clips": 830.0,
+      "ref_hindi": 0.061,
+      "ref_bhojpuri": 0.517,
+      "ref_unclear": 0.422
+    },
+    "Bihar_EastChamparan": {
+      "clips": 769.0,
+      "ref_hindi": 0.023,
+      "ref_bhojpuri": 0.554,
+      "ref_unclear": 0.423
+    },
+    "UttarPradesh_Varanasi": {
+      "clips": 593.0,
+      "ref_hindi": 0.037,
+      "ref_bhojpuri": 0.239,
+      "ref_unclear": 0.723
+    },
+    "Jharkhand_Palamu": {
+      "clips": 285.0,
+      "ref_hindi": 0.004,
+      "ref_bhojpuri": 0.467,
+      "ref_unclear": 0.53
+    },
+    "Bihar_Katihar": {
+      "clips": 65.0,
+      "ref_hindi": 0.0,
+      "ref_bhojpuri": 0.615,
+      "ref_unclear": 0.385
+    },
+    "Bihar_Sitamarhi": {
+      "clips": 53.0,
+      "ref_hindi": 0.321,
+      "ref_bhojpuri": 0.208,
+      "ref_unclear": 0.472
+    },
+    "WestBengal_Alipurduar": {
+      "clips": 51.0,
+      "ref_hindi": 0.0,
+      "ref_bhojpuri": 0.392,
+      "ref_unclear": 0.608
+    }
+  }
+}

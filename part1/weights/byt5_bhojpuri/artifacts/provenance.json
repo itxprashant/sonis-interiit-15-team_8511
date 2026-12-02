@@ -1,0 +1,22 @@
+{
+  "upstream_pipeline": "post_asr/pipeline.py",
+  "upstream_pipeline_sha256": "ce2d9c602de59af9ed46cd004041a91a2aa58cdbd4c435f2f6518df9e92d0115",
+  "copied_files": {
+    "normalize.py": {
+      "source": "post_asr/normalize.py",
+      "sha256": "e99bda301ab4f350b0b0a9a6aa2f1c2e28fd23bed3eb2bb12cf5f4f7d63a20c9"
+    },
+    "artifacts/conv3a.json": {
+      "source": "post_asr/work/conv3a.json",
+      "sha256": "8b25bb15a0cd87ab792de0502e0a7b3515358a5f68925e324e5ab44863820441"
+    },
+    "artifacts/cap.json": {
+      "source": "post_asr/work/cap.json",
+      "sha256": "93e7d0a2e5c813322e6e4713765156927a6cac04f0e7459fca622431f338bedd"
+    },
+    "artifacts/lexicon.json": {
+      "source": "post_asr/work/lexicon.json",
+      "sha256": "e45a193391e025d1a6a9649acb05c9985f49d118a57bf4b47bec3b9ca4ef92fc"
+    }
+  }
+}

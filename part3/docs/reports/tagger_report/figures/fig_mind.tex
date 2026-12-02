@@ -1,0 +1,18 @@
+\begin{tikzpicture}[every node/.style={font=\small}, node distance=6mm]
+  \node[box, minimum width=48mm] (w) {words $w_1 \dots w_n$};
+  \node[box, below=of w, minimum width=48mm, fill=orange!15] (enc) {MuRIL encoder\\[-1pt]{\scriptsize \textit{trained} (lr $5\cdot10^{-5}$)}};
+  \node[box, below left=7mm and 6mm of enc, minimum width=44mm, fill=gray!20] (lin) {Linear $768 \to 27$};
+  \node[box, below=of lin, text width=48mm, fill=gray!20] (crf) {CRF over parent labels\\[-1pt]{\scriptsize 4 families $\times$ B/I $\times$ 3 languages, + 3 plain}};
+  \node[box, below=of crf, minimum width=44mm] (ps) {parent spans};
+  \node[box, below right=7mm and 6mm of enc, minimum width=52mm, fill=blue!8, text width=50mm, align=center] (vec) {span vector (as in L\_final)};
+  \node[box, below=of vec, minimum width=52mm, fill=blue!8, text width=50mm, align=center] (mlp) {independent head per parent\\[-1pt]{\scriptsize NUM: 10 subclasses, CODE: 5, ABBR: 2, NAME: 1}};
+  \node[box, below=of mlp, minimum width=52mm, fill=blue!8, text width=50mm, align=center] (out) {best subclass $\to$ leaf (v16 class) and context value};
+  \draw[arr] (w) -- (enc);
+  \draw[arr] (enc) -| (lin);
+  \draw[arr] (lin) -- (crf);
+  \draw[arr] (crf) -- (ps);
+  \draw[arr] (enc) -| (vec);
+  \draw[arr] (vec) -- (mlp);
+  \draw[arr] (mlp) -- (out);
+  \draw[arr, dashed] (ps.east) -- ++(0.5,0) |- (vec.south west);
+\end{tikzpicture}

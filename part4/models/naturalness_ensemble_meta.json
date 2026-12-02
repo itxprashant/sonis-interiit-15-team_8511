@@ -1,0 +1,18 @@
+{
+  "method": "E5 Ensemble #1: MMS-L3-NAP (k=2, w=0.2) + UTMOS (SNR-gated)",
+  "w_e2": 0.5,
+  "w_utmos": 0.5,
+  "snr_lo": 25.0,
+  "snr_range": 15.0,
+  "layer_idx": 1,
+  "nap_k": 2,
+  "ridge_alpha": 10000.0,
+  "pair_weight": 0.2,
+  "n_train_clips": 1400,
+  "n_pair_constraints": 108,
+  "mango_ref_score": 3.8510204032363706,
+  "mango_tts_score": 3.042975761715828,
+  "e5_hi_clean_agree": 0.394,
+  "e5_ta_clean_agree": 0.49,
+  "e5_ta_human_above_tts": 1.0
+}

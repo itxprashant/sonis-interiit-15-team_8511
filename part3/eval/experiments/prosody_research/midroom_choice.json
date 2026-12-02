@@ -1,0 +1,14 @@
+{
+ "ta": {
+  "_note": "The Tamil round on cases_ta_v13 (README), written on 22 Nov 2026 after the ninth line's pilot (prosody_ta_midroom_01) was read and before any audio of cases_ta_v13: H4Lc41r always (fixed before the pilot was read), S4X42pm because the ninth line carries it; H4X42 is L's reference. An eleventh-line arm that passes is added in a supplement frozen before any clip of this round is read.",
+  "architecture": [
+   "H4Lc41r",
+   "S4X42pm",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "H4Lc41r",
+   "S4X42pm"
+  ]
+ }
+}

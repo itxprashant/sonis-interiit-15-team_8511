@@ -1,0 +1,15 @@
+{
+ "ta": {
+  "_note": "The eleventh line (README). slow_sentence written on 22 Nov 2026 after prosody_ta_carry_slow_01 was read and before any audio of cases_ta_v14: StW331pk and StW331pmk pass every criterion, StW331pk by the line's rule (the higher similarity, 0.813 against 0.812). architecture: written once prosody_ta_carry_01 is read, before any clip of cases_ta_v13 is read.",
+  "_note_architecture": "Written on 23 Nov 2026 after prosody_ta_carry_01 was read and before any clip of cases_ta_v13 was read (the round prosody_ta_midroom_confirm_01 is pulled, not read): S4X42prk and S4X42pmk pass every criterion, level on similarity to three decimals (0.803); S4X42prk by more facts (379 / 232 / 91 against 377 / 232 / 89). S4X42pr runs beside it for J, H4X42 for L; the same seeds as the round.",
+  "architecture": [
+   "S4X42prk",
+   "S4X42pr",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "S4X42prk"
+  ],
+  "slow_sentence": "StW331pk"
+ }
+}

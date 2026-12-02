@@ -1,0 +1,578 @@
+{
+ "tagger": {
+  "spans L8": {
+   "n_train": 10551,
+   "all": {
+    "n": 12077,
+    "probe": 99.17,
+    "tagger exact span": 96.12,
+    "tagger all words typed right": 96.68,
+    "tagger vote over the span": 97.23
+   },
+   "sure": {
+    "n": 10549,
+    "probe": 99.86,
+    "tagger exact span": 98.89,
+    "tagger all words typed right": 99.24,
+    "tagger vote over the span": 99.37
+   },
+   "unsure": {
+    "n": 1528,
+    "probe": 94.44,
+    "tagger exact span": 76.96,
+    "tagger all words typed right": 78.99,
+    "tagger vote over the span": 82.4
+   },
+   "ABBREVIATION": {
+    "n": 64,
+    "probe": 93.75,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "CARDINAL": {
+    "n": 736,
+    "probe": 99.18,
+    "tagger exact span": 96.2,
+    "tagger all words typed right": 96.74,
+    "tagger vote over the span": 97.15
+   },
+   "DATETIME": {
+    "n": 858,
+    "probe": 99.07,
+    "tagger exact span": 98.6,
+    "tagger all words typed right": 98.95,
+    "tagger vote over the span": 99.42
+   },
+   "EMAIL": {
+    "n": 189,
+    "probe": 98.94,
+    "tagger exact span": 98.94,
+    "tagger all words typed right": 98.94,
+    "tagger vote over the span": 98.94
+   },
+   "FRACTION": {
+    "n": 1,
+    "probe": 0.0,
+    "tagger exact span": 0.0,
+    "tagger all words typed right": 0.0,
+    "tagger vote over the span": 0.0
+   },
+   "ID": {
+    "n": 2082,
+    "probe": 98.94,
+    "tagger exact span": 98.13,
+    "tagger all words typed right": 98.17,
+    "tagger vote over the span": 98.13
+   },
+   "LETTERS": {
+    "n": 3398,
+    "probe": 99.56,
+    "tagger exact span": 98.73,
+    "tagger all words typed right": 98.76,
+    "tagger vote over the span": 98.85
+   },
+   "MEASURE": {
+    "n": 618,
+    "probe": 98.38,
+    "tagger exact span": 96.76,
+    "tagger all words typed right": 96.93,
+    "tagger vote over the span": 97.73
+   },
+   "MONEY": {
+    "n": 319,
+    "probe": 98.43,
+    "tagger exact span": 98.12,
+    "tagger all words typed right": 98.43,
+    "tagger vote over the span": 98.43
+   },
+   "NAME": {
+    "n": 3477,
+    "probe": 99.45,
+    "tagger exact span": 91.08,
+    "tagger all words typed right": 92.67,
+    "tagger vote over the span": 94.16
+   },
+   "ORDINAL": {
+    "n": 108,
+    "probe": 98.15,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "PHONE": {
+    "n": 122,
+    "probe": 96.72,
+    "tagger exact span": 97.54,
+    "tagger all words typed right": 97.54,
+    "tagger vote over the span": 97.54
+   },
+   "RANGE": {
+    "n": 105,
+    "probe": 98.1,
+    "tagger exact span": 95.24,
+    "tagger all words typed right": 97.14,
+    "tagger vote over the span": 97.14
+   }
+  },
+  "words L8": {
+   "n_train": 170518,
+   "all": {
+    "n": 298868,
+    "probe": 99.03,
+    "tagger": 99.71
+   },
+   "sure": {
+    "n": 290057,
+    "probe": 99.62,
+    "tagger": 99.95
+   },
+   "unsure": {
+    "n": 8811,
+    "probe": 79.73,
+    "tagger": 91.96
+   },
+   "span words": {
+    "n": 16739,
+    "probe": 96.99,
+    "tagger": 97.2
+   },
+   "plain words": {
+    "n": 282129,
+    "probe": 99.15,
+    "tagger": 99.86
+   }
+  },
+  "spans L12": {
+   "n_train": 10551,
+   "all": {
+    "n": 12077,
+    "probe": 99.35,
+    "tagger exact span": 96.12,
+    "tagger all words typed right": 96.68,
+    "tagger vote over the span": 97.23
+   },
+   "sure": {
+    "n": 10549,
+    "probe": 99.86,
+    "tagger exact span": 98.89,
+    "tagger all words typed right": 99.24,
+    "tagger vote over the span": 99.37
+   },
+   "unsure": {
+    "n": 1528,
+    "probe": 95.88,
+    "tagger exact span": 76.96,
+    "tagger all words typed right": 78.99,
+    "tagger vote over the span": 82.4
+   },
+   "ABBREVIATION": {
+    "n": 64,
+    "probe": 96.88,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "CARDINAL": {
+    "n": 736,
+    "probe": 98.51,
+    "tagger exact span": 96.2,
+    "tagger all words typed right": 96.74,
+    "tagger vote over the span": 97.15
+   },
+   "DATETIME": {
+    "n": 858,
+    "probe": 99.18,
+    "tagger exact span": 98.6,
+    "tagger all words typed right": 98.95,
+    "tagger vote over the span": 99.42
+   },
+   "EMAIL": {
+    "n": 189,
+    "probe": 100.0,
+    "tagger exact span": 98.94,
+    "tagger all words typed right": 98.94,
+    "tagger vote over the span": 98.94
+   },
+   "FRACTION": {
+    "n": 1,
+    "probe": 0.0,
+    "tagger exact span": 0.0,
+    "tagger all words typed right": 0.0,
+    "tagger vote over the span": 0.0
+   },
+   "ID": {
+    "n": 2082,
+    "probe": 99.23,
+    "tagger exact span": 98.13,
+    "tagger all words typed right": 98.17,
+    "tagger vote over the span": 98.13
+   },
+   "LETTERS": {
+    "n": 3398,
+    "probe": 99.82,
+    "tagger exact span": 98.73,
+    "tagger all words typed right": 98.76,
+    "tagger vote over the span": 98.85
+   },
+   "MEASURE": {
+    "n": 618,
+    "probe": 99.35,
+    "tagger exact span": 96.76,
+    "tagger all words typed right": 96.93,
+    "tagger vote over the span": 97.73
+   },
+   "MONEY": {
+    "n": 319,
+    "probe": 98.75,
+    "tagger exact span": 98.12,
+    "tagger all words typed right": 98.43,
+    "tagger vote over the span": 98.43
+   },
+   "NAME": {
+    "n": 3477,
+    "probe": 99.54,
+    "tagger exact span": 91.08,
+    "tagger all words typed right": 92.67,
+    "tagger vote over the span": 94.16
+   },
+   "ORDINAL": {
+    "n": 108,
+    "probe": 100.0,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "PHONE": {
+    "n": 122,
+    "probe": 95.08,
+    "tagger exact span": 97.54,
+    "tagger all words typed right": 97.54,
+    "tagger vote over the span": 97.54
+   },
+   "RANGE": {
+    "n": 105,
+    "probe": 95.24,
+    "tagger exact span": 95.24,
+    "tagger all words typed right": 97.14,
+    "tagger vote over the span": 97.14
+   }
+  },
+  "words L12": {
+   "n_train": 170518,
+   "all": {
+    "n": 298868,
+    "probe": 99.07,
+    "tagger": 99.71
+   },
+   "sure": {
+    "n": 290057,
+    "probe": 99.69,
+    "tagger": 99.95
+   },
+   "unsure": {
+    "n": 8811,
+    "probe": 78.74,
+    "tagger": 91.96
+   },
+   "span words": {
+    "n": 16739,
+    "probe": 96.91,
+    "tagger": 97.2
+   },
+   "plain words": {
+    "n": 282129,
+    "probe": 99.2,
+    "tagger": 99.86
+   }
+  }
+ },
+ "stock MuRIL": {
+  "spans L8": {
+   "n_train": 10551,
+   "all": {
+    "n": 12077,
+    "probe": 96.26,
+    "tagger exact span": 96.12,
+    "tagger all words typed right": 96.68,
+    "tagger vote over the span": 97.23
+   },
+   "sure": {
+    "n": 10549,
+    "probe": 97.65,
+    "tagger exact span": 98.89,
+    "tagger all words typed right": 99.24,
+    "tagger vote over the span": 99.37
+   },
+   "unsure": {
+    "n": 1528,
+    "probe": 86.65,
+    "tagger exact span": 76.96,
+    "tagger all words typed right": 78.99,
+    "tagger vote over the span": 82.4
+   },
+   "ABBREVIATION": {
+    "n": 64,
+    "probe": 89.06,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "CARDINAL": {
+    "n": 736,
+    "probe": 93.21,
+    "tagger exact span": 96.2,
+    "tagger all words typed right": 96.74,
+    "tagger vote over the span": 97.15
+   },
+   "DATETIME": {
+    "n": 858,
+    "probe": 97.44,
+    "tagger exact span": 98.6,
+    "tagger all words typed right": 98.95,
+    "tagger vote over the span": 99.42
+   },
+   "EMAIL": {
+    "n": 189,
+    "probe": 97.35,
+    "tagger exact span": 98.94,
+    "tagger all words typed right": 98.94,
+    "tagger vote over the span": 98.94
+   },
+   "FRACTION": {
+    "n": 1,
+    "probe": 0.0,
+    "tagger exact span": 0.0,
+    "tagger all words typed right": 0.0,
+    "tagger vote over the span": 0.0
+   },
+   "ID": {
+    "n": 2082,
+    "probe": 94.86,
+    "tagger exact span": 98.13,
+    "tagger all words typed right": 98.17,
+    "tagger vote over the span": 98.13
+   },
+   "LETTERS": {
+    "n": 3398,
+    "probe": 98.0,
+    "tagger exact span": 98.73,
+    "tagger all words typed right": 98.76,
+    "tagger vote over the span": 98.85
+   },
+   "MEASURE": {
+    "n": 618,
+    "probe": 94.98,
+    "tagger exact span": 96.76,
+    "tagger all words typed right": 96.93,
+    "tagger vote over the span": 97.73
+   },
+   "MONEY": {
+    "n": 319,
+    "probe": 94.36,
+    "tagger exact span": 98.12,
+    "tagger all words typed right": 98.43,
+    "tagger vote over the span": 98.43
+   },
+   "NAME": {
+    "n": 3477,
+    "probe": 98.13,
+    "tagger exact span": 91.08,
+    "tagger all words typed right": 92.67,
+    "tagger vote over the span": 94.16
+   },
+   "ORDINAL": {
+    "n": 108,
+    "probe": 79.63,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "PHONE": {
+    "n": 122,
+    "probe": 69.67,
+    "tagger exact span": 97.54,
+    "tagger all words typed right": 97.54,
+    "tagger vote over the span": 97.54
+   },
+   "RANGE": {
+    "n": 105,
+    "probe": 81.9,
+    "tagger exact span": 95.24,
+    "tagger all words typed right": 97.14,
+    "tagger vote over the span": 97.14
+   }
+  },
+  "words L8": {
+   "n_train": 170518,
+   "all": {
+    "n": 298868,
+    "probe": 98.31,
+    "tagger": 99.71
+   },
+   "sure": {
+    "n": 290057,
+    "probe": 98.8,
+    "tagger": 99.95
+   },
+   "unsure": {
+    "n": 8811,
+    "probe": 82.47,
+    "tagger": 91.96
+   },
+   "span words": {
+    "n": 16739,
+    "probe": 84.5,
+    "tagger": 97.2
+   },
+   "plain words": {
+    "n": 282129,
+    "probe": 99.13,
+    "tagger": 99.86
+   }
+  },
+  "spans L12": {
+   "n_train": 10551,
+   "all": {
+    "n": 12077,
+    "probe": 94.75,
+    "tagger exact span": 96.12,
+    "tagger all words typed right": 96.68,
+    "tagger vote over the span": 97.23
+   },
+   "sure": {
+    "n": 10549,
+    "probe": 96.1,
+    "tagger exact span": 98.89,
+    "tagger all words typed right": 99.24,
+    "tagger vote over the span": 99.37
+   },
+   "unsure": {
+    "n": 1528,
+    "probe": 85.41,
+    "tagger exact span": 76.96,
+    "tagger all words typed right": 78.99,
+    "tagger vote over the span": 82.4
+   },
+   "ABBREVIATION": {
+    "n": 64,
+    "probe": 90.62,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "CARDINAL": {
+    "n": 736,
+    "probe": 89.95,
+    "tagger exact span": 96.2,
+    "tagger all words typed right": 96.74,
+    "tagger vote over the span": 97.15
+   },
+   "DATETIME": {
+    "n": 858,
+    "probe": 95.45,
+    "tagger exact span": 98.6,
+    "tagger all words typed right": 98.95,
+    "tagger vote over the span": 99.42
+   },
+   "EMAIL": {
+    "n": 189,
+    "probe": 96.83,
+    "tagger exact span": 98.94,
+    "tagger all words typed right": 98.94,
+    "tagger vote over the span": 98.94
+   },
+   "FRACTION": {
+    "n": 1,
+    "probe": 0.0,
+    "tagger exact span": 0.0,
+    "tagger all words typed right": 0.0,
+    "tagger vote over the span": 0.0
+   },
+   "ID": {
+    "n": 2082,
+    "probe": 90.87,
+    "tagger exact span": 98.13,
+    "tagger all words typed right": 98.17,
+    "tagger vote over the span": 98.13
+   },
+   "LETTERS": {
+    "n": 3398,
+    "probe": 97.73,
+    "tagger exact span": 98.73,
+    "tagger all words typed right": 98.76,
+    "tagger vote over the span": 98.85
+   },
+   "MEASURE": {
+    "n": 618,
+    "probe": 93.37,
+    "tagger exact span": 96.76,
+    "tagger all words typed right": 96.93,
+    "tagger vote over the span": 97.73
+   },
+   "MONEY": {
+    "n": 319,
+    "probe": 93.42,
+    "tagger exact span": 98.12,
+    "tagger all words typed right": 98.43,
+    "tagger vote over the span": 98.43
+   },
+   "NAME": {
+    "n": 3477,
+    "probe": 97.79,
+    "tagger exact span": 91.08,
+    "tagger all words typed right": 92.67,
+    "tagger vote over the span": 94.16
+   },
+   "ORDINAL": {
+    "n": 108,
+    "probe": 73.15,
+    "tagger exact span": 100.0,
+    "tagger all words typed right": 100.0,
+    "tagger vote over the span": 100.0
+   },
+   "PHONE": {
+    "n": 122,
+    "probe": 66.39,
+    "tagger exact span": 97.54,
+    "tagger all words typed right": 97.54,
+    "tagger vote over the span": 97.54
+   },
+   "RANGE": {
+    "n": 105,
+    "probe": 69.52,
+    "tagger exact span": 95.24,
+    "tagger all words typed right": 97.14,
+    "tagger vote over the span": 97.14
+   }
+  },
+  "words L12": {
+   "n_train": 170518,
+   "all": {
+    "n": 298868,
+    "probe": 98.27,
+    "tagger": 99.71
+   },
+   "sure": {
+    "n": 290057,
+    "probe": 98.7,
+    "tagger": 99.95
+   },
+   "unsure": {
+    "n": 8811,
+    "probe": 84.22,
+    "tagger": 91.96
+   },
+   "span words": {
+    "n": 16739,
+    "probe": 78.12,
+    "tagger": 97.2
+   },
+   "plain words": {
+    "n": 282129,
+    "probe": 99.47,
+    "tagger": 99.86
+   }
+  }
+ }
+}

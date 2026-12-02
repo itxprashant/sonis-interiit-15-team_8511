@@ -1,0 +1,20 @@
+# outputs and intermediate files (P2_WORK_DIR default)
+/work/
+# per-item Part 4 tables (they name audio paths; they go to evaluation.zip, not into the repository)
+/results/part4/*/per_item.csv
+# downloaded / large inputs (fetched by scripts/download.sh and fetch_large_files.py)
+/models/
+/large/
+/data/
+/third_party/
+/envs/
+# Python
+__pycache__/
+*.pyc
+# audio: never committed (recordings of real people, generated voices)
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.m4a

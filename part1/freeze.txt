@@ -1,0 +1,152 @@
+# Part 1 freeze record (Bhojpuri): the Part 1 section of the team freeze.txt at the repository root.
+# Hashes: sha256sum, computed 2026-11-30 (weights, manifests) and 2026-12-01 (the rest) from the files named.
+# Commands run in part1/ (cd part1 from the repository root), except the voice lines, which start with part2/ and run from
+# the repository root.
+
+## Code
+commit:            the commit named at the top of ../freeze.txt (part1/ has no history of its own)
+python:            3.13   (enforced by scripts/env.sh)
+dependencies:      requirements.txt, requirements-vllm.txt (separate environments)
+
+## Part 1 chosen language: Bhojpuri
+pipeline_manifest.csv            baf1d8936da48d6de814dc5ff5887e5768f77a24c132fb61a090f614428581dc
+baseline_pipeline_manifest.csv   1a41867612b15a137ef5b55ec1e090bcb1fabefbfcadfb7b0efc0229e1e32316
+pipeline_manifest_full.csv       808ec74cc674d46d13f04ebb462282fa6111ce47b437dc3a531c2e8461622082
+
+## Checkpoints: ByT5 correctors (Part 1)
+weights/byt5_bhojpuri/byt5_best/model.safetensors        b24b1dfbf743c9b084aba6050a01732f4fe7232572be0288b38538796476a0b2
+weights/byt5_chhattisgarhi/byt5_best/model.safetensors   a3234350ed20932f283700e65739ec01d1419eb5739d8a99d0513ec6c857e862
+weights/byt5_magahi/byt5_best/model.safetensors          35fbcd03b472544f42840380677eace3348bf0e903f97912e105917747c47d52
+weights/byt5_maithili/byt5_best/model.safetensors        f4d8eac2632536d7aac9a43fcc6d67c09e932bb5072958279ad2940d692ad8a4
+weights/byt5_*/byt5_best/config.json (all four identical)            59127d952ea9084ce676d31091967c280eaf293a6ab3fa7e7c5d41e5c87f3f44
+weights/byt5_*/byt5_best/generation_config.json (all four identical) ba2dc677a862810c94e6a1a7d788082080f3014ee55443e157d9452b9f1af96c
+download: the four model.safetensors are in s3://rime-weights/part1/weights/ at the object versions of ../large_files.tsv
+          (public; python ../fetch_large_files.py downloads and checks them); every other file of weights/ is in git
+
+## Romanization lexicons
+weights/romanization/bhojpuri_lexicon.tsv        f94f22efae3b0613cbf1aa60dd3cf2fc0dc77b83503541d59f73b03f549d75a0
+weights/romanization/chhattisgarhi_lexicon.tsv   ba97f8f11959ddb008b4dcc9761217d35516473464cdff6628745e2aee3305ca
+weights/romanization/magahi_lexicon.tsv          bb28f397d2980dc26f487e4af9d594eb09699c637de1b52fe0b4d8d554ba9254
+weights/romanization/maithili_lexicon.tsv        16b203bc0901316aa2676f4059ca57e26f52375ddc2818d96acfd9c239ea02f4
+
+## Checkpoints: Part 2 voices
+voice = the Part 2 final system, released as "Higgs Audio 2 Cross-Lingual Voice Cloning" (names: part2/NOTICE).
+Its Bhojpuri training data is pipeline_manifest_full.csv (808ec74c..., the same pairs and
+transcripts as pipeline_manifest.csv plus transcript_before_romanization, which Part 2's data step reads:
+part2/src/training/data/bho_manifest.py); the copy on the cluster that Part 2 trained from has that hash. Part 2 trains
+on a fixed subset of it, the same rule for both systems (bho_manifest.py): 50 dev speakers held out (seed 0), OmniVoice
+clips of 2-15 s and at most 150 per speaker, Seed-VC clips of 1.5-15 s and at most 100 per speaker.
+  part2/large/weights/omnivoice_lora/adapter/adapter_config.json                 2e1bf0b3b986e5429efffeb47f7a6ae59a8332f93d12af3a48156dcefc076f7c
+  part2/large/weights/omnivoice_lora/adapter/adapter_model.safetensors           e8ab681ea43b7fbe0326b1aaab3515ecb4d37e2de4dbc2f9752a35721dc5f943
+  part2/large/weights/omnivoice_lora/prompts/prompts.json                        2c6180d374a75c65928e1350a47947e974ac8ecc788a48d31f04af1829d51c7d
+  part2/large/weights/omnivoice_lora/prompts/prompts.pt                          6950233264401d4c681714521ff692cc4cd8cfa774fd8069f3e90e59a3eef861
+  part2/large/weights/seedvc/config.yml                                          70a4260dbaaebe71bc142eabb02d230e808ae9f860febdfe58f026e385f706da
+  part2/large/weights/seedvc/ema-8000.pth                                        76f1600788052e8cec4b902c3c895074ad121f2833ca186e9668975ee09c380c
+  donor bank: part2/large/bank/ (bank.parquet 7d9edfc1d4579bb4fa239a73e74bb117b7fafa742b9b110854fcad21c1f4a87e)
+voice-gain baseline = the same Part 2 recipe with baseline_pipeline_manifest.csv (1a418676...) as its Bhojpuri data (its
+own donor bank and GOP-loss recogniser are built from that data too; Part 2's block has every hash):
+  part2/large/weights/voice_gain_baseline/omnivoice_lora/adapter/adapter_config.json 1a741992a02a9b738f37e418d5411da346d24cdd572cdbae3fca9ffcfe38840b
+  part2/large/weights/voice_gain_baseline/omnivoice_lora/adapter/adapter_model.safetensors d28d161a0729ad47e148cf911ef3ad559ce9ea53f6ca9109bff171e81994a11d
+  part2/large/weights/voice_gain_baseline/omnivoice_lora/prompts/prompts.json    2c6180d374a75c65928e1350a47947e974ac8ecc788a48d31f04af1829d51c7d
+  part2/large/weights/voice_gain_baseline/omnivoice_lora/prompts/prompts.pt      c31bb42c38cf20db28ce6f8fcbee8d137d95bca636609cf9800f2740fa56b884
+  part2/large/weights/voice_gain_baseline/seedvc/config.yml                     70a4260dbaaebe71bc142eabb02d230e808ae9f860febdfe58f026e385f706da
+  part2/large/weights/voice_gain_baseline/seedvc/ema-8000.pth                    b7a33dc50fc564cd7f2238f53f8666836e44352cfc72c6e1180f4a1d8116f4ee
+  donor bank: part2/large/bank_voice_gain_baseline/ (bank.parquet 8d393e71bdb5d2b9d3bc1a0efafde8b06b248ed1924536d1d0bf939c12056780;
+  its Bhojpuri donors come from the baseline manifest; every bank file is in Part 2's block)
+source: part2/large_files.tsv; the public base checkpoints (OmniVoice, Seed-VC, ...) and Part 2's
+seeds are in Part 2's freeze block (part2/tools/freeze_hashes.py).
+generation, the 30 held-out sentences read by the voice and by the voice-gain baseline (from the repository root, Part 2's
+environment, one GPU; part2/README.md "Part 1 voice outputs"):
+  bash part2/scripts/prepare_part1_voice.sh --sentences <released pooled Part 1 held-out sentences> \
+       --speakers <released>/part2 --seed <released seed> --own-team 8511 --out scratch/part1_voice/items.csv \
+       --report scratch/part1_voice/report.json
+  (PS Appendix A part1_sentences, m = 30, our own sentences included, and part1_speaker, m = 1), then for SYS in
+  final voice_gain_baseline:
+  bash part2/scripts/run_inference.sh --batch scratch/part1_voice/items.csv --out-dir outputs/part1/voice/$SYS --system $SYS
+  bash part2/scripts/check_outputs.sh --batch scratch/part1_voice/items.csv --out-dir outputs/part1/voice/$SYS
+  (lang = bho; generation seed per sentence = Part 2's seed_for(team_id/item_id), the same for both systems)
+
+## Generation command (from part1/)
+bash src/run_language.sh Bhojpuri   # threshold -0.28 is read from include/config.py
+# Reproduced 2026-12-01 on a cluster CPU node (Python 3.13.15, the pinned pandas 3.0.5 / numpy 2.4.6): the manifest,
+# romanization (--prepare, then --final with the shipped lexicon) and packaging stages of this command, run with this code
+# on the stored tables of the earlier stages (audio, ASR, language ID, ByT5 draw and correction), give pipeline_manifest.csv,
+# baseline_pipeline_manifest.csv and pipeline_manifest_full.csv byte for byte (the three hashes above), and the same
+# results/bhojpuri/ manifest_waterfall.csv, manifest_summary.json and romanization_top_words.csv. The GPU stages (audio,
+# ASR, language ID, ByT5) were not re-run for this check.
+
+## Precision check: the 200 + 200 pairs (from part1/, after the seed is released)
+python -m src.post_asr.fetch_audio --language Bhojpuri       # manifests/bhojpuri/audio/ from the pinned pool, by SHA-256
+python -m src.post_asr.pack_outputs --language Bhojpuri --seed <released seed>   # -> ../outputs/part1/: the two samples + WAVs
+precision baseline = baseline_pipeline_manifest.csv, made by the manifest stage of the same run_language.sh
+  (src/post_asr/manifest.py build_baseline: the PS 7-step recipe; then src/post_asr/package.py); no model and no seed
+
+## Seeds and settings (from include/config.py)
+random half of ALL clips (ByT5 draw):  seed 42, 50 %
+ASR beams:                             10
+LID batch:                             16
+ByT5 inference:                        batch 4, max length 768, chunk 64
+confidence threshold (Bhojpuri):       -0.28
+Appendix A selection / bootstrap:      the released seed for both (src/post_asr/sample_pairs.py): SHA-256 of
+                                       seed|selection|item_id, ties by UTF-8 bytes; selections part1_pipeline_pairs and
+                                       part1_baseline_pairs, m = 200 each (all pairs if fewer), item_id = pair_id; precision
+                                       bootstrap keys precision_pipeline and precision_baseline, 1,000 replicates, CI = the
+                                       sorted values at positions 24 and 974
+ByT5 training seeds:                   random.seed(0), torch.manual_seed(0) for all four correctors (src/post_asr/byt5_training/
+                                       train_byt5.py; the Bhojpuri corrector was trained by experiments/06_post_asr_byt5_training/
+                                       train_byt5.py, same seeds, on Vaani's official split of the transcribed part:
+                                       9,100 / 2,744 / 2,405 clips)
+Gemma labelling:                       google/gemma-4-31B-it @ 3548789868c5356dbf307c98e6f609007b82b3eb, served by vLLM 0.23.0
+                                       (requirements-vllm.txt), bf16, --max-model-len 16384 (scripts/05_romanize.sh);
+                                       requests: temperature 0, JSON mode, no seed; 25 words per request in pass 1, 20 in
+                                       pass 2; prompts src/post_asr/prompts.py sha256 6dcf3aefecba3573676f08d1b10cfcd8195cb9b054f854ca9a497d88ae81b781
+
+## Public checkpoints (pinned in include/config.py; SHA-256, bytes, file; hashed 2026-12-01 from the cluster copies)
+# Checked against the Hugging Face Hub's SHA-256 of the pinned revision where the Hub publishes one (large files of a
+# public repository): Vaani-LID, ByT5-small and Gemma match. indic-transcribe-core is gated (the Hub hides its hashes):
+# its file sizes equal the pinned revision's, which is the repository's current main. The Whisper files are small configs.
+# Only the files the code loads are listed: no __pycache__ that a local import writes, and no repository metadata or
+# documents (.gitattributes, *.md, LICENSE), which tools/download.py does not fetch.
+bodhan-ai/indic-transcribe-core @ e083ab7dfeeddcb5c0b4a2d7df53f53e7b0f1537  (ASR, Bhojpuri)
+  0c4a21e4b492c8351bc7c2a5f134e9afab4ff88e0933b41cd90a4ddbbc8e02e7          923  config.json
+  35ad5ee48d57655f19027619fedd0a8a95de4d79893a09b2439fac6fcbfb8e9c         2162  configuration_indic_canary.py
+  4095b6262d16ace21a64ca39b5b82f23703af57d0e04f6c0b323c538c08df43c         5998  feature_extraction_indic_canary.py
+  d937fed7f88a7ae26960be72ba4b79b7018d69e66805ba2a8c39909ba8f11a69       133368  feature_extractor.safetensors
+  c4f8a41e1aaa29582d74bd8ad959ebca2ed5fd16e5081fa203624c65fcbb5ef0          175  generation_config.json
+  65f60828df8bfa33eca2f055e97dce62e0dd7f3a31cc04a3f870e239d5ce06ed        12849  indic_transcribe.py
+  8d8c8ddf45f44a94a672837c5aa0cefcb7ebe660f2f8f2e776a6ddc660939419         4966  inference.py
+  553f9ad5c60966661fcfd6d1acec7c75e6891e0d0710cf940e37634a54b47017        10534  lid.py
+  b58073279d1e690320f5c3a48a8acba7465610a4c5f4e1efe273b86e74df87e5         8222  long_form.py
+  f5f5bd38517939b25d6e7d714c5cfde246dd3de7de7af9de5fb589217014cfa6        25348  modeling_indic_canary.py
+  fcc2284a6e0154989743dc20b0232e4e285b770429f306029f01a661b9c6200c   4890451120  model.safetensors
+  38cd4909d82772cbfe556de4a04b2fc56fba2749c6d76537341dd40d01dd20ca          368  requirements.txt
+  7dd544fb33112d16312be6093c388e4ea44e218bf4c751919b53ca733e92985e         9940  tokenization_indic_canary.py
+  171cea93b631eeaaf468911568602ae9c917dc340de375573244e59fb3c79d3a         3446  tokenizer_config.json
+  e6348e009ed49b6f57c460f7739ba078d9d13fdda0bed4960f0f0aa494b5974c       341843  tokenizer_multilingual.model
+  97bf0b161a6dcbb37c4ca7466b88249c0f0a7a031bcfae194590db38ee3c9dcb       269862  tokenizer_spl_tokens.model
+ARTPARK-IISc/Vaani-LID_v0 @ df5a1394996671df3234ee23257d3259a40058fd  (Hindi filter)
+  e626ded04559ec37533b65efc7e1d2cc88abbddcb64b4212eda5fd425d7bbeee         2159  config.json
+  19201cca9129570c35fe252f1b4bcb5ec6187f225876250a29dce63176b16577        10425  modeling_whisper_lid.py
+  ed193d4cd317380b8e8c6ceeb61da5fd62fba0f49eab41a1a64ecd77c749cde6   3238301412  model.safetensors
+  654cf18d3e163b948ceaf9766da56ce0b52de265d58673cf61c9376f126bd499          357  preprocessor_config.json
+openai/whisper-large-v3-turbo @ 41f01f3fe87f28c78e2fbf8b568835947dd65ed9  (config only, builds Vaani-LID)
+  c5b526b3e3cd64cd8940dabb45e8ba726629e22d8ed389c29b552f9140daf04a         1256  config.json
+  cce11bfe3aaa6ae9e072ea2637caaec8795e68d9b67e655a5af16ee509681a4c         3772  generation_config.json
+  7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711          340  preprocessor_config.json
+google/byt5-small @ 68377bdc18a2ffec8a0533fef03b1c513a4dd49d  (base of the correctors)
+  7845fb21b320f3fa05392ce151143502cf08729c8c89732da3293615885d3e83          698  config.json
+  f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a          147  generation_config.json
+  5c5aaf56299d6f2d4eaadad550a40765198828ead4d74f0a15f91cbe0961931a   1198627927  pytorch_model.bin
+  bda1d200ddf8b187ed2f2ff89a69c540e1bfde26993b762d534c20d82bfc8ec8         2503  special_tokens_map.json
+  3b791189b080dc37ab27ebd5cba352720ff150146217f93da1612ee8f41a846e         2593  tokenizer_config.json
+google/gemma-4-31B-it @ 3548789868c5356dbf307c98e6f609007b82b3eb  (romanization labels; not shipped)
+  36e3a42e5cf14cd0020e72d92e1fdd9970f59b82170e421f0cbe1bb42bead3f0        17466  chat_template.jinja
+  e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1         4621  config.json
+  e673fe773afc0807cf25534cefac2e9c4c81673fc450fb1fe501624fb807532c          182  .eval_results/mmmu_pro.yaml
+  d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de          208  generation_config.json
+  eeef8791537bc04f110967c513149e037d2a9ae97d49add7291ebfa62806bbfa  49784788364  model-00001-of-00002.safetensors
+  018912220f559f7025d60333e0996183cd538aa77ad6f4988a89ce47be681f10  12761549884  model-00002-of-00002.safetensors
+  d4aff3b976d69c123a29d1c085d7ba4de1ac3f4ca1726a7f81e1b11462a64ea2       120246  model.safetensors.index.json
+  32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c         1689  processor_config.json
+  90c3a3ba5bf53818383a58e1a776cbcacd2a038d4812eaa373e1522f2d06f3df         2095  tokenizer_config.json
+  cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f     32169626  tokenizer.json

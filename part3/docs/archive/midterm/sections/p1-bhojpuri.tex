@@ -1,0 +1,57 @@
+% Part 1: framing, setup and results, failures and plan.
+\section{Part 1: Bhojpuri Data Pipeline}
+\label{sec:p1}
+
+\subsection{Prior work, gap and hypothesis}
+\label{sec:p1-prior}
+Vaani\citep{vaani} holds spontaneous, image-prompted speech from 165 districts and is the only Bhojpuri speech allowed. In-the-wild pipelines\citep{he2025emilia,sankar2024indicvoicesr} gate on language-ID confidence, DNSMOS\citep{reddy2022dnsmos835} and duration, and check transcripts against references. Language ID such as MMS\citep{pratap2023mms} does not separate close varieties sharing most vocabulary\citep{kumar2018closely}. Self-training keeps pseudo-labels by confidence\citep{kahn2020selftraining,laptev2023confidence}, and byte-level models tolerate spelling noise\citep{xue2022byt5}.
+
+\paragraph{Gap.} Each check above assumes something Vaani Bhojpuri lacks: language ID, a target distinct from its neighbour; transcript checks, a reference (94\% of the pool has none); reference checks, one spelling (Bhojpuri has none).
+\paragraph{Hypothesis.} Replacing each check gives more precise pairs than the baseline manifest without shrinking the pool to read speech: for language ID, a Hindi-versus-Bhojpuri classifier on CLSRIL-23\citep{gupta2021clsril} features; for the reference check, per-token ASR confidence over 10 beams; for spelling, conventions plus a ByT5 corrector learned from Vaani's train references.
+\paragraph{Why.} A Bhojpuri label does not guarantee Bhojpuri speech, so the classifier trains on the exact pair it must separate; per-token probability falls where errors rise, so it ranks unreferenced clips.
+\paragraph{Test.} WER and CER with and without each stage, confidence AUC for CER above 20\%, and listener precision of both manifests. A pair is correct only if its text is exactly what is said, so WER proxies how hard the kept clips are, not precision.\todo{zero-WER share by confidence decile; manifest text for transcribed clips}
+
+\subsection{Baseline, setup and early results}
+\label{sec:p1-res}
+\input{sections/fig-p1}
+% CUT (in Table 1): \paragraph{Baselines.} \emph{Precision:} the PS baseline manifest (14{,}249 Vaani clips, PS cleaning only). \emph{Voice gain:} our TTS recipe trained on it. Neither is run yet: precision needs listeners and voice gain a trained voice (plan items 1 and 5). \emph{Development reference:} plain ASR, IndicTranscribe Core (\id{bodhan-ai/indic-transcribe-core}), greedy, raw audio.
+\paragraph{Baselines.} As in Table~\ref{tab:setup}; the voice-gain recipe is our TTS trained on each manifest. Development reference: plain ASR, IndicTranscribe Core (\id{bodhan-ai/indic-transcribe-core}), greedy, raw audio.
+\paragraph{Data.} The 14{,}249 transcribed clips in Vaani's speaker-disjoint splits (9{,}100 / 2{,}744 / 2{,}405): rules and ByT5 fit on train, the change cap on validation, results on test. Language ID: 1{,}466 folder-labelled recordings (830 Gram Vaani Hindi, 636 Bhojpuri; 4.0\,h).\todo{source of the 636 Bhojpuri clips; if not Vaani, retrain on Vaani (PS rule)}% TODO: confirm the source of the 636 Bhojpuri LID recordings (24 kHz, so not Vaani); PS 4.4 allows only Vaani speech in the Part 1 language.
+\paragraph{Measures.} Corpus WER and CER (\%) after light normalization (NFC, punctuation removed, digits unified), with a vowel-length, nasal and nukta fold as diagnostic. Confidence: per-token log-probability of the chosen beam, by Spearman with CER and AUC for CER $>20\%$. Bootstrap CIs.
+\paragraph{Controlled comparisons.} Each gate is judged on plain-ASR transcripts of the clips it keeps and removes, fixing the recognizer; decoding changes are compared on identical clips; only odd-numbered clips get spelling correction, whereas even-numbered clips go unchanged by post processing pipeline. The baseline manifest's text \emph{is} the Vaani transcript, so only listeners can rank the two manifests.
+\paragraph{Error categories.} Hindi kept as Bhojpuri or the reverse; recording faults (silence, clipping, low level); ASR word errors, Bhojpuri forms written as Hindi, split or fused words; spelling variants; reference errors.\todo{counts per category}
+
+\paragraph{Pipeline.} Each clip $x$ is scaled by $g=\min\{4,\max(1,\,0.708/\|x\|_\infty)\}$, i.e.\ toward a $-3$\,dBFS peak with at most $4\times$ gain, and dropped if its peak stays below $-25$\,dBFS or over 1\% of samples clip. The language classifier gets 218 of 220 held-out recordings right (99.1\%).\todo{MMS-LID on the same 220} Spelling conventions map each word to its most frequent train-reference variant if it occurs $\ge$3 times from $\ge$2 speakers. ByT5-small\citep{xue2022byt5}, fine-tuned on 9{,}037 train pairs in 0.53 A100-hours, then rewrites transcript $y$ into $\hat y$, kept only if the character edit distance $d_{\mathrm{Lev}}(y,\hat y)\le 0.2\,|y|$.
+
+\begin{table}[t]
+\centering\footnotesize\tabstyle
+\setlength{\tabcolsep}{3.6pt}
+\caption{Part~1 against Vaani transcripts (corpus WER and CER, \%). Plain ASR: IndicTranscribe Core, greedy, raw audio. Lower block: test split, speakers unseen by the corrector.}
+\label{tab:p1}
+\begin{tabular}{lrcc}
+\toprule
+\headrow \hd{Transcripts, clips} & \hd{$n$} & \hd{WER} & \hd{CER} \\
+\midrule
+Plain ASR, all baseline-manifest clips & 14{,}249 & 33.47 & 12.47 \\
+Plain ASR, clips our gates remove & 3{,}486 & 35.94 & 14.47 \\
+Plain ASR, clips our gates keep & 10{,}763 & 32.84 & 11.97 \\
+\oursrow Ours (gates + 10 beams), same clips & 10{,}763 & \textbf{32.00} & \textbf{11.59} \\
+\midrule
+Plain ASR, test split & 2{,}405 & 34.07 & 12.70 \\
+\quad + spelling conventions & 2{,}405 & 32.70 & 12.30 \\
+\oursrow \quad + ByT5, change cap 0.2 & 2{,}405 & \textbf{30.07} & \textbf{11.39} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} With the recognizer fixed, our gates remove the harder clips: they drop 24.5\% of the baseline manifest, with higher error than the kept clips (Table~\ref{tab:p1}). On the kept clips, beam selection(beam chosen on basis of max raw log probability)\todo{vs 0.37 below} lowers WER by 0.84\,pp [0.75, 0.95] (1{,}960 clips better, 1{,}017 worse; [0.67, 1.16] on test). On test speakers, spelling correction lowers WER by 4.0\,pp [3.5, 4.5] (speaker bootstrap); 2.8 points remain with vowel length, nasalization and nukta ignored, so it is not only spelling convention. Per-token confidence tracks error: on 5{,}586 clips\todo{split?} its Spearman with CER is $-0.64$, its AUC for CER $>20\%$ is 0.84, and mean CER falls from 25\% in the least confident tenth to 7\% in the most. The pool is far from all Bhojpuri: in the whole-pool run (in progress), 140 of 500 sampled clips (28\%) were labelled Hindi, against 7.8\% of transcribed clips.
+
+\subsection{Failure analysis and revised plan}
+\label{sec:p1-plan}
+\paragraph{Failures.} \emph{Noise handling hurt:} a 20\,dB WADA-SNR\citep{kim2008wada} gate removed 7{,}081 of 13{,}139 clips with lower WER than those kept (32.9 against 33.8)\todo{13,139 and 9,037?}; it measured pauses and digital silence (Spearman 0.69 with the exact-zero sample share); none of eight noise proxies orders clips by WER ($|\rho|<0.06$).\todo{judge on listener `clean' labels} DeepFilterNet2\citep{schroter2022deepfilternet2} raised WER by 0.89 [0.30, 1.48] on 300 low-SNR clips. \emph{Beam headroom unused:} picking among the 10 beams by the reference would gain 6.4 points on 1{,}866 clips; the most probable beam recovers 0.37; consensus decoding, length penalties and a learned reranker did no better.
+% CUT (space; secondary negative result): \emph{Text-only LLMs rewrite Bhojpuri:} Qwen3.8-27B\todo{model id} raised WER from 35.3 to 44.9 on 1{,}875 clips; Gemma~4 31B lowered WER by 0.3 but raised CER.
+
+% CUT (space; covered by plan items (1) and (2)): \emph{Untested:} the classifier's Hindi and Bhojpuri data come from different corpora, so it may detect the corpus; no removed clip has been heard; the confidence cut at 80\% removed nothing on transcribed clips.
+
+
+\paragraph{Changes and experiments.} A fixed confidence threshold (about $-0.10$ per token; drops 18\% of transcribed clips, cutting the share with CER $>20\%$ from 18\% to 10\%), checked on test speakers; English in Latin script (PS rule) via a 498-entry lexicon from Vaani's annotations (WER 36.3 to 30.8 against Latin-English references); correction on every clip once the odd/even comparison confirms it; no LLMs. To freeze: (1)~native listening on removed clips, split into Hindi, recording faults, ASR and reference errors; (2)~the classifier against Qwen3-Omni\citep{xu2025qwen3omni} on 500 clips and retrained on Vaani Hindi; (3)~a rescorer that listens, e.g.\ a second recognizer per beam; (4)~the whole pool, with hours kept and conversational share; (5)~voice gain: our Part~2 recipe trained on each manifest. \emph{Risks:} if listeners find Bhojpuri removed, the classifier is retrained on Vaani alone.

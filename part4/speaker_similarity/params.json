@@ -1,0 +1,92 @@
+{
+ "asnorm": {
+  "cohort_size": 100,
+  "top_k": 30
+ },
+ "blends": {
+  "combined": {
+   "melbin": 0.30000000000000004,
+   "wavlm_sv": 0.7
+  },
+  "ensemble": {
+   "ecapa": 1.0,
+   "unispeech_sv": 1.0,
+   "wavlm_sv": 1.0
+  },
+  "ensemble_asnorm": {
+   "ecapa_as": 1.0,
+   "unispeech_sv_as": 1.0,
+   "wavlm_sv_as": 1.0
+  },
+  "ensemble_pitch": {
+   "ecapa_as": 1.0,
+   "pitch": 0.75,
+   "unispeech_sv_as": 1.0,
+   "wavlm_sv_as": 1.0
+  },
+  "final": {
+   "ecapa_as": 1.0,
+   "melbin": 0.0,
+   "pitch": 0.75,
+   "unispeech_sv_as": 1.0,
+   "wavlm_sv_as": 1.0
+  }
+ },
+ "default_method": "campp_ecapa",
+ "melbin": {
+  "binarise": "median",
+  "global_q": 60.0,
+  "parts": [
+   "coact"
+  ],
+  "similarity": "pearson",
+  "use_stats": false
+ },
+ "neutral": {
+  "combined": 0.19796736139845778,
+  "ecapa": 0.23277265578508377,
+  "ensemble": 0.04651054463455436,
+  "ensemble_asnorm": 0.06103007096603065,
+  "ensemble_pitch": 0.11149143553797564,
+  "final": 0.11149143553797564,
+  "melbin": 0.558055019341684,
+  "pitch": -1.212310147540463,
+  "unispeech_sv": 0.8835340440273285,
+  "wavlm_sv": 0.798002690076828
+ },
+ "robust": false,
+ "z": {
+  "ecapa": [
+   0.2658904852839757,
+   0.1664168578844738
+  ],
+  "ecapa_as": [
+   -1.491714456459621,
+   2.677980682688916
+  ],
+  "melbin": [
+   0.5218944447185683,
+   0.24715103837360292
+  ],
+  "pitch": [
+   -1.358483830918659,
+   0.6671378143657617
+  ],
+  "unispeech_sv": [
+   0.8499511366798764,
+   0.1095882871750483
+  ],
+  "unispeech_sv_as": [
+   -5.442382597308502,
+   6.164999133126915
+  ],
+  "wavlm_sv": [
+   0.7719059258766996,
+   0.14071044539685482
+  ],
+  "wavlm_sv_as": [
+   -5.022127757836863,
+   5.494023366398007
+  ]
+ }
+}

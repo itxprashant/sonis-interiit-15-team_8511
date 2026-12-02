@@ -1,0 +1,32 @@
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, node distance=5mm and 7mm]
+  % column 1: sources
+  \node[src, text width=33mm] (pub) at (0,0) {Public code-mixed text\\ (CuCom, COMI-LINGUA, Tanglish, Sangraha-ta, PHINC, MASSIVE, ...)};
+  \node[src, text width=33mm, fill=red!10] (cl) at (0,-2.3) {\texttt{claude\_synth} rows\\ (Claude templates)};
+  \node[src, text width=33mm] (br) at (0,-5.2) {Briefs: pair, domain, register, target classes, confusers\\ (written by us, as code)};
+  % gemma_v1
+  \node[proc, text width=28mm] (g3) at (5.2,0) {Gemma 4 31B\\ prompt v3e, 14 tags};
+  \node[data, text width=28mm] (gv1) at (5.2,-1.6) {\textbf{gemma\_v1}\\ 386,074 train rows};
+  \node[proc, text width=28mm] (r16) at (10.4,-1.6) {rule move to v16\\ \textbf{gemma\_v1\_rule16}\\ 296,335 rows};
+  \node[proc, text width=28mm] (g5r) at (5.2,-3.4) {Gemma 4 31B\\ prompt v5a, 60,000 rows};
+  \node[proc, text width=28mm] (wr) at (5.2,-5.2) {Gemma 4 31B writes\\ 12,000 briefs $\times$ 5};
+  \node[proc, text width=28mm] (g5s) at (10.4,-5.2) {Gemma 4 31B\\ prompt v5a labels};
+  \node[data, text width=28mm] (real) at (10.4,-3.4) {\textbf{v5\_real\_train}\\ 58,554};
+  \node[data, text width=28mm] (syn) at (14.6,-5.2) {\textbf{v5\_synth\_train}\\ 57,080};
+  \node[data, text width=28mm, fill=blue!12] (v5) at (14.6,-3.4) {\textbf{v5\_train}\\ 115,634\\ (+ \textbf{v5\_dev} 3,509)};
+  \node[proc, text width=28mm] (at) at (14.6,-0.2) {Gemma attribute pass\\ (prompt per span)\\ $\to$ \textbf{attrs\_*}};
+  \draw[arr] (pub) -- (g3);
+  \draw[arr] (cl.east) -- ++(1.1,0) |- (g3.west);
+  \draw[arr] (g3) -- (gv1);
+  \draw[arr] (gv1) -- (r16);
+  \draw[arr] (gv1) -- (g5r);
+  \draw[arr] (g5r) -- (real);
+  \draw[arr] (br) -- (wr);
+  \draw[arr] (wr) -- (g5s);
+  \draw[arr] (g5s) -- (syn);
+  \draw[arr] (real) -- (v5);
+  \draw[arr] (syn) -- (v5);
+  \draw[arr] (v5) -- (at);
+  \node[drop, text width=24mm] (dr) at (1.0,-3.7) {\texttt{claude\_synth} rows dropped in every loader};
+  \draw[arr, dashed, red!60!black] (cl.south) -- (dr.north);
+  \draw[arr, dashed, red!60!black] (dr.east) -- (g5r.west);
+\end{tikzpicture}

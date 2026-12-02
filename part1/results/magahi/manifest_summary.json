@@ -1,0 +1,39 @@
+{
+  "language": "Magahi",
+  "confidence_threshold": -0.382,
+  "pipeline_manifest": {
+    "pairs": 40818,
+    "hours": 71.09,
+    "by_text_source": {
+      "asr": {
+        "pairs": 19411,
+        "hours": 33.69
+      },
+      "asr+byt5": {
+        "pairs": 19333,
+        "hours": 33.67
+      },
+      "human": {
+        "pairs": 2074,
+        "hours": 3.72
+      }
+    },
+    "third_language_top1_pairs": 16584
+  },
+  "dropped_unusable_human": 383,
+  "duplicate_audio_removed": 8,
+  "checks": {
+    "unique_pair_id": true,
+    "no_repeated_audio": true,
+    "audio_files_present": true,
+    "audio_hash_sample_300_ok": true
+  },
+  "baseline_pipeline_manifest": {
+    "pairs": 3132,
+    "hours": 5.42
+  },
+  "sha256": {
+    "pipeline_manifest_before_romanization.csv": "391634c21f7c12f74b27904af8c72a285e975ee9ef6204aed337145ffab69c57",
+    "baseline_pipeline_manifest_staged.csv": "d72bc4d5ddb4cdd78c7a64aade4163d1e74d2002ecbb69415934fc8e73e8cec1"
+  }
+}

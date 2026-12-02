@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{Noto Sans}[Scale=0.92]
+\setmonofont{Noto Sans Mono}[Scale=0.84]
+\newfontfamily\devfont{Noto Sans Devanagari}[Script=Devanagari,Scale=0.9]
+\newfontfamily\tamfont{Noto Sans Tamil}[Script=Tamil,Scale=0.86]
+\newcommand{\hi}[1]{{\devfont #1}}
+\newcommand{\ta}[1]{{\tamfont #1}}
+\usepackage[margin=21mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\renewcommand{\floatpagefraction}{0.6}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.14}
+\urlstyle{tt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Names, short forms and spellings in the Part 3 frontend}
+\fancyhead[R]{\small 2 December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{\footnote{Source: \path{#1}}}
+\newcommand{\say}[1]{\textsf{#1}}
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, fill=white, align=flush center, inner sep=4pt, font=\small},
+  proc/.style={draw, rounded corners=2pt, fill=blue!6, align=flush center, inner sep=3.5pt, font=\small},
+  data/.style={draw, thick, rounded corners=2pt, fill=green!8, align=flush center, inner sep=3.5pt, font=\small},
+  model/.style={draw, rounded corners=2pt, fill=orange!10, align=flush center, inner sep=3.5pt, font=\small},
+  step/.style={draw, rounded corners=1.5pt, fill=blue!5, align=left, inner sep=3pt, font=\footnotesize, text width=#1},
+  step/.default=52mm,
+  hit/.style={draw, rounded corners=1.5pt, fill=green!9, align=left, inner sep=3pt, font=\footnotesize},
+  drop/.style={draw, dashed, red!60!black, rounded corners=2pt, align=center, inner sep=2.5pt, font=\scriptsize},
+  note/.style={align=left, font=\scriptsize, inner sep=1pt},
+  arr/.style={-{Stealth[length=2mm]}},
+  darr/.style={-{Stealth[length=2mm]}, dashed},
+}

@@ -1,0 +1,80 @@
+{
+ "features": [
+  "nat",
+  "ll_gap_pf",
+  "sym_conf_mean",
+  "sym_conf_p10",
+  "gop_mean",
+  "gop_p10",
+  "pace_dev",
+  "rate_cv"
+ ],
+ "coef": {
+  "nat": 0.0,
+  "ll_gap_pf": 0.0,
+  "sym_conf_mean": 0.0,
+  "sym_conf_p10": 0.0,
+  "gop_mean": 1.0,
+  "gop_p10": 0.0,
+  "pace_dev": 0.0,
+  "rate_cv": 0.0
+ },
+ "C": 10.0,
+ "cv_pair_acc": {
+  "0.001": 0.8404146250671143,
+  "0.01": 0.8409081824246651,
+  "0.1": 0.8378083985704115,
+  "1.0": 0.8399714335307964,
+  "10.0": 0.8441108039143984
+ },
+ "native_rate": {
+  "Hindi": 6.7563894733828604,
+  "Tamil": 15.34494642928378
+ },
+ "stats": {
+  "Hindi": {
+   "mean": {
+    "nat": 4.223851,
+    "ll_gap_pf": -0.046328,
+    "sym_conf_mean": -0.189576,
+    "sym_conf_p10": -0.345101,
+    "gop_mean": 13.378056,
+    "gop_p10": 6.425009,
+    "pace_dev": 0.142608,
+    "rate_cv": 0.13383
+   },
+   "sd": {
+    "nat": 0.137328,
+    "ll_gap_pf": 0.235401,
+    "sym_conf_mean": 0.40949,
+    "sym_conf_p10": 1.197502,
+    "gop_mean": 1.935928,
+    "gop_p10": 1.635485,
+    "pace_dev": 0.111555,
+    "rate_cv": 0.060968
+   }
+  },
+  "Tamil": {
+   "mean": {
+    "nat": 4.291091,
+    "ll_gap_pf": -0.077956,
+    "sym_conf_mean": -0.204823,
+    "sym_conf_p10": -0.331922,
+    "gop_mean": 8.12124,
+    "gop_p10": 3.518308,
+    "pace_dev": 0.178746,
+    "rate_cv": 0.193349
+   },
+   "sd": {
+    "nat": 0.218998,
+    "ll_gap_pf": 0.212964,
+    "sym_conf_mean": 0.40893,
+    "sym_conf_p10": 0.770845,
+    "gop_mean": 1.149419,
+    "gop_p10": 2.015335,
+    "pace_dev": 0.164018,
+    "rate_cv": 0.155259
+   }
+  }
+ }
+}

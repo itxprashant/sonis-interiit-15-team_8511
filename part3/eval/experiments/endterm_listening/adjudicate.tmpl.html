@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjudication</title>
+<style>
+body{margin:0;background:#f7f7f5;color:#1d1d1b;font:16px/1.5 system-ui,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 100px}
+.card{background:#fff;border:1px solid #e2e1dc;border-radius:12px;padding:16px;margin:14px 0}
+.mute{color:#6b6b66} ul{margin:.3em 0}
+button,input{font:inherit} input{padding:8px 10px;border:1px solid #e2e1dc;border-radius:8px;width:100%}
+.v button{padding:8px 14px;margin:4px 6px 0 0;border:1px solid #2f5bd3;border-radius:8px;background:#fff;cursor:pointer}
+.v button.on{background:#2f5bd3;color:#fff}
+.typed{font-size:1.15rem;background:#fff1b8;padding:2px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Adjudication</h1>
+<p>Each card is a fact a listener wrote down after hearing it. Mark the typed words:</p>
+<ul>
+<li><b>correct</b>: the same words in the same order as an accepted reading. Script, spelling, spacing and punctuation do not matter.</li>
+<li><b>correct, unlisted</b>: not in the list, but a reading that follows Appendix B (Indian number words, either language, the currency word before or after, fractions such as <i>saade</i> or <i>dhai</i>, clock times as a speaker says them; IDs: letters as English letter names, digits one at a time or in groups of two, <i>double</i> / <i>triple</i>, “@” as <i>at</i> or <i>at the rate</i>, “.” as <i>dot</i>, every character read in order).</li>
+<li><b>wrong</b>: anything else (a different number, a missing or extra part, a symbol read literally such as “rupee sign”, punctuation read out, a different scale such as “million” for lakh).</li>
+</ul>
+<div class="card"><label>Your name <input id="who"></label></div>
+<div id="items"></div>
+<p><button id="dl">Download decisions</button> <span id="prog" class="mute"></span></p>
+</main>
+<script>
+const DATA = __DATA__;
+const KEY = "adj:" + DATA.version + ":" + DATA.items.length;
+let S = {who: "", v: {}};
+try { const s = localStorage.getItem(KEY); if (s) S = Object.assign(S, JSON.parse(s)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const OPTS = [["correct", "correct"], ["correct_unlisted", "correct, unlisted"], ["wrong", "wrong"]];
+const $ = id => document.getElementById(id);
+function prog(){ $("prog").textContent = Object.keys(S.v).length + " / " + DATA.items.length + " marked"; }
+DATA.items.forEach((it, i) => {
+  const c = document.createElement("div"); c.className = "card";
+  const h = document.createElement("div"); h.className = "mute"; h.textContent = "Item " + (i + 1) + " of " + DATA.items.length; c.appendChild(h);
+  const add = (label, text, cls) => { const p = document.createElement("p"); p.append(label + ": ");
+    const s = document.createElement("span"); if (cls) s.className = cls; s.textContent = text; p.appendChild(s); c.appendChild(p); };
+  add("Written form", it.written); add("Typed", it.typed, "typed");
+  const p = document.createElement("p"); p.textContent = "Accepted readings:"; const ul = document.createElement("ul");
+  it.readings.forEach(r => { const li = document.createElement("li"); li.textContent = r; ul.appendChild(li); }); p.appendChild(ul); c.appendChild(p);
+  const v = document.createElement("div"); v.className = "v";
+  OPTS.forEach(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.classList.toggle("on", S.v[it.id] === k);
+    b.onclick = () => { S.v[it.id] = k; save(); prog(); v.querySelectorAll("button").forEach((x, j) => x.classList.toggle("on", OPTS[j][0] === k)); };
+    v.appendChild(b); });
+  c.appendChild(v); $("items").appendChild(c);
+});
+$("who").value = S.who; $("who").oninput = () => { S.who = $("who").value.trim(); save(); };
+prog();
+$("dl").onclick = () => {
+  if (!S.who) { alert("Enter your name first."); return; }
+  const left = DATA.items.filter(i => !S.v[i.id]).length;
+  if (left) { alert(left + " item(s) are not marked yet."); return; }
+  const body = JSON.stringify({adjudicator: S.who, decisions: DATA.items.map(i => ({id: i.id, verdict: S.v[i.id]}))}, null, 1);
+  const u = URL.createObjectURL(new Blob([body], {type: "application/json"})), l = document.createElement("a");
+  l.href = u; l.download = "adjudication_" + S.who.replace(/[^A-Za-z0-9._-]+/g, "_") + ".json";
+  document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+PART 3 (the Part 3 section of freeze.txt)
+
+== Code ==
+commit: the commit named at the top of ../freeze.txt (part3/ is the code.zip subset of the Part 3 repository at the commit listed there)
+
+== Checkpoint hashes (SHA-256) ==
+Every file of every model is hashed by eval/jobs/hash_models.sh (eval/release/hash_models.py). model_hashes.tsv lists every file
+(model, relpath, bytes, sha256); the digest of a model is the sha256 of its sorted "relpath<TAB>sha256" lines (model_digests.tsv).
+The three tables are in code.zip, part3/eval/release/hashes/ (nothing is submitted beside freeze.txt); weights.md carries the same
+values. model_revisions.tsv gives the Hugging Face revision of every model hashed from a snapshot folder. Hashed 1 Dec 2026 (job
+225900) and 2 Dec (242541: the MuRIL-large folder the shipped models trained on; 244292, 244209 and 244730: the tagger adapter, its
+export, the shipped MuRIL-large folder and the short-form reader). Only the models the outputs use are hashed here; the earlier
+ones are named at the end of this list. Every model with a revision id equals
+that revision file by file (tables in eval/release/revisions/, checked with python -m eval.release.hash_models check).
+
+ours:
+  tagger, shipped since 2 Dec evening: a LoRA adapter on the shared MuRIL-large (runs/tagger_lora_large_r64/ckpt_adapter.pt, training
+    checkpoint: the adapter tensors of runs/LLs_r64n_lr2e-4_best/ckpt_best.pt, tagger/export_adapter.py)   sha256 aa58d10190e07cbebdc476eb66385fbe546fe5159cae0a5bbc148b9b5ba1144f
+  tagger adapter, tagger_lora_large.pt (export, shipped)   sha256 19673c46afc2bd91704e081c8282a98b079a54689f157857111dc19a55bfb4aa
+    (meta.json b070cbebc93bbf076b215c420541b58119282bee72d0106f2f56a4468ddfbf8f: encoder id google/muril-large-cased and the LoRA settings
+    rank 64, alpha 128, norms trained; + the run's tokenizer files, the tokenizer it trained with: tokenizer.json
+    5549f50b80ce1b0c48d708436e7f51b0923302a2531f81f78c6fd50f1e09e72d, tokenizer_config.json fe5f1a00c8db4bae7a7451213292473eacd31d29bf3dc1c0077a1f2f5af24c31,
+    special_tokens_map.json b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3, vocab.txt
+    b96cc938b4009d063a605930cb82aef2c91ee52a94e94e6fcb78510d4ee5310b; digest of the export folder
+    d0a176801d41661b97eb8344dd9ab0d1f62e341276d4d3e4a33052221d0dd275; job 244292: the same 574 tensors; parity, job 244319: the export
+    with the shipped MuRIL-large folder and the checkpoint with the cluster copy give the same labels, attributes, attribute
+    probabilities and confidences, exactly, on all 3,110 eval replies. In code.zip part3/weights/tagger_lora_large/ all but the .pt;
+    the .pt (150,509,483 bytes) a versioned public S3 object in ../large_files.tsv)
+  short-form meanings, the shipped reader since 2 Dec evening (RIME_SENSE=lora): two of the L12-large adapters (span run 1,
+    pair run 6), the mean of the two, margin 2.413 (manifest.json), shipped copy part3/weights/sense_lora_large_2/
+    digest 7b414f2f91c1f1fedbfa303c862a52343987715760fe111181c53f186f53bbb9 (17 files, 76,066,096 bytes; its manifest's base is
+    ../muril-large-cased; the trained folder models/sense_lora_large_2, digest 124375708eecdb0bcaeb2048c44438c6e23fb2f9766edd1c44b1f5b31ebdc8c5
+    without its base link, holds L12-large's two parts byte for byte; the shipped copy is the shipped L12-large's two parts + its
+    manifest: the same mixed scores on every probe form, job 244730. 11 small files in code.zip; 6 files over 1 MB are versioned
+    public S3 objects in ../large_files.tsv)
+  MuRIL-large google/muril-large-cased @ ace319f0d17524297957e249aff028b0b7357ab5: the shared frozen encoder of the tagger adapter and
+    the short-form reader (shared/encoder_base.py loads it once): shipped as part3/weights/muril-large-cased/
+    (vocab.txt, tokenizer_config.json, special_tokens_map.json byte for byte from that revision; config.json and model.safetensors
+    as the training runs' copy saved them: the same model stored in float16, config dtype float16; + REVISION)
+    digest ceb720e4e6b6fe40ef90bf3bff53278e9e5df6bada72b02f2b12f74c1e57f18f (6 files; model.safetensors 1,011,859,088 bytes, sha256
+    65362493bfbbac65317798f789905b2f70e9e7d8872b022ba1733b001d1cbe06, the cluster copy's file, a versioned public S3 object in
+    ../large_files.tsv; the cluster copy the models trained on: folder digest 34f900201148568e2893ee33da26c4994cd7cf15e41f8a3789db024f43ccadff)
+  MuRIL google/muril-base-cased @ afd9f36c7923d54e97903922ff1b260d091d202f (the spelling rerank's MLM)   digest c36f9191a2fa945b9d33e070e5386e2b86f6a9c1276c4d929973dc26d98d9de4
+  IndicXlit v1.0                                                        digest de1588c16641b2383ddd72aae86f1bc061ef8606e606b1ca4483d1853d6d819e
+  spelling ranker (RIME_XLIT=freq), shipped as part3/weights/spell_freq/: a LoRA r16 (query, value) adapter on the shared MuRIL-large
+    + head.pt (the frequency MLP), trained by us (run final_lora16_large, job 243639, best step 17,500 of 20,000)   digest b42571c52a16df7fda9f13bcb9a332c5b01439bae1b0efb654fe8b6e84fa7f65
+    (3 files: adapter/adapter_model.safetensors 0ccb4044a117f5dc98eedbd68a7ca5dfb4e833a6db3660d762a1656afbcd3e57 and head.pt
+    db9e4425d2c81c9a91e8fa28958e1070d634f71c74ee18b74afcbba880dfef1a, the run's files; adapter/adapter_config.json
+    aafed00ce20924e81a21f6eac5fda35fd43106336d346b95b419818db55354f8, the run's with the public MuRIL-large id as its base; the run
+    folder's digest of the same files + best.pt: 65515ce6be2022aff6f08bf1081f94ce20b9ec8dc24cdba309d443bf14217de8). Its frequency table: spelling_ranker/freq_large/data/freq_table.json.gz
+    sha256 7af244e79194d5b3a7c22a99c346fa53f91247f91f215bdc3fac51116d82a468. The adapter is a versioned public S3 object in ../large_files.tsv; head.pt and the config are in code.zip.
+  Gemma 4 E4B it google/gemma-4-E4B-it @ 3555bddc93a623db8887dd2e52123facc45ade77 (fallback reader, prompted, no adapter)   digest f5ad18ac65be9f25017829e37e25222a99defb97fd026b01b1c10cd443290b43
+  earlier models, not used for the outputs (not hashed here: the run never loads them; their files stay downloadable through
+  ../large_files.tsv with their sha256, and eval/release/weights.md describes them):
+    tagger final_v7 C8L (a MuRIL-large fine-tune; the shipped tagger 2 Dec afternoon), part3/weights/tagger_v7_C8L/
+    tagger final_v7 C3 (MuRIL-base; the shipped tagger 1-2 Dec), part3/weights/tagger_v7_C3/
+    short-form meanings L12 on MuRIL-large (twelve LoRA adapters; the default 2 Dec afternoon), part3/weights/sense_lora_large/
+    short-form meanings L12 on MuRIL-base (twelve LoRA adapters; the default 1-2 Dec), part3/weights/sense_lora/
+    short-form meanings B (RIME_SENSE=pair: six fine-tuned MuRIL scorers; opt-in; not shipped)
+  voice: Part 2's final system (part2/scripts/run_inference.sh --system final), Part 2's weights as part2/large_files.tsv lists them
+    (Part 2's freeze section is the record; the public checkpoints, base k2-fsa/OmniVoice @ c5fdb5cc among them, are pinned there;
+    the adapter is Part 2's round-2 GOP-loss run, checkpoint 30000, final since 1 Dec ~22:10):
+    OmniVoice LoRA adapter   large/weights/omnivoice_lora/adapter/adapter_model.safetensors   sha256 e8ab681ea43b7fbe0326b1aaab3515ecb4d37e2de4dbc2f9752a35721dc5f943
+                             large/weights/omnivoice_lora/adapter/adapter_config.json         sha256 2e1bf0b3b986e5429efffeb47f7a6ae59a8332f93d12af3a48156dcefc076f7c
+    language prompts         large/weights/omnivoice_lora/prompts/prompts.pt                  sha256 6950233264401d4c681714521ff692cc4cd8cfa774fd8069f3e90e59a3eef861
+                             large/weights/omnivoice_lora/prompts/prompts.json                sha256 2c6180d374a75c65928e1350a47947e974ac8ecc788a48d31f04af1829d51c7d
+    Seed-VC                  large/weights/seedvc/ema-8000.pth                                sha256 76f1600788052e8cec4b902c3c895074ad121f2833ca186e9668975ee09c380c
+                             large/weights/seedvc/config.yml                                  sha256 70a4260dbaaebe71bc142eabb02d230e808ae9f860febdfe58f026e385f706da
+baseline:
+  sarvamai/sarvam-m @ 01534a53c46f2788e392dbb3d994e0fa8f04d3fd (shards, tokenizer files, chat template)   digest 557d0efae2cd9bf9be3d5b5995848d7572ecd6ee1ba4328754999692d9e69f48
+    revision check: every hashed file equals the revision's file (eval/release/revisions/sarvam-m_01534a53.tsv: the sha256 the
+    Hugging Face API gives for the 11 LFS files, the hashed download for the 8 others): 19 files match (job 225900, 1 Dec 2026)
+  the voice: Part 2's final system, the same weights as ours (above)
+automatic measures:
+  openai/whisper-large-v3 @ 06f233fe06e710322aca913c1bc4249a0d71fce1      digest f5bd5dffd4015e746f36b27037f9dfb8d2e9d2046c989875bfab23517e4752c6
+  microsoft/wavlm-base-plus-sv @ feb593a6c23c1cc3d9510425c29b0a14d2b07b1e digest e67f7f50a9acb1763a463d5fad7e87cd07a6038104217e09ee7af9fb36e1d4e1
+training-data LLMs (not shipped, never loaded by the run; PS: freeze every LLM that generates Part 3 training data: each is frozen
+by its Hugging Face revision, which names every file of the checkpoint):
+  google/gemma-4-31B-it, snapshot 3548789868c5356dbf307c98e6f609007b82b3eb (writer, labeller 1)
+  Qwen/Qwen3.8-27B, revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0 (labeller 2)
+not shipped, not in the scored system: m_ind, V2_s1234, out4_1b_r4, the research HeadRanker spelling-ranker adapter of spelling_ranker/ (the
+shipped spelling ranker is weights/spell_freq).
+
+== Ours and baseline: generation command and seed ==
+command (both systems, one job; eval/runner/generate.py, eval/runner/README.md "generate"):
+  first, the speaker (model-free): python -m eval.runner.generate --pick-speaker --seed <released seed> --speakers <released pooled
+  speaker ids file> --exclude-team 8511   -> <speaker>; its enrollment (<lang>.wav) goes in <prompt folder>
+  submit -v INPUTS=<released folder: one folder per team, <team_id>/part3/...>,SEED=<released seed>,EXCLUDE_TEAM=8511,
+  SPEAKERS=<released pooled speaker ids file>,SPEAKER_ID=<speaker>,PROMPT_DIR=<prompt folder>,OUT=<output folder>,
+  CODE_COMMIT=<the commit at the top of ../freeze.txt>,SYSTEM=both eval/jobs/generate.sh
+  (each reply's pooled ID is team_id/item_id with the team from its release folder, Appendix A; our team's replies are left out and
+  counted in selection.json; generate_meta.json and selection.json hold no machine path)
+  (P2_REPO = part2/, whose preflight runs Part 2's checks. Weights, the job's defaults: TAGGER_DIR = weights/tagger_lora_large/tagger_lora_large.pt,
+  ENCODER = weights/muril-large-cased, SENSE_LORA = weights/sense_lora_large_2/ (large files restored by ../fetch_large_files.py); MLM = MURIL_DIR,
+  XLIT_DIR = XLIT_MODEL_DIR, FB_LLM = $M/gemma-4-e4b-it, SARVAM = $M/sarvam-m from cluster.env, at the revisions above)
+  (`submit` stands for the site's batch-submit command, with its own project and log options; without a scheduler the same job runs
+  as INPUTS=... bash eval/jobs/generate.sh from part3/, eval/runner/README.md "generate")
+  then: python -m eval.runner.generate --out <OUT> --check   (flags only; nothing is regenerated)
+selection: Appendix A select(seed, "part3_replies_<pair>", pooled ids, 25, our team) per pair; the speaker: select(seed, "part3_speaker", ...).
+code path, ours: sanitizer (on) -> tagger: the LoRA adapter on the shared MuRIL-large (greedy CRF decode, no sampling) -> P1 planner (repairs D19-D30) ->
+  span renderer with the name reader (RIME_NAMES=reader: names table, titles, the gazetteer lexicon frontend/data/name_lexicon.tsv and
+  name_phrases.tsv, proper nouns only: common English words, en_common.txt, read by IndicXlit) + IndicXlit +
+  the frequency spelling ranker (RIME_XLIT=freq: IndicXlit top 16 -> the 6 most frequent -> LoRA r16 on the shared MuRIL-large + an
+  8-feature frequency MLP; an unsure word goes to the E4B word fallback) -> short-form meanings (RIME_SENSE=lora: the shared MuRIL-large + two LoRA adapters score a tagged short
+  form's meanings, the mean of the two; the rules' meaning stands unless the reader is sure, margin 2.413 from manifest.json) ->
+  Gemma 4 E4B fallback for spans no rule parses -> Part 2's final system (below).
+code path, baseline: Sarvam-M Appendix C completion (below), unchanged and unstripped -> Part 2's final system (below).
+voice, both systems: Part 2's frozen inference, part2/scripts/run_inference.sh --batch <OUT>/part2/items.csv --system final, in Part 2's
+  own environments (eval/runner/part2_frozen.py); our voice bridge is not used. Its input per clip: the pooled speaker's enrollment, its
+  language, the spoken text exactly as written, the pair's language and the reply's key; Part 2 transcribes the enrollment and builds the
+  donor anchor itself.
+seed scheme: one seed per reply, the same for both systems: the batch key part3|<released seed>|<pair>|<pooled id>, which Part 2 turns
+  into the clip's seed with its seed_for(key) = int(sha1("42|<key>")[:8], 16) (part2/include/text.py; P2_SEED 42) and seeds chunk i with
+  seed + i; generate.reply_seed gives the same number for the manifest. Part 2's global seed is its own (42). Tagger, planner, renderer,
+  transliteration and fallback decode without sampling. shared.rng.SEED = 4 for every other seeded choice.
+outputs (into outputs.zip's part3/, the team README): <OUT>/<system>/<pair>/<pooled id>.wav, manifest.csv (sha256 per wav),
+  selection.json, generate_meta.json, baseline_completions.jsonl and part2_run.json (Part 2's return code, time and commit); <OUT>/part2/
+  (items.csv, what Part 2 was asked, relative paths; enroll/; run.log) stays in the work folder.
+
+== Baseline: prompted LLM (Appendix C) ==
+LLM: sarvamai/sarvam-m, revision 01534a53c46f2788e392dbb3d994e0fa8f04d3fd (model and tokenizer), served by vLLM 0.23.0 (requirements/part3-vllm.txt).
+precision: bfloat16, one A100 80 GB.
+tokenizer: tokenizer files of the revision; tokenizer_config.json with tokenizer_class set to PreTrainedTokenizerFast (the repo's
+  LlamaTokenizerFast setting drops Indic text and spaces; eval/RUNBOOK.md). eval/jobs/check_tokenizer.py checks the round trip.
+chat template: the model's own, unchanged (chat_template in tokenizer_config.json of the revision; the template string's UTF-8
+  sha256 b3953f3f46f4dc257e5fb5984418cd6131aab9f1723f97e6d1d8d48645a7fbf7; the file's sha256 c80afdafa0... is in the revision table).
+prompt file: eval/runner/appendix_c.txt, sha256 fd58d95d754184495e747e3db3dcb0d20c87c0eec1a8f10fded7855868f5684a
+  (sent as the only user message, {reply} replaced by the raw reply, no system message).
+inference settings: temperature 0, seed 0, one beam (greedy), no repetition penalty, max_tokens 1024, thinking off
+  (chat_template_kwargs enable_thinking=false), --dtype bfloat16 --max-model-len 8192 --max-num-seqs 64 --gpu-memory-utilization 0.90.
+output: the completion with special tokens removed, passed to the voice unchanged (eval/runner/frontends.py appendix_c_output).
+command: the generate.sh line above (phase 1 serves Sarvam-M and writes baseline_completions.jsonl, then stops the server).
+
+== Fallback reader (inside our system) ==
+model: Gemma 4 E4B it (google/gemma-4-E4B-it), revision 3555bddc93a623db8887dd2e52123facc45ade77, bf16, no adapter.
+prompt file: frontend/fallback/prompt.py, sha256 d5a5ad1a27fad29bafac6cff2afad45834fa54c6b2ca1c88f0b8bb81c3aea64e
+  (2 Dec evening, the assembled pipeline: + XLIT_SYSTEM and its invented chat shots XLIT_SHOTS for the word fallback, bho as Hindi;
+  the span prompt's constants SYSTEM, SHOTS, SHOTS_ODD, ODD_RULES are unchanged)
+  (ODD_RULES with 26 example shots SHOTS_ODD; ordinary prompt with 14 shots).
+settings: frontend.fallback.reader.SHIPPED = n_shots 14, odd_shots 26, odd_style "system", max_new 64, attn "sdpa"; FastProposer, k = 1
+  (one greedy reading per span, no sampling), chat template with enable_thinking=False, xgrammar grammar over spoken words only.
+  Only spans the rules cannot parse are sent. FB_LLM = the folder hashed above.
+retrieval (RIME_FB_RETRIEVAL=fuzzy): frontend/fallback/retrieve.py adds the closest rows of two banks (character 1-4-gram TF-IDF of
+  the digit-masked span and its layout, + 0.30 for the same tag; rows under 0.12 left out) to the span's last user turn, no model:
+  fallback_retrieval/data/golden_{hi,ta}.jsonl (readings written by Gemma, an open model; audited 2 Dec) and bank_{hi,ta}.jsonl (the
+  questionnaire's voted answers from open models); 819 examples, no eval-set surface (fallback_retrieval/README.md).
+word fallback (RIME_XLIT_FALLBACK=on): the same E4B engine spells a romanised word the spelling ranker is unsure of (probability under
+  0.8 or a word the frequency table has never seen): XLIT_SYSTEM + XLIT_SHOTS, greedy, native-script letters only.
+decode engine: on CUDA the fast Gemma 4 E4B engine (frontend/fallback/gemma4_engine.py: Triton kernels, CUDA graphs, the same grammar,
+  exact one-pass verification; RIME_E4B_ENGINE=auto; RIME_E4B_PLE_INT8=auto keeps bf16 on an 80 GB A100), checked against the HF path:
+  60 of 60 real spans read the same (fd9eb5c4); RIME_E4B_ENGINE=hf gives the HF + torch.compile + xgrammar path.
+
+== Training-data generators (checkpoints, prompts, settings, sizes) ==
+Full record: dataset_generation/data/final_v7/MANIFEST.md and the data manifest (docs/release/data_manifest_part3.{md,csv}).
+models: the two training-data LLMs above (frozen by their revisions).
+  Gemma 4 31B it: vLLM, fp8, max-model-len 16384, 64 sequences. Qwen3.8-27B: vLLM, bf16, thinking off.
+prompts (sha1[:10]) and settings:
+  label (tags + values), both models: prompt.py SYSTEM + label.py VALUE_SYSTEM b18d02a12a; the endterm cells prompt_v7b.py 42ab7d799a,
+    the C2 and C3 cells prompt_v7c.py 3a5fdf1d61, the C4 and C5 cells prompt_v7d.py fc663cf3cb (sha in each row's label_prompt);
+    NAME pass name_pass.py (n2) 5b9047e3f3;
+    temperature 0, seed 4 (retry temperature 0.3, seed 5); thinking off
+  write (Gemma): write.py SYSTEMS (3 phrasings) 30fedd9255; temperature 0.7 / 0.8 / 0.9 / 1.0 per brief, seed md5(brief_id), top_p 0.95
+    (the endterm, C2, C3, C4 and C5 cells; briefs from cells.py)
+  spoken-as language (Gemma): spoken_lang.py SYSTEM 7f8a8a69c0; temperature 0, seed 4; over the C3 + C4 mixes, en -> native flips
+    only, homographs / suffix words / an English-noise list excluded: 993 words relabelled
+  name spellings (Gemma): spell_names.py SYSTEM 8e2c492028; temperature 0, seed 4, thinking off, JSON, 25 names a request; the empty
+    hi / ta cells of the Wikidata / Wikipedia gazetteer (hi 758,026 of 766,073, ta 741,179 of 762,804 filled), read by
+    frontend/data/name_lexicon.tsv and name_phrases.tsv in the reference spellings' gaps (MANIFEST.md "Gazetteer and name swaps");
+    an audit of that fill by Claude Sonnet flagged 245 Gemma spellings of English words as misread (pay पाय):
+    frontend/data/name_audit_drop.tsv, rows the build leaves out of the run-time tables (no text or spelling written by the auditor;
+    not training data; LOGBOOK 2 Dec 14:40)
+  judge (Gemma): write.py JUDGE 10340a8255; temperature 0, seed 4, score 1-5, keep >= 4
+size: train_v7 127,947 rows, of which model-written: gemma_v5_synth 53,355 + v7gen 16,589 (Gemma); every row's labels from Gemma and
+  Qwen, reconciled with the stored label. v5dev 1,877, synth_dev 1,361 (held out). 36,643 generated replies entered the reconcile.
+code, no model (seed 4 where it draws): salvage.py (rules 1-4: one open model's read chosen by code), surgery.py, swaps.py,
+  clock_date_swaps.py, name_swaps.py (Wikidata names, CC0), relabel_fix.py, name_merge.py.
+the short-form reader L12 (frontend/experiments/short_sense_pair/, README "Training data", "Gemma data", "Wiring L6"; seed 4):
+  contraction set: human text from the tagging pool's candidates (CuCom, CoMI, MUCS, Tanglish, Naamapadam, MASSIVE, Setu, CivicDex;
+    licence per row; claude* sources and rows sharing 8 words with an eval set dropped), a meaning's full word replaced by its short
+    form by code (data.py): 10,792 rows, contraction.jsonl sha256 3d32ad3c26382719d12ff68c789516517014c41fdb05519a1a460d55379dc772.
+  Gemma set: Gemma 4 31B it (the checkpoint above) through vLLM writes agent replies that use one meaning's full word; prompt gen.py
+    PROMPT 37e60ae302; temperature 1.0, top_p 0.95, max_tokens 1200, 5 replies per request, JSON schema, thinking off, seed
+    sha256(request id) mod 2**31; 3,000 requests (15,000 replies asked), 14,001 kept (514 share 8 words with an eval set, 482 lack
+    the word, 3 use it twice), then contracted by the same code: gemma.jsonl sha256 25a61d3c4d92c3c6ad871069198c80dcc45e00a6e7da19785e055eb5c2fff60a.
+  labels: the pair adapters train on the contraction set's written meanings; the span adapters on contraction + Gemma set with every
+    train row's meaning replaced by Gemma 4 31B's top choice (relabel.py; the same checkpoint prompted as a chooser by llm_vllm.py:
+    llm_choose.py PROMPT 319c1dbfae, greedy, one token, thinking off; 22,358 train forms scored; val rows keep the written meaning):
+    contraction_t.jsonl cc6206a27d70e457e4601e05430c7317ffe3c8a28f0d82c39b6f4bcd535b092e, gemma_t.jsonl c066108be751a8c0961fda2235574e4d173ca50f536ee0369c79c2845d6e27e6.
+  training: frozen MuRIL, LoRA r16 alpha 32 dropout 0.1 on q/k/v/dense of all 12 layers; span: lr 5e-4, 3 epochs, EMA 0.999, head
+    proto, form masked; pair: lr 2e-4, 6 epochs, head cls, form in quotes; runs 1-6 of each (seed 4, run k); L12 = the mean of the
+    twelve, rule first_rf, margin 1.361 set on dev-R tune. No text or label written by a closed model.
+  L12 on MuRIL-large (shipped since 2 Dec): the same data, labels and recipe on the frozen MuRIL-large (24 layers, LoRA r16 alpha 32
+    dropout 0.1 on q/k/v/dense of all 24), span lr 2.5e-4 x 3 epochs (5e-4 diverged), pair lr 1e-4 x 3 epochs, runs r1-r6, seed 4;
+    the mean of the twelve, rule first_rf, margin 1.680 set on dev-R tune by the study's rule (manifest.json note). The shipped
+    reader keeps two of them (span run 1, pair run 6), margin 2.413 set by the same rule (dev-R tune 290, dev-S 95.13, LOGBOOK 2 Dec).
+the shipped tagger adapter: rank 64, alpha 128, on query / key / value / dense of the frozen MuRIL-large, its LayerNorms and biases
+  trained (--lora-train-norms), lr 2e-4, 30,000 steps, seed 4, variant B, batch 32, on the C8 data (the same rows as C8L's warm
+  step below, n_train 235,174, dev 1,874); the step picked on dev (22,000, macro-F1 0.9637); run LLs_r64n_lr2e-4,
+  tagger/export_adapter.py keeps the trained tensors. MANIFEST.md "C8 mix".
+the tagger C8L (shipped 2 Dec afternoon): MuRIL-large (google/muril-large-cased) trained from scratch 30,000 steps on the C3 mix below (run
+  enc_muril-large-cased_lr2e-5_s4, seed 4, variant B, batch 32), then warm-started 8,000 steps (seed 5) on the C8 data: the C3 mix,
+  the C4 unit-shape swaps (dims 1,177, elec / money_multi / times / unit_caps 1,500 each), the C4 cells 8,489 + C4 salvage 10,762 and
+  the C5 cells 6,765 (Gemma writes, Gemma and Qwen label under v7d, reconciled and salvaged, c5_filter.py), every row through the
+  spoken-as relabel. size: n_train 235,174 (235,524 read, 350 dropped by the row check; dev 1,874). MANIFEST.md "C8 mix".
+the tagger C3 (shipped until 2 Dec; its data is the C3 mix): B_s4 (trained on train_v7 above) warm-started with train.py --init runs/B_s4/ckpt_30000.pt, 8,000 steps,
+  encoder lr 2e-5, head lr 1e-3, batch 32, seed 4, on data_c2f (train_v7 after the C2 mix, surgery and clock / date swaps) +
+  data_c3 (the C3 cells: Gemma writes and judges, Gemma and Qwen label under v7c, reconciled and salvaged).
+  size: n_train 201,998 (202,331 rows read, 333 dropped by the row check; dev 1,874): data_c2f/train_v7 127,860, value swaps 13,509,
+  clock / date swaps 895, name swaps 10,927, C2 cells 20,796 + C2 salvage 8,061, C3 cells 8,776 + C3 salvage 11,507 (job 234759);
+  MANIFEST.md "C2 mix" / "C3 mix" has the steps.

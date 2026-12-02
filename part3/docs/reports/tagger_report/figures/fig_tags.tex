@@ -1,0 +1,17 @@
+\begin{tikzpicture}[every node/.style={font=\small}, level distance=14mm]
+  \node[box, fill=blue!8] (root) at (0,0) {Every word: one class and one language};
+  \node[fam] (num) at (-6.2,-2.0) {NUM};
+  \node[fam] (code) at (-1.6,-2.0) {CODE};
+  \node[fam] (abbr) at (1.9,-2.0) {ABBR};
+  \node[fam] (name) at (4.3,-2.0) {NAME};
+  \node[fam] (plain) at (6.6,-2.0) {PLAIN};
+  \foreach \f in {num,code,abbr,name,plain} \draw[arr] (root.south) -- (\f.north);
+  \node[leaf, text width=31mm] at (-6.2,-3.8) {MONEY\\ MEASURE\\ DATETIME\\ RANGE\\ SCORE\\ CARDINAL\\ ORDINAL\\ FRACTION};
+  \node[leaf, text width=22mm] at (-1.6,-3.5) {PHONE\\ EMAIL\\ ID\\ LETTERS};
+  \node[leaf, text width=16mm] at (1.9,-3.1) {TITLE\\ SHORT};
+  \node[leaf, text width=16mm] at (4.3,-2.9) {NAME};
+  \node[leaf, text width=16mm] at (6.6,-2.9) {PLAIN};
+  \node[small, text width=30mm, align=center] at (-6.2,-5.6) {8 classes};
+  \node[small, text width=30mm, align=center] at (-1.6,-5.6) {4 classes};
+  \node[small] at (1.9,-5.6) {2};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+file,status,reason,in_dur_s,speech_s,snr_wada_in,snr_vad_in,peak_in_dbfs,gain,out_dur_s,snr_wada_out,out_path,out_sha256,language,idx,split,reference_raw,reference,reference_usable
+01_speech_in_white_noise.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,01_speech_in_white_noise.wav,07b50c22465f4550b7f698f34cf0396944a1b43f1ff5e9ef701fb7d7b67d8545,,0,,,,False
+02_speech_in_pink_noise.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,02_speech_in_pink_noise.wav,57aa2b02d3f0424ae6d01069282033ac023cf84e2dc62d13bb38984c41343d6b,,1,,,,False
+03_speech_in_brown_noise.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,03_speech_in_brown_noise.wav,87780ca08586359ea2e6a8d636ccad6d6866b48f16abb529fdfdc17459bf2e27,,2,,,,False
+04_speech_in_blue_noise.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,04_speech_in_blue_noise.wav,73e1bb873d618c04912f16e6d74e623bd86d22d11cba829ffe061b01f5d98376,,3,,,,False
+05_speech_in_mains_hum_50Hz.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,05_speech_in_mains_hum_50Hz.wav,c7148db3df459a03ddebb8c082cd968a7cb6437d341a317f98dd8fee68063992,,4,,,,False
+06_speech_in_crackle_impulse.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,06_speech_in_crackle_impulse.wav,1fe1b7c2329e4bf1a4382b54df7f2725cc9c2a1193f9962300f86e671fca9712,,5,,,,False
+07_speech_in_rain_like.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,07_speech_in_rain_like.wav,0febc3ef4cdad5ca62a104c14807f337fc206d51fa4d1d807730df975f56c186,,6,,,,False
+08_speech_in_traffic_rumble.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,08_speech_in_traffic_rumble.wav,4381f3e225f2b253eff89f21d2414df707cfacf09cec7f68144b15315c181694,,7,,,,False
+09_speech_in_babble_crowd.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,09_speech_in_babble_crowd.wav,48ec3acf5492043ce133938d12d59be84d78413deae861d49019f568d4e1eac0,,8,,,,False
+10_speech_in_siren_and_wind.wav,kept,,8.0,,,,-0.9155032481583973,,8.0,,10_speech_in_siren_and_wind.wav,6e2921dd638667965f37b0bfc2bc2d4202c869dfc95ff647a80d100d4ba0da2c,,9,,,,False

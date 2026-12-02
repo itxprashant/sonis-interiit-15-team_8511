@@ -1,0 +1,34 @@
+{
+  "classifier": "results/vaani_jh_v1/train/classifier.joblib",
+  "eval500": {
+    "clips": 500,
+    "agreement_with_old_filter": 0.622,
+    "new_says_hindi": 0.202,
+    "crosstab_old_rows_new_cols": {
+      "bhojpuri": {
+        "bhojpuri": 285,
+        "hindi": 114
+      },
+      "hindi": {
+        "bhojpuri": 75,
+        "hindi": 26
+      }
+    }
+  },
+  "asr_set": {
+    "clips": 13138,
+    "new_dropped_share_clips": 0.18868929821890698,
+    "new_dropped_share_hours": 0.17903122336608726,
+    "old_dropped_share_clips": 0.18077332927386208,
+    "old_new_agreement": 0.7045212361089968,
+    "ci95_CER_all_minus_newkept": [
+      -0.007031861079741969,
+      -0.0027232089353226873
+    ],
+    "ci95_CER_newdropped_minus_newkept": [
+      -0.029979715470427052,
+      -0.022107808877909956
+    ],
+    "spearman_new_vs_old_p_hindi": -0.05253156519041403
+  }
+}

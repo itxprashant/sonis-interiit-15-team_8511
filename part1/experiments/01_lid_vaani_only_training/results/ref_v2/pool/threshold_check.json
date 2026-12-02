@@ -1,0 +1,46 @@
+{
+  "bhojpuri - test speakers": {
+    "clips": 890,
+    "dropped_at_0.5": 0.0809,
+    "dropped_at_0.7": 0.0472,
+    "dropped_at_0.9": 0.0135
+  },
+  "hindi - test speakers": {
+    "clips": 190,
+    "dropped_at_0.5": 0.8316,
+    "dropped_at_0.7": 0.7368,
+    "dropped_at_0.9": 0.5
+  },
+  "unclear (never trained on)": {
+    "clips": 5400,
+    "dropped_at_0.5": 0.308,
+    "dropped_at_0.7": 0.1983,
+    "dropped_at_0.9": 0.0809
+  },
+  "unclear_by_district_dropped_at_0.5": {
+    "Bihar_Araria": 0.364,
+    "Bihar_Begusarai": 0.542,
+    "Bihar_Bhagalpur": 0.6,
+    "Bihar_EastChamparan": 0.314,
+    "Bihar_Gopalganj": 0.291,
+    "Bihar_Katihar": 0.56,
+    "Bihar_Lakhisarai": 0.545,
+    "Bihar_Muzaffarpur": 0.183,
+    "Bihar_Patna": 0.556,
+    "Bihar_Samastipur": 0.571,
+    "Bihar_Saran": 0.367,
+    "Bihar_Sitamarhi": 0.28,
+    "Bihar_Supaul": 0.625,
+    "Bihar_Vaishali": 0.312,
+    "Bihar_WestChamparan": 0.333,
+    "Jharkhand_Jamtara": 0.0,
+    "Jharkhand_Palamu": 0.311,
+    "Jharkhand_Ranchi": 0.25,
+    "Jharkhand_Sahebganj": 0.316,
+    "UttarPradesh_Deoria": 0.332,
+    "UttarPradesh_Ghazipur": 0.267,
+    "UttarPradesh_Gorakhpur": 0.313,
+    "UttarPradesh_Varanasi": 0.441,
+    "WestBengal_Alipurduar": 0.226
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "host": "gpuNNN",
+ "job_id": "199951.cluster",
+ "llm": "/path/to/workdir/models/sarvam-m",
+ "llm_folder_digest": "349158920b45e6d363bb22b7dc3b1ba083ac5f845ab5cba6c67eb9c405f839ae",
+ "llm_parsed": 1429,
+ "prompt": "The English word \"{word}\" is used inside this {lang_plain} sentence spoken by a customer-service agent:\n{context}\n\nWrite \"{word}\" the way it is usually written in {lang} script when {lang_plain} speakers use it as an English loanword, so that a reader says it like an Indian English speaker. Reply with only that one {lang}-script word.",
+ "python": "/path/to/workdir/t1_omnivoice_lora/.venv-omni/bin/python",
+ "run_id": "wf_spell_01",
+ "seconds": 562.0,
+ "settings": "greedy, max_new_tokens 24, bf16, enable_thinking False, batch 48, left padding",
+ "words": 1449,
+ "xlit": "/path/to/workdir/member_b/models/indicxlit",
+ "xlit_seconds": 18.5
+}

@@ -1,0 +1,35 @@
+area,model,measure,estimate,appendixA_lo,appendixA_hi,second_lo,second_hi,old_lo,old_hi,status
+naturalness,UTMOS22,real_kathbath_hi,0.236854,0.179484,0.304977,,,0.174695,0.302676,recomputed
+naturalness,UTMOS22,real_lahaja_hi,0.126150,0.078545,0.180845,,,0.079296,0.181221,recomputed
+naturalness,UTMOS22,real_vaani_hi_hi,0.051455,0.025305,0.080188,,,0.024695,0.081033,recomputed
+naturalness,UTMOS22,real_kathbath_ta,0.200318,0.151529,0.256369,,,0.152229,0.254586,recomputed
+naturalness,UTMOS22,bz_tts_srcc_mean6,0.432540,0.070313,0.693584,,,0.070313,0.693584,recomputed
+naturalness,UTMOS22,bz_nat_auc_mean6,0.986772,0.969934,0.996806,,,0.968981,0.996759,recomputed
+naturalness,e31_raw,real_kathbath_hi,0.954272,0.928545,0.976009,,,0.928545,0.976009,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,e31_raw,real_lahaja_hi,0.925399,0.888545,0.956244,,,0.888545,0.956244,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,e31_raw,real_vaani_hi_hi,0.946620,0.918357,0.972160,,,0.918357,0.972160,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,e31_raw,real_kathbath_ta,0.817707,0.744904,0.883439,,,0.744904,0.883439,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,e31_raw,bz_tts_srcc_mean6,-0.282937,-0.664270,0.086942,,,-0.664270,0.086942,recomputed
+naturalness,e31_raw,bz_nat_auc_mean6,0.901286,0.874616,0.924134,,,0.874616,0.924134,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,E52,real_kathbath_hi,0.953568,0.908122,0.983521,,,0.908122,0.983521,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,E52,real_lahaja_hi,0.943427,0.898732,0.975258,,,0.898732,0.975258,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,E52,real_vaani_hi_hi,0.956103,0.926479,0.979953,,,0.926479,0.979953,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,E52,real_kathbath_ta,0.817452,0.741338,0.882675,,,0.741338,0.882675,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,E52,bz_tts_srcc_mean6,0.095238,-0.305689,0.450253,,,-0.305689,0.450253,recomputed
+naturalness,E52,bz_nat_auc_mean6,0.963743,0.944524,0.976925,,,0.944524,0.976925,"already Appendix A (copied, not recomputed: per-clip scores not stored)"
+naturalness,SSL-AASIST DF (first),real_kathbath_hi,0.889014,0.852770,0.923944,,,0.854600,0.923300,recomputed
+naturalness,SSL-AASIST DF (first),real_lahaja_hi,0.670704,0.603615,0.730329,,,0.606000,0.731100,recomputed
+naturalness,SSL-AASIST DF (first),real_vaani_hi_hi,0.614554,0.530986,0.695915,,,0.524000,0.696400,recomputed
+naturalness,SSL-AASIST DF (first),real_kathbath_ta,0.830318,0.766688,0.888089,,,0.770500,0.884200,recomputed
+naturalness,SSL-AASIST DF (first),blizzard_tts_sys_srcc_mean6,0.207143,-0.145422,0.527717,,,-0.151800,0.510200,recomputed
+naturalness,SSL-AASIST DF (first),blizzard_nat_auc_mean6,0.993793,0.982030,0.999769,,,0.983300,0.999900,recomputed
+speaker (item interval; second = speaker-cluster interval),campp+ecapa,top1,0.856115,0.816547,0.895683,0.760456,0.933333,0.760500,0.933300,recomputed
+speaker (item interval; second = speaker-cluster interval),wavlm_sv@raw,top1,0.428058,0.377698,0.489209,0.310078,0.541139,,,recomputed
+speaker (item interval; second = speaker-cluster interval),campp+ecapa,top1_Hindi,0.795322,0.730994,0.853801,0.651852,0.912371,0.651900,0.912400,recomputed
+speaker (item interval; second = speaker-cluster interval),wavlm_sv@raw,top1_Hindi,0.374269,0.304094,0.444444,0.230769,0.508475,,,recomputed
+speaker (item interval; second = speaker-cluster interval),campp+ecapa,top1_Tamil,0.953271,0.906542,0.990654,0.835165,1.000000,0.835200,1.000000,recomputed
+speaker (item interval; second = speaker-cluster interval),wavlm_sv@raw,top1_Tamil,0.514019,0.420561,0.607477,0.303571,0.686747,,,recomputed
+speaker (item interval; second = speaker-cluster interval),campp+ecapa,eer_all,0.019424,0.015158,0.024983,0.007992,0.032648,0.008000,0.032600,recomputed
+speaker (item interval; second = speaker-cluster interval),wavlm_sv@raw,eer_all,0.071896,0.063768,0.077148,0.058306,0.085549,,,recomputed
+speaker paired difference vs campp+ecapa,wavlm_sv@raw,top1,-0.428058,-0.485612,-0.363309,-0.543147,-0.331325,,,recomputed
+speaker paired difference vs campp+ecapa,wavlm_sv@raw,eer_all,0.052472,0.043466,0.058637,0.037414,0.067002,,,recomputed

@@ -1,0 +1,13 @@
+{
+  "gpus": 1,
+  "asr_workers": 8,
+  "beams": 10,
+  "smoke_clips": 96,
+  "replaces": [
+    "154119",
+    "154144"
+  ],
+  "submitted_unix": 1793900637.9391189,
+  "debug_job_id": "154432",
+  "job_id": "154433"
+}

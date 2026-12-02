@@ -1,0 +1,33 @@
+# Words for the part of the day around a clock time. meridiem: am/pm the word implies (empty: a spelling only used for
+# de-duplication). dedupe=1: a reading that starts with such a word drops it when the agent already wrote it before the time.
+# part: the part of the day the word names (morning, noon, afternoon, evening, night); a reader says the written part, and a night
+# word makes a small hour am (raat 2 baje = 2 am, said रात दो बजे).
+word	meridiem	dedupe	part
+afternoon	pm	1	afternoon
+dopahar	pm	1	afternoon
+evening	pm	1	evening
+iravu	pm	0	night
+kaalai	am	0	morning
+kalai	am	0	morning
+maalai	pm	0	evening
+madhiyam	pm	0	afternoon
+malai	pm	0	evening
+mathiyam	pm	0	afternoon
+morning	am	1	morning
+night	pm	1	night
+raat	pm	1	night
+shaam	pm	1	evening
+sham	pm	1	evening
+subah	am	1	morning
+दोपहर	pm	1	afternoon
+रात	pm	1	night
+शाम	pm	1	evening
+सवेरे	am	1	morning
+सुबह	am	1	morning
+இரவு	pm	1	night
+காலை	am	1	morning
+மதியம்	pm	1	afternoon
+மாலை	pm	1	evening
+subha		1	morning
+noon	pm	1	noon
+midnight	am	1	night

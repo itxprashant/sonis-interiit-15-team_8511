@@ -1,0 +1,569 @@
+{
+ "source": "outputs/ps_optional/s1_report.json (score.py s1): the S1 map's verdict per (reply language, written form, sound class)",
+ "table": [
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "ASP",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "ASP",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "ASP",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "ASP",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "ASP",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "ASP",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "ASP",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "ASPV",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "ASPV",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "ASPV",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "ASPV",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "ASPV",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "ASPV",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "ASPV",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "EO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "EO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "EO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "EO",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "EO",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "EO",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "EO",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "EO",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "LIQ:l-lx",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "LIQ:l-lx",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "LIQ:l-lx",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "LIQ:l-lx",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "LIQ:l-lx",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "LIQ:l-lx",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "LIQ:l-lx",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "LIQ:l-lx",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "LIQ:l-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "LIQ:l-zh",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "LIQ:l-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "LIQ:l-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "LIQ:l-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "LIQ:l-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "LIQ:l-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "LIQ:l-zh",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "LIQ:l-zh",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "LIQ:l-zh",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "LIQ:lx-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "LIQ:lx-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "LIQ:lx-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "LIQ:lx-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "LIQ:lx-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "LIQ:lx-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "LIQ:lx-zh",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "LIQ:lx-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "LIQ:lx-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "LIQ:lx-zh",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "NUK",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "RET",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "RET",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "RET",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "RET",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "RET",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "RET",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "RET",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "RET",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "RHO",
+   "verdict": "no control"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "VLEN",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "VLEN",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "VLEN",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "VLEN",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "VLEN",
+   "verdict": "partly"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "VLEN",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "VLEN",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "T0",
+   "cls": "VLEN",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "VLEN",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "VLEN",
+   "verdict": "partly"
+  },
+  {
+   "lang": "hi",
+   "form": "D",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L0",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "L1",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "hi",
+   "form": "T1",
+   "cls": "VOI",
+   "verdict": "no control"
+  },
+  {
+   "lang": "ta",
+   "form": "D",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "L0",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "L1",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T1",
+   "cls": "VOI",
+   "verdict": "controls"
+  },
+  {
+   "lang": "ta",
+   "form": "T2",
+   "cls": "VOI",
+   "verdict": "no control"
+  }
+ ]
+}

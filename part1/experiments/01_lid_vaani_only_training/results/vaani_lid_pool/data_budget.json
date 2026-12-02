@@ -1,0 +1,115 @@
+{
+  "pool": {
+    "clips": 287456,
+    "hours": 489.8
+  },
+  "old_pipeline_final": {
+    "clips": 199891,
+    "hours": 366.8
+  },
+  "duration_gate_removal_rate_where_checked": 0.0822,
+  "vaani_lid_s1_0.5": {
+    "kept_by_lid": {
+      "clips": 247192,
+      "hours": 418.9
+    },
+    "already_transcribed_and_kept": {
+      "clips": 176404,
+      "hours": 321.7
+    },
+    "kept_but_failed_duration_gate": {
+      "clips": 14749,
+      "hours": 6.9
+    },
+    "kept_but_never_processed (need duration gate + ASR)": {
+      "clips": 56039,
+      "hours": 90.3
+    },
+    "old_final_clips_now_dropped_as_hindi": {
+      "clips": 23487,
+      "hours": 45.1
+    },
+    "estimated_final_after_gate": {
+      "clips": 227838,
+      "hours": 404.6
+    }
+  },
+  "vaani_lid_s1_0.7": {
+    "kept_by_lid": {
+      "clips": 254991,
+      "hours": 428.7
+    },
+    "already_transcribed_and_kept": {
+      "clips": 180381,
+      "hours": 327.6
+    },
+    "kept_but_failed_duration_gate": {
+      "clips": 16105,
+      "hours": 7.6
+    },
+    "kept_but_never_processed (need duration gate + ASR)": {
+      "clips": 58505,
+      "hours": 93.6
+    },
+    "old_final_clips_now_dropped_as_hindi": {
+      "clips": 19510,
+      "hours": 39.2
+    },
+    "estimated_final_after_gate": {
+      "clips": 234078,
+      "hours": 413.5
+    }
+  },
+  "ref_v3_0.7": {
+    "kept_by_lid": {
+      "clips": 242406,
+      "hours": 403.7
+    },
+    "already_transcribed_and_kept": {
+      "clips": 173426,
+      "hours": 314.7
+    },
+    "kept_but_failed_duration_gate": {
+      "clips": 16397,
+      "hours": 7.7
+    },
+    "kept_but_never_processed (need duration gate + ASR)": {
+      "clips": 52583,
+      "hours": 81.4
+    },
+    "old_final_clips_now_dropped_as_hindi": {
+      "clips": 26465,
+      "hours": 52.1
+    },
+    "estimated_final_after_gate": {
+      "clips": 221688,
+      "hours": 389.4
+    }
+  },
+  "old_filter": {
+    "kept_by_lid": {
+      "clips": 217786,
+      "hours": 375.2
+    },
+    "already_transcribed_and_kept": {
+      "clips": 199891,
+      "hours": 366.8
+    },
+    "kept_but_failed_duration_gate": {
+      "clips": 17895,
+      "hours": 8.4
+    },
+    "kept_but_never_processed (need duration gate + ASR)": {
+      "clips": 0,
+      "hours": 0.0
+    },
+    "old_final_clips_now_dropped_as_hindi": {
+      "clips": 0,
+      "hours": 0.0
+    },
+    "estimated_final_after_gate": {
+      "clips": 199891,
+      "hours": 366.8
+    }
+  }
+}

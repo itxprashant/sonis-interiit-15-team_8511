@@ -1,0 +1,83 @@
+# How the alphabetic runs of a UPI handle or URL host are said. word: said as a word (matched as a prefix, in file order);
+# acronym: spelled letter by letter; split: whole label -> given spoken form.
+piece	kind	spoken
+phonepe	word	
+freecharge	word	
+mobikwik	word	
+airtel	word	
+amazon	word	
+paytm	word	
+federal	word	
+kotak	word	
+canara	word	
+union	word	
+indian	word	
+india	word	
+axis	word	
+bank	word	
+yes	word	
+pay	word	
+jio	word	
+slice	word	
+fam	word	
+cred	word	
+indus	word	
+ind	word	
+ok	word	
+abfspay	acronym	
+apl	acronym	
+au	acronym	
+axl	acronym	
+bob	acronym	
+boi	acronym	
+cbi	acronym	
+citi	acronym	
+cnrb	acronym	
+dbs	acronym	
+epfo	acronym	
+gst	acronym	
+hdfc	acronym	
+hdfc0	acronym	
+hsbc	acronym	
+ibl	acronym	
+icici	acronym	
+idbi	acronym	
+idfc	acronym	
+ikwik	acronym	
+iob	acronym	
+irctc	acronym	
+kvb	acronym	
+naviaxis	acronym	
+nsdl	acronym	
+pnb	acronym	
+psb	acronym	
+ptaxis	acronym	
+pthdfc	acronym	
+ptsbi	acronym	
+ptyes	acronym	
+pytm	acronym	
+rbl	acronym	
+sbi	acronym	
+sbin	acronym	
+sc	acronym	
+sliceaxis	acronym	
+ubi	acronym	
+uco	acronym	
+uidai	acronym	
+upi	acronym	
+utib	acronym	
+waaxis	acronym	
+wahdfcbank	acronym	
+waicici	acronym	
+wasbi	acronym	
+yapl	acronym	
+ybl	acronym	
+ybl0	acronym	
+gpay	split	G pay
+hdfcbank	split	H D F C bank
+okaxis	split	ok axis
+okhdfcbank	split	ok H D F C bank
+okicici	split	ok I C I C I
+oksbi	split	ok S B I
+phonepe	split	phone pe
+yesbank	split	yes bank

@@ -1,0 +1,49 @@
+language,scorer,measure,n_items,unit,estimate,lo,hi,old_lo,old_hi,width,old_width
+Hindi,current,one-error AUC,210,clip id,0.737857,0.712755,0.765329,0.713684,0.763904,0.052574,0.050221
+Hindi,p6,one-error AUC,210,clip id,0.962268,0.944512,0.976145,0.948343,0.976124,0.031633,0.027781
+Hindi,optionc,one-error AUC,210,clip id,0.981814,0.971463,0.989853,0.970822,0.989893,0.018390,0.019072
+Hindi,current,three-error AUC,210,clip id,0.959184,0.942222,0.975510,0.940261,0.977190,0.033288,0.036929
+Hindi,p6,three-error AUC,210,clip id,0.998980,0.997415,0.999909,0.996896,0.999932,0.002494,0.003036
+Hindi,optionc,three-error AUC,210,clip id,0.998163,0.995918,0.999705,0.994810,0.999794,0.003787,0.004984
+Hindi,current,paired win rate,210,clip id,0.964286,0.938095,0.985714,0.944705,0.983335,0.047619,0.038630
+Hindi,p6,paired win rate,210,clip id,0.976190,0.952381,0.995238,0.956731,0.990851,0.042857,0.034121
+Hindi,optionc,paired win rate,210,clip id,0.985714,0.969048,0.997619,0.971288,0.997642,0.028571,0.026353
+Hindi,current,word-ID accuracy,2101,word-ID item id,0.895288,0.881961,0.908139,0.877811,0.912257,0.026178,0.034446
+Hindi,p6,word-ID accuracy,2101,word-ID item id,0.921942,0.910995,0.932889,0.908294,0.934081,0.021894,0.025787
+Hindi,optionc,word-ID accuracy,2101,word-ID item id,0.939553,0.929557,0.949548,0.923465,0.952606,0.019990,0.029141
+Hindi,current,word-ID accuracy aspiration,187,word-ID item id,0.930481,0.890244,0.964497,,,0.074253,
+Hindi,p6,word-ID accuracy aspiration,187,word-ID item id,0.967914,0.940594,0.989474,,,0.048880,
+Hindi,optionc,word-ID accuracy aspiration,187,word-ID item id,0.967914,0.939086,0.989130,,,0.050044,
+Hindi,current,word-ID accuracy gemination,35,word-ID item id,0.714286,0.558824,0.866667,,,0.307843,
+Hindi,p6,word-ID accuracy gemination,35,word-ID item id,0.800000,0.666667,0.925000,,,0.258333,
+Hindi,optionc,word-ID accuracy gemination,35,word-ID item id,0.857143,0.731707,0.967742,,,0.236035,
+Hindi,current,word-ID accuracy length,1313,word-ID item id,0.920792,0.905011,0.934799,,,0.029788,
+Hindi,p6,word-ID accuracy length,1313,word-ID item id,0.952780,0.942149,0.964147,,,0.021998,
+Hindi,optionc,word-ID accuracy length,1313,word-ID item id,0.966489,0.956204,0.975739,,,0.019535,
+Hindi,current,word-ID accuracy nasal,460,word-ID item id,0.810870,0.772321,0.846652,,,0.074331,
+Hindi,p6,word-ID accuracy nasal,460,word-ID item id,0.815217,0.777533,0.846791,,,0.069258,
+Hindi,optionc,word-ID accuracy nasal,460,word-ID item id,0.847826,0.816206,0.879917,,,0.063712,
+Hindi,current,word-ID accuracy place,106,word-ID item id,0.943396,0.894737,0.982759,,,0.088022,
+Hindi,p6,word-ID accuracy place,106,word-ID item id,0.962264,0.923077,0.991525,,,0.068449,
+Hindi,optionc,word-ID accuracy place,106,word-ID item id,0.981132,0.951807,1.000000,,,0.048193,
+Tamil,current,one-error AUC,210,clip id,0.665556,0.647982,0.688118,0.642012,0.697581,0.040136,0.055569
+Tamil,p6,one-error AUC,210,clip id,0.928254,0.904127,0.952358,0.904779,0.951650,0.048231,0.046870
+Tamil,optionc,one-error AUC,210,clip id,0.867857,0.835091,0.895816,0.816868,0.910319,0.060726,0.093451
+Tamil,current,three-error AUC,210,clip id,0.898322,0.873016,0.923288,0.869185,0.930107,0.050272,0.060923
+Tamil,p6,three-error AUC,210,clip id,0.983991,0.965918,0.997755,0.970058,0.996901,0.031837,0.026842
+Tamil,optionc,three-error AUC,210,clip id,0.967177,0.951145,0.981565,0.943856,0.986186,0.030420,0.042330
+Tamil,current,paired win rate,210,clip id,0.933333,0.895238,0.966667,0.898551,0.962871,0.071429,0.064321
+Tamil,p6,paired win rate,210,clip id,0.957143,0.928571,0.980952,0.932031,0.980955,0.052381,0.048924
+Tamil,optionc,paired win rate,210,clip id,0.864286,0.823810,0.904762,0.818171,0.908035,0.080952,0.089864
+Tamil,current,word-ID accuracy,458,word-ID item id,0.840611,0.807860,0.873362,0.810525,0.868424,0.065502,0.057899
+Tamil,p6,word-ID accuracy,458,word-ID item id,0.831878,0.796943,0.864629,0.800874,0.863744,0.067686,0.062870
+Tamil,optionc,word-ID accuracy,458,word-ID item id,0.840611,0.807860,0.873362,0.810525,0.868424,0.065502,0.057899
+Tamil,current,word-ID accuracy gemination,141,word-ID item id,0.865248,0.806667,0.917241,,,0.110575,
+Tamil,p6,word-ID accuracy gemination,141,word-ID item id,0.843972,0.783582,0.902439,,,0.118857,
+Tamil,optionc,word-ID accuracy gemination,141,word-ID item id,0.865248,0.806667,0.917241,,,0.110575,
+Tamil,current,word-ID accuracy length,232,word-ID item id,0.896552,0.855932,0.933036,,,0.077104,
+Tamil,p6,word-ID accuracy length,232,word-ID item id,0.887931,0.844898,0.924171,,,0.079273,
+Tamil,optionc,word-ID accuracy length,232,word-ID item id,0.896552,0.855932,0.933036,,,0.077104,
+Tamil,current,word-ID accuracy place,85,word-ID item id,0.647059,0.542553,0.747126,,,0.204573,
+Tamil,p6,word-ID accuracy place,85,word-ID item id,0.658824,0.555556,0.761905,,,0.206349,
+Tamil,optionc,word-ID accuracy place,85,word-ID item id,0.647059,0.542553,0.747126,,,0.204573,

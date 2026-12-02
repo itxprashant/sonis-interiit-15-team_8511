@@ -1,0 +1,230 @@
+{
+ "BLOCK": {
+  "$t": [
+   3328,
+   3455
+  ]
+ },
+ "ENGLISH_MARKS": {
+  "approx": {
+   "$t": [
+    "about",
+    ""
+   ]
+  },
+  "gt": {
+   "$t": [
+    "more than",
+    ""
+   ]
+  },
+  "lt": {
+   "$t": [
+    "less than",
+    ""
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "plus minus",
+    ""
+   ]
+  }
+ },
+ "JOINS": {},
+ "MARKS": {
+  "approx": {
+   "$t": [
+    "ഏകദേശം",
+    ""
+   ]
+  }
+ },
+ "PARTS": {
+  "$m": [
+   [
+    1,
+    "morning"
+   ],
+   [
+    2,
+    "morning"
+   ],
+   [
+    4,
+    "morning"
+   ],
+   [
+    5,
+    "morning"
+   ],
+   [
+    6,
+    "morning"
+   ],
+   [
+    7,
+    "morning"
+   ],
+   [
+    8,
+    "morning"
+   ],
+   [
+    9,
+    "morning"
+   ],
+   [
+    10,
+    "morning"
+   ],
+   [
+    11,
+    "morning"
+   ],
+   [
+    12,
+    "morning"
+   ],
+   [
+    13,
+    "afternoon"
+   ],
+   [
+    14,
+    "afternoon"
+   ],
+   [
+    15,
+    "afternoon"
+   ],
+   [
+    16,
+    "afternoon"
+   ],
+   [
+    17,
+    "evening"
+   ],
+   [
+    20,
+    "night"
+   ],
+   [
+    21,
+    "night"
+   ],
+   [
+    22,
+    "night"
+   ],
+   [
+    23,
+    "night"
+   ]
+  ]
+ },
+ "PART_FIRST": [
+  "afternoon",
+  "morning",
+  "night"
+ ],
+ "WORDS": {
+  "_ap": {
+   "am": [
+    "എ എം",
+    "മുപ്പത് എ എം"
+   ],
+   "pm": [
+    "പി എം",
+    "മുപ്പത് പി എം",
+    "പിഎം"
+   ]
+  },
+  "_attr1": "ഒരു",
+  "_da": {
+   "$t": [
+    "്",
+    "ാം"
+   ]
+  },
+  "_hour_suffix": null,
+  "_qw": {
+   "mode": "number",
+   "votes": {
+    "digits": 11,
+    "number": 15
+   }
+  },
+  "code.plus": "പ്ലസ്",
+  "currency.EUR": "യൂറോ",
+  "currency.GBP": "പൗണ്ട്",
+  "currency.USD": "ഡോളർ",
+  "month.1": "ജനുവരി",
+  "month.10": "ഒക്ടോബർ",
+  "month.11": "നവംബർ",
+  "month.12": "ഡിസംബർ",
+  "month.2": "ഫെബ്രുവരി",
+  "month.3": "മാർച്ച്",
+  "month.4": "ഏപ്രിൽ",
+  "month.5": "മെയ്",
+  "month.6": "ജൂൺ",
+  "month.7": "ജൂലൈ",
+  "month.8": "ഓഗസ്റ്റ്",
+  "month.9": "സെപ്റ്റംബർ",
+  "part.afternoon": "ഉച്ചയ്ക്ക്",
+  "part.night": "രാത്രി",
+  "scale.billion": "ബില്യൺ",
+  "scale.hundred": "നൂറ്",
+  "scale.million": "പത്ത് ലക്ഷം",
+  "sheet.and_": "ഉം",
+  "sheet.clock_word": "മണി",
+  "sheet.crore": "കോടി",
+  "sheet.currency_major": "രൂപ",
+  "sheet.currency_minor": "പൈസ",
+  "sheet.date_noun": "തീയതി",
+  "sheet.decimal_point": "പോയിന്റ്",
+  "sheet.evening": "വൈകുന്നേരം",
+  "sheet.half": "അര",
+  "sheet.lakh": "ലക്ഷം",
+  "sheet.minus": "മൈനസ്",
+  "sheet.morning": "രാവിലെ",
+  "sheet.night_word": "രാത്രി",
+  "sheet.one_and_half": "ഒന്നര",
+  "sheet.ordinal_5": "അഞ്ചാം",
+  "sheet.per_annum_amount": "ഒരു വർഷത്തേക്ക്",
+  "sheet.per_annum_pct": "പ്രതിവർഷം",
+  "sheet.percent": "ശതമാനം",
+  "sheet.plus": "പ്ലസ്",
+  "sheet.range_close": "വരെ",
+  "sheet.range_to": "ഇടയിൽ",
+  "sheet.thousand": "ആയിരം",
+  "sheet.two_and_half": "രണ്ടര",
+  "unit.cm": "സെന്റിമീറ്റർ",
+  "unit.day": "ദിവസങ്ങൾ",
+  "unit.g": "ഗ്രാം",
+  "unit.hour": "മണിക്കൂർ",
+  "unit.kg": "കിലോഗ്രാം",
+  "unit.km": "കിലോമീറ്റർ",
+  "unit.l": "ലിറ്റർ",
+  "unit.m": "മീറ്റർ",
+  "unit.minute": "മിനിറ്റ്",
+  "unit.month": "മാസം",
+  "unit.second": "സെക്കൻഡ്",
+  "unit.year": "വർഷം",
+  "weekday.1": "തിങ്കളാഴ്ച",
+  "weekday.2": "ചൊവ്വാഴ്ച",
+  "weekday.3": "ബുധനാഴ്ച",
+  "weekday.4": "വ്യാഴാഴ്ച",
+  "weekday.5": "വെള്ളി",
+  "weekday.6": "ശനി",
+  "weekday.7": "ഞായറാഴ്ച",
+  "word.half_past": "കാൽ",
+  "word.minutes": "മിനിറ്റ്",
+  "word.quarter_past": "കാൽ മണി കഴിഞ്ഞ്",
+  "word.quarter_to": "കാൽ"
+ },
+ "YEAR": {
+  "20": "cardinal"
+ }
+}

@@ -1,0 +1,7 @@
+# Spoken form of the four amount scales per language, and their value.
+scale	hi	en	ta	value	te
+lakh	लाख	lakh	லட்சம்	100000	లక్ష
+crore	करोड़	crore	கோடி	10000000	కోటి
+million	मिलियन	million	மில்லியன்	1000000	మిలియన్
+billion	बिलियन	billion	பில்லியன்	1000000000	బిలియన్
+lakh crore	लाख करोड़	lakh crore	லட்சம் கோடி	1000000000000	లక్ష కోట్లు

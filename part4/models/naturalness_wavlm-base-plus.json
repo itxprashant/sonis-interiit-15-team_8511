@@ -1,0 +1,7 @@
+{
+  "encoder": "microsoft/wavlm-base-plus",
+  "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+  "layer": 1,
+  "alpha": 1000.0,
+  "trained_on": "ai4bharat/MANGO@4626e0c7 hindi+tamil MUSHRA, all 1000 clips"
+}

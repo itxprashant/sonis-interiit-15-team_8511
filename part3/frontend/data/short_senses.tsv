@@ -1,0 +1,31 @@
+# Short forms with several meanings that MuRIL picks between (frontend/planner/sense_mlm.py).
+# One row per meaning; key = the form lower-cased without its dot (a plural `secs` / `mins` finds `sec` / `min`);
+# spellings = the written forms tried in the reply (`|`), the best-scoring one is written. The 9 families and their
+# meanings are dev-S's (eval/data/senses_probe), the set the choice was measured on (frontend/experiments/short_sense_rerank).
+# A family not here stays with the rules (rules/lib/readers.star short_sense_reader, planner D13).
+# Dr. has no `dear` row (removed 2 Dec, Member A): a model reading "Dr. Name" as "Dear Name" is worse than any other miss.
+key	sense	spellings
+dr	doctor	doctor
+dr	debit	debit
+dr	drive	drive
+st	saint	saint
+st	street	street
+st	station	station
+dt	dated	dated
+dt	district	district
+cr	credit	credit
+cr	crore	crore
+sec	second	second|seconds
+sec	secretary	secretary
+sec	section	section
+sec	sector	sector
+pt	pandit	pandit
+pt	patient	patient
+pt	point	point
+col	colonel	colonel
+col	colony	colony
+col	column	column
+sr	senior	senior
+sr	serial	serial
+min	minimum	minimum
+min	minutes	minute|minutes

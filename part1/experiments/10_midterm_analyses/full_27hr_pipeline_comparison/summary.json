@@ -1,0 +1,79 @@
+{
+  "baseline_csv": "dataset/ASR_CORE_27HRS_BHOJPURI_per_clip_wer_cer.csv",
+  "baseline_scored_clips": 14249,
+  "baseline_all": {
+    "clips": 14249,
+    "wer": 0.33470128504118946,
+    "cer": 0.12468961675447278,
+    "exact_fraction": 0.045687416660818304
+  },
+  "baseline_after_duration": {
+    "clips": 13139,
+    "wer": 0.33334956872885707,
+    "cer": 0.12368326677486217,
+    "exact_fraction": 0.03706522566405358
+  },
+  "baseline_after_snr": {
+    "clips": 6058,
+    "wer": 0.3378646547344,
+    "cer": 0.12335780926242519,
+    "exact_fraction": 0.03582040277319247
+  },
+  "baseline_after_lid": {
+    "clips": 5586,
+    "wer": 0.3337828239678014,
+    "cer": 0.1210655626251307,
+    "exact_fraction": 0.03544575725026853
+  },
+  "pipeline_on_same_kept_clips": {
+    "clips": 5586,
+    "wer": 0.32938742318342307,
+    "cer": 0.11996136479789195,
+    "exact_fraction": 0.034371643394199784
+  },
+  "baseline_by_filter_outcome": {
+    "duration_removed": {
+      "clips": 1110,
+      "wer": 0.38447741725093754,
+      "cer": 0.16386654046379556,
+      "exact_fraction": 0.14774774774774774
+    },
+    "lid_hindi_removed": {
+      "clips": 472,
+      "wer": 0.39321608040201006,
+      "cer": 0.15445034502496263,
+      "exact_fraction": 0.04025423728813559
+    },
+    "pipeline_kept": {
+      "clips": 5586,
+      "wer": 0.3337828239678014,
+      "cer": 0.1210655626251307,
+      "exact_fraction": 0.03544575725026853
+    },
+    "snr_removed": {
+      "clips": 7081,
+      "wer": 0.3294742991615446,
+      "cer": 0.1239649896711592,
+      "exact_fraction": 0.03813020759779692
+    }
+  },
+  "matched_reference_mismatches_after_light_normalization": 0,
+  "matched_hypotheses_equal_after_light_normalization": 2381,
+  "matched_word_edit_counts": {
+    "baseline": {
+      "sub": 26659,
+      "del": 3056,
+      "ins": 2711
+    },
+    "pipeline": {
+      "sub": 26123,
+      "del": 3357,
+      "ins": 2519
+    }
+  },
+  "word_error_clip_outcomes": {
+    "tied": 3468,
+    "worse": 941,
+    "improved": 1177
+  }
+}

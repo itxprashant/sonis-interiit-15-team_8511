@@ -1,0 +1,258 @@
+{
+ "BLOCK": {
+  "$t": [
+   2304,
+   2431
+  ]
+ },
+ "ENGLISH_MARKS": {
+  "approx": {
+   "$t": [
+    "about",
+    ""
+   ]
+  },
+  "gt": {
+   "$t": [
+    "more than",
+    ""
+   ]
+  },
+  "lt": {
+   "$t": [
+    "less than",
+    ""
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "plus minus",
+    ""
+   ]
+  }
+ },
+ "JOINS": {},
+ "MARKS": {
+  "approx": {
+   "$t": [
+    "लगभग",
+    ""
+   ]
+  },
+  "gt": {
+   "$t": [
+    "",
+    "से अधिक"
+   ]
+  },
+  "lt": {
+   "$t": [
+    "",
+    "से कम"
+   ]
+  },
+  "plus_minus": {
+   "$t": [
+    "प्लस माइनस",
+    ""
+   ]
+  }
+ },
+ "PARTS": {
+  "$m": [
+   [
+    0,
+    "night"
+   ],
+   [
+    1,
+    "morning"
+   ],
+   [
+    2,
+    "night"
+   ],
+   [
+    4,
+    "morning"
+   ],
+   [
+    5,
+    "evening"
+   ],
+   [
+    6,
+    "morning"
+   ],
+   [
+    7,
+    "morning"
+   ],
+   [
+    8,
+    "morning"
+   ],
+   [
+    9,
+    "morning"
+   ],
+   [
+    10,
+    "morning"
+   ],
+   [
+    11,
+    "morning"
+   ],
+   [
+    12,
+    "afternoon"
+   ],
+   [
+    13,
+    "afternoon"
+   ],
+   [
+    14,
+    "afternoon"
+   ],
+   [
+    15,
+    "afternoon"
+   ],
+   [
+    16,
+    "evening"
+   ],
+   [
+    17,
+    "evening"
+   ],
+   [
+    18,
+    "evening"
+   ],
+   [
+    19,
+    "evening"
+   ],
+   [
+    20,
+    "evening"
+   ],
+   [
+    21,
+    "morning"
+   ],
+   [
+    22,
+    "evening"
+   ],
+   [
+    23,
+    "night"
+   ]
+  ]
+ },
+ "PART_FIRST": [
+  "night"
+ ],
+ "WORDS": {
+  "_ap": {
+   "am": [
+    "ए एम",
+    "ऐ एम"
+   ],
+   "pm": [
+    "पी एम",
+    "पीएम"
+   ]
+  },
+  "_attr1": null,
+  "_da": {
+   "$t": [
+    "",
+    "वीं"
+   ]
+  },
+  "_hour_suffix": null,
+  "_qw": {
+   "mode": "digits",
+   "votes": {
+    "digits": 54,
+    "number": 12
+   }
+  },
+  "code.plus": "प्लस",
+  "currency.EUR": "यूरो",
+  "currency.GBP": "पाउंड",
+  "currency.USD": "डॉलर",
+  "month.1": "जनवरी",
+  "month.10": "अक्टूबर",
+  "month.11": "नवंबर",
+  "month.12": "दिसंबर",
+  "month.2": "फ़रवरी",
+  "month.3": "मार्च",
+  "month.4": "अप्रैल",
+  "month.5": "मई",
+  "month.6": "जून",
+  "month.7": "जुलाई",
+  "month.8": "अगस्त",
+  "month.9": "सितंबर",
+  "part.afternoon": "दोपहर",
+  "part.night": "रात",
+  "scale.billion": "अरब",
+  "scale.hundred": "सौ",
+  "scale.million": "दस लाख",
+  "sheet.and_": "और",
+  "sheet.clock_word": "बजे",
+  "sheet.crore": "करोड़",
+  "sheet.currency_major": "रुपये",
+  "sheet.currency_minor": "पैसे",
+  "sheet.date_noun": "तारीख",
+  "sheet.decimal_point": "दशमलव",
+  "sheet.evening": "शाम",
+  "sheet.half": "आधा",
+  "sheet.lakh": "लाख",
+  "sheet.minus": "माइनस",
+  "sheet.morning": "सुबह",
+  "sheet.night_word": "रात",
+  "sheet.one_and_half": "डेढ़",
+  "sheet.ordinal_5": "पाँचवाँ",
+  "sheet.per_annum_amount": "प्रति वर्ष",
+  "sheet.per_annum_pct": "प्रति वर्ष",
+  "sheet.percent": "प्रतिशत",
+  "sheet.plus": "प्लस",
+  "sheet.range_close": "तक",
+  "sheet.range_to": "से",
+  "sheet.thousand": "हज़ार",
+  "sheet.two_and_half": "ढाई",
+  "unit.cm": "सेंटीमीटर",
+  "unit.day": "दिन",
+  "unit.g": "ग्राम",
+  "unit.hour": "घंटे",
+  "unit.kg": "किलोग्राम",
+  "unit.km": "किलोमीटर",
+  "unit.l": "लीटर",
+  "unit.m": "मीटर",
+  "unit.minute": "मिनट",
+  "unit.month": "महीने",
+  "unit.second": "सेकंड",
+  "unit.year": "साल",
+  "weekday.1": "सोमवार",
+  "weekday.2": "मंगलवार",
+  "weekday.3": "बुधवार",
+  "weekday.4": "गुरुवार",
+  "weekday.5": "शुक्रवार",
+  "weekday.6": "शनिवार",
+  "weekday.7": "रविवार",
+  "word.half_past": "साढ़े",
+  "word.minutes": "मिनट",
+  "word.quarter_past": "सवा",
+  "word.quarter_to": "पौने"
+ },
+ "YEAR": {
+  "19": "hundreds",
+  "20": "cardinal"
+ }
+}

@@ -1,0 +1,5 @@
+{
+  "status": "cancelled",
+  "revision": "cancelled-switch-to-local",
+  "reason": "User moved download and training to local RTX 4060; no checkpoint download completed on the cluster."
+}

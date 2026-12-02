@@ -1,0 +1,80 @@
+ta-en3
+உங்க vehicle TN 09 CQ 0007-க்கு fitness certificate நவம்பர் 30-ஆம் தேதி expire ஆகுது. RTO Chennai South-ல காலை 10 மணி முதல் மதியம் 1 மணி வரை renewal பண்ணலாம்; fee ₹1,000, late fine ₹50/day.
+
+
+ta-en:5
+it is not saying what is happenening to the train it is saying smtg like the train number <no>, at time<time>, name<name>, from egmore  will.
+it doesnt say that it will start if that is what we are expecting it to write
+
+
+ta-en:6
+works ig but the framing is not very natural (the placement of the subject verb and the object)
+
+
+ta-en:7
+all fine but feels like talking in points rather than a natural conversation
+
+ta-en:8
+Kavitha madam, உங்க order #TN-88213 (iPhone 15 128GB) 2-3 நாள்ல deliver ஆகும், Nov 7, 7 PM-க்கு முன்னாடி. EMI ₹2,999 x 12 months, no cost. Tracking link dlvr.in/k7Qz9.
+should be
+Kavitha madam, உங்க order #TN-88213 (iPhone 15 128GB) 2-3 நாள்ல deliver ஆகிடும், Nov 7, 7 PM-க்கு முன்னாடி. EMI ₹2,999 x 12 months, no cost. Tracking link dlvr.in/k7Qz9.
+
+
+ta-en:9
+seems fine but seems like talking in points
+
+
+ta-en:11 also same as above, not sure if that is expected
+
+
+ta-en14: ஜான் பீட்டர் சார், உங்க appointment Dr. Fathima Rizwana-கிட்ட பி.ப 3.30-க்கு. Token 14, OP fee ௹300, senior citizen 20% off போட்டா ₹240. Hospital landline 0422-234 5678.
+there should be some fillers between token and 14 as well as Op fee and rs 300.
+
+
+ta-en15:
+journey 7:45 hrs, 462 km. Seat 2B window side. Fare ₹689 incl. GST, cancellation 1 மணி நேரம் முன்னாடி வரை free.
+should be some fillers in between everyone to make it seem coherant
+
+ta-en17:
+should be:
+Mr. Jose Kutty (DOB 12-03-1958), உங்க report ready. Hb 11.2 g/dL, HbA1c 7.8%, Vitamin D 18 ng/mL, creatinine 1.1. Report ID LAB-2026-11-00417; 2 வாரத்துல திருப்பி பாருங்க.
+
+ta-en18:
+உங்க flat-க்கு ₹1.25 கோடி quote வந்திருக்கு; registration 7.5 லட்சம், maintenance ₹4.50/sq.ft. Loan 85% வரை, EMI ரூ.78,900. 98840 00123-ல கூப்பிடுங்க.
+it just says call the number, should ideally say smtg like call the number to get more information or smtg if it is expected
+
+
+ta-en19:
+ஜனவரி 5-ஆம் தேதி முதல் 3வது floor OPD மூடியிருக்கும்; Dr. Benjamin Franklin-ஓட consultation பிப்ரவரி 2 முதல் 1ஆம் மாடி, room 12-ல. Appointment 044-2829 1000-ல, fee ₹400 முதல்.
+the first sentence ending seems abrupt
+and the second sentence is also not making sense properly
+
+
+
+ta-en:20:
+seems like talking in points but rest fine
+
+
+
+ta-en24:
+not internally consistent, says 6 items and then says 2 biriyanis and 1 pepsi
+
+
+ta-en:27
+feels like taklig in points
+
+
+ta-en:30
+first sentence's ending is very abrupt
+
+
+
+ta-en:36
+Round 6 result: நீங்க 41 moves-ல draw பண்ணிட்டீங்க. Black-ஓட Nf3+ க்கு அப்புறம் repetition (ஆகிடும் / ஆகிடுச்சு). Rating 1623-ல இருந்து 1619 (-4) குறைஞ்சிடுச்சு. நாளைக்கு round 7 காலை 9.30க்கு, board 18ல, FIDE 25092340. Time control 90+30.
+
+the endings are all abrupt
+should be smtg like what i had edited above
+
+
+ta-en41:
+பயணிகள் கவனத்திற்கு: ரயில் எண் 12634 Kanyakumari Express, platform எண் 3-க்கு பதிலா 11-ல வரும், 40 நிமிஷம் தாமதம் ஆயிருக்கு, expected 18:25. Coaches S1-S4 முன்பக்கம். தொலைந்த சிறுவன் Dinesh-ஓட பெற்றோர் enquiry counter 1-க்கு வரவும். நன்றி.

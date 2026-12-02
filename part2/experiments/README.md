@@ -1,0 +1,45 @@
+# experiments/ — what was tried for Part 2, and what came of it
+
+> Each experiment keeps its code (copied with paths and names removed, not rewritten, so it does not run from this
+> repository as is) and its notes (`README.md`). Audio, scores, transcripts, listening pages and checkpoints are not
+> included. The final pipeline is in `../src/`; its evaluation code is `../src/evaluation/`. All measures are automatic
+> (UTMOSv2 and the Part 4 evaluator's scores are PREDICTED); "chosen by listening" means the team listened to the
+> outputs, not that a listening test was run. Phases: 01-08 round 1 and the zero-shot bank, 10-18 round-2 / round-3
+> training and inference pilots, 20-30 the final pipeline's post-processing, enrollment stages and evaluation, 31 the
+> optional emotion mode (its trained weights are in S3; see its README).
+
+| Folder | What was tried | Outcome | In the final pipeline? |
+|---|---|---|---|
+| `01_round1_cascade_candidates/` | Untrained OmniVoice + Seed-VC cascade candidates on v3 (zero-shot, native donor alone, output-side conversion, VC control, converted native prompt, enrollment + converted native prompt "pvc_mix"); language-contrastive guidance; voice-bank pilot on one enrollee | The enrollment + converted-native prompt (pvc_mix) kept the enrolled voice better than the converted native clips alone; chosen as the round-1 design. The guidance sweep was never scored | No (superseded; the prompt-side cascade idea kept) |
+| `02_round1_training/` | OmniVoice LoRA + soft prompts on converted prompts (A-full) vs control with real prompts (A-cp0); Seed-VC fine-tunes B-ws vs B-it | Converted prompts added nativeness over real prompts; soft-prompt drift led to prompt weight decay in round 2. B-ws kept the words, B-it lost them | No (retrained later; the B-ws line continued) |
+| `03_emotion_softprompt_arm/` | Soft prompts only, trained on emotion-matched Rasa donor prompts (LLM emotion labels) | No measurable benefit; voice moved away from the enrollee | No |
+| `04_f5_tts_swaps/` | IndicF5, Dhee-IndicF5, SPRING_F5 in place of OmniVoice (plus EZ-VC as converter); 45 listening items | No F5 model justified switching; OmniVoice and Seed-VC stay | No (the 7.5 s word-cut prompt recipe was reused) |
+| `05_bhojpuri_continuation_round1/` | Round-1 models +10k steps with the Part 1 baseline manifest | No measurable Bhojpuri gain; training with the full Part 1 pipeline manifest from the start (round 2) did clearly better | No |
+| `06_zero_shot_codebook_bank/` | Retrieve the donor from a native bank (centred ECAPA) vs random bank donor vs IndicTTS artist | Nearest donor kept more of the voice than a random bank donor; centred ECAPA chosen as the ranking embedding | Yes, modified (retrieval, same-person guard, centred ECAPA; bank rebuilt with a quality floor) |
+| `07_codebook_independent_training/` | OmniVoice trained with random pool donors; bank only at inference | Close to bank-trained; the bank-trained (GOP-loss) lineage was continued | No |
+| `08_farthest_point_bank/` | Farthest-point bank in the Part 4 embedder space, with UTMOS + CER filters | Failed its pre-registered bar in both systems | No |
+| `10_codebook_trained_cascade_arms/` | Round 2: OmniVoice trained from base with retrieved nearest bank donors (A-nn) vs random donors (A-rand); retrieval at training and at inference; v4b, 720 items | Nearest-donor retrieval at inference helped; the A-nn pairs were kept for every later model | Partly: nearest-donor retrieval and the A-nn pairs are in the final adapter's lineage |
+| `12_seedvc_round2_arms/` | Seed-VC continued 8k steps: whisper-small content (B-ws) vs indic-transcribe content (B-it); 138 dev conversions | B-ws had the lowest CER in every language | Yes (B-ws ema-8000) |
+| `13_guidance_blend_vs_joined_prompt/` | Two-branch guidance blend (lambda 0.33 / 0.5 / 1) vs one joined prompt | The blend moved the trained model's voice away from the enrollee; joined prompt chosen at the end (see 23) | No (the joined prompt is final) |
+| `14_gop_loss/` | Token-domain GOP loss (A-gop): a frozen recogniser that reads codec tokens, weight 0.1 | The recogniser reads the tokens; no measurable overall effect, small Bhojpuri intelligibility gain | Yes: its checkpoint 30000 is the shipped final adapter |
+| `15_separate_guidance/` | Separate weights for text / voice / donor guidance; dev24 grid plus v4b confirmation | No setting passed the dev24 bar; frozen for a while, then replaced by the joined prompt | No |
+| `16_adapter_blend_back/` | LoRA scale beta 0 / 0.25 / 0.5 / 0.75 vs 1; round-3 checks at 1.0 | Beta 0.75 passed its bar on dev24 and held on v4b; beta 1.0 confirmed worse in round 3 | Yes (beta 0.75) |
+| `17_best_of_8/` | Best-of-8 picked by non-judge scorers (Indic ASR CER + CAM++) | Not finished; dropped for time and because the guidelines on picking between generations are unclear | No |
+| `18_round3_continuation/` | Runs c1-c6: conversational / long targets, warm start vs base, with vs without GOP | Per-pair choices at about the chance rate, so one model for all pairs; after listening the round-2 GOP adapter was kept | No |
+| `20_long_text_bridge/` | Long texts: one call (v1) vs phrase chunks <= 10 s cut at punctuation (v2), chunks + slower speed on number-heavy chunks (v3), 6 s / 4 s chunks, halved pauses | v2 frozen; v3 worse and dropped; 10 s kept; pauses halved to 0.25 / 0.15 / 0.075 s after listening | Yes (v2, halved pauses) |
+| `21_smooth_join_variants/` | Smooth join of chunks, v1-v5, and a re-join prototype | Room tone removed the background dropouts; word-timestamp-only cuts clipped speech; v4 chosen by listening | Yes (v4) |
+| `22_chunk_alignment_pitch/` | Moving each chunk's loudness, spectrum and pitch toward the clip average | Loudness and timbre spread between chunks reduced; pitch shifting sounded noisy | Loudness + spectrum yes; pitch no |
+| `23_joined_prompt_vs_blend/` | Guidance blend vs joined prompt (uncut 17-32 s; cut to <= 7.5 s per part); converted donor alone as prompt | Cut joined prompt read long sentences at least as well; chosen by listening | Yes (cut joined prompt) |
+| `24_enrollment_denoising_step0/` | DeepFilterNet 3 on the enrollment (1,200 items, 36 enrollees, CI over enrollees); output denoising as a side variant | Enrollment noise reduced; kept after listening; cluster run matches the shipped files | Yes (enrollment only) |
+| `25_enrollment_loudness_stage/` | Phrase, event and make-up loudness stages | Overall loudness restored in every file; the final code reproduces the as-run outputs bit for bit | Yes |
+| `26_emotion_joint_b1/` | A team member's emotion TTS with an LLM emotion router (232 items) | Rejected after listening; no automatic measure run | No |
+| `27_delivery_analyses/` | Question pitch, fillers, speed control, tone, conversational-style probe | Speed controllable (the `--speed` option); question pitch and tone reported as limits; conversational-style finding led to round 3 | No (analysis; led to round 3) |
+| `28_final_pipeline_v4b_evaluation/` | The final pipeline with the round-3 c3 50k adapter (denoised enrollment, joined prompt) vs the previous blend final and an old-weights run, v4b 720 items | The joined prompt and step 0 kept on the strength of listening | The pipeline is final; the adapter evaluated here (c3) was later replaced by the round-2 GOP adapter |
+| `29_prompt_text_fix/` | Prompt text = a transcript of exactly the prompt audio (indic ASR on the cut enrollment, bank text of whole donor clips, chars/s guard) instead of Whisper's words of every cut part | Removed a Tamil failure (Whisper loop -> output 0.38x long); Tamil CER 0.200 -> 0.147; approved by listening | Yes |
+| `30_metric_check_and_prompt_split/` | Why speaker / naturalness measures favour zero-shot: zero-shot outputs through our denoiser, naturalness-scorer variants; ablation enrollee 10 s + donor 5 s | e31_raw gap = scorer rewarding noise; part of the speaker gap too, the rest a real prompt-split trade-off; 10 + 5 s raised similarity but was rejected by listening | No (analysis; ablation rejected) |
+| `31_emotion_lora_ea4/` | Emotion mode on the shipped generator: an emotion LoRA plus the Joint B1 conditioner and planner, retrained on top of the frozen final generator (EA4B in predicted mode, EA4H in tag mode); 72-pair emotion panel; weights in S3 | Emotion heard by an independent recogniser: emotion2vec+ names the requested emotion in 50 % of pairs (zero-shot 17 %) for EA4B, at ECAPA -0.04 and CER no worse; EA4H is milder (28 %) with no voice cost. The first benchmark had run the deltas on the c3 generator, so they were re-measured on the shipped one. No listening test | No (optional direction) |
+
+Known limits of this archive: measurements quoted in 02, 05, 08, 10-18 and 28 come from the round-2 evaluation code
+(Appendix A bootstrap with seed 0 but its own measure keys, or a plain percentile bootstrap where the folder says so),
+not from `../src/evaluation/`; the copied entry points do not call the shared seeding helper (their seeds are the ones
+written in each script).

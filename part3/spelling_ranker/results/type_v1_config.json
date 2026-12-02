@@ -1,0 +1,63 @@
+{
+ "mode": "train",
+ "tagger_dir": "/path/to/workdir/member_b/rime-train/out/models/v1/models/V2_s1234",
+ "out_dir": "/path/to/workdir/member_b/ranker_head/out/type_v1",
+ "train": [
+  "/path/to/workdir/member_b/ranker_head/type_choice/choices_train.jsonl"
+ ],
+ "dev": [
+  "/path/to/workdir/member_b/ranker_head/type_choice/choices_heldout.jsonl"
+ ],
+ "steps": 5000,
+ "bs": 64,
+ "lr": 0.0002,
+ "rank": 16,
+ "cap": 0,
+ "dev_cap": 5000,
+ "group": "group",
+ "pll": null,
+ "eval_every": 1000,
+ "log": [
+  {
+   "step": 1000,
+   "n": 550,
+   "ranker": 79.82,
+   "chance": 45.48,
+   "first": 77.82,
+   "n_first": 550
+  },
+  {
+   "step": 2000,
+   "n": 550,
+   "ranker": 77.64,
+   "chance": 45.48,
+   "first": 77.82,
+   "n_first": 550
+  },
+  {
+   "step": 3000,
+   "n": 550,
+   "ranker": 79.82,
+   "chance": 45.48,
+   "first": 77.82,
+   "n_first": 550
+  },
+  {
+   "step": 4000,
+   "n": 550,
+   "ranker": 79.45,
+   "chance": 45.48,
+   "first": 77.82,
+   "n_first": 550
+  },
+  {
+   "step": 5000,
+   "n": 550,
+   "ranker": 79.64,
+   "chance": 45.48,
+   "first": 77.82,
+   "n_first": 550
+  }
+ ],
+ "seconds": 292
+}

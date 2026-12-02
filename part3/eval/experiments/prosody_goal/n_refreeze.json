@@ -1,0 +1,1068 @@
+{
+ "hi_n1": {
+  "dropped": [],
+  "ids": [
+   "v5:he02",
+   "v5:he02~st",
+   "v5:he11",
+   "v5:he11~st",
+   "v5:he_mid1",
+   "v5:he_mid1~st",
+   "v6:hf03",
+   "v6:hf03~st",
+   "v6:hf11",
+   "v6:hf11~st",
+   "v7:hg11",
+   "v7:hg11~st",
+   "v8:hh11",
+   "v8:hh11~st",
+   "v9:hj11",
+   "v9:hj11~st",
+   "v10:hk11",
+   "v10:hk11~st",
+   "v11:hl11",
+   "v11:hl11~st",
+   "v12:hm11",
+   "v12:hm11~st",
+   "v13:hn11",
+   "v13:hn11~st",
+   "v13:hn_mid6",
+   "v13:hn_mid6~st",
+   "v14:ho11",
+   "v14:ho11~st",
+   "v14:ho_mid6",
+   "v14:ho_mid6~st",
+   "v1:hi04q",
+   "v1:hi04q~st",
+   "v1:hi12",
+   "v1:hi12~st",
+   "v2:hb04",
+   "v2:hb04~st",
+   "v2:hb11",
+   "v2:hb11~st",
+   "v2:hb11c",
+   "v2:hb11c~st"
+  ],
+  "kept": 40
+ },
+ "hi_n2": {
+  "dropped": [],
+  "ids": [
+   "v1:hi02",
+   "v2:hb02",
+   "v2:hb07",
+   "v2:hb10",
+   "v3:hc05",
+   "v3:hc09",
+   "v4:hd02",
+   "v4:hd03",
+   "v4:hd04",
+   "v4:hd05",
+   "v4:hd06",
+   "v4:hd07",
+   "v4:hd08",
+   "v4:hd14",
+   "v4:hd15",
+   "v4:hd16"
+  ],
+  "kept": 16
+ },
+ "hi_n4": {
+  "dropped": [],
+  "ids": [
+   "v1:hi01",
+   "v1:hi02",
+   "v1:hi03",
+   "v1:hi04q",
+   "v1:hi04s",
+   "v1:hi05",
+   "v1:hi06",
+   "v1:hi07",
+   "v1:hi08",
+   "v1:hi09",
+   "v1:hi10",
+   "v1:hi11",
+   "v1:hi12",
+   "v2:hb01",
+   "v2:hb02",
+   "v2:hb03",
+   "v2:hb04",
+   "v2:hb05",
+   "v2:hb06",
+   "v2:hb07",
+   "v2:hb08",
+   "v2:hb09",
+   "v2:hb10",
+   "v2:hb11",
+   "v2:hb12",
+   "v3:hc01",
+   "v3:hc02",
+   "v3:hc03",
+   "v3:hc04",
+   "v3:hc05",
+   "v1:hi_mid1",
+   "v1:hi_mid2",
+   "v1:hi_mid3",
+   "v2:hb_mid1",
+   "v2:hb_mid2",
+   "v2:hb_mid3"
+  ],
+  "kept": 36
+ },
+ "ta_n1": {
+  "dropped": [
+   {
+    "id": "v5:te01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/02/2027"
+   },
+   {
+    "id": "v5:te02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 30/06/2027"
+   },
+   {
+    "id": "v5:te05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/12/2026"
+   },
+   {
+    "id": "v6:tf02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/03/2027"
+   },
+   {
+    "id": "v6:tf03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/08/2027"
+   },
+   {
+    "id": "v6:tf05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 21/01/2027"
+   },
+   {
+    "id": "v6:tf13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 28/02/2027"
+   },
+   {
+    "id": "v6:tf16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/04/2027"
+   },
+   {
+    "id": "v7:tg01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/03/2027"
+   },
+   {
+    "id": "v7:tg03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/04/2027"
+   },
+   {
+    "id": "v7:tg05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/02/2027"
+   },
+   {
+    "id": "v7:tg13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 31/01/2027"
+   },
+   {
+    "id": "v7:tg16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/05/2027"
+   },
+   {
+    "id": "v8:th01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 16/12/2026"
+   },
+   {
+    "id": "v8:th03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 19/03/2027"
+   },
+   {
+    "id": "v8:th05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 02/12/2026"
+   },
+   {
+    "id": "v8:th13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 13/04/2027"
+   },
+   {
+    "id": "v8:th16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 24/02/2027"
+   },
+   {
+    "id": "v9:ti01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 11/01/2027"
+   },
+   {
+    "id": "v9:ti03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 26/11/2026"
+   },
+   {
+    "id": "v9:ti05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 17/12/2026"
+   },
+   {
+    "id": "v9:ti13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 23/01/2027"
+   },
+   {
+    "id": "v9:ti16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 04/03/2027"
+   },
+   {
+    "id": "v10:tj01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 08/02/2027"
+   },
+   {
+    "id": "v10:tj03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/12/2026"
+   },
+   {
+    "id": "v10:tj05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 29/12/2026"
+   },
+   {
+    "id": "v10:tj13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 06/03/2027"
+   },
+   {
+    "id": "v10:tj16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 15/01/2027"
+   },
+   {
+    "id": "v11:tk01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 01/02/2027"
+   },
+   {
+    "id": "v11:tk03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/01/2027"
+   },
+   {
+    "id": "v11:tk05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/01/2027"
+   },
+   {
+    "id": "v11:tk13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 20/02/2027"
+   },
+   {
+    "id": "v11:tk16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 10/03/2027"
+   },
+   {
+    "id": "v12:tm01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/01/2027"
+   },
+   {
+    "id": "v12:tm03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 27/01/2027"
+   },
+   {
+    "id": "v12:tm05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 11/02/2027"
+   },
+   {
+    "id": "v12:tm13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/02/2027"
+   },
+   {
+    "id": "v12:tm16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 26/02/2027"
+   },
+   {
+    "id": "v13:tn01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/01/2027"
+   },
+   {
+    "id": "v13:tn03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/02/2027"
+   },
+   {
+    "id": "v13:tn05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 17/02/2027"
+   },
+   {
+    "id": "v13:tn13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 21/02/2027"
+   },
+   {
+    "id": "v13:tn16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/02/2027"
+   },
+   {
+    "id": "v14:to01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 19/01/2027"
+   },
+   {
+    "id": "v14:to03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/03/2027"
+   },
+   {
+    "id": "v14:to05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 16/02/2027"
+   },
+   {
+    "id": "v14:to13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 25/02/2027"
+   },
+   {
+    "id": "v14:to16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 10/02/2027"
+   },
+   {
+    "id": "v1:ta03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/03/2026"
+   },
+   {
+    "id": "v1:ta09",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05-04-2027"
+   },
+   {
+    "id": "v2:tb01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/06/2026"
+   },
+   {
+    "id": "v2:tb04",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/11/1989"
+   },
+   {
+    "id": "v2:tb05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: ₹4.75 lakh"
+   },
+   {
+    "id": "v3:tc02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/03/2027"
+   },
+   {
+    "id": "v3:tc03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/09/2026"
+   },
+   {
+    "id": "v3:tc04",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/01/2028"
+   },
+   {
+    "id": "v3:tc12",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 01/04/2027"
+   }
+  ],
+  "ids": [
+   "v5:te11",
+   "v5:te11~st",
+   "v6:tf11",
+   "v6:tf11~st",
+   "v6:tf_mid4",
+   "v6:tf_mid4~st",
+   "v7:tg11",
+   "v7:tg11~st",
+   "v7:tg_mid3",
+   "v7:tg_mid3~st",
+   "v8:th11",
+   "v8:th11~st",
+   "v8:th_mid3",
+   "v8:th_mid3~st",
+   "v9:ti11",
+   "v9:ti11~st",
+   "v9:ti_mid2",
+   "v9:ti_mid2~st",
+   "v10:tj11",
+   "v10:tj11~st",
+   "v11:tk11",
+   "v11:tk11~st",
+   "v12:tm11",
+   "v12:tm11~st",
+   "v13:tn11",
+   "v13:tn11~st",
+   "v14:to11",
+   "v14:to11~st",
+   "v14:to_mid6",
+   "v14:to_mid6~st",
+   "v1:ta04q",
+   "v1:ta04q~st",
+   "v1:ta12",
+   "v1:ta12~st",
+   "v2:tb11",
+   "v2:tb11~st",
+   "v2:tb11c",
+   "v2:tb11c~st",
+   "v3:tc11",
+   "v3:tc11~st"
+  ],
+  "kept": 40
+ },
+ "ta_n2": {
+  "dropped": [
+   {
+    "id": "v5:te01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/02/2027"
+   },
+   {
+    "id": "v5:te02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 30/06/2027"
+   },
+   {
+    "id": "v5:te05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/12/2026"
+   },
+   {
+    "id": "v6:tf02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/03/2027"
+   },
+   {
+    "id": "v6:tf03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/08/2027"
+   },
+   {
+    "id": "v6:tf05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 21/01/2027"
+   },
+   {
+    "id": "v6:tf13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 28/02/2027"
+   },
+   {
+    "id": "v6:tf16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/04/2027"
+   },
+   {
+    "id": "v7:tg01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/03/2027"
+   },
+   {
+    "id": "v7:tg03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/04/2027"
+   },
+   {
+    "id": "v7:tg05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/02/2027"
+   },
+   {
+    "id": "v7:tg13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 31/01/2027"
+   },
+   {
+    "id": "v7:tg16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/05/2027"
+   },
+   {
+    "id": "v8:th01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 16/12/2026"
+   },
+   {
+    "id": "v8:th03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 19/03/2027"
+   },
+   {
+    "id": "v8:th05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 02/12/2026"
+   },
+   {
+    "id": "v8:th13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 13/04/2027"
+   },
+   {
+    "id": "v8:th16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 24/02/2027"
+   },
+   {
+    "id": "v9:ti01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 11/01/2027"
+   },
+   {
+    "id": "v9:ti03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 26/11/2026"
+   },
+   {
+    "id": "v9:ti05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 17/12/2026"
+   },
+   {
+    "id": "v9:ti13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 23/01/2027"
+   },
+   {
+    "id": "v9:ti16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 04/03/2027"
+   },
+   {
+    "id": "v10:tj01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 08/02/2027"
+   },
+   {
+    "id": "v10:tj03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/12/2026"
+   },
+   {
+    "id": "v10:tj05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 29/12/2026"
+   },
+   {
+    "id": "v10:tj13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 06/03/2027"
+   },
+   {
+    "id": "v10:tj16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 15/01/2027"
+   },
+   {
+    "id": "v11:tk01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 01/02/2027"
+   },
+   {
+    "id": "v11:tk03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/01/2027"
+   },
+   {
+    "id": "v11:tk05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/01/2027"
+   },
+   {
+    "id": "v11:tk13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 20/02/2027"
+   },
+   {
+    "id": "v11:tk16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 10/03/2027"
+   },
+   {
+    "id": "v12:tm01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/01/2027"
+   },
+   {
+    "id": "v12:tm03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 27/01/2027"
+   },
+   {
+    "id": "v12:tm05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 11/02/2027"
+   },
+   {
+    "id": "v12:tm13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/02/2027"
+   },
+   {
+    "id": "v12:tm16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 26/02/2027"
+   },
+   {
+    "id": "v13:tn01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/01/2027"
+   },
+   {
+    "id": "v13:tn03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/02/2027"
+   },
+   {
+    "id": "v13:tn05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 17/02/2027"
+   },
+   {
+    "id": "v13:tn13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 21/02/2027"
+   },
+   {
+    "id": "v13:tn16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/02/2027"
+   },
+   {
+    "id": "v14:to01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 19/01/2027"
+   },
+   {
+    "id": "v14:to03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/03/2027"
+   },
+   {
+    "id": "v14:to05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 16/02/2027"
+   },
+   {
+    "id": "v14:to13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 25/02/2027"
+   },
+   {
+    "id": "v14:to16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 10/02/2027"
+   },
+   {
+    "id": "v1:ta03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/03/2026"
+   },
+   {
+    "id": "v1:ta09",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05-04-2027"
+   },
+   {
+    "id": "v2:tb01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/06/2026"
+   },
+   {
+    "id": "v2:tb04",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/11/1989"
+   },
+   {
+    "id": "v2:tb05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: ₹4.75 lakh"
+   },
+   {
+    "id": "v3:tc02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/03/2027"
+   },
+   {
+    "id": "v3:tc03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/09/2026"
+   },
+   {
+    "id": "v3:tc04",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/01/2028"
+   },
+   {
+    "id": "v3:tc12",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 01/04/2027"
+   },
+   {
+    "id": "v5:te01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/02/2027"
+   },
+   {
+    "id": "v5:te02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 30/06/2027"
+   },
+   {
+    "id": "v5:te05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/12/2026"
+   },
+   {
+    "id": "v6:tf02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/03/2027"
+   },
+   {
+    "id": "v6:tf03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/08/2027"
+   },
+   {
+    "id": "v6:tf05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 21/01/2027"
+   },
+   {
+    "id": "v6:tf13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 28/02/2027"
+   },
+   {
+    "id": "v6:tf16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/04/2027"
+   },
+   {
+    "id": "v7:tg01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/03/2027"
+   },
+   {
+    "id": "v7:tg03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/04/2027"
+   },
+   {
+    "id": "v7:tg05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/02/2027"
+   },
+   {
+    "id": "v7:tg13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 31/01/2027"
+   },
+   {
+    "id": "v7:tg16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/05/2027"
+   },
+   {
+    "id": "v8:th01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 16/12/2026"
+   },
+   {
+    "id": "v8:th03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 19/03/2027"
+   },
+   {
+    "id": "v8:th05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 02/12/2026"
+   },
+   {
+    "id": "v8:th13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 13/04/2027"
+   },
+   {
+    "id": "v8:th16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 24/02/2027"
+   },
+   {
+    "id": "v9:ti01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 11/01/2027"
+   },
+   {
+    "id": "v9:ti03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 26/11/2026"
+   },
+   {
+    "id": "v9:ti05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 17/12/2026"
+   }
+  ],
+  "ids": [
+   "v1:ta02",
+   "v2:tb02",
+   "v2:tb07",
+   "v2:tb10",
+   "v3:tc05",
+   "v3:tc09",
+   "v4:td02",
+   "v4:td03",
+   "v4:td04",
+   "v4:td05",
+   "v4:td06",
+   "v4:td07",
+   "v5:te04",
+   "v5:te07",
+   "v5:te08",
+   "v5:te09",
+   "v6:tf08",
+   "v7:tg04",
+   "v7:tg07",
+   "v7:tg09",
+   "v8:th09",
+   "v8:th11",
+   "v8:th12",
+   "v9:ti07"
+  ],
+  "kept": 24
+ },
+ "ta_n3": {
+  "dropped": [
+   {
+    "id": "v5:te01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 12/02/2027"
+   },
+   {
+    "id": "v5:te02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 30/06/2027"
+   },
+   {
+    "id": "v5:te05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/12/2026"
+   },
+   {
+    "id": "v6:tf02",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 05/03/2027"
+   },
+   {
+    "id": "v6:tf03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 18/08/2027"
+   },
+   {
+    "id": "v6:tf05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 21/01/2027"
+   },
+   {
+    "id": "v6:tf13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 28/02/2027"
+   },
+   {
+    "id": "v6:tf16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 14/04/2027"
+   },
+   {
+    "id": "v7:tg01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 22/03/2027"
+   },
+   {
+    "id": "v7:tg03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 07/04/2027"
+   },
+   {
+    "id": "v7:tg05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/02/2027"
+   },
+   {
+    "id": "v7:tg13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 31/01/2027"
+   },
+   {
+    "id": "v7:tg16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 09/05/2027"
+   },
+   {
+    "id": "v8:th01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 16/12/2026"
+   },
+   {
+    "id": "v8:th03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 19/03/2027"
+   },
+   {
+    "id": "v8:th05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 02/12/2026"
+   },
+   {
+    "id": "v8:th13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 13/04/2027"
+   },
+   {
+    "id": "v8:th16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 24/02/2027"
+   },
+   {
+    "id": "v9:ti01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 11/01/2027"
+   },
+   {
+    "id": "v9:ti03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 26/11/2026"
+   },
+   {
+    "id": "v9:ti05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 17/12/2026"
+   },
+   {
+    "id": "v9:ti13",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 23/01/2027"
+   },
+   {
+    "id": "v9:ti16",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 04/03/2027"
+   },
+   {
+    "id": "v10:tj01",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 08/02/2027"
+   },
+   {
+    "id": "v10:tj03",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 03/12/2026"
+   },
+   {
+    "id": "v10:tj05",
+    "kind": "fact",
+    "why": "no accepted reading in the new text for: 29/12/2026"
+   }
+  ],
+  "ids": [
+   "v5:te08",
+   "v5:te10",
+   "v6:tf04",
+   "v6:tf06",
+   "v6:tf08",
+   "v6:tf10",
+   "v6:tf14",
+   "v6:tf15",
+   "v7:tg04",
+   "v7:tg06",
+   "v7:tg08",
+   "v7:tg10",
+   "v7:tg15",
+   "v8:th06",
+   "v8:th08",
+   "v8:th10",
+   "v8:th15",
+   "v9:ti06",
+   "v9:ti08",
+   "v9:ti10",
+   "v9:ti15",
+   "v10:tj06",
+   "v10:tj08",
+   "v10:tj10"
+  ],
+  "kept": 24
+ },
+ "ta_n4": {
+  "dropped": [],
+  "ids": [
+   "v1:ta01",
+   "v1:ta02",
+   "v1:ta04q",
+   "v1:ta04s",
+   "v1:ta05",
+   "v1:ta06",
+   "v1:ta07",
+   "v1:ta08",
+   "v1:ta10",
+   "v1:ta11",
+   "v1:ta12",
+   "v2:tb02",
+   "v2:tb03",
+   "v2:tb06",
+   "v2:tb07",
+   "v2:tb08",
+   "v2:tb09",
+   "v2:tb10",
+   "v2:tb11",
+   "v2:tb12",
+   "v3:tc01",
+   "v3:tc05",
+   "v3:tc06",
+   "v3:tc07",
+   "v3:tc08",
+   "v3:tc09",
+   "v3:tc10",
+   "v3:tc11",
+   "v4:td01",
+   "v4:td02",
+   "v1:ta_mid1",
+   "v1:ta_mid2",
+   "v1:ta_mid3",
+   "v2:tb_mid1",
+   "v2:tb_mid2",
+   "v2:tb_mid3"
+  ],
+  "kept": 36
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "hi": {
+  "_note": "The twelfth line (README), written on 24 Nov 2026 after served_ta_v1 and served_hi_v1 were read and before any audio of cases_ta_v15 / cases_hi_v15: HtW331c and StW331pkc pass every criterion in both languages, StW331pkc by the line's rule (if both pass, the sentence arm). StW331pk (the twin without the floor) and HtW331 run beside it as references.",
+  "fresh": "hi_v15",
+  "reference": "HtW331",
+  "slow_sentence": "StW331pkc",
+  "twin": "StW331pk"
+ },
+ "ta": {
+  "_note": "The twelfth line (README), written on 24 Nov 2026 after served_ta_v1 and served_hi_v1 were read and before any audio of cases_ta_v15 / cases_hi_v15: HtW331c and StW331pkc pass every criterion in both languages, StW331pkc by the line's rule (if both pass, the sentence arm). StW331pk (the twin without the floor) and HtW331 run beside it as references.",
+  "fresh": "ta_v15",
+  "reference": "HtW331",
+  "slow_sentence": "StW331pkc",
+  "twin": "StW331pk"
+ }
+}

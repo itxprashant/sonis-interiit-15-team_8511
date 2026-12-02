@@ -1,0 +1,6 @@
+# Delivery evaluator: no model, CPU only (Python 3.11)
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.0
+soundfile==0.14.0
+praat-parselmouth==0.4.7

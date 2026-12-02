@@ -1,0 +1,28 @@
+# Track B + Bhojpuri (2026-11-11): round-1 B-it continued (--init_from runs/b_it/ckpt-40000.pt of round 1, weights + EMA,
+# fresh optimizer) for 10k steps on round-1 vc.parquet + Bhojpuri vc_bho.parquet x4. Warmup 500 PENDING team confirmation.
+# Round-1 arm B-it: Seed-VC v1 with the indic-transcribe-flex encoder as content encoder (1024-d, 12.5 Hz).
+# The length regulator's content_in_proj becomes 1024 -> 512 (new, 10x lr); every other weight is the released one.
+base_config: configs/presets/config_dit_mel_seed_uvit_whisper_small_wavenet.yml   # relative to third_party/seed-vc
+model_overrides:
+  length_regulator.in_channels: 1024
+train:
+  content: it
+  it_layer: -1            # last encoder layer (32); a probe may pick an earlier one
+  # Measured 2026-10-29 (A100-80GB, probe run, worst case 10 s ref + 15 s target, s/step | samples/s | peak GB):
+  #   bs 8: 0.94 | 8.50 | 15.1   bs 16: 1.79 | 8.93 | 26.2   bs 24: 2.63 | 9.14 | 37.2   bs 32: 3.46 | 9.25 | 48.3
+  # Knee at 16. Real census clips at bs 16: 1.69 s/step (0.593 steps/s), data wait 0.09 %, peak 24.8 GB
+  # -> 70k steps ~33 h.
+  batch_size: 16
+  steps: 10000            # Bhojpuri continuation (team decision 2026-11-11); ~5.3 h at 0.53 steps/s
+  lr: 5.0e-5
+  weight_decay: 0.01
+  warmup: 500             # continuation (round 1: 2000) -- PENDING team confirmation
+  grad_clip: 10.0
+  ema: 0.999
+  cross_prob: 0.5
+  ref_sec: [3.0, 10.0]
+  max_target_sec: 15.0
+  num_workers: 3
+  log_every: 50
+  save_every: 2500
+  seed: 0

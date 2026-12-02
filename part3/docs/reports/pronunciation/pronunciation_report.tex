@@ -1,0 +1,24 @@
+% Build (from the repo root): TEXINPUTS=docs/reports/pronunciation//: xelatex -output-directory=<dir> docs/reports/pronunciation/pronunciation_report.tex  (twice, for the contents)
+\input{preamble}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Names, short forms and spellings\\[3pt] in the Part 3 frontend}\\[8pt]
+{\large The name tables and name reader, the short-form meaning ranker and the spelling ranker}\\[6pt]
+{\small Status on 2 December 2026, 17:50 IST (freeze 23:59 IST). Repo \code{main} at \code{b618982d} (two-adapter meaning ranker, renderer audit fixes).}
+\end{center}
+
+\vspace{4pt}
+\tableofcontents
+\vspace{6pt}
+
+\input{s_summary}
+\input{s_names}
+\input{s_tables}
+\input{s_name_results}
+\input{s_sense}
+\input{s_spell}
+\input{s_rest}
+
+\end{document}

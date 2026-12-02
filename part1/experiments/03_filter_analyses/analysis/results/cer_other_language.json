@@ -1,0 +1,29 @@
+{
+  "reference_clips": 14249,
+  "reference_hours": 24.248450869166668,
+  "all_reference_clips": {
+    "clips": 14249,
+    "CER": 0.12174303240695082
+  },
+  "base (vaani<=0.5 & 2s gate)": {
+    "clips": 11624,
+    "CER": 0.12734311517656072
+  },
+  "base & top1 Bhojpuri/Hindi (KEPT if we drop other-language)": {
+    "clips": 9326,
+    "CER": 0.12218927531438917
+  },
+  "base & top1 other language (the clips we would DROP)": {
+    "clips": 2298,
+    "CER": 0.15221772829953872
+  },
+  "ci95_CER_base_minus_kept": [
+    0.002941190771964604,
+    0.0073298820580152205
+  ],
+  "ci95_CER_other_minus_kept": [
+    0.0254449824260588,
+    0.03450434581412731
+  ],
+  "share_of_base_clips_other_language": 0.19769442532690984
+}

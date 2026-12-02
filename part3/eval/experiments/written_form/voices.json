@@ -1,0 +1,113 @@
+{
+ "note": "Copied from the audio-delivery study's registry (research/part3-audio-prosody, eval/experiments/prosody_research/voices.json): the Part 2 pvc_mix prompts of the team speaker (member_k) and four IndicTTS development speakers (v3_*), and the Part 3 benchmark's FLEURS voices. Files with root 'voices' live in the study's cluster assets folder; 'code' ones in this repo.",
+ "voices": {
+  "fleurs_hi": {
+   "file": "eval/runner/ref_voices/ref_hi.wav",
+   "language": "hi",
+   "provenance": "The Part 3 benchmark's Hindi reference voice: Google FLEURS hi_in test clip, CC-BY-4.0 (eval/runner/ref_voices/README.md). A control, not the Part 2 speaker.",
+   "role": "part3_benchmark_control",
+   "root": "code",
+   "sha256": "07c4fea8d48fb7d486fda59304bc64c2e2b2cddafe7a4f2c12b20bcdd8d29c30",
+   "text": "ऐसा माना जाता है कि पेरिस के निवासी अहंकारी, असभ्य और अभिमानी होते हैं।"
+  },
+  "fleurs_ta": {
+   "file": "eval/runner/ref_voices/ref_ta.wav",
+   "language": "ta",
+   "provenance": "The Part 3 benchmark's Tamil reference voice: Google FLEURS ta_in test clip, CC-BY-4.0 (eval/runner/ref_voices/README.md). A control, not the Part 2 speaker.",
+   "role": "part3_benchmark_control",
+   "root": "code",
+   "sha256": "bb781248edd777e3c18e5356ffd68a30bc6bdbe44cf5a9f44e9d941d6884bfbd",
+   "text": "கண்டுபிடிப்பானது பறவைகளில் இறகுகளின் பரிணாம வளர்ச்சியைப் பற்றிய நுண்ணறிவை வழங்குகிறது."
+  },
+  "member_k_pvcmix_hi": {
+   "file": "member_k_pvcmix_hi.wav",
+   "language": "hi",
+   "provenance": "Part 2 prompt-side cascade (pvc_mix) for the team's development speaker: the real enrollment, 0.3 s of silence, then IndicTTS clips of the target language converted into the speaker's voice by Seed-VC v1 (parent repo tools/part2_cascade/cluster/member_k_pvc.py, built 27 Oct 2026). Copied byte for byte from workdir/member_c/outputs/member_k_pvc/pvc_prompts/hi_mix.wav; native clip hi_male_hi_0000.",
+   "role": "part2_pvc_mix",
+   "root": "voices",
+   "sha256": "f09193105171f34c571db27fdaecd03508a995eef8b028f681c778ef63e9f7df",
+   "text": "From a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning. Most traditional machine learning and deep learning algorithms can be described as empirical risk minimisation under this framework. प्रसिद्द कबीर अध्येता, पुरुषोत्तम अग्रवाल का यह शोध आलेख, उस रामानंद की खोज करता है"
+  },
+  "member_k_pvcmix_ta": {
+   "file": "member_k_pvcmix_ta.wav",
+   "language": "ta",
+   "provenance": "Part 2 prompt-side cascade (pvc_mix) for the team's development speaker: the real enrollment, 0.3 s of silence, then IndicTTS clips of the target language converted into the speaker's voice by Seed-VC v1 (parent repo tools/part2_cascade/cluster/member_k_pvc.py, built 27 Oct 2026). Copied byte for byte from workdir/member_c/outputs/member_k_pvc/pvc_prompts/ta_mix.wav; native clips ta_male_ta_0001, ta_male_ta_0002.",
+   "role": "part2_pvc_mix",
+   "root": "voices",
+   "sha256": "c29126c44ed4cc880bab632b653c67b42cf066153dff8fe005e48180e6a82d3e",
+   "text": "From a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning. Most traditional machine learning and deep learning algorithms can be described as empirical risk minimisation under this framework. அதற்குத் தகுந்தபடி ஏதாவது கொஞ்சம் பேசி வேஷம் போட்டால் போகிறது. ஆனால் அவன் எதிர்பார்த்த சந்தர்ப்பம் ஒன்றும் கிட்டவில்லை."
+  },
+  "v3_bn_male_bn_hi": {
+   "file": "v3_bn_male_bn_hi_pvcmix.wav",
+   "language": "hi",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Bengali male voice) through the same prompt-side cascade: enrollment read in 'bn', 0.3 s, IndicTTS 'hi' clips (hi_male_hi_0000) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/bn_male_bn_hi_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "2214ba471471b416c8cf51d10cb7bf784cf3264957a3d7dbf9743ee047e4b8de",
+   "text": "আন্দামানসহ কিছু জায়গায়, ভূকম্পের পরবর্তী কম্পন, এখনও মাঝেমধ্যে অনুভূত হচ্ছে রাজ্যপাট বস্তুটি অনড় বটে, অন্তত দৃশ্যত, কিন্ত্ত ক্ষমতাসীন শাসকের মুখচ্ছবি, অপরিবর্তনীয় নহে प्रसिद्द कबीर अध्येता, पुरुषोत्तम अग्रवाल का यह शोध आलेख, उस रामानंद की खोज करता है"
+  },
+  "v3_bn_male_bn_ta": {
+   "file": "v3_bn_male_bn_ta_pvcmix.wav",
+   "language": "ta",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Bengali male voice) through the same prompt-side cascade: enrollment read in 'bn', 0.3 s, IndicTTS 'ta' clips (ta_male_ta_0001, ta_male_ta_0002) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/bn_male_bn_ta_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "58658120ac26d2bab53cde4af339fc47109ea6f9e42d44fab23a0719ed656ede",
+   "text": "আন্দামানসহ কিছু জায়গায়, ভূকম্পের পরবর্তী কম্পন, এখনও মাঝেমধ্যে অনুভূত হচ্ছে রাজ্যপাট বস্তুটি অনড় বটে, অন্তত দৃশ্যত, কিন্ত্ত ক্ষমতাসীন শাসকের মুখচ্ছবি, অপরিবর্তনীয় নহে அதற்குத் தகுந்தபடி ஏதாவது கொஞ்சம் பேசி வேஷம் போட்டால் போகிறது. ஆனால் அவன் எதிர்பார்த்த சந்தர்ப்பம் ஒன்றும் கிட்டவில்லை."
+  },
+  "v3_gu_female_en_hi": {
+   "file": "v3_gu_female_en_hi_pvcmix.wav",
+   "language": "hi",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Gujarati female voice) through the same prompt-side cascade: enrollment read in 'en', 0.3 s, IndicTTS 'hi' clips (hi_female_hi_0000) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/gu_female_en_hi_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "46e8beb68640c15ac6eb908978080aadf37cb12b4f0f71d8084d665757f52aa9",
+   "text": "His voice was passionately rebellious. I may manage to freight a cargo, back as well. They are coming ashore, whoever they are. प्रसिद्द कबीर अध्येता, पुरुषोत्तम अग्रवाल का यह शोध आलेख, उस रामानंद की खोज करता है"
+  },
+  "v3_gu_female_en_ta": {
+   "file": "v3_gu_female_en_ta_pvcmix.wav",
+   "language": "ta",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Gujarati female voice) through the same prompt-side cascade: enrollment read in 'en', 0.3 s, IndicTTS 'ta' clips (ta_female_ta_0000) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/gu_female_en_ta_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "355d2f485c06fc5398304614fea6c3a5073c443ad6580264e9c64a8a85cd323e",
+   "text": "His voice was passionately rebellious. I may manage to freight a cargo, back as well. They are coming ashore, whoever they are. அதற்குத் தகுந்தபடி, ஏதாவது கொஞ்சம் பேசி, வேஷம் போட்டால் போகிறது."
+  },
+  "v3_gu_female_gu_hi": {
+   "file": "v3_gu_female_gu_hi_pvcmix.wav",
+   "language": "hi",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Gujarati female voice) through the same prompt-side cascade: enrollment read in 'gu', 0.3 s, IndicTTS 'hi' clips (hi_female_hi_0000) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/gu_female_gu_hi_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "b7ddd23f7d5ff9f971542fe0fd8ed960df15781bbe3e25ef91868dc88aaf21c4",
+   "text": "ગણિતનો રસથાળ, પીરસનાર અધ્યાપક, રાવ સાહેબનો, એકસો ત્રણ વર્ષે, દેહવિલય. ઈચ્છા અગણિત, અડાબીડ, ઘનઘોર ઈચ્છાઓ. प्रसिद्द कबीर अध्येता, पुरुषोत्तम अग्रवाल का यह शोध आलेख, उस रामानंद की खोज करता है"
+  },
+  "v3_gu_female_gu_ta": {
+   "file": "v3_gu_female_gu_ta_pvcmix.wav",
+   "language": "ta",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Gujarati female voice) through the same prompt-side cascade: enrollment read in 'gu', 0.3 s, IndicTTS 'ta' clips (ta_female_ta_0000) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/gu_female_gu_ta_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "acefc34c26adea27ae42b0905972f4950f188a58b2d2ba9f994c4574e89460f7",
+   "text": "ગણિતનો રસથાળ, પીરસનાર અધ્યાપક, રાવ સાહેબનો, એકસો ત્રણ વર્ષે, દેહવિલય. ઈચ્છા અગણિત, અડાબીડ, ઘનઘોર ઈચ્છાઓ. அதற்குத் தகுந்தபடி, ஏதாவது கொஞ்சம் பேசி, வேஷம் போட்டால் போகிறது."
+  },
+  "v3_gu_male_en_hi": {
+   "file": "v3_gu_male_en_hi_pvcmix.wav",
+   "language": "hi",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Gujarati male voice) through the same prompt-side cascade: enrollment read in 'en', 0.3 s, IndicTTS 'hi' clips (hi_male_hi_0000) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/gu_male_en_hi_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "e4c1e39e9902aabe218b18b9bcb7948c544093d68925e30c5ef0aeab037e81a4",
+   "text": "He gave no reason, but his motive, was obvious enough. And how would we ever find ourselves. The skipper's, and Nakata's gymnastics, served as a translation, without words. प्रसिद्द कबीर अध्येता, पुरुषोत्तम अग्रवाल का यह शोध आलेख, उस रामानंद की खोज करता है"
+  },
+  "v3_gu_male_en_ta": {
+   "file": "v3_gu_male_en_ta_pvcmix.wav",
+   "language": "ta",
+   "provenance": "Part 2 development speaker (IndicTTS studio artist, a Gujarati male voice) through the same prompt-side cascade: enrollment read in 'en', 0.3 s, IndicTTS 'ta' clips (ta_male_ta_0001, ta_male_ta_0002) converted by Seed-VC. Copied byte for byte from workdir/member_c/outputs/lcg/pvc_prompts/gu_male_en_ta_mix.wav. A public-corpus voice; held out from the diagnosis and used only to check a frozen remedy on another speaker.",
+   "role": "part2_pvc_mix_dev_speaker",
+   "root": "voices",
+   "sha256": "8ea1fd57c480d3cb8bea2d3a9cbba9816dc11add3913439f79a037761e14778f",
+   "text": "He gave no reason, but his motive, was obvious enough. And how would we ever find ourselves. The skipper's, and Nakata's gymnastics, served as a translation, without words. அதற்குத் தகுந்தபடி ஏதாவது கொஞ்சம் பேசி வேஷம் போட்டால் போகிறது. ஆனால் அவன் எதிர்பார்த்த சந்தர்ப்பம் ஒன்றும் கிட்டவில்லை."
+  }
+ }
+}

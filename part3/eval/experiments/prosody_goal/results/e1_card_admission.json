@@ -1,0 +1,6803 @@
+{
+ "cells": [
+  {
+   "auc": [
+    0.5416666666666666,
+    0.525,
+    0.5083333333333333
+   ],
+   "auc_ci": [
+    [
+     0.49166666666666664,
+     0.5916666666666667
+    ],
+    [
+     0.475,
+     0.5833333333333334
+    ],
+    [
+     0.45,
+     0.5666666666666667
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.008278254324710152,
+    0.019602319845104552,
+    0.018631701411983604
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.525 < 0.75",
+    "rule2: mean drop not non-decreasing (0.008278, 0.0196, 0.01863)",
+    "rule2: high-low lower bound -0.00258 <= 0",
+    "rule3: null N_opus32 AUC 0.601, N_stretch3 AUC 0.967"
+   ],
+   "family": "D1",
+   "high_minus_low": 0.010353447087273452,
+   "high_minus_low_lower": -0.002579948699761957,
+   "high_minus_low_upper": 0.034708702869868865,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 60,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6010928961748634,
+    "N_stretch3": 0.9672131147540983,
+    "N_world": 0.4726775956284153
+   },
+   "specificity": {
+    "auc": 0.16666666666666666,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5952380952380952,
+    0.5922619047619048,
+    0.5892857142857143
+   ],
+   "auc_ci": [
+    [
+     0.5729166666666666,
+     0.6175595238095238
+    ],
+    [
+     0.5699404761904762,
+     0.6145833333333334
+    ],
+    [
+     0.5654761904761905,
+     0.6130952380952381
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.011779285862215652,
+    0.0117473371615928,
+    0.011429439150870515
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.592 < 0.75",
+    "rule2: mean drop not non-decreasing (0.01178, 0.01175, 0.01143)",
+    "rule2: high-low lower bound -0.0008832 <= 0",
+    "rule3: null N_stretch3 AUC 0.956, N_world AUC 0.731"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.00034984671134513515,
+   "high_minus_low_lower": -0.0008832476524477809,
+   "high_minus_low_upper": -1.0542129338099289e-05,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 336,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5944444444444444,
+    "N_stretch3": 0.9555555555555556,
+    "N_world": 0.7305555555555555
+   },
+   "specificity": {
+    "auc": 0.5208333333333334,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6662125340599455,
+    0.6512261580381471,
+    0.6444141689373297
+   ],
+   "auc_ci": [
+    [
+     0.6403269754768393,
+     0.6907356948228883
+    ],
+    [
+     0.6239782016348774,
+     0.6771117166212534
+    ],
+    [
+     0.6158038147138964,
+     0.6716621253405994
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.019718696101383725,
+    0.01782354164257055,
+    0.01652952990114602
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.651 < 0.75",
+    "rule2: mean drop not non-decreasing (0.01972, 0.01782, 0.01653)",
+    "rule2: high-low lower bound -0.005597 <= 0",
+    "rule3: null N_opus32 AUC 0.623, N_stretch3 AUC 0.976"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.0031891662002377094,
+   "high_minus_low_lower": -0.005596936670754713,
+   "high_minus_low_upper": -0.0012474094531732633,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 367,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6233333333333333,
+    "N_stretch3": 0.9755555555555555,
+    "N_world": 0.5733333333333334
+   },
+   "specificity": {
+    "auc": 0.5040871934604905,
+    "n_twins": 367
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6875,
+    0.6875,
+    0.625
+   ],
+   "auc_ci": [
+    [
+     0.5625,
+     0.875
+    ],
+    [
+     0.5625,
+     0.875
+    ],
+    [
+     0.375,
+     0.875
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.07792250775189002,
+    0.07792250775189036,
+    0.07748643842268105
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.688 < 0.75",
+    "rule2: mean drop not non-decreasing (0.07792, 0.07792, 0.07749)",
+    "rule2: high-low lower bound -0.001308 <= 0",
+    "rule3: null N_opus32 AUC 0.601, N_stretch3 AUC 0.967"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.0004360693292089768,
+   "high_minus_low_lower": -0.0013082079876274855,
+   "high_minus_low_upper": 6.661338147750939e-16,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 8,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6010928961748634,
+    "N_stretch3": 0.9672131147540983,
+    "N_world": 0.4726775956284153
+   },
+   "specificity": {
+    "auc": 0.16666666666666666,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5297397769516728,
+    0.5241635687732342,
+    0.5185873605947955
+   ],
+   "auc_ci": [
+    [
+     0.5111524163568774,
+     0.550185873605948
+    ],
+    [
+     0.5037174721189591,
+     0.5446096654275093
+    ],
+    [
+     0.4962825278810409,
+     0.5408921933085502
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0022761166855993736,
+    0.0020103121370034878,
+    0.00214063915655781
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.524 < 0.75",
+    "rule2: mean drop not non-decreasing (0.002276, 0.00201, 0.002141)",
+    "rule2: high-low lower bound -0.0003317 <= 0",
+    "rule3: null N_stretch3 AUC 0.956, N_world AUC 0.731"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.00013547752904156368,
+   "high_minus_low_lower": -0.00033166182710602784,
+   "high_minus_low_upper": 9.858875852777758e-06,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 269,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5944444444444444,
+    "N_stretch3": 0.9555555555555556,
+    "N_world": 0.7305555555555555
+   },
+   "specificity": {
+    "auc": 0.5208333333333334,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5627118644067797,
+    0.5491525423728814,
+    0.5389830508474577
+   ],
+   "auc_ci": [
+    [
+     0.5423728813559322,
+     0.5830508474576271
+    ],
+    [
+     0.5271186440677966,
+     0.5728813559322034
+    ],
+    [
+     0.5152542372881356,
+     0.5644067796610169
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.004865757633913785,
+    0.002491398461567849,
+    0.0014615017394404757
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.549 < 0.75",
+    "rule2: mean drop not non-decreasing (0.004866, 0.002491, 0.001462)",
+    "rule2: high-low lower bound -0.006431 <= 0",
+    "rule3: null N_opus32 AUC 0.623, N_stretch3 AUC 0.976"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.0034042558944733094,
+   "high_minus_low_lower": -0.006430716025800439,
+   "high_minus_low_upper": -0.0010371208884210974,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 295,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6233333333333333,
+    "N_stretch3": 0.9755555555555555,
+    "N_world": 0.5733333333333334
+   },
+   "specificity": {
+    "auc": 0.5040871934604905,
+    "n_twins": 367
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5153631284916201,
+    0.5279329608938548,
+    0.5321229050279329
+   ],
+   "auc_ci": [
+    [
+     0.49162011173184356,
+     0.5391061452513967
+    ],
+    [
+     0.5041899441340782,
+     0.553072625698324
+    ],
+    [
+     0.5083798882681564,
+     0.5559008379888264
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.01084737957872993,
+    0.017589520084293226,
+    0.02032227735727541
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.528 < 0.75",
+    "rule3: null N_stretch3 AUC 0.956, N_world AUC 0.731"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.009474897778545481,
+   "high_minus_low_lower": 0.00722154903290835,
+   "high_minus_low_upper": 0.011868203196286863,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 358,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5944444444444444,
+    "N_stretch3": 0.9555555555555556,
+    "N_world": 0.7305555555555555
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5111111111111111,
+    0.5166666666666667
+   ],
+   "auc_ci": [
+    [
+     0.48,
+     0.52
+    ],
+    [
+     0.49108333333333337,
+     0.5311388888888885
+    ],
+    [
+     0.4955555555555556,
+     0.5377777777777778
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.006539494538071422,
+    0.013138601731305195,
+    0.015748068052936687
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.511 < 0.75",
+    "rule3: null N_opus32 AUC 0.623, N_stretch3 AUC 0.976"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.009208573514865266,
+   "high_minus_low_lower": 0.006874231055785458,
+   "high_minus_low_upper": 0.011648155654834081,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 450,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6233333333333333,
+    "N_stretch3": 0.9755555555555555,
+    "N_world": 0.5733333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9890710382513661,
+    0.994535519125683,
+    0.994535519125683
+   ],
+   "auc_ci": [
+    [
+     0.9726775956284153,
+     1.0
+    ],
+    [
+     0.9836065573770492,
+     1.0
+    ],
+    [
+     0.9836065573770492,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.63566981031319,
+    1.4212930789820717,
+    2.4214778445157368
+   ],
+   "failing": [
+    "rule3: null N_opus32 AUC 0.601, N_stretch3 AUC 0.967"
+   ],
+   "family": "D4",
+   "high_minus_low": 1.7858080342025466,
+   "high_minus_low_lower": 1.6700663046310307,
+   "high_minus_low_upper": 1.9079676336388038,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 183,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6010928961748634,
+    "N_stretch3": 0.9672131147540983,
+    "N_world": 0.4726775956284153
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.44525152794933387,
+    1.0064194094549552,
+    1.7350178783088095
+   ],
+   "failing": [
+    "rule3: null N_stretch3 AUC 0.956, N_world AUC 0.731"
+   ],
+   "family": "D4",
+   "high_minus_low": 1.2897663503594754,
+   "high_minus_low_lower": 1.2700550756016322,
+   "high_minus_low_upper": 1.3093566177866283,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 360,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5944444444444444,
+    "N_stretch3": 0.9555555555555556,
+    "N_world": 0.7305555555555555
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9857142857142858,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     0.9571428571428572,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.6416350346879587,
+    1.4440438872410435,
+    2.4473406038667984
+   ],
+   "failing": [
+    "rule3: null N_opus32 AUC 0.621, N_stretch3 AUC 0.943, N_world AUC 0.357"
+   ],
+   "family": "D4",
+   "high_minus_low": 1.8057055691788395,
+   "high_minus_low_lower": 1.683924120305583,
+   "high_minus_low_upper": 1.9258805406025037,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 70,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6214285714285714,
+    "N_stretch3": 0.9428571428571428,
+    "N_world": 0.35714285714285715
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.5026224508635407,
+    1.1411885427754938,
+    1.9315970844528167
+   ],
+   "failing": [
+    "rule3: null N_opus32 AUC 0.623, N_stretch3 AUC 0.976"
+   ],
+   "family": "D4",
+   "high_minus_low": 1.4289746335892761,
+   "high_minus_low_lower": 1.4004345311112547,
+   "high_minus_low_upper": 1.4579852664578594,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 450,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6233333333333333,
+    "N_stretch3": 0.9755555555555555,
+    "N_world": 0.5733333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4672131147540984,
+    0.4562841530054645,
+    0.41530054644808745
+   ],
+   "auc_ci": [
+    [
+     0.43169398907103823,
+     0.5027322404371585
+    ],
+    [
+     0.4180327868852459,
+     0.4918032786885246
+    ],
+    [
+     0.3770491803278688,
+     0.453551912568306
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0034436145544606356,
+    -0.0011771259795570444,
+    0.0038353131773684233
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.456 < 0.75",
+    "rule2: mean drop not non-decreasing (0.003444, -0.001177, 0.003835)",
+    "rule2: high-low lower bound -0.006307 <= 0",
+    "rule3: null N_opus32 AUC 0.601, N_stretch3 AUC 0.967"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0003916986229077877,
+   "high_minus_low_lower": -0.00630703604082377,
+   "high_minus_low_upper": 0.010114430923008538,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 183,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6010928961748634,
+    "N_stretch3": 0.9672131147540983,
+    "N_world": 0.4726775956284153
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.39861111111111114,
+    0.4027777777777778,
+    0.37777777777777777
+   ],
+   "auc_ci": [
+    [
+     0.36527777777777776,
+     0.43333333333333335
+    ],
+    [
+     0.36666666666666664,
+     0.4388888888888889
+    ],
+    [
+     0.34305555555555556,
+     0.4111111111111111
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.004425642816554694,
+    -0.003012953131620297,
+    -0.008757405633804942
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.403 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.004426, -0.003013, -0.008757)",
+    "rule2: high-low lower bound -0.01015 <= 0",
+    "rule3: null N_stretch3 AUC 0.956, N_world AUC 0.731"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.004331762817250247,
+   "high_minus_low_lower": -0.010153559017222624,
+   "high_minus_low_upper": 0.0009135048083361591,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 360,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5944444444444444,
+    "N_stretch3": 0.9555555555555556,
+    "N_world": 0.7305555555555555
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4714285714285714,
+    0.44285714285714284,
+    0.42142857142857143
+   ],
+   "auc_ci": [
+    [
+     0.39285714285714285,
+     0.5428571428571428
+    ],
+    [
+     0.35714285714285715,
+     0.5285714285714286
+    ],
+    [
+     0.34285714285714286,
+     0.5071428571428571
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.024126246617778537,
+    -0.02096960230329349,
+    -0.014689202651126974
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.443 < 0.75",
+    "rule2: high-low lower bound -0.02406 <= 0",
+    "rule3: null N_opus32 AUC 0.621, N_stretch3 AUC 0.943, N_world AUC 0.357"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.009437043966651563,
+   "high_minus_low_lower": -0.024061148898387303,
+   "high_minus_low_upper": 0.04241769217573894,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 70,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6214285714285714,
+    "N_stretch3": 0.9428571428571428,
+    "N_world": 0.35714285714285715
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.35333333333333333,
+    0.3433333333333333,
+    0.36777777777777776
+   ],
+   "auc_ci": [
+    [
+     0.32222222222222224,
+     0.38555555555555554
+    ],
+    [
+     0.3111111111111111,
+     0.37666666666666665
+    ],
+    [
+     0.3333333333333333,
+     0.4033333333333333
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.015174738434542468,
+    -0.019013694766017105,
+    -0.01514099516776518
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.343 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.01517, -0.01901, -0.01514)",
+    "rule2: high-low lower bound -0.005191 <= 0",
+    "rule3: null N_opus32 AUC 0.623, N_stretch3 AUC 0.976"
+   ],
+   "family": "D5",
+   "high_minus_low": 3.3743266777288064e-05,
+   "high_minus_low_lower": -0.005191119045977203,
+   "high_minus_low_upper": 0.005356901835198711,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 450,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6233333333333333,
+    "N_stretch3": 0.9755555555555555,
+    "N_world": 0.5733333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0,
+    0.0039781994669212395,
+    0.007979731482035568
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.667 < 0.75",
+    "rule2: high-low lower bound 0 <= 0",
+    "rule3: null N_opus32 AUC 0.601, N_stretch3 AUC 0.967"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.007979731482035568,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.023939194446106704,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 3,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6010928961748634,
+    "N_stretch3": 0.9672131147540983,
+    "N_world": 0.4726775956284153
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6077586206896551,
+    0.6422413793103449,
+    0.7025862068965517
+   ],
+   "auc_ci": [
+    [
+     0.5862068965517241,
+     0.6307471264367817
+    ],
+    [
+     0.6149425287356322,
+     0.6695402298850575
+    ],
+    [
+     0.6724137931034483,
+     0.7313577586206892
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.005912336022083767,
+    0.012695470140788473,
+    0.02161121727310112
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.642 < 0.75",
+    "rule3: null N_stretch3 AUC 0.956, N_world AUC 0.731"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.015698881251017354,
+   "high_minus_low_lower": 0.010789327542177995,
+   "high_minus_low_upper": 0.021020051910325535,
+   "lang": "hi",
+   "metric": "artic_rate_third1",
+   "n_twins": 348,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5944444444444444,
+    "N_stretch3": 0.9555555555555556,
+    "N_world": 0.7305555555555555
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6555555555555556,
+    0.7188888888888889,
+    0.7766666666666666
+   ],
+   "auc_ci": [
+    [
+     0.6333333333333333,
+     0.6778055555555552
+    ],
+    [
+     0.6955555555555556,
+     0.7433333333333333
+    ],
+    [
+     0.7522222222222222,
+     0.8000277777777774
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.007472960135895055,
+    0.012860626706017775,
+    0.02142230552395838
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.719 < 0.75",
+    "rule3: null N_opus32 AUC 0.623, N_stretch3 AUC 0.976"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.013949345388063326,
+   "high_minus_low_lower": 0.009974957507646612,
+   "high_minus_low_upper": 0.018381404448144168,
+   "lang": "ta",
+   "metric": "artic_rate_third1",
+   "n_twins": 450,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.6233333333333333,
+    "N_stretch3": 0.9755555555555555,
+    "N_world": 0.5733333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.05737704918032787,
+    0.02459016393442623,
+    0.00819672131147541
+   ],
+   "auc_ci": [
+    [
+     0.00819672131147541,
+     0.11475409836065574
+    ],
+    [
+     0.0,
+     0.06557377049180328
+    ],
+    [
+     0.0,
+     0.02459016393442623
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -2.956817724648365,
+    -4.467568526206026,
+    -5.28095606662555
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.025 < 0.75",
+    "rule2: mean drop not non-decreasing (-2.957, -4.468, -5.281)",
+    "rule2: high-low lower bound -3.502 <= 0",
+    "rule3: null N_opus32 AUC 0.314, N_gain_m1 AUC 0.341, N_world AUC 0.778"
+   ],
+   "family": "D1",
+   "high_minus_low": -2.324138341977185,
+   "high_minus_low_lower": -3.5022929528314517,
+   "high_minus_low_upper": -1.290950993655048,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 61,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.34054054054054056,
+    "N_gain_p1": 0.4918918918918919,
+    "N_opus32": 0.31351351351351353,
+    "N_stretch3": 0.42702702702702705,
+    "N_world": 0.7783783783783784
+   },
+   "specificity": {
+    "auc": 0.3333333333333333,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.06101190476190476,
+    0.046130952380952384,
+    0.017857142857142856
+   ],
+   "auc_ci": [
+    [
+     0.03720238095238095,
+     0.08779761904761904
+    ],
+    [
+     0.025297619047619048,
+     0.06845238095238096
+    ],
+    [
+     0.005952380952380952,
+     0.03273809523809524
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.48178031661157644,
+    -0.8121726121429467,
+    -1.790146578123532
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.046 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.4818, -0.8122, -1.79)",
+    "rule2: high-low lower bound -1.525 <= 0",
+    "rule3: null N_opus32 AUC 0.197, N_gain_m1 AUC 0.271, N_world AUC 0.919"
+   ],
+   "family": "D1",
+   "high_minus_low": -1.3083662615119553,
+   "high_minus_low_lower": -1.5247893140114688,
+   "high_minus_low_upper": -1.1024448468159413,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 336,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.2708333333333333,
+    "N_gain_p1": 0.46944444444444444,
+    "N_opus32": 0.19722222222222222,
+    "N_stretch3": 0.4777777777777778,
+    "N_world": 0.9194444444444444
+   },
+   "specificity": {
+    "auc": 0.45089285714285715,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.11261261261261261,
+    0.06756756756756757,
+    0.024774774774774775
+   ],
+   "auc_ci": [
+    [
+     0.08558558558558559,
+     0.14076576576576577
+    ],
+    [
+     0.04504504504504504,
+     0.09121621621621621
+    ],
+    [
+     0.01235923423423426,
+     0.039414414414414414
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.19454344516186212,
+    -0.5117489751843559,
+    -1.168570940995776
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.068 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.1945, -0.5117, -1.169)",
+    "rule2: high-low lower bound -1.125 <= 0",
+    "rule3: null N_opus32 AUC 0.141, N_gain_p1 AUC 0.337, N_gain_m1 AUC 0.294, N_world AUC 0.717"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.9740274958339138,
+   "high_minus_low_lower": -1.124930199771118,
+   "high_minus_low_upper": -0.8338759600138623,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 444,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.29444444444444445,
+    "N_gain_p1": 0.337037037037037,
+    "N_opus32": 0.14074074074074075,
+    "N_stretch3": 0.44814814814814813,
+    "N_world": 0.7166666666666667
+   },
+   "specificity": {
+    "auc": 0.47297297297297297,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.3125,
+    0.1875,
+    0.0625
+   ],
+   "auc_ci": [
+    [
+     0.0,
+     0.625
+    ],
+    [
+     0.0,
+     0.4375
+    ],
+    [
+     0.0,
+     0.1875
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.25035546927481356,
+    -0.3873094911320685,
+    -1.0298506924694344
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.188 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.2504, -0.3873, -1.03)",
+    "rule2: high-low lower bound -1.533 <= 0",
+    "rule3: null N_opus32 AUC 0.314, N_gain_m1 AUC 0.341, N_world AUC 0.778"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.7794952231946208,
+   "high_minus_low_lower": -1.5326919948575888,
+   "high_minus_low_upper": -0.16436204433010282,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 8,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.34054054054054056,
+    "N_gain_p1": 0.4918918918918919,
+    "N_opus32": 0.31351351351351353,
+    "N_stretch3": 0.42702702702702705,
+    "N_world": 0.7783783783783784
+   },
+   "specificity": {
+    "auc": 0.3333333333333333,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.0687732342007435,
+    0.0687732342007435,
+    0.026022304832713755
+   ],
+   "auc_ci": [
+    [
+     0.040892193308550186,
+     0.09851301115241635
+    ],
+    [
+     0.040892193308550186,
+     0.10037174721189591
+    ],
+    [
+     0.007434944237918215,
+     0.04460966542750929
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.3822967261809669,
+    -0.669270586137837,
+    -1.45295593036137
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.069 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.3823, -0.6693, -1.453)",
+    "rule2: high-low lower bound -1.281 <= 0",
+    "rule3: null N_opus32 AUC 0.197, N_gain_m1 AUC 0.271, N_world AUC 0.919"
+   ],
+   "family": "D2",
+   "high_minus_low": -1.0706592041804028,
+   "high_minus_low_lower": -1.2809117051168217,
+   "high_minus_low_upper": -0.8783735031294916,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 269,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.2708333333333333,
+    "N_gain_p1": 0.46944444444444444,
+    "N_opus32": 0.19722222222222222,
+    "N_stretch3": 0.4777777777777778,
+    "N_world": 0.9194444444444444
+   },
+   "specificity": {
+    "auc": 0.45089285714285715,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.10249307479224377,
+    0.0664819944598338,
+    0.02631578947368421
+   ],
+   "auc_ci": [
+    [
+     0.07340720221606649,
+     0.13434903047091412
+    ],
+    [
+     0.042901662049861525,
+     0.09279778393351801
+    ],
+    [
+     0.012465373961218837,
+     0.04293628808864266
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.23272736978403114,
+    -0.5368282694854369,
+    -1.1675637287586826
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.066 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.2327, -0.5368, -1.168)",
+    "rule2: high-low lower bound -1.104 <= 0",
+    "rule3: null N_opus32 AUC 0.141, N_gain_p1 AUC 0.337, N_gain_m1 AUC 0.294, N_world AUC 0.717"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.9348363589746516,
+   "high_minus_low_lower": -1.103991161624162,
+   "high_minus_low_upper": -0.7815206854682067,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 361,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.29444444444444445,
+    "N_gain_p1": 0.337037037037037,
+    "N_opus32": 0.14074074074074075,
+    "N_stretch3": 0.44814814814814813,
+    "N_world": 0.7166666666666667
+   },
+   "specificity": {
+    "auc": 0.47297297297297297,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4301675977653631,
+    0.4511173184357542,
+    0.45670391061452514
+   ],
+   "auc_ci": [
+    [
+     0.38687150837988826,
+     0.4748603351955307
+    ],
+    [
+     0.4106145251396648,
+     0.4930167597765363
+    ],
+    [
+     0.41201117318435754,
+     0.5013966480446927
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.02297057817086196,
+    0.027381238943804113,
+    0.029636974486508972
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.451 < 0.75",
+    "rule2: high-low lower bound -0.002616 <= 0",
+    "rule3: null N_opus32 AUC 0.197, N_gain_m1 AUC 0.271, N_world AUC 0.919"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.006666396315647013,
+   "high_minus_low_lower": -0.0026160459393721304,
+   "high_minus_low_upper": 0.016840687123755006,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 358,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.2708333333333333,
+    "N_gain_p1": 0.46944444444444444,
+    "N_opus32": 0.19722222222222222,
+    "N_stretch3": 0.4777777777777778,
+    "N_world": 0.9194444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.47685185185185186,
+    0.4962962962962963,
+    0.5157407407407407
+   ],
+   "auc_ci": [
+    [
+     0.44166666666666665,
+     0.512962962962963
+    ],
+    [
+     0.46111111111111114,
+     0.5314814814814814
+    ],
+    [
+     0.4787037037037037,
+     0.5518518518518518
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.029433589419053274,
+    0.04120125529938556,
+    0.06266505466200822
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.496 < 0.75",
+    "rule3: null N_opus32 AUC 0.141, N_gain_p1 AUC 0.337, N_gain_m1 AUC 0.294, N_world AUC 0.717"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.03323146524295495,
+   "high_minus_low_lower": 0.019772019462217447,
+   "high_minus_low_upper": 0.04861884170076204,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.29444444444444445,
+    "N_gain_p1": 0.337037037037037,
+    "N_opus32": 0.14074074074074075,
+    "N_stretch3": 0.44814814814814813,
+    "N_world": 0.7166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.42702702702702705,
+    0.4594594594594595,
+    0.4918918918918919
+   ],
+   "auc_ci": [
+    [
+     0.3567567567567568,
+     0.4972972972972973
+    ],
+    [
+     0.3891891891891892,
+     0.5297297297297298
+    ],
+    [
+     0.41621621621621624,
+     0.5621621621621622
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.04303389119406698,
+    -0.0657864906501429,
+    0.04671052527734933
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.459 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.04303, -0.06579, 0.04671)",
+    "rule2: high-low lower bound -0.1321 <= 0",
+    "rule3: null N_opus32 AUC 0.314, N_gain_m1 AUC 0.341, N_world AUC 0.778"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.08974441647141632,
+   "high_minus_low_lower": -0.13212920333245287,
+   "high_minus_low_upper": 0.3130166179206003,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 185,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.34054054054054056,
+    "N_gain_p1": 0.4918918918918919,
+    "N_opus32": 0.31351351351351353,
+    "N_stretch3": 0.42702702702702705,
+    "N_world": 0.7783783783783784
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5888888888888889,
+    0.7083333333333334,
+    0.75
+   ],
+   "auc_ci": [
+    [
+     0.5361111111111111,
+     0.6388888888888888
+    ],
+    [
+     0.6611111111111111,
+     0.7555555555555555
+    ],
+    [
+     0.7055555555555556,
+     0.7944444444444444
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.19142186285770715,
+    0.3884724435749852,
+    0.5341331928257388
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.708 < 0.75",
+    "rule3: null N_opus32 AUC 0.197, N_gain_m1 AUC 0.271, N_world AUC 0.919"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.3427113299680316,
+   "high_minus_low_lower": 0.24691542312227188,
+   "high_minus_low_upper": 0.4380997926806125,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 360,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.2708333333333333,
+    "N_gain_p1": 0.46944444444444444,
+    "N_opus32": 0.19722222222222222,
+    "N_stretch3": 0.4777777777777778,
+    "N_world": 0.9194444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4788732394366197,
+    0.5633802816901409,
+    0.6619718309859155
+   ],
+   "auc_ci": [
+    [
+     0.36619718309859156,
+     0.5915492957746479
+    ],
+    [
+     0.4507042253521127,
+     0.676056338028169
+    ],
+    [
+     0.5492957746478874,
+     0.7746478873239436
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.09406684431618968,
+    0.2658737822440021,
+    0.7067809434938509
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.563 < 0.75",
+    "rule3: null N_opus32 AUC 0.394, N_gain_m1 AUC 0.310, N_stretch3 AUC 0.366, N_world AUC 0.901"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.8008477878100406,
+   "high_minus_low_lower": 0.4122851816831773,
+   "high_minus_low_upper": 1.1826212818423465,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 71,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.30985915492957744,
+    "N_gain_p1": 0.4647887323943662,
+    "N_opus32": 0.39436619718309857,
+    "N_stretch3": 0.36619718309859156,
+    "N_world": 0.9014084507042254
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6037037037037037,
+    0.6574074074074074,
+    0.6851851851851852
+   ],
+   "auc_ci": [
+    [
+     0.562962962962963,
+     0.6462962962962963
+    ],
+    [
+     0.6166666666666667,
+     0.6981481481481482
+    ],
+    [
+     0.6462962962962963,
+     0.7240740740740741
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.1568666466320507,
+    0.24896208649189633,
+    0.3673663491019012
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.657 < 0.75",
+    "rule3: null N_opus32 AUC 0.141, N_gain_p1 AUC 0.337, N_gain_m1 AUC 0.294, N_world AUC 0.717"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.2104997024698505,
+   "high_minus_low_lower": 0.13384551904526037,
+   "high_minus_low_upper": 0.28822930661866814,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.29444444444444445,
+    "N_gain_p1": 0.337037037037037,
+    "N_opus32": 0.14074074074074075,
+    "N_stretch3": 0.44814814814814813,
+    "N_world": 0.7166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.572972972972973,
+    0.5567567567567567,
+    0.5567567567567567
+   ],
+   "auc_ci": [
+    [
+     0.5027027027027027,
+     0.6432432432432432
+    ],
+    [
+     0.4864864864864865,
+     0.6270270270270271
+    ],
+    [
+     0.4864864864864865,
+     0.6270270270270271
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.46684262579923963,
+    0.1568679387372221,
+    0.12363940882088212
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.557 < 0.75",
+    "rule2: mean drop not non-decreasing (0.4668, 0.1569, 0.1236)",
+    "rule2: high-low lower bound -0.7714 <= 0",
+    "rule3: null N_opus32 AUC 0.314, N_gain_m1 AUC 0.341, N_world AUC 0.778"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.34320321697835754,
+   "high_minus_low_lower": -0.7713524610265602,
+   "high_minus_low_upper": 0.08087618155627618,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 185,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.34054054054054056,
+    "N_gain_p1": 0.4918918918918919,
+    "N_opus32": 0.31351351351351353,
+    "N_stretch3": 0.42702702702702705,
+    "N_world": 0.7783783783783784
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5777777777777777,
+    0.5666666666666667,
+    0.5444444444444444
+   ],
+   "auc_ci": [
+    [
+     0.525,
+     0.6277777777777778
+    ],
+    [
+     0.5138888888888888,
+     0.6166666666666667
+    ],
+    [
+     0.49166666666666664,
+     0.5944444444444444
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.40685985113053164,
+    0.42743044812766673,
+    0.238999742832925
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.567 < 0.75",
+    "rule2: mean drop not non-decreasing (0.4069, 0.4274, 0.239)",
+    "rule2: high-low lower bound -0.359 <= 0",
+    "rule3: null N_opus32 AUC 0.197, N_gain_m1 AUC 0.271, N_world AUC 0.919"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.16786010829760664,
+   "high_minus_low_lower": -0.3590355827736092,
+   "high_minus_low_upper": 0.03240345962875315,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 360,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.2708333333333333,
+    "N_gain_p1": 0.46944444444444444,
+    "N_opus32": 0.19722222222222222,
+    "N_stretch3": 0.4777777777777778,
+    "N_world": 0.9194444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5633802816901409,
+    0.6056338028169014,
+    0.5352112676056338
+   ],
+   "auc_ci": [
+    [
+     0.4507042253521127,
+     0.676056338028169
+    ],
+    [
+     0.49295774647887325,
+     0.7183098591549296
+    ],
+    [
+     0.4225352112676056,
+     0.647887323943662
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.32565815332702147,
+    0.06975450140510014,
+    -0.05866892228335259
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.606 < 0.75",
+    "rule2: mean drop not non-decreasing (0.3257, 0.06975, -0.05867)",
+    "rule2: high-low lower bound -0.9864 <= 0",
+    "rule3: null N_opus32 AUC 0.394, N_gain_m1 AUC 0.310, N_stretch3 AUC 0.366, N_world AUC 0.901"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.38432707561037405,
+   "high_minus_low_lower": -0.9864061258405489,
+   "high_minus_low_upper": 0.19562221558458598,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 71,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.30985915492957744,
+    "N_gain_p1": 0.4647887323943662,
+    "N_opus32": 0.39436619718309857,
+    "N_stretch3": 0.36619718309859156,
+    "N_world": 0.9014084507042254
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.7074074074074074,
+    0.6814814814814815,
+    0.662962962962963
+   ],
+   "auc_ci": [
+    [
+     0.6703703703703704,
+     0.7462962962962963
+    ],
+    [
+     0.6407407407407407,
+     0.7203703703703703
+    ],
+    [
+     0.6222222222222222,
+     0.7018518518518518
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.6728128490470503,
+    0.6055105874164827,
+    0.5568431960752629
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.681 < 0.75",
+    "rule2: mean drop not non-decreasing (0.6728, 0.6055, 0.5568)",
+    "rule2: high-low lower bound -0.267 <= 0",
+    "rule3: null N_opus32 AUC 0.141, N_gain_p1 AUC 0.337, N_gain_m1 AUC 0.294, N_world AUC 0.717"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.11596965297178749,
+   "high_minus_low_lower": -0.267040650850633,
+   "high_minus_low_upper": 0.03521653544521301,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 540,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.29444444444444445,
+    "N_gain_p1": 0.337037037037037,
+    "N_opus32": 0.14074074074074075,
+    "N_stretch3": 0.44814814814814813,
+    "N_world": 0.7166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.3333333333333333,
+    0.6666666666666666,
+    0.3333333333333333
+   ],
+   "auc_ci": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.22534599536025487,
+    0.6355330395652873,
+    0.7468038472784073
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.667 < 0.75",
+    "rule2: high-low lower bound -0.2745 <= 0",
+    "rule3: null N_opus32 AUC 0.314, N_gain_m1 AUC 0.341, N_world AUC 0.778"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.9721498426386622,
+   "high_minus_low_lower": -0.2744865296329948,
+   "high_minus_low_upper": 2.5718649735979966,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 3,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.34054054054054056,
+    "N_gain_p1": 0.4918918918918919,
+    "N_opus32": 0.31351351351351353,
+    "N_stretch3": 0.42702702702702705,
+    "N_world": 0.7783783783783784
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6063218390804598,
+    0.7068965517241379,
+    0.6810344827586207
+   ],
+   "auc_ci": [
+    [
+     0.5545977011494253,
+     0.6580459770114943
+    ],
+    [
+     0.6580459770114943,
+     0.7557471264367817
+    ],
+    [
+     0.632183908045977,
+     0.7298850574712644
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.3299382042126501,
+    0.6160169881618163,
+    0.46265036734674314
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.707 < 0.75",
+    "rule2: mean drop not non-decreasing (0.3299, 0.616, 0.4627)",
+    "rule2: high-low lower bound -0.01561 <= 0",
+    "rule3: null N_opus32 AUC 0.197, N_gain_m1 AUC 0.271, N_world AUC 0.919"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.13271216313409304,
+   "high_minus_low_lower": -0.01561313765165934,
+   "high_minus_low_upper": 0.2819535720261482,
+   "lang": "hi",
+   "metric": "energy_span_db",
+   "n_twins": 348,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.2708333333333333,
+    "N_gain_p1": 0.46944444444444444,
+    "N_opus32": 0.19722222222222222,
+    "N_stretch3": 0.4777777777777778,
+    "N_world": 0.9194444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6111111111111112,
+    0.7394636015325671,
+    0.8007662835249042
+   ],
+   "auc_ci": [
+    [
+     0.5689655172413793,
+     0.6513409961685823
+    ],
+    [
+     0.7011494252873564,
+     0.7777777777777778
+    ],
+    [
+     0.7662835249042146,
+     0.8352490421455939
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.18300133242478886,
+    0.57654968576964,
+    0.8127696493252375
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.739 < 0.75",
+    "rule3: null N_opus32 AUC 0.141, N_gain_p1 AUC 0.337, N_gain_m1 AUC 0.294, N_world AUC 0.717"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.6297683169004487,
+   "high_minus_low_lower": 0.5141871635078104,
+   "high_minus_low_upper": 0.746635802731258,
+   "lang": "ta",
+   "metric": "energy_span_db",
+   "n_twins": 522,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.29444444444444445,
+    "N_gain_p1": 0.337037037037037,
+    "N_opus32": 0.14074074074074075,
+    "N_stretch3": 0.44814814814814813,
+    "N_world": 0.7166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -4.165250519973001e-15,
+    -3.675221047035001e-15,
+    6.7991589370147516e-15
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound -6.615e-15 <= 0"
+   ],
+   "family": "D1",
+   "high_minus_low": 1.0964409456987753e-14,
+   "high_minus_low_lower": -6.6153978846630015e-15,
+   "high_minus_low_upper": 3.0075558901569755e-14,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 58,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 2
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    5.498247360048394e-16,
+    -7.190015778524823e-16,
+    8.035899987763038e-16
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: mean drop not non-decreasing (5.498e-16, -7.19e-16, 8.036e-16)",
+    "rule2: high-low lower bound -5.71e-15 <= 0"
+   ],
+   "family": "D1",
+   "high_minus_low": 2.5376526277146434e-16,
+   "high_minus_low_lower": -5.709718412357948e-15,
+   "high_minus_low_upper": 6.1966305103006875e-15,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 336,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -1.288258788934416e-15,
+    1.3642740590889312e-15,
+    5.241052836969207e-16
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: mean drop not non-decreasing (-1.288e-15, 1.364e-15, 5.241e-16)",
+    "rule2: high-low lower bound -1.28e-15 <= 0"
+   ],
+   "family": "D1",
+   "high_minus_low": 1.8123640726313365e-15,
+   "high_minus_low_lower": -1.28025718154973e-15,
+   "high_minus_low_upper": 5.013007026505662e-15,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 444,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    4.567774729886359e-15,
+    -4.0602442043434294e-15,
+    -1.522591576628786e-15
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: mean drop not non-decreasing (4.568e-15, -4.06e-15, -1.523e-15)",
+    "rule2: high-low lower bound -1.624e-14 <= 0"
+   ],
+   "family": "D2",
+   "high_minus_low": -6.090366306515144e-15,
+   "high_minus_low_lower": -1.6240976817373718e-14,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 7,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 2
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -5.282845619034202e-17,
+    4.754561057130781e-16,
+    3.037636230944666e-15
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound -3.936e-15 <= 0"
+   ],
+   "family": "D2",
+   "high_minus_low": 3.0904646871350083e-15,
+   "high_minus_low_lower": -3.935719986180481e-15,
+   "high_minus_low_upper": 9.905335535689129e-15,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 269,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -8.266702188898672e-16,
+    2.489851968799243e-15,
+    -3.1492198814852086e-16
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: mean drop not non-decreasing (-8.267e-16, 2.49e-15, -3.149e-16)",
+    "rule2: high-low lower bound -3.435e-15 <= 0"
+   ],
+   "family": "D2",
+   "high_minus_low": 5.117482307413464e-16,
+   "high_minus_low_lower": -3.4346179332448056e-15,
+   "high_minus_low_upper": 4.517408300308584e-15,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 361,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5111731843575419,
+    0.5432960893854749
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5041899441340782,
+     0.5195530726256983
+    ],
+    [
+     0.5293296089385475,
+     0.5586592178770949
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -8.2367384173307705e-16,
+    0.003200616558991378,
+    0.018646446531407988
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.511 < 0.75"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.018646446531408813,
+   "high_minus_low_lower": 0.010137405847375575,
+   "high_minus_low_upper": 0.029536007837047868,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 358,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5009259259259259,
+    0.5037037037037037,
+    0.5203703703703704
+   ],
+   "auc_ci": [
+    [
+     0.49722222222222223,
+     0.5046296296296297
+    ],
+    [
+     0.4935185185185185,
+     0.5138888888888888
+    ],
+    [
+     0.5037037037037037,
+     0.5370370370370371
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.005162714704361778,
+    -0.00527576155906586,
+    0.002550628922453008
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.504 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.005163, -0.005276, 0.002551)",
+    "rule2: high-low lower bound -0.00423 <= 0"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.007713343626814786,
+   "high_minus_low_lower": -0.004229587417108972,
+   "high_minus_low_upper": 0.01835743234314576,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 540,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5280898876404494,
+    0.4887640449438202,
+    0.43258426966292135
+   ],
+   "auc_ci": [
+    [
+     0.45786516853932585,
+     0.598314606741573
+    ],
+    [
+     0.41853932584269665,
+     0.5589887640449438
+    ],
+    [
+     0.36235955056179775,
+     0.5000702247191001
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.019235572933860048,
+    -0.08236755666916969,
+    -0.31101208295839744
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.489 < 0.75",
+    "rule2: mean drop not non-decreasing (0.01924, -0.08237, -0.311)",
+    "rule2: high-low lower bound -0.5828 <= 0"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.33024765589225746,
+   "high_minus_low_lower": -0.5828252165155156,
+   "high_minus_low_upper": -0.0845102168852582,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 178,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4444444444444444,
+    0.4222222222222222,
+    0.4
+   ],
+   "auc_ci": [
+    [
+     0.4027777777777778,
+     0.4861111111111111
+    ],
+    [
+     0.3819444444444444,
+     0.4638888888888889
+    ],
+    [
+     0.3597222222222222,
+     0.44027777777777777
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.03559174221291565,
+    -0.10994561295729124,
+    -0.22705790761545538
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.422 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.03559, -0.1099, -0.2271)",
+    "rule2: high-low lower bound -0.2726 <= 0"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.19146616540253977,
+   "high_minus_low_lower": -0.2725814566135699,
+   "high_minus_low_upper": -0.10663001309928474,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 360,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.43661971830985913,
+    0.4225352112676056,
+    0.38028169014084506
+   ],
+   "auc_ci": [
+    [
+     0.33098591549295775,
+     0.5422535211267606
+    ],
+    [
+     0.31690140845070425,
+     0.528169014084507
+    ],
+    [
+     0.2746478873239437,
+     0.4859154929577465
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.08286507142612265,
+    -0.2623778766891378,
+    -0.6330400128735906
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.423 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.08287, -0.2624, -0.633)",
+    "rule2: high-low lower bound -0.8896 <= 0"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.5501749414474678,
+   "high_minus_low_lower": -0.8895902690262518,
+   "high_minus_low_upper": -0.20231334641978974,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 71,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4527777777777778,
+    0.4027777777777778,
+    0.35833333333333334
+   ],
+   "auc_ci": [
+    [
+     0.4148148148148148,
+     0.4898148148148148
+    ],
+    [
+     0.3648148148148148,
+     0.4398148148148148
+    ],
+    [
+     0.3212962962962963,
+     0.39444444444444443
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.08055539117936726,
+    -0.255706521937211,
+    -0.5562912025749714
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.403 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.08056, -0.2557, -0.5563)",
+    "rule2: high-low lower bound -0.5691 <= 0"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.47573581139560417,
+   "high_minus_low_lower": -0.5690910219791255,
+   "high_minus_low_upper": -0.38550645746979095,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 540,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 178,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 360,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 71,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 3,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "npvi",
+   "n_twins": 348,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "ta",
+   "metric": "npvi",
+   "n_twins": 522,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5,
+    "N_stretch3": 0.5,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.3114754098360656,
+    0.21311475409836064,
+    0.21311475409836064
+   ],
+   "auc_ci": [
+    [
+     0.19672131147540983,
+     0.4262295081967213
+    ],
+    [
+     0.11475409836065574,
+     0.319672131147541
+    ],
+    [
+     0.11475409836065574,
+     0.319672131147541
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -1.3687854832789914,
+    -1.7715750736663787,
+    -2.1755972569854163
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.213 < 0.75",
+    "rule2: mean drop not non-decreasing (-1.369, -1.772, -2.176)",
+    "rule2: high-low lower bound -1.341 <= 0",
+    "rule3: null N_world AUC 0.643"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.8068117737064253,
+   "high_minus_low_lower": -1.3412066254991364,
+   "high_minus_low_upper": -0.3732780559627137,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 61,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5621621621621622,
+    "N_gain_p1": 0.5405405405405406,
+    "N_opus32": 0.42162162162162165,
+    "N_stretch3": 0.5297297297297298,
+    "N_world": 0.6432432432432432
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.23065476190476192,
+    0.14434523809523808,
+    0.06696428571428571
+   ],
+   "auc_ci": [
+    [
+     0.1875,
+     0.27529761904761907
+    ],
+    [
+     0.10714285714285714,
+     0.18303571428571427
+    ],
+    [
+     0.041666666666666664,
+     0.09375
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.16301093475509942,
+    -0.44246913436419466,
+    -1.0610244178305475
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.144 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.163, -0.4425, -1.061)",
+    "rule2: high-low lower bound -1.027 <= 0",
+    "rule3: null N_world AUC 0.833"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.8980134830754478,
+   "high_minus_low_lower": -1.0272481909148938,
+   "high_minus_low_upper": -0.7739528377151645,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 336,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.475,
+    "N_gain_p1": 0.4888888888888889,
+    "N_opus32": 0.4027777777777778,
+    "N_stretch3": 0.5638888888888889,
+    "N_world": 0.8333333333333334
+   },
+   "specificity": {
+    "auc": 0.40773809523809523,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.28378378378378377,
+    0.14752252252252251,
+    0.08108108108108109
+   ],
+   "auc_ci": [
+    [
+     0.24436936936936937,
+     0.32545045045045046
+    ],
+    [
+     0.11599099099099099,
+     0.18130630630630631
+    ],
+    [
+     0.057432432432432436,
+     0.10698198198198199
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.15400447584494983,
+    -0.3909843360505659,
+    -0.8176589409361541
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.148 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.154, -0.391, -0.8177)",
+    "rule2: high-low lower bound -0.7558 <= 0",
+    "rule3: null N_world AUC 0.657"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.6636544650912044,
+   "high_minus_low_lower": -0.7557998388545057,
+   "high_minus_low_upper": -0.576206116474606,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 444,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.4888888888888889,
+    "N_gain_p1": 0.4962962962962963,
+    "N_opus32": 0.5018518518518519,
+    "N_stretch3": 0.5574074074074075,
+    "N_world": 0.6574074074074074
+   },
+   "specificity": {
+    "auc": 0.4594594594594595,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.3125,
+    0.1875,
+    0.1875
+   ],
+   "auc_ci": [
+    [
+     0.0,
+     0.625
+    ],
+    [
+     0.0,
+     0.4375
+    ],
+    [
+     0.0,
+     0.4375
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.07994675687011243,
+    -0.18909134156153196,
+    -0.1757515124020993
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.188 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.07995, -0.1891, -0.1758)",
+    "rule2: high-low lower bound -0.2333 <= 0",
+    "rule3: null N_world AUC 0.643"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.09580475553198686,
+   "high_minus_low_lower": -0.2332880212228341,
+   "high_minus_low_upper": -0.0032273598276318927,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 8,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5621621621621622,
+    "N_gain_p1": 0.5405405405405406,
+    "N_opus32": 0.42162162162162165,
+    "N_stretch3": 0.5297297297297298,
+    "N_world": 0.6432432432432432
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.26022304832713755,
+    0.17657992565055763,
+    0.06505576208178439
+   ],
+   "auc_ci": [
+    [
+     0.2100371747211896,
+     0.3141263940520446
+    ],
+    [
+     0.13011152416356878,
+     0.22304832713754646
+    ],
+    [
+     0.03717472118959108,
+     0.09479553903345725
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.08425248867681084,
+    -0.3323786579695062,
+    -0.8721805638914923
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.177 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.08425, -0.3324, -0.8722)",
+    "rule2: high-low lower bound -0.9218 <= 0",
+    "rule3: null N_world AUC 0.833"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.7879280752146814,
+   "high_minus_low_lower": -0.9217899165102472,
+   "high_minus_low_upper": -0.6592501375013476,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 269,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.475,
+    "N_gain_p1": 0.4888888888888889,
+    "N_opus32": 0.4027777777777778,
+    "N_stretch3": 0.5638888888888889,
+    "N_world": 0.8333333333333334
+   },
+   "specificity": {
+    "auc": 0.40773809523809523,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.27146814404432135,
+    0.1634349030470914,
+    0.1038781163434903
+   ],
+   "auc_ci": [
+    [
+     0.22714681440443213,
+     0.3157894736842105
+    ],
+    [
+     0.1260387811634349,
+     0.20083102493074792
+    ],
+    [
+     0.07340720221606649,
+     0.13573407202216067
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.1001351848247443,
+    -0.3149832858253711,
+    -0.7037394382924578
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.163 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.1001, -0.315, -0.7037)",
+    "rule2: high-low lower bound -0.6932 <= 0",
+    "rule3: null N_world AUC 0.657"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.6036042534677134,
+   "high_minus_low_lower": -0.6932013321254364,
+   "high_minus_low_upper": -0.5181747292482817,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 361,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.4888888888888889,
+    "N_gain_p1": 0.4962962962962963,
+    "N_opus32": 0.5018518518518519,
+    "N_stretch3": 0.5574074074074075,
+    "N_world": 0.6574074074074074
+   },
+   "specificity": {
+    "auc": 0.4594594594594595,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4664804469273743,
+    0.4762569832402235,
+    0.4692737430167598
+   ],
+   "auc_ci": [
+    [
+     0.4231843575418994,
+     0.5097765363128491
+    ],
+    [
+     0.43435754189944137,
+     0.5167597765363129
+    ],
+    [
+     0.4245810055865922,
+     0.5139664804469274
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.031830305084316834,
+    0.027581550894365328,
+    0.0408540933800361
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.476 < 0.75",
+    "rule2: mean drop not non-decreasing (0.03183, 0.02758, 0.04085)",
+    "rule2: high-low lower bound -0.003133 <= 0",
+    "rule3: null N_world AUC 0.833"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.009023788295719256,
+   "high_minus_low_lower": -0.003132620774079955,
+   "high_minus_low_upper": 0.023923803054122797,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 358,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.475,
+    "N_gain_p1": 0.4888888888888889,
+    "N_opus32": 0.4027777777777778,
+    "N_stretch3": 0.5638888888888889,
+    "N_world": 0.8333333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4759259259259259,
+    0.46944444444444444,
+    0.49444444444444446
+   ],
+   "auc_ci": [
+    [
+     0.44074074074074077,
+     0.5111111111111111
+    ],
+    [
+     0.43425925925925923,
+     0.5037037037037037
+    ],
+    [
+     0.45925925925925926,
+     0.5305555555555556
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.021943559631817162,
+    0.024538945066989018,
+    0.031041407558179537
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.469 < 0.75",
+    "rule3: null N_world AUC 0.657"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.009097847926362377,
+   "high_minus_low_lower": 0.003429977050948527,
+   "high_minus_low_upper": 0.015715308491443297,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.4888888888888889,
+    "N_gain_p1": 0.4962962962962963,
+    "N_opus32": 0.5018518518518519,
+    "N_stretch3": 0.5574074074074075,
+    "N_world": 0.6574074074074074
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4810810810810811,
+    0.4594594594594595,
+    0.5621621621621622
+   ],
+   "auc_ci": [
+    [
+     0.41081081081081083,
+     0.5513513513513514
+    ],
+    [
+     0.3837837837837838,
+     0.5297297297297298
+    ],
+    [
+     0.4918918918918919,
+     0.6324324324324324
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.1671044531024556,
+    -0.08362678738093647,
+    0.008533240551236504
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.459 < 0.75",
+    "rule2: high-low lower bound -0.07395 <= 0",
+    "rule3: null N_world AUC 0.643"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.17563769365369217,
+   "high_minus_low_lower": -0.07394557519199048,
+   "high_minus_low_upper": 0.4493441027895234,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 185,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5621621621621622,
+    "N_gain_p1": 0.5405405405405406,
+    "N_opus32": 0.42162162162162165,
+    "N_stretch3": 0.5297297297297298,
+    "N_world": 0.6432432432432432
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5861111111111111,
+    0.5777777777777777,
+    0.6222222222222222
+   ],
+   "auc_ci": [
+    [
+     0.5361111111111111,
+     0.6361111111111111
+    ],
+    [
+     0.5277777777777778,
+     0.6305555555555555
+    ],
+    [
+     0.5722222222222222,
+     0.6722222222222223
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.12151899109483415,
+    0.13250431568938695,
+    0.21582436708004377
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.578 < 0.75",
+    "rule2: high-low lower bound -0.007319 <= 0",
+    "rule3: null N_world AUC 0.833"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.09430537598520958,
+   "high_minus_low_lower": -0.007318728086705587,
+   "high_minus_low_upper": 0.19790169718909179,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 360,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.475,
+    "N_gain_p1": 0.4888888888888889,
+    "N_opus32": 0.4027777777777778,
+    "N_stretch3": 0.5638888888888889,
+    "N_world": 0.8333333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6056338028169014,
+    0.5915492957746479,
+    0.7183098591549296
+   ],
+   "auc_ci": [
+    [
+     0.49295774647887325,
+     0.7183098591549296
+    ],
+    [
+     0.4788732394366197,
+     0.704225352112676
+    ],
+    [
+     0.6197183098591549,
+     0.8169014084507042
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.48110016077199536,
+    0.4597171197296449,
+    0.47934741414431054
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.592 < 0.75",
+    "rule2: mean drop not non-decreasing (0.4811, 0.4597, 0.4793)",
+    "rule2: high-low lower bound -0.4148 <= 0",
+    "rule3: null N_world AUC 0.676"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.0017527466276848523,
+   "high_minus_low_lower": -0.414784292817256,
+   "high_minus_low_upper": 0.3820115258000797,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 71,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5492957746478874,
+    "N_gain_p1": 0.5774647887323944,
+    "N_opus32": 0.5352112676056338,
+    "N_stretch3": 0.5352112676056338,
+    "N_world": 0.676056338028169
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.6,
+    0.6148148148148148,
+    0.587037037037037
+   ],
+   "auc_ci": [
+    [
+     0.5592592592592592,
+     0.6425925925925926
+    ],
+    [
+     0.5740740740740741,
+     0.6555555555555556
+    ],
+    [
+     0.5444444444444444,
+     0.6277777777777778
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.21132219618292974,
+    0.21375189586864574,
+    0.2958928405815078
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.615 < 0.75",
+    "rule2: high-low lower bound -0.006353 <= 0",
+    "rule3: null N_world AUC 0.657"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.08457064439857799,
+   "high_minus_low_lower": -0.006352981894826475,
+   "high_minus_low_upper": 0.17652080471645973,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.4888888888888889,
+    "N_gain_p1": 0.4962962962962963,
+    "N_opus32": 0.5018518518518519,
+    "N_stretch3": 0.5574074074074075,
+    "N_world": 0.6574074074074074
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9027027027027027,
+    0.9243243243243243,
+    0.9513513513513514
+   ],
+   "auc_ci": [
+    [
+     0.8594594594594595,
+     0.9405405405405406
+    ],
+    [
+     0.8864864864864865,
+     0.9567567567567568
+    ],
+    [
+     0.918918918918919,
+     0.9783783783783784
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    3.0678391194717265,
+    4.3908261637251265,
+    5.67341647962807
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.643"
+   ],
+   "family": "D5",
+   "high_minus_low": 2.605577360156343,
+   "high_minus_low_lower": 2.204122943107849,
+   "high_minus_low_upper": 2.983845717942406,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 185,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5621621621621622,
+    "N_gain_p1": 0.5405405405405406,
+    "N_opus32": 0.42162162162162165,
+    "N_stretch3": 0.5297297297297298,
+    "N_world": 0.6432432432432432
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9944444444444445,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     0.9861111111111112,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    4.177158326716736,
+    6.296944736481318,
+    8.384520594485092
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.833"
+   ],
+   "family": "D5",
+   "high_minus_low": 4.207362267768356,
+   "high_minus_low_lower": 4.083546205472246,
+   "high_minus_low_upper": 4.327275676700482,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 360,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.475,
+    "N_gain_p1": 0.4888888888888889,
+    "N_opus32": 0.4027777777777778,
+    "N_stretch3": 0.5638888888888889,
+    "N_world": 0.8333333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.971830985915493,
+    1.0,
+    0.9859154929577465
+   ],
+   "auc_ci": [
+    [
+     0.9295774647887324,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.9577464788732394,
+     1.0
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    3.9608718878617655,
+    6.174495976098917,
+    8.027917042540968
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.676"
+   ],
+   "family": "D5",
+   "high_minus_low": 4.067045154679204,
+   "high_minus_low_lower": 3.5057114767826403,
+   "high_minus_low_upper": 4.624665243530818,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 71,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5492957746478874,
+    "N_gain_p1": 0.5774647887323944,
+    "N_opus32": 0.5352112676056338,
+    "N_stretch3": 0.5352112676056338,
+    "N_world": 0.676056338028169
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9962962962962963,
+    0.9981481481481481,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     0.9907407407407407,
+     1.0
+    ],
+    [
+     0.9944444444444445,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    5.575840577639955,
+    7.90352172068624,
+    10.175571910023889
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.657"
+   ],
+   "family": "D5",
+   "high_minus_low": 4.599731332383934,
+   "high_minus_low_lower": 4.485841170724933,
+   "high_minus_low_upper": 4.711007611965584,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.4888888888888889,
+    "N_gain_p1": 0.4962962962962963,
+    "N_opus32": 0.5018518518518519,
+    "N_stretch3": 0.5574074074074075,
+    "N_world": 0.6574074074074074
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.0,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "auc_ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -2.141097901073428,
+    -0.4198762980627695,
+    -0.6546822215662681
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.333 < 0.75",
+    "rule2: mean drop not non-decreasing (-2.141, -0.4199, -0.6547)",
+    "rule2: high-low lower bound -0.003411 <= 0",
+    "rule3: null N_world AUC 0.643"
+   ],
+   "family": "D6",
+   "high_minus_low": 1.4864156795071601,
+   "high_minus_low_lower": -0.0034108231994736116,
+   "high_minus_low_upper": 4.443760038836535,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 3,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5621621621621622,
+    "N_gain_p1": 0.5405405405405406,
+    "N_opus32": 0.42162162162162165,
+    "N_stretch3": 0.5297297297297298,
+    "N_world": 0.6432432432432432
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5316091954022989,
+    0.5057471264367817,
+    0.47701149425287354
+   ],
+   "auc_ci": [
+    [
+     0.47988505747126436,
+     0.5833333333333334
+    ],
+    [
+     0.4540229885057471,
+     0.5574712643678161
+    ],
+    [
+     0.4224137931034483,
+     0.5287356321839081
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    -0.013493862847166489,
+    -0.0036014888540550176,
+    -0.04509004262528987
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.506 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.01349, -0.003601, -0.04509)",
+    "rule2: high-low lower bound -0.1184 <= 0",
+    "rule3: null N_world AUC 0.833"
+   ],
+   "family": "D6",
+   "high_minus_low": -0.03159617977812339,
+   "high_minus_low_lower": -0.1183874765317207,
+   "high_minus_low_upper": 0.052269369663019816,
+   "lang": "hi",
+   "metric": "pitch_span_st",
+   "n_twins": 348,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.475,
+    "N_gain_p1": 0.4888888888888889,
+    "N_opus32": 0.4027777777777778,
+    "N_stretch3": 0.5638888888888889,
+    "N_world": 0.8333333333333334
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5574712643678161,
+    0.5881226053639846,
+    0.5613026819923371
+   ],
+   "auc_ci": [
+    [
+     0.5134099616858238,
+     0.5996168582375478
+    ],
+    [
+     0.5459770114942529,
+     0.6302681992337165
+    ],
+    [
+     0.5191570881226054,
+     0.6053639846743295
+    ]
+   ],
+   "better": "higher",
+   "drop_mean": [
+    0.18620523898738653,
+    0.49647486447450623,
+    0.5583538825973161
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.588 < 0.75",
+    "rule3: null N_world AUC 0.657"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.37214864360992955,
+   "high_minus_low_lower": 0.24831451917673178,
+   "high_minus_low_upper": 0.5023363374770102,
+   "lang": "ta",
+   "metric": "pitch_span_st",
+   "n_twins": 522,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.4888888888888889,
+    "N_gain_p1": 0.4962962962962963,
+    "N_opus32": 0.5018518518518519,
+    "N_stretch3": 0.5574074074074075,
+    "N_world": 0.6574074074074074
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.35833333333333334,
+    0.3416666666666667,
+    0.35833333333333334
+   ],
+   "auc_ci": [
+    [
+     0.26666666666666666,
+     0.45
+    ],
+    [
+     0.25,
+     0.44166666666666665
+    ],
+    [
+     0.25833333333333336,
+     0.4583333333333333
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.01119497114567039,
+    -0.01014369223508753,
+    -0.009483493759206355
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.342 < 0.75",
+    "rule2: high-low lower bound -0.002379 <= 0"
+   ],
+   "family": "D1",
+   "high_minus_low": 0.001711477386464035,
+   "high_minus_low_lower": -0.002378733867131239,
+   "high_minus_low_upper": 0.007502467440901186,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 60,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45901639344262296,
+    "N_stretch3": 0.5163934426229508,
+    "N_world": 0.4808743169398907
+   },
+   "specificity": {
+    "auc": 0.0,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.46726190476190477,
+    0.4895833333333333,
+    0.5297619047619048
+   ],
+   "auc_ci": [
+    [
+     0.42857142857142855,
+     0.5059523809523809
+    ],
+    [
+     0.4494047619047619,
+     0.5297619047619048
+    ],
+    [
+     0.4880952380952381,
+     0.5729166666666666
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0017976711511432288,
+    0.002340694376413853,
+    0.00324269149588807
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.490 < 0.75",
+    "rule3: null N_world AUC 0.242",
+    "rule4: comma control AUC 0.357"
+   ],
+   "family": "D1",
+   "high_minus_low": 0.0014450203447448407,
+   "high_minus_low_lower": 0.0008350916729727177,
+   "high_minus_low_upper": 0.00213163936000163,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 336,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4013888888888889,
+    "N_stretch3": 0.5097222222222222,
+    "N_world": 0.24166666666666667
+   },
+   "specificity": {
+    "auc": 0.35714285714285715,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5681198910081744,
+    0.5640326975476839,
+    0.5980926430517711
+   ],
+   "auc_ci": [
+    [
+     0.5299727520435967,
+     0.6049046321525886
+    ],
+    [
+     0.5245231607629428,
+     0.6021798365122616
+    ],
+    [
+     0.5572207084468664,
+     0.6376021798365122
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.003283788430754249,
+    0.00317943957689648,
+    0.0034486258733113315
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.564 < 0.75",
+    "rule2: mean drop not non-decreasing (0.003284, 0.003179, 0.003449)",
+    "rule2: high-low lower bound -0.0003733 <= 0",
+    "rule3: null N_world AUC 0.382"
+   ],
+   "family": "D1",
+   "high_minus_low": 0.00016483744255708273,
+   "high_minus_low_lower": -0.0003733356784410187,
+   "high_minus_low_upper": 0.0007018539952460569,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 367,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45222222222222225,
+    "N_stretch3": 0.5566666666666666,
+    "N_world": 0.38222222222222224
+   },
+   "specificity": {
+    "auc": 0.4891008174386921,
+    "n_twins": 367
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5625,
+    0.5625,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.3125,
+     0.8125
+    ],
+    [
+     0.3125,
+     0.8125
+    ],
+    [
+     0.1875,
+     0.8125
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.015218897759492991,
+    0.015218897759493144,
+    0.023100668074788167
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.562 < 0.75",
+    "rule2: high-low lower bound -0.0002871 <= 0"
+   ],
+   "family": "D2",
+   "high_minus_low": 0.007881770315295175,
+   "high_minus_low_lower": -0.0002870789750628325,
+   "high_minus_low_upper": 0.023238291547248213,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 8,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45901639344262296,
+    "N_stretch3": 0.5163934426229508,
+    "N_world": 0.4808743169398907
+   },
+   "specificity": {
+    "auc": 0.0,
+    "n_twins": 3
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.3996282527881041,
+    0.4107806691449814,
+    0.45539033457249073
+   ],
+   "auc_ci": [
+    [
+     0.36059479553903345,
+     0.4368029739776952
+    ],
+    [
+     0.3680297397769517,
+     0.4516728624535316
+    ],
+    [
+     0.4107806691449814,
+     0.49814126394052044
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    7.531259381442704e-06,
+    0.00022904933994203586,
+    0.0009624816297178177
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.411 < 0.75",
+    "rule3: null N_world AUC 0.242",
+    "rule4: comma control AUC 0.357"
+   ],
+   "family": "D2",
+   "high_minus_low": 0.000954950370336375,
+   "high_minus_low_lower": 0.0005213006129835054,
+   "high_minus_low_upper": 0.0014532399408308584,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 269,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4013888888888889,
+    "N_stretch3": 0.5097222222222222,
+    "N_world": 0.24166666666666667
+   },
+   "specificity": {
+    "auc": 0.35714285714285715,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.4542372881355932,
+    0.4559322033898305,
+    0.48983050847457626
+   ],
+   "auc_ci": [
+    [
+     0.4135593220338983,
+     0.49322033898305084
+    ],
+    [
+     0.4135593220338983,
+     0.49830508474576274
+    ],
+    [
+     0.4457627118644068,
+     0.5338983050847458
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.00043411933805513836,
+    -0.0006150016493119226,
+    -0.0003101405582853658
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.456 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.0004341, -0.000615, -0.0003101)",
+    "rule2: high-low lower bound -0.0005253 <= 0",
+    "rule3: null N_world AUC 0.382"
+   ],
+   "family": "D2",
+   "high_minus_low": 0.00012397877976977258,
+   "high_minus_low_lower": -0.0005253383874156254,
+   "high_minus_low_upper": 0.0007206227994867871,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 295,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45222222222222225,
+    "N_stretch3": 0.5566666666666666,
+    "N_world": 0.38222222222222224
+   },
+   "specificity": {
+    "auc": 0.4891008174386921,
+    "n_twins": 367
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.30307262569832405,
+    0.2918994413407821,
+    0.29608938547486036
+   ],
+   "auc_ci": [
+    [
+     0.25558659217877094,
+     0.3505586592178771
+    ],
+    [
+     0.24581005586592178,
+     0.3393854748603352
+    ],
+    [
+     0.25,
+     0.3435754189944134
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.020250129681591376,
+    -0.023911921927073674,
+    -0.025298348272699164
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.292 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.02025, -0.02391, -0.0253)",
+    "rule2: high-low lower bound -0.006081 <= 0",
+    "rule3: null N_world AUC 0.242"
+   ],
+   "family": "D3",
+   "high_minus_low": -0.005048218591107787,
+   "high_minus_low_lower": -0.0060814501181008064,
+   "high_minus_low_upper": -0.003987778101407159,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 358,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4013888888888889,
+    "N_stretch3": 0.5097222222222222,
+    "N_world": 0.24166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5977777777777777,
+    0.5733333333333334,
+    0.5633333333333334
+   ],
+   "auc_ci": [
+    [
+     0.5544444444444444,
+     0.6411111111111111
+    ],
+    [
+     0.5288888888888889,
+     0.6177777777777778
+    ],
+    [
+     0.5188888888888888,
+     0.6077777777777778
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.002192383691185755,
+    -0.005762637455991183,
+    -0.0073063380313600716
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.573 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.002192, -0.005763, -0.007306)",
+    "rule2: high-low lower bound -0.005911 <= 0",
+    "rule3: null N_world AUC 0.382"
+   ],
+   "family": "D3",
+   "high_minus_low": -0.005113954340174317,
+   "high_minus_low_lower": -0.005911072753583376,
+   "high_minus_low_upper": -0.004317406235182157,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 450,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45222222222222225,
+    "N_stretch3": 0.5566666666666666,
+    "N_world": 0.38222222222222224
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9890710382513661,
+    0.994535519125683,
+    0.994535519125683
+   ],
+   "auc_ci": [
+    [
+     0.9726775956284153,
+     1.0
+    ],
+    [
+     0.9836065573770492,
+     1.0
+    ],
+    [
+     0.9836065573770492,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.11382536950313121,
+    0.25194165943503855,
+    0.42813933357030615
+   ],
+   "failing": [],
+   "family": "D4",
+   "high_minus_low": 0.31431396406717493,
+   "high_minus_low_lower": 0.29301449855499695,
+   "high_minus_low_upper": 0.3368987986965482,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 183,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45901639344262296,
+    "N_stretch3": 0.5163934426229508,
+    "N_world": 0.4808743169398907
+   },
+   "specificity": null,
+   "status": "admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.11506632419503053,
+    0.2596959644677734,
+    0.4485317595318899
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.242"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.3334654353368594,
+   "high_minus_low_lower": 0.3272154121644311,
+   "high_minus_low_upper": 0.3398928901617962,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 360,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4013888888888889,
+    "N_stretch3": 0.5097222222222222,
+    "N_world": 0.24166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.9857142857142858,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     0.9571428571428572,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0976134964651055,
+    0.21917919114888051,
+    0.37166831757289726
+   ],
+   "failing": [],
+   "family": "D4",
+   "high_minus_low": 0.2740548211077916,
+   "high_minus_low_lower": 0.2554173933642671,
+   "high_minus_low_upper": 0.2930835991067706,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 70,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4142857142857143,
+    "N_stretch3": 0.5142857142857142,
+    "N_world": 0.5214285714285715
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "auc_ci": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.10383828539786186,
+    0.23605454075160887,
+    0.4005518652127052
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.382"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.29671357981484336,
+   "high_minus_low_lower": 0.2911378585885318,
+   "high_minus_low_upper": 0.3022659513064904,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 450,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45222222222222225,
+    "N_stretch3": 0.5566666666666666,
+    "N_world": 0.38222222222222224
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5437158469945356,
+    0.5546448087431693,
+    0.4808743169398907
+   ],
+   "auc_ci": [
+    [
+     0.4918032786885246,
+     0.5956284153005464
+    ],
+    [
+     0.5027322404371585,
+     0.6065573770491803
+    ],
+    [
+     0.4262295081967213,
+     0.5355191256830601
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.001966769949245983,
+    0.0024043136819921333,
+    0.0031120963160649277
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.555 < 0.75",
+    "rule2: high-low lower bound -0.0007934 <= 0"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.001145326366818944,
+   "high_minus_low_lower": -0.0007933995161012265,
+   "high_minus_low_upper": 0.0033068997775469317,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 183,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45901639344262296,
+    "N_stretch3": 0.5163934426229508,
+    "N_world": 0.4808743169398907
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5833333333333334,
+    0.6152777777777778,
+    0.5388888888888889
+   ],
+   "auc_ci": [
+    [
+     0.5347222222222222,
+     0.6319444444444444
+    ],
+    [
+     0.5680555555555555,
+     0.6625
+    ],
+    [
+     0.4888888888888889,
+     0.5861111111111111
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.004033069402499892,
+    0.006031883319033485,
+    0.004244493182221857
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.615 < 0.75",
+    "rule2: mean drop not non-decreasing (0.004033, 0.006032, 0.004244)",
+    "rule2: high-low lower bound -0.001865 <= 0",
+    "rule3: null N_world AUC 0.242"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.00021142377972196424,
+   "high_minus_low_lower": -0.0018649541011099594,
+   "high_minus_low_upper": 0.0022183293251073597,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 360,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4013888888888889,
+    "N_stretch3": 0.5097222222222222,
+    "N_world": 0.24166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.4714285714285714
+   ],
+   "auc_ci": [
+    [
+     0.4,
+     0.6
+    ],
+    [
+     0.39285714285714285,
+     0.6071428571428571
+    ],
+    [
+     0.37142857142857144,
+     0.5785714285714286
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.0023802759599542305,
+    -0.00033777970052033853,
+    -0.00046536546870390915
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.00238, -0.0003378, -0.0004654)",
+    "rule2: high-low lower bound -0.00371 <= 0"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0019149104912503212,
+   "high_minus_low_lower": -0.0037098050455543186,
+   "high_minus_low_upper": 0.006717150367135095,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 70,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4142857142857143,
+    "N_stretch3": 0.5142857142857142,
+    "N_world": 0.5214285714285715
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.5433333333333333,
+    0.5477777777777778,
+    0.5422222222222223
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5855555555555556
+    ],
+    [
+     0.5033333333333333,
+     0.5911111111111111
+    ],
+    [
+     0.4988888888888889,
+     0.5855555555555556
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.0005390507383538299,
+    -0.000961677321717523,
+    -7.598865620006235e-05
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.548 < 0.75",
+    "rule2: mean drop not non-decreasing (-0.0005391, -0.0009617, -7.599e-05)",
+    "rule2: high-low lower bound -0.000757 <= 0",
+    "rule3: null N_world AUC 0.382"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0004630620821537675,
+   "high_minus_low_lower": -0.0007570038442122328,
+   "high_minus_low_upper": 0.001696368589352824,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 450,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45222222222222225,
+    "N_stretch3": 0.5566666666666666,
+    "N_world": 0.38222222222222224
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.04320772598083533,
+    0.04207213086027772,
+    0.043418100719907184
+   ],
+   "failing": [
+    "rule2: mean drop not non-decreasing (0.04321, 0.04207, 0.04342)",
+    "rule2: high-low lower bound 0 <= 0"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.00021037473907185392,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0006311242172155618,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 3,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45901639344262296,
+    "N_stretch3": 0.5163934426229508,
+    "N_world": 0.4808743169398907
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.7887931034482759,
+    0.8735632183908046,
+    0.9181034482758621
+   ],
+   "auc_ci": [
+    [
+     0.75,
+     0.8261853448275858
+    ],
+    [
+     0.8390804597701149,
+     0.9051724137931034
+    ],
+    [
+     0.8879310344827587,
+     0.9454022988505747
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.008036562025239904,
+    0.017518219185379873,
+    0.027682803889590553
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.242"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.019646241864350652,
+   "high_minus_low_lower": 0.017065241576560784,
+   "high_minus_low_upper": 0.022352721295630953,
+   "lang": "hi",
+   "metric": "rushed_start_index",
+   "n_twins": 348,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.4013888888888889,
+    "N_stretch3": 0.5097222222222222,
+    "N_world": 0.24166666666666667
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.8144444444444444,
+    0.9077777777777778,
+    0.9288888888888889
+   ],
+   "auc_ci": [
+    [
+     0.7822222222222223,
+     0.8455555555555555
+    ],
+    [
+     0.8833333333333333,
+     0.9311111111111111
+    ],
+    [
+     0.9066388888888889,
+     0.95
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.004027721768841186,
+    0.007961988373400489,
+    0.013153829555749211
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.382"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.009126107786908023,
+   "high_minus_low_lower": 0.00766800443253198,
+   "high_minus_low_upper": 0.010675487682315557,
+   "lang": "ta",
+   "metric": "rushed_start_index",
+   "n_twins": 450,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.45222222222222225,
+    "N_stretch3": 0.5566666666666666,
+    "N_world": 0.38222222222222224
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "continuous"
+  },
+  {
+   "auc": [
+    0.84,
+    0.84,
+    0.84
+   ],
+   "auc_ci": [
+    [
+     0.77,
+     0.9
+    ],
+    [
+     0.77,
+     0.9
+    ],
+    [
+     0.77,
+     0.9
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.26985714285714285,
+    0.26985714285714285,
+    0.26985714285714285
+   ],
+   "failing": [],
+   "family": "D1",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 50,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.51,
+    "N_stretch3": 0.49,
+    "N_world": 0.49
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 2
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.8607594936708861,
+    0.8607594936708861,
+    0.8591772151898734
+   ],
+   "auc_ci": [
+    [
+     0.8354430379746836,
+     0.884493670886076
+    ],
+    [
+     0.8354430379746836,
+     0.884493670886076
+    ],
+    [
+     0.8338607594936709,
+     0.8829113924050633
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.1437524852081814,
+    0.1437524852081814,
+    0.14322505904784386
+   ],
+   "failing": [],
+   "family": "D1",
+   "high_minus_low": -0.0005274261603375527,
+   "high_minus_low_lower": -0.0015822784810126582,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 316,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5059171597633136,
+    "N_stretch3": 0.48372781065088755,
+    "N_world": 0.5754437869822485
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 316
+   },
+   "status": "admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.8119266055045872,
+    0.8119266055045872,
+    0.8107798165137615
+   ],
+   "auc_ci": [
+    [
+     0.7889908256880734,
+     0.8348623853211009
+    ],
+    [
+     0.7889908256880734,
+     0.8348623853211009
+    ],
+    [
+     0.7878440366972477,
+     0.8337155963302753
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.20826780253385757,
+    0.20826780253385757,
+    0.20692988204456095
+   ],
+   "failing": [],
+   "family": "D1",
+   "high_minus_low": -0.0013379204892966364,
+   "high_minus_low_lower": -0.0034403669724770653,
+   "high_minus_low_upper": 0.0,
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 436,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5038240917782026,
+    "N_stretch3": 0.49235181644359466,
+    "N_world": 0.5497131931166348
+   },
+   "specificity": {
+    "auc": 0.4988532110091743,
+    "n_twins": 436
+   },
+   "status": "admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "better": "lower",
+   "drop_mean": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "failing": [
+    "rule1: AUC at mid dose nan < 0.75",
+    "rule2: AUC < 0.75 at some dose (nan, nan, nan)"
+   ],
+   "family": "D2",
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 0,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.51,
+    "N_stretch3": 0.49,
+    "N_world": 0.49
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 2
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.4980694980694981
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.4942084942084942,
+     0.5
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0,
+    0.0,
+    -0.0006435006435006435
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.500, 0.500, 0.498)"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.0006435006435006435,
+   "high_minus_low_lower": -0.0019305019305019305,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 259,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5059171597633136,
+    "N_stretch3": 0.48372781065088755,
+    "N_world": 0.5754437869822485
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 316
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4971671388101983,
+    0.4971671388101983,
+    0.49575070821529743
+   ],
+   "auc_ci": [
+    [
+     0.49291784702549574,
+     0.5
+    ],
+    [
+     0.49291784702549574,
+     0.5
+    ],
+    [
+     0.49008498583569404,
+     0.5
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.001510859301227573,
+    -0.001510859301227573,
+    -0.002219074598677998
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.497 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.497, 0.497, 0.496)"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.000708215297450425,
+   "high_minus_low_lower": -0.002124645892351275,
+   "high_minus_low_upper": 0.0,
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 353,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5038240917782026,
+    "N_stretch3": 0.49235181644359466,
+    "N_world": 0.5497131931166348
+   },
+   "specificity": {
+    "auc": 0.4988532110091743,
+    "n_twins": 436
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.49554896142433236,
+     0.5044510385756676
+    ],
+    [
+     0.49554896142433236,
+     0.5044510385756676
+    ],
+    [
+     0.49554896142433236,
+     0.5044510385756676
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.000370919881305638,
+    0.000370919881305638,
+    0.000370919881305638
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.500, 0.500, 0.500)"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 337,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5059171597633136,
+    "N_stretch3": 0.48372781065088755,
+    "N_world": 0.5754437869822485
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5019120458891013,
+    0.5009560229445507,
+    0.502868068833652
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5047801147227533
+    ],
+    [
+     0.4980879541108987,
+     0.5047801147227533
+    ],
+    [
+     0.5,
+     0.5066921606118547
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0008604206500956024,
+    0.0004780114722753347,
+    0.0014977692797960487
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.501 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.502, 0.501, 0.503)"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.0006373486297004461,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0019120458891013384,
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 523,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5038240917782026,
+    "N_stretch3": 0.49235181644359466,
+    "N_world": 0.5497131931166348
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.49,
+    0.49,
+    0.49
+   ],
+   "auc_ci": [
+    [
+     0.47,
+     0.5
+    ],
+    [
+     0.47,
+     0.5
+    ],
+    [
+     0.47,
+     0.5
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.002857142857142857,
+    -0.002857142857142857,
+    -0.002857142857142857
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.490 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.490, 0.490, 0.490)"
+   ],
+   "family": "D4",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 50,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.51,
+    "N_stretch3": 0.49,
+    "N_world": 0.49
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.47041420118343197,
+    0.4556213017751479,
+    0.4393491124260355
+   ],
+   "auc_ci": [
+    [
+     0.4556213017751479,
+     0.48372781065088755
+    ],
+    [
+     0.4393491124260355,
+     0.4718934911242604
+    ],
+    [
+     0.42011834319526625,
+     0.45710059171597633
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.010008687893303277,
+    -0.01498760936630759,
+    -0.021761818063593213
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.456 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.470, 0.456, 0.439)"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.011753130170289932,
+   "high_minus_low_lower": -0.017351210796107245,
+   "high_minus_low_upper": -0.006845737062083218,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 338,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5059171597633136,
+    "N_stretch3": 0.48372781065088755,
+    "N_world": 0.5754437869822485
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "better": "lower",
+   "drop_mean": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "failing": [
+    "rule1: AUC at mid dose nan < 0.75",
+    "rule2: AUC < 0.75 at some dose (nan, nan, nan)",
+    "rule3: null not built: N_opus32, N_gain_p1, N_gain_m1, N_stretch3, N_world"
+   ],
+   "family": "D4",
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 0,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": null,
+    "N_gain_p1": null,
+    "N_opus32": null,
+    "N_stretch3": null,
+    "N_world": null
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4655831739961759,
+    0.4397705544933078,
+    0.42065009560229444
+   ],
+   "auc_ci": [
+    [
+     0.45315487571701724,
+     0.4770554493307839
+    ],
+    [
+     0.4254302103250478,
+     0.4541108986615679
+    ],
+    [
+     0.4043977055449331,
+     0.4359464627151052
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.02214938237882788,
+    -0.041511123251085004,
+    -0.05336049652493247
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.440 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.466, 0.440, 0.421)"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.03121111414610458,
+   "high_minus_low_lower": -0.04099750751160884,
+   "high_minus_low_upper": -0.022045851163920004,
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 523,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5038240917782026,
+    "N_stretch3": 0.49235181644359466,
+    "N_world": 0.5497131931166348
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5,
+    0.51,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.53
+    ],
+    [
+     0.47,
+     0.53
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0,
+    0.002857142857142857,
+    -0.002142857142857143
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.510 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.500, 0.510, 0.500)"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.002142857142857143,
+   "high_minus_low_lower": -0.015,
+   "high_minus_low_upper": 0.00857142857142857,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 50,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.51,
+    "N_stretch3": 0.49,
+    "N_world": 0.49
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.49556213017751477,
+    0.4970414201183432,
+    0.49556213017751477
+   ],
+   "auc_ci": [
+    [
+     0.48668639053254437,
+     0.5044378698224852
+    ],
+    [
+     0.48668639053254437,
+     0.507396449704142
+    ],
+    [
+     0.48520710059171596,
+     0.5059171597633136
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.001778670047900817,
+    -0.0014018033248802478,
+    -0.0017540152155536772
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.497 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.496, 0.497, 0.496)"
+   ],
+   "family": "D5",
+   "high_minus_low": 2.465483234713995e-05,
+   "high_minus_low_lower": -0.0019230769230769232,
+   "high_minus_low_upper": 0.0019723865877712033,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 338,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5059171597633136,
+    "N_stretch3": 0.48372781065088755,
+    "N_world": 0.5754437869822485
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "better": "lower",
+   "drop_mean": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "failing": [
+    "rule1: AUC at mid dose nan < 0.75",
+    "rule2: AUC < 0.75 at some dose (nan, nan, nan)",
+    "rule3: null not built: N_opus32, N_gain_p1, N_gain_m1, N_stretch3, N_world"
+   ],
+   "family": "D5",
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 0,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": null,
+    "N_gain_p1": null,
+    "N_opus32": null,
+    "N_stretch3": null,
+    "N_world": null
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.4980879541108987
+   ],
+   "auc_ci": [
+    [
+     0.494263862332696,
+     0.505736137667304
+    ],
+    [
+     0.4951959847036329,
+     0.505736137667304
+    ],
+    [
+     0.49235181644359466,
+     0.5038240917782026
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.00034523050775440826,
+    0.00018589335032929676,
+    -0.0009825791374548543
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.500, 0.500, 0.498)"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.0013278096452092629,
+   "high_minus_low_lower": -0.005100116847248778,
+   "high_minus_low_upper": 0.00207138304652645,
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 523,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5038240917782026,
+    "N_stretch3": 0.49235181644359466,
+    "N_world": 0.5497131931166348
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.500, 0.500, 0.500)"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 1,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.51,
+    "N_stretch3": 0.49,
+    "N_world": 0.49
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.504601226993865,
+    0.4938650306748466,
+    0.4938650306748466
+   ],
+   "auc_ci": [
+    [
+     0.49846625766871167,
+     0.5122699386503068
+    ],
+    [
+     0.48466257668711654,
+     0.5015337423312883
+    ],
+    [
+     0.4831288343558282,
+     0.504601226993865
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0013013571295779883,
+    -0.0018258837277242185,
+    -0.001652846131373739
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.494 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.505, 0.494, 0.494)"
+   ],
+   "family": "D6",
+   "high_minus_low": -0.002954203260951727,
+   "high_minus_low_lower": -0.005867319669083473,
+   "high_minus_low_upper": -0.00041854873143216704,
+   "lang": "hi",
+   "metric": "switch_pause_excess",
+   "n_twins": 326,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5059171597633136,
+    "N_stretch3": 0.48372781065088755,
+    "N_world": 0.5754437869822485
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.503960396039604,
+    0.504950495049505,
+    0.504950495049505
+   ],
+   "auc_ci": [
+    [
+     0.5,
+     0.5089108910891089
+    ],
+    [
+     0.499009900990099,
+     0.5118811881188119
+    ],
+    [
+     0.497029702970297,
+     0.5138613861386139
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.002392739273927393,
+    0.0032146786107182146,
+    0.003654722615118655
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.505 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.504, 0.505, 0.505)"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.0012619833411912618,
+   "high_minus_low_lower": -0.002453245324532453,
+   "high_minus_low_upper": 0.005115511551155115,
+   "lang": "ta",
+   "metric": "switch_pause_excess",
+   "n_twins": 505,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5038240917782026,
+    "N_stretch3": 0.49235181644359466,
+    "N_world": 0.5497131931166348
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.7931034482758621,
+    0.7931034482758621,
+    0.7844827586206896
+   ],
+   "auc_ci": [
+    [
+     0.7327586206896551,
+     0.853448275862069
+    ],
+    [
+     0.7327586206896551,
+     0.853448275862069
+    ],
+    [
+     0.7155172413793104,
+     0.853448275862069
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.06751984352136482,
+    0.06751984352136482,
+    0.0632094986937786
+   ],
+   "failing": [],
+   "family": "D1",
+   "high_minus_low": -0.004310344827586207,
+   "high_minus_low_lower": -0.01293103448275862,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 58,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5168539325842697,
+    "N_stretch3": 0.47191011235955055,
+    "N_world": 0.5140449438202247
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 2
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.8377976190476191,
+    0.8348214285714286,
+    0.8303571428571429
+   ],
+   "auc_ci": [
+    [
+     0.8125,
+     0.8630952380952381
+    ],
+    [
+     0.8080357142857143,
+     0.8601190476190477
+    ],
+    [
+     0.8035714285714286,
+     0.8571428571428571
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.03422433509821805,
+    0.03363649579583043,
+    0.03333741783131129
+   ],
+   "failing": [
+    "rule3: null N_world AUC 0.656"
+   ],
+   "family": "D1",
+   "high_minus_low": -0.0008869172669067627,
+   "high_minus_low_lower": -0.00166546566543284,
+   "high_minus_low_upper": -0.00026010404161664664,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 336,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5152777777777777,
+    "N_stretch3": 0.4486111111111111,
+    "N_world": 0.6555555555555556
+   },
+   "specificity": {
+    "auc": 0.49702380952380953,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.8063063063063063,
+    0.8051801801801802,
+    0.8006756756756757
+   ],
+   "auc_ci": [
+    [
+     0.7837837837837838,
+     0.8288288288288288
+    ],
+    [
+     0.7826576576576577,
+     0.8277027027027027
+    ],
+    [
+     0.7781531531531531,
+     0.8231981981981982
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.04149563243135736,
+    0.04129088222660716,
+    0.04085941929514422
+   ],
+   "failing": [],
+   "family": "D1",
+   "high_minus_low": -0.0006362131362131361,
+   "high_minus_low_lower": -0.0017087217087217088,
+   "high_minus_low_upper": 0.000372961622961623,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 444,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5287037037037037,
+    "N_stretch3": 0.4351851851851852,
+    "N_world": 0.5944444444444444
+   },
+   "specificity": {
+    "auc": 0.4966216216216216,
+    "n_twins": 444
+   },
+   "status": "admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.8571428571428571,
+    0.8571428571428571,
+    0.8571428571428571
+   ],
+   "auc_ci": [
+    [
+     0.7142857142857143,
+     1.0
+    ],
+    [
+     0.7142857142857143,
+     1.0
+    ],
+    [
+     0.7142857142857143,
+     1.0
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.039920453307181004,
+    0.039920453307181004,
+    0.039920453307181004
+   ],
+   "failing": [],
+   "family": "D2",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 7,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5168539325842697,
+    "N_stretch3": 0.47191011235955055,
+    "N_world": 0.5140449438202247
+   },
+   "specificity": {
+    "auc": 0.5,
+    "n_twins": 2
+   },
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5910780669144982,
+    0.5855018587360595,
+    0.5817843866171004
+   ],
+   "auc_ci": [
+    [
+     0.5669144981412639,
+     0.6152416356877324
+    ],
+    [
+     0.5613382899628253,
+     0.6096654275092936
+    ],
+    [
+     0.5557620817843866,
+     0.6078066914498141
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.008486108190011447,
+    0.007751855381081183,
+    0.00735615806869898
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.586 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.591, 0.586, 0.582)",
+    "rule3: null N_world AUC 0.656"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.0011299501213124657,
+   "high_minus_low_lower": -0.0021400195766038757,
+   "high_minus_low_upper": -0.0003248883196401237,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 269,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5152777777777777,
+    "N_stretch3": 0.4486111111111111,
+    "N_world": 0.6555555555555556
+   },
+   "specificity": {
+    "auc": 0.49702380952380953,
+    "n_twins": 336
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.7202216066481995,
+    0.7188365650969529,
+    0.7132963988919667
+   ],
+   "auc_ci": [
+    [
+     0.6939058171745153,
+     0.7465373961218836
+    ],
+    [
+     0.6925207756232687,
+     0.7451523545706371
+    ],
+    [
+     0.6869806094182825,
+     0.739612188365651
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.02513034763668383,
+    0.024945675429850957,
+    0.024163186143206547
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.719 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.720, 0.719, 0.713)"
+   ],
+   "family": "D2",
+   "high_minus_low": -0.000967161493477283,
+   "high_minus_low_lower": -0.0018905225276416413,
+   "high_minus_low_upper": -0.0001846722068328717,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 361,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5287037037037037,
+    "N_stretch3": 0.4351851851851852,
+    "N_world": 0.5944444444444444
+   },
+   "specificity": {
+    "auc": 0.4966216216216216,
+    "n_twins": 444
+   },
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.505586592178771,
+    0.5041899441340782,
+    0.5027932960893855
+   ],
+   "auc_ci": [
+    [
+     0.49860335195530725,
+     0.5139664804469274
+    ],
+    [
+     0.4958100558659218,
+     0.5125698324022346
+    ],
+    [
+     0.4958100558659218,
+     0.5111731843575419
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0008376670185104136,
+    0.0007891559939888733,
+    0.0006248444593191394
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.504 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.506, 0.504, 0.503)",
+    "rule3: null N_world AUC 0.656"
+   ],
+   "family": "D3",
+   "high_minus_low": -0.00021282255919127425,
+   "high_minus_low_lower": -0.0005586592178770949,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 358,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5152777777777777,
+    "N_stretch3": 0.4486111111111111,
+    "N_world": 0.6555555555555556
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5,
+    0.5,
+    0.5027777777777778
+   ],
+   "auc_ci": [
+    [
+     0.49166666666666664,
+     0.5083333333333333
+    ],
+    [
+     0.49166666666666664,
+     0.5083333333333333
+    ],
+    [
+     0.49444444444444446,
+     0.5111111111111111
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.0003998941445338703,
+    0.0005043873524753543,
+    0.0007584801240348825
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.500 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.500, 0.500, 0.503)"
+   ],
+   "family": "D3",
+   "high_minus_low": 0.00035858597950101217,
+   "high_minus_low_lower": -0.00010288065843621399,
+   "high_minus_low_upper": 0.000909830456399083,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 540,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5287037037037037,
+    "N_stretch3": 0.4351851851851852,
+    "N_world": 0.5944444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.47752808988764045,
+    0.4606741573033708,
+    0.45786516853932585
+   ],
+   "auc_ci": [
+    [
+     0.4606741573033708,
+     0.49157303370786515
+    ],
+    [
+     0.43820224719101125,
+     0.4803370786516854
+    ],
+    [
+     0.43820224719101125,
+     0.47752808988764045
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.003774933427729351,
+    -0.005699916904266035,
+    -0.006461248187237885
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.461 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.478, 0.461, 0.458)"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.0026863147595085346,
+   "high_minus_low_lower": -0.006538709088026459,
+   "high_minus_low_upper": 0.0015499113118828713,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 178,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5168539325842697,
+    "N_stretch3": 0.47191011235955055,
+    "N_world": 0.5140449438202247
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.44166666666666665,
+    0.4041666666666667,
+    0.37916666666666665
+   ],
+   "auc_ci": [
+    [
+     0.42083333333333334,
+     0.4625
+    ],
+    [
+     0.3819444444444444,
+     0.4263888888888889
+    ],
+    [
+     0.35555555555555557,
+     0.4027777777777778
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.005941984883385503,
+    -0.010273674264018375,
+    -0.013756914886356525
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.404 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.442, 0.404, 0.379)",
+    "rule3: null N_world AUC 0.656"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.007814930002971024,
+   "high_minus_low_lower": -0.010153995881975263,
+   "high_minus_low_upper": -0.005649792867263965,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 360,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5152777777777777,
+    "N_stretch3": 0.4486111111111111,
+    "N_world": 0.6555555555555556
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4507042253521127,
+    0.44366197183098594,
+    0.3873239436619718
+   ],
+   "auc_ci": [
+    [
+     0.4084507042253521,
+     0.4859154929577465
+    ],
+    [
+     0.39436619718309857,
+     0.4859154929577465
+    ],
+    [
+     0.3380281690140845,
+     0.43661971830985913
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.00659814877100012,
+    -0.008679223922209631,
+    -0.01564900029524768
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.444 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.451, 0.444, 0.387)"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.00905085152424756,
+   "high_minus_low_lower": -0.014640262355667722,
+   "high_minus_low_upper": -0.004185939643577108,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 71,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5140845070422535,
+    "N_stretch3": 0.4507042253521127,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4046296296296296,
+    0.3416666666666667,
+    0.2796296296296296
+   ],
+   "auc_ci": [
+    [
+     0.3851851851851852,
+     0.42314814814814816
+    ],
+    [
+     0.32037037037037036,
+     0.362962962962963
+    ],
+    [
+     0.25833333333333336,
+     0.30185185185185187
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.012009240702589165,
+    -0.02342409615675993,
+    -0.03494778657660084
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.342 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.405, 0.342, 0.280)"
+   ],
+   "family": "D4",
+   "high_minus_low": -0.022938545874011673,
+   "high_minus_low_lower": -0.026264214459596265,
+   "high_minus_low_upper": -0.019610006069921235,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 540,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5287037037037037,
+    "N_stretch3": 0.4351851851851852,
+    "N_world": 0.5944444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4943820224719101,
+    0.49157303370786515,
+    0.4859550561797753
+   ],
+   "auc_ci": [
+    [
+     0.4803370786516854,
+     0.5084269662921348
+    ],
+    [
+     0.47752808988764045,
+     0.5056179775280899
+    ],
+    [
+     0.47191011235955055,
+     0.5
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.001456305132775721,
+    -0.006501064845413821,
+    -0.008097995949119545
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.492 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.494, 0.492, 0.486)"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.006641690816343824,
+   "high_minus_low_lower": -0.01907625896080126,
+   "high_minus_low_upper": 0.00036012676462114667,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 178,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5168539325842697,
+    "N_stretch3": 0.47191011235955055,
+    "N_world": 0.5140449438202247
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4930555555555556,
+    0.49444444444444446,
+    0.4888888888888889
+   ],
+   "auc_ci": [
+    [
+     0.4791666666666667,
+     0.5069444444444444
+    ],
+    [
+     0.48055555555555557,
+     0.5083333333333333
+    ],
+    [
+     0.475,
+     0.5013888888888889
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.0009298819981420824,
+    -0.00034766115400051837,
+    -0.001233420367293313
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.494 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.493, 0.494, 0.489)",
+    "rule3: null N_world AUC 0.656"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.0003035383691512307,
+   "high_minus_low_lower": -0.0014449313119412398,
+   "high_minus_low_upper": 0.0008155718898491562,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 360,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5152777777777777,
+    "N_stretch3": 0.4486111111111111,
+    "N_world": 0.6555555555555556
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4788732394366197,
+    0.49295774647887325,
+    0.5
+   ],
+   "auc_ci": [
+    [
+     0.4507042253521127,
+     0.5
+    ],
+    [
+     0.4788732394366197,
+     0.5
+    ],
+    [
+     0.4788732394366197,
+     0.5211267605633803
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.0020810751512095123,
+    -0.000612369871402327,
+    -0.00018829554869322887
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.493 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.479, 0.493, 0.500)"
+   ],
+   "family": "D5",
+   "high_minus_low": 0.0018927796025162834,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.005065968936146524,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 71,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5140845070422535,
+    "N_stretch3": 0.4507042253521127,
+    "N_world": 0.5
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4842592592592593,
+    0.47314814814814815,
+    0.4759259259259259
+   ],
+   "auc_ci": [
+    [
+     0.47314814814814815,
+     0.49537037037037035
+    ],
+    [
+     0.4601851851851852,
+     0.48518518518518516
+    ],
+    [
+     0.46296296296296297,
+     0.4888888888888889
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.0018821647671424173,
+    -0.0030678879452362743,
+    -0.0029777206932810863
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.473 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.484, 0.473, 0.476)"
+   ],
+   "family": "D5",
+   "high_minus_low": -0.0010955559261386697,
+   "high_minus_low_lower": -0.0025520051493477325,
+   "high_minus_low_upper": 0.00030880018207394975,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 540,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5287037037037037,
+    "N_stretch3": 0.4351851851851852,
+    "N_world": 0.5944444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "auc_ci": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.024691358024691357,
+    -0.024691358024691357,
+    -0.024691358024691357
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.333 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.333, 0.333, 0.333)"
+   ],
+   "family": "D6",
+   "high_minus_low": 0.0,
+   "high_minus_low_lower": 0.0,
+   "high_minus_low_upper": 0.0,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 3,
+   "nondecreasing": true,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5168539325842697,
+    "N_stretch3": 0.47191011235955055,
+    "N_world": 0.5140449438202247
+   },
+   "specificity": null,
+   "status": "too few",
+   "stratum": "native",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.5043103448275862,
+    0.4827586206896552,
+    0.4827586206896552
+   ],
+   "auc_ci": [
+    [
+     0.492816091954023,
+     0.5158045977011494
+    ],
+    [
+     0.46839080459770116,
+     0.49712643678160917
+    ],
+    [
+     0.46551724137931033,
+     0.4985632183908046
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    0.000354348064817945,
+    -0.001620389683671863,
+    -0.0012744490249516794
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.483 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.504, 0.483, 0.483)",
+    "rule3: null N_world AUC 0.656"
+   ],
+   "family": "D6",
+   "high_minus_low": -0.0016287970897696244,
+   "high_minus_low_lower": -0.0030476427708269237,
+   "high_minus_low_upper": -0.0002673862080520897,
+   "lang": "hi",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 348,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5152777777777777,
+    "N_stretch3": 0.4486111111111111,
+    "N_world": 0.6555555555555556
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  },
+  {
+   "auc": [
+    0.4952107279693487,
+    0.4779693486590038,
+    0.4722222222222222
+   ],
+   "auc_ci": [
+    [
+     0.4837164750957854,
+     0.5067049808429118
+    ],
+    [
+     0.46264367816091956,
+     0.49236111111111075
+    ],
+    [
+     0.4549808429118774,
+     0.48946360153256707
+    ]
+   ],
+   "better": "lower",
+   "drop_mean": [
+    -0.0002108964008507814,
+    -0.0023476526343046518,
+    -0.003258326195632053
+   ],
+   "failing": [
+    "rule1: AUC at mid dose 0.478 < 0.75",
+    "rule2: AUC < 0.75 at some dose (0.495, 0.478, 0.472)"
+   ],
+   "family": "D6",
+   "high_minus_low": -0.0030474297947812702,
+   "high_minus_low_lower": -0.0050583096347490706,
+   "high_minus_low_upper": -0.0010861840605307339,
+   "lang": "ta",
+   "metric": "unmarked_pause_rate",
+   "n_twins": 522,
+   "nondecreasing": false,
+   "null_auc": {
+    "N_gain_m1": 0.5,
+    "N_gain_p1": 0.5,
+    "N_opus32": 0.5287037037037037,
+    "N_stretch3": 0.4351851851851852,
+    "N_world": 0.5944444444444444
+   },
+   "specificity": null,
+   "status": "not admitted",
+   "stratum": "tts",
+   "type": "count"
+  }
+ ],
+ "gate": {
+  "admitted_cells": [
+   "switch_pause_excess/D1/hi/tts",
+   "switch_pause_excess/D1/ta/tts",
+   "unmarked_pause_rate/D1/ta/tts"
+  ],
+  "level": "full",
+  "open": true,
+  "too_few_cells": 4,
+  "verdict": "S1 gate open: a pause column is admitted (full)"
+ },
+ "n_gates": 133
+}

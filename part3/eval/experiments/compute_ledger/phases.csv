@@ -1,0 +1,249 @@
+job_id,phase,note,estimate,gpu_hours
+215866,data_labelling,fv7_gen standard (weak-script gen rerun),0,
+209712,data_labelling,"Gemma label, SEQS 256, killed by me after 20 min, 0 rows (failed)",1,0.33
+209713,data_labelling,"Qwen label, SEQS 256, killed after 20 min, 0 rows (failed)",1,0.33
+209989,data_labelling,"serial eval+read+value Gemma, killed 21:13 (failed); STATE.md + job log",1,0.27
+209990,data_labelling,"serial eval+read+value Qwen, killed 21:13 (failed)",1,0.27
+209998,data_labelling,final_v7 mine labels Gemma; hours from $W/final_v7/logs date stamps,1,0.93
+209999,data_labelling,final_v7 mine labels Qwen; hours from $W/final_v7/logs date stamps,1,1.86
+210221,data_labelling,final_v7 eval labels Gemma resume; hours from $W/final_v7/logs date stamps,1,0.099
+210222,data_labelling,final_v7 eval labels Qwen resume; hours from $W/final_v7/logs date stamps,1,0.31
+210223,data_labelling,final_v7 gemma read 0/2; hours from $W/final_v7/logs date stamps,1,1.825
+210224,data_labelling,final_v7 gemma value 0/2; hours from $W/final_v7/logs date stamps,1,0.134
+210225,data_labelling,final_v7 gemma read 1/2; hours from $W/final_v7/logs date stamps,1,1.637
+210226,data_labelling,final_v7 gemma value 1/2; hours from $W/final_v7/logs date stamps,1,0.119
+210227,data_labelling,final_v7 qwen read 0/4; hours from $W/final_v7/logs date stamps,1,1.626
+210228,data_labelling,final_v7 qwen value 0/4; hours from $W/final_v7/logs date stamps,1,0.159
+210229,data_labelling,final_v7 qwen read 1/4; hours from $W/final_v7/logs date stamps,1,1.659
+210230,data_labelling,final_v7 qwen value 1/4; hours from $W/final_v7/logs date stamps,1,0.164
+210233,data_labelling,final_v7 qwen read 3/4; hours from $W/final_v7/logs date stamps,1,1.755
+210253,data_labelling,final_v7 qwen read 2/4; hours from $W/final_v7/logs date stamps,1,1.717
+210254,data_labelling,final_v7 qwen value 2/4; hours from $W/final_v7/logs date stamps,1,0.134
+210255,data_labelling,final_v7 qwen value 3/4; hours from $W/final_v7/logs date stamps,1,0.209
+210335,data_labelling,final_v7 final_v7 full generation killed ~14 min after start (failed; balance rework); hours from $W/final_v7/logs date stamps,1,0.25
+210493,data_labelling,final_v7 final_v7 full generation (log segments; job restarted once at 07:30); hours from $W/final_v7/logs date stamps,1,1.241
+210725,data_labelling,final_v7 gen labels Gemma 1/3; hours from $W/final_v7/logs date stamps,1,0.999
+210726,data_labelling,final_v7 gen labels Gemma 2/3; hours from $W/final_v7/logs date stamps,1,0.997
+210727,data_labelling,final_v7 gen labels Gemma 3/3; hours from $W/final_v7/logs date stamps,1,0.996
+210728,data_labelling,final_v7 gen labels Qwen 1/5; hours from $W/final_v7/logs date stamps,1,1.213
+210729,data_labelling,final_v7 gen labels Qwen 2/5; hours from $W/final_v7/logs date stamps,1,1.235
+210730,data_labelling,final_v7 gen labels Qwen 3/5; hours from $W/final_v7/logs date stamps,1,1.131
+210731,data_labelling,final_v7 gen labels Qwen 4/5; hours from $W/final_v7/logs date stamps,1,1.234
+210732,data_labelling,final_v7 gen labels Qwen 5/5; hours from $W/final_v7/logs date stamps,1,1.163
+211264,data_labelling,final_v7 Qwen gen shard relabel (genfix) 1/3; hours from $W/final_v7/logs date stamps,1,0.404
+211265,data_labelling,final_v7 genfix 2/3; hours from $W/final_v7/logs date stamps,1,0.402
+211266,data_labelling,final_v7 genfix 3/3; hours from $W/final_v7/logs date stamps,1,0.405
+agg_v5_sprint_label,data_labelling,"v5 sprint Gemma labelling and synthetic generation (lab0/1, labsyn0-3, smoke_write, build; 16-19 Nov); no job ids kept, sum of $W/tagger_v5/logs date stamps",1,13.13
+agg_v6_label,data_labelling,"tagger v6 attribute labelling (r0-r5, rule16 shards, L_rule16_*; 19 Nov); sum of $W/tagger_v6/logs date stamps",1,9.62
+agg_v6_label_hung,data_labelling,"v6 attribute shard 2 hung twice in vLLM start (191174, 191211; failed); guess 0.5 h each",1,1.0
+191707,data_labelling,"dev-R generation (Gemma 4 31B, 1,327 briefs, build.sh); guess",1,0.5
+209591,smoke_debug,final_v7 label smoke eval (debug queue); hours from job log,1,0.124
+209592,smoke_debug,final_v7 label smoke eval Qwen (debug queue); hours from job log,1,0.156
+209890,smoke_debug,final_v7 label smoke mine (debug queue); hours from job log,1,0.059
+209891,smoke_debug,final_v7 label smoke mine Qwen (debug queue); hours from job log,1,0.052
+210046,smoke_debug,final_v7 gen smoke N=20 (debug queue); hours from job log,1,0.032
+210218,smoke_debug,final_v7 gen smoke N=60 (debug queue); hours from job log,1,0.101
+210406,smoke_debug,final_v7 gen top-up smoke (debug queue); hours from job log,1,0.049
+209787,smoke_debug,final_v7 trainer smoke A (40 steps) (debug queue); hours from job log,1,0.008
+209788,smoke_debug,final_v7 trainer smoke B (debug queue); hours from job log,1,0.009
+210689,smoke_debug,final_v7 trainer 200-step smoke A (debug queue); hours from job log,1,0.015
+210690,smoke_debug,final_v7 trainer 200-step smoke B (debug queue); hours from job log,1,0.015
+211279,smoke_debug,final_v7 trainer 200-step smoke A on reconciled data (debug queue); hours from job log,1,0.014
+211280,smoke_debug,final_v7 trainer 200-step smoke B (debug queue); hours from job log,1,0.014
+215777,smoke_debug,fv7_gen weak-script smokes (debug); 215777/80/803 never started,0,
+215780,smoke_debug,fv7_gen weak-script smokes (debug); 215777/80/803 never started,0,
+215803,smoke_debug,fv7_gen weak-script smokes (debug); 215777/80/803 never started,0,
+215836,smoke_debug,fv7_gen weak-script smokes (debug); 215777/80/803 never started,0,
+215808,smoke_debug,fv7_probe (debug),0,
+215809,smoke_debug,fv7_probe (debug),0,
+211485,smoke_debug,wire_check B_s4 on validation (debug),0,
+211363,tagger_training,"final_v7 30k-step run A_s4; aged out of jobstatus, hours from job log",1,0.811
+211365,tagger_training,"final_v7 30k-step run A_s6; aged out of jobstatus, hours from job log",1,0.797
+211366,tagger_training,"final_v7 30k-step run B_s4 (the final tagger); aged out of jobstatus, hours from job log",1,0.813
+211367,tagger_training,"final_v7 30k-step run B_s5; aged out of jobstatus, hours from job log",1,0.828
+211364,tagger_training,"final_v7 30k-step run A_s5; jobstatus -x -f no longer knows it (list showed 00:51), hours from job log",1,0.863
+211368,tagger_training,"final_v7 30k-step run B_s6; jobstatus -f no longer knows it (list showed 00:53), hours from job log",1,0.886
+211424,tagger_pick,final_v7 pick / validation / test reads (211424-25 debug),0,
+211425,tagger_pick,final_v7 pick / validation / test reads (211424-25 debug),0,
+211426,tagger_pick,final_v7 pick / validation / test reads (211424-25 debug),0,
+211427,tagger_pick,final_v7 pick / validation / test reads (211424-25 debug),0,
+211438,tagger_pick,final_v7 pick / validation / test reads (211424-25 debug),0,
+211463,tagger_pick,final_v7 pick / validation / test reads (211424-25 debug),0,
+agg_v5_sprint_train,tagger_training,"v5 sprint arms (trA-trD, tr_J1-6, tr_K1-5, smoke, test; 18-19 Nov); no job ids kept, sum of $W/tagger_v5/logs date stamps",1,11.11
+agg_v6_train,tagger_training,"tagger v6 attribute heads (t_*, L_L_final_c, smoke_train; 19 Nov); sum of $W/tagger_v6/logs date stamps",1,3.82
+agg_embedding_style,tagger_training,"tagger embedding-style study (negative): 15 runs 206642-206656 at ~0.92 h (LOGBOOK: 50-60 min each) + smokes 206634-640 (debug, ~0)",1,13.8
+190900,tagger_training,two_level E3 seeds / scheme arms; guess (6k steps ~ 6 min + eval),1,0.15
+190901,tagger_training,two_level E3 seeds / scheme arms; guess (6k steps ~ 6 min + eval),1,0.15
+190902,tagger_training,two_level E3 seeds / scheme arms; guess (6k steps ~ 6 min + eval),1,0.15
+190903,tagger_training,two_level E3 seeds / scheme arms; guess (6k steps ~ 6 min + eval),1,0.15
+190904,tagger_training,two_level E3 seeds / scheme arms; guess (6k steps ~ 6 min + eval),1,0.15
+147637,tagger_training,"mid-term frontend_train_e2e: tagger+xlit train + test composed frontend, 43 min (member_a_history)",1,0.72
+215984,tagger_depth_R0,"depth_arms smoke (40-step train): 215984/216003 debug, 216058 standard",0,
+216003,tagger_depth_R0,"depth_arms smoke (40-step train): 215984/216003 debug, 216058 standard",0,
+216058,tagger_depth_R0,"depth_arms smoke (40-step train): 215984/216003 debug, 216058 standard",0,
+216059,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216060,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216061,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216062,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216063,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216064,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216146,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216147,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216148,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216150,tagger_depth_R0,"depth_arms retrains dv7_d8/d4/d2 (1/8, 1/4, 1/2 of train_v7); several resubmitted/never started",0,
+216151,tagger_depth_R0,"depth_arms reads (dev-R, validation, test)",0,
+216153,tagger_depth_R0,"depth_arms reads (dev-R, validation, test)",0,
+216154,tagger_depth_R0,"depth_arms reads (dev-R, validation, test)",0,
+217899,tagger_depth_R0,depth_arms: B_s4 (full) re-read on the R0 snapshot,0,
+217900,tagger_depth_R0,depth_arms: B_s4 (full) re-read on the R0 snapshot,0,
+217901,tagger_depth_R0,depth_arms: B_s4 (full) re-read on the R0 snapshot,0,
+208734,eval_bench,holy smoke failed (starlark missing on the cluster),1,0.15
+208736,eval_bench,holy smoke ok,1,0.15
+208739,eval_bench,"holy bench validation, L_final labels, regex+spans (TTS synth 0.54 h in tts.json, x2 for ASR/SV/loads)",1,1.1
+208740,eval_bench,"holy bench validation, m_ind labels, regex+spans",1,1.1
+agg_holy_other,eval_bench,"all other bench folders in $W/holy_out (hist_*, v1-v10, handwritten): TTS synth 6.0 h from tts.json (duplicated folders counted once) x2; job ids not recorded",1,11.9
+212265,eval_bench,"final_vs_midterm (fvm_sa/sb smokes, fvm_a, fvm_b)",0,
+212266,eval_bench,"final_vs_midterm (fvm_sa/sb smokes, fvm_a, fvm_b)",0,
+212268,eval_bench,"final_vs_midterm (fvm_sa/sb smokes, fvm_a, fvm_b)",0,
+212269,eval_bench,"final_vs_midterm (fvm_sa/sb smokes, fvm_a, fvm_b)",0,
+217964,eval_bench,brand_names probe (smoke + full); LOGBOOK ties 218029 to Part 3,0,
+218029,eval_bench,brand_names probe (smoke + full); LOGBOOK ties 218029 to Part 3,0,
+195366,eval_bench,midterm_vs_now smoke (hours guessed; heard sets rerun with TTS),1,0.05
+195391,eval_bench,midterm_vs_now  (hours guessed; heard sets rerun with TTS),1,0.4
+195392,eval_bench,midterm_vs_now  (hours guessed; heard sets rerun with TTS),1,0.4
+195393,eval_bench,midterm_vs_now  (hours guessed; heard sets rerun with TTS),1,0.4
+195394,eval_bench,midterm_vs_now  (hours guessed; heard sets rerun with TTS),1,0.4
+195395,eval_bench,midterm_vs_now  (hours guessed; heard sets rerun with TTS),1,0.4
+191896,eval_bench,devr_baseline B0; guess,1,0.2
+191920,eval_bench,devr_baseline L_final; guess,1,0.2
+191921,eval_bench,planner gate smoke; guess,1,0.03
+191928,eval_bench,planner gate; guess,1,0.3
+190940,eval_bench,two_level test read; guess,1,0.2
+190878,judge,judge v2 on validation; guess,1,0.4
+191897,judge,judge v2 dev-R tune B0; guess,1,0.3
+191936,judge,judge v2 dev-R hold plan gate; guess,1,0.3
+181032,judge,"judge run, 36:43 used (LOGBOOK)",1,0.612
+180344,smoke_debug,"judge smoke (debug, 12 min each, LOGBOOK)",1,0.2
+181022,smoke_debug,"judge smoke (debug, 12 min each, LOGBOOK)",1,0.2
+187397,eval_bench,bench stage job: debug smoke (LOGBOOK),1,0.02
+187419,eval_bench,bench stage job: standard 4:44 used (LOGBOOK),1,0.079
+188724,eval_bench,bench stage job: failed at 2:24 (WavLM on a <0.1 s clip) (LOGBOOK),1,0.04
+188762,eval_bench,bench stage job: standard 3:00 used (LOGBOOK),1,0.05
+147712,eval_bench,"mid-term wfst_bert_rerank run, 6:34 (member_a_history)",1,0.11
+148310,eval_bench,"mid-term corrected rerank run, 10:56 (member_a_history)",1,0.18
+192630,sense_resolver,"P2 sense resolver (discontinued 29 Nov): corpus generation, Gemma 31B 01:37-04:41 (LOGBOOK)",1,3.07
+192631,sense_resolver,P2 sense resolver (discontinued 29 Nov): first probe s1 on pre-fix script (failed/discarded); guess,1,0.2
+192846,sense_resolver,P2 sense resolver (discontinued 29 Nov): probe s1,1,0.4
+192847,sense_resolver,P2 sense resolver (discontinued 29 Nov): probe q,1,0.5
+192848,sense_resolver,P2 sense resolver (discontinued 29 Nov): probe s2,1,0.4
+194635,sense_resolver,P2 sense resolver (discontinued 29 Nov): resolver smoke (debug),1,0.01
+194636,sense_resolver,P2 sense resolver (discontinued 29 Nov): resolver train 3.5 min,1,0.06
+194843,sense_resolver,P2 sense resolver (discontinued 29 Nov): filter smoke (debug),1,0.05
+194844,sense_resolver,P2 sense resolver (discontinued 29 Nov): filter full; guess,1,1.0
+195043,sense_resolver,P2 sense resolver (discontinued 29 Nov): resolver retrain v2,1,0.12
+195047,sense_resolver,P2 sense resolver (discontinued 29 Nov): P2 gate run,1,0.3
+212621,bridge,bridge_gpu debug jobs (held / failed starts),0,
+212836,bridge,bridge_gpu debug jobs (held / failed starts),0,
+212821,bridge,bridge_gpu debug jobs (held / failed starts),0,
+212848,bridge,"bridge GPU check, standard (212848 found a bug, 212854 passed)",0,
+212854,bridge,"bridge GPU check, standard (212848 found a bug, 212854 passed)",0,
+218330,fallback,"fallback on/off text runs: fb_on_devr, fb_off_devr, fb_on_clean, fb_off_clean (standard)",0,
+218331,fallback,"fallback on/off text runs: fb_on_devr, fb_off_devr, fb_on_clean, fb_off_clean (standard)",0,
+218332,fallback,"fallback on/off text runs: fb_on_devr, fb_off_devr, fb_on_clean, fb_off_clean (standard)",0,
+218333,fallback,"fallback on/off text runs: fb_on_devr, fb_off_devr, fb_on_clean, fb_off_clean (standard)",0,
+172061,fallback,"fallback_speed Gemma 4 E4B timing runs (debug, A100); guess 0.2 h each",1,0.2
+172064,fallback,"fallback_speed Gemma 4 E4B timing runs (debug, A100); guess 0.2 h each",1,0.2
+172099,fallback,"fallback_speed Gemma 4 E4B timing runs (debug, A100); guess 0.2 h each",1,0.2
+218204,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218205,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218206,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218213,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218214,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218329,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218381,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+218401,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+220849,smoke_debug,end-term debug smokes: holy/generate/hash/bench/ablation/latency (218204/05 never started),0,
+220743,endterm_runs,ablation grid abl_val / abl_hold (running at collection time: re-run collect.sh),0,
+220744,endterm_runs,ablation grid abl_val / abl_hold (running at collection time: re-run collect.sh),0,
+220847,endterm_runs,R1 audio runs r1_test / r1_hand (queued at collection time),0,
+220848,endterm_runs,R1 audio runs r1_test / r1_hand (queued at collection time),0,
+agg_prosody_research,research_prosody,"audio delivery study (prosody_research): 151 jobs, 57,262 clips; the study's own ledger 26.68 GPU-h (docs/research/prosody_handoff.md)",1,26.68
+agg_prosody_goal,research_prosody,prosody_goal run incl. N block: LOGBOOK ~29.6 of 34; its report table sums to ~25 (see notes),1,29.6
+agg_ps_optional,research_prosody,PS optional directions: 22.66 h before the 27 Nov 14:18 cap + 2.9 h after (LOGBOOK); its ledger's last total not recorded,1,25.56
+agg_written_form,research_other,written form study: 45 jobs 26.5 GPU-h accounted (LOGBOOK); later 'about 26 h with reservations',1,26.5
+agg_input_robustness,research_other,input robustness study: 18 jobs 3.1 GPU-h (LOGBOOK),1,3.1
+agg_editor_research,research_other,"pronunciation editor / retrieval research campaign (18xxxx-190xxx ids): ledger 10.35 GPU-h at 18 Nov, completed + failed",1,10.35
+agg_questionnaire,research_other,questionnaire LLM rounds (Sarvam/Gemma/Qwen): Telugu rounds 3-7 0.50+0.57 plus 0.21; lower bound,1,1.3
+220860,endterm_runs,R4 latency: the test text run whose traces the latency run reads (lat_txt),0,
+220861,endterm_runs,R4 latency: single-reply latency on 50 test replies (lat_fin),0,
+220864,endterm_runs,R3 audio arms hand-written: fallback off,0,
+220865,endterm_runs,R3 audio arms hand-written: xlit none,0,
+220866,endterm_runs,R3 audio arms hand-written: planner off,0,
+220867,smoke_debug,R3 noplan smoke,0,
+221490,smoke_debug,bench speak smoke (SPEAK=1),0,
+221491,smoke_debug,bench plain-generate smoke (bridge off),0,
+221495,judge,R7 judge v2 on R1 hand-written,0,
+221496,judge,R7 judge v2 on the grid's validation final folder,0,
+221497,judge,R7 judge v2 on the grid's dev-R hold final folder,0,
+221511,endterm_runs,R3 audio arms hand-written (job a),0,
+221512,endterm_runs,R3 audio arms hand-written (job b),0,
+221513,endterm_runs,R2 bridge off hand-written,0,
+221514,endterm_runs,R5 speaker bn_male_en hand-written,0,
+221515,endterm_runs,R5 speaker gu_female_en hand-written,0,
+221516,endterm_runs,R5 speaker gu_male_en hand-written,0,
+221517,endterm_runs,R5 TTS seed 5 hand-written,0,
+221540,smoke_debug,Part 4 evaluator smoke,0,
+221572,judge,R7 judge v2 on R1 test,0,
+221576,endterm_runs,R6 Part 4 on R1 hand-written,0,
+221577,endterm_runs,R6 Part 4 on R1 test,0,
+221578,endterm_runs,R6 Part 4 on R2 hand-written,0,
+221579,endterm_runs,R2 bridge off test,0,
+221580,endterm_runs,R3 audio arms test (job 1),0,
+221581,endterm_runs,R3 audio arms test (job 2),0,
+221707,endterm_runs,R3 audio arms test (job 3),0,
+221715,endterm_runs,R3 audio arms test (job 4),0,
+221730,endterm_runs,R3 audio arms test (job 5),0,
+221731,judge,R7 judge v2 on the R3 test arms,0,
+221850,smoke_debug,D2 sanitizer study smoke (holdout3; fallback on and off),0,
+221893,endterm_runs,R6 Part 4 gold-text pass on R1 + R2 hand-written,0,
+221964,endterm_runs,D2 sanitizer study full run (4 sets; fallback on and off),0,
+221906,endterm_runs,R6 Part 4 gold-text pass on R5 + seed 5,0,
+221915,endterm_runs,R6 Part 4 gold-text pass on the R3 hand-written arms,0,
+221916,endterm_runs,R6 Part 4 on the R3 test arms (first half),0,
+221917,endterm_runs,R6 Part 4 on the R3 test arms (second half),0,
+221971,endterm_runs,R1 baseline_clean audio on hand-written (r1_hand_bclean),0,
+221981,endterm_runs,R6 Part 4 on R2 test (bridge off),0,
+221997,endterm_runs,R6 Part 4 on R5 Bengali male,0,
+222017,endterm_runs,R6 Part 4 on R5 Gujarati female,0,
+222107,endterm_runs,R6 Part 4 on R5 Gujarati male,0,
+222160,endterm_runs,R6 Part 4 on the seed-5 run,0,
+222263,judge,R7 judge v2 on the R3 hand-written arms,0,
+222275,endterm_runs,R6 Part 4 on the R3 hand-written arms,0,
+222376,smoke_debug,codes arm smoke (RIME_CODES=en),0,
+222896,smoke_debug,rescore planner-off judge copy (R3 hand) with its spoken system,0,
+222897,smoke_debug,rescore gold v14 judge copy (R3 hand) with its spoken system,0,
+222898,smoke_debug,rescore gold v7 judge copy (R3 hand) with its spoken system,0,
+222719,endterm_runs,R1 final system audio on dev-R hold (codes decision pair),0,
+222723,endterm_runs,R3 codes arm audio on dev-R hold,0,
+222739,endterm_runs,R3 codes arm audio on hand-written,0,
+222788,endterm_runs,codes arm text, validation,0,
+222834,endterm_runs,codes arm text, dev-R hold,0,
+222965,endterm_runs,R3 codes arm audio on test,0,
+222971,endterm_runs,R6 Part 4 on the voice-guard arm (hand-written, rerun),0,
+222978,endterm_runs,R6 Part 4 gold-text pass on the voice-guard arm (rerun),0,
+222987,endterm_runs,R1 baseline_clean audio on test,0,
+222998,endterm_runs,R6 Part 4 on baseline_clean test,0,
+223003,endterm_runs,R6 Part 4 on baseline_clean hand-written,0,
+223004,endterm_runs,R6 Part 4 gold-text pass on R1 test,0,
+223005,endterm_runs,R6 Part 4 gold-text pass on the R3 test arms,0,
+223009,endterm_runs,R6 Part 4 gold-text pass on baseline_clean hand-written,0,
+223010,endterm_runs,R6 Part 4 gold-text pass on baseline_clean test,0,
+223011,judge,R7 judge v2 on the codes arm, hand-written,0,
+223015,endterm_runs,R6 Part 4 on the codes arm, hand-written,0,
+223016,endterm_runs,R6 Part 4 gold-text pass on the codes arm, hand-written,0,
+223027,endterm_runs,R6 Part 4 on dev-R hold (final + codes),0,
+223034,endterm_runs,R6 Part 4 gold-text pass on dev-R hold (final + codes),0,
+223035,judge,R7 judge v2 on dev-R hold (final + codes),0,
+223041,judge,R7 judge v2 on the codes arm, test,0,
+223054,endterm_runs,R6 Part 4 on the codes arm, test,0,
+223055,endterm_runs,R6 Part 4 gold-text pass on the codes arm, test,0,

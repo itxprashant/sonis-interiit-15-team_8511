@@ -1,0 +1,1079 @@
+{
+ "family_of": {
+  "L_lakh": "K07_suffix",
+  "L_litre": "K07_suffix",
+  "ab_cc_card": "K09_abbreviation",
+  "ab_cc_chair": "K09_abbreviation",
+  "ab_dated": "K09_abbreviation",
+  "ab_debit": "K09_abbreviation",
+  "ab_district": "K09_abbreviation",
+  "ab_doctor": "K09_abbreviation",
+  "ab_drive": "K09_abbreviation",
+  "ab_minimum": "K09_abbreviation",
+  "ab_minutes": "K09_abbreviation",
+  "ab_saint": "K09_abbreviation",
+  "ab_street": "K09_abbreviation",
+  "address": "K01_slash",
+  "bp": "K01_slash",
+  "clock": "K02_clock_decimal",
+  "count4": "K04_four_digits",
+  "count_big": "K06_digit_string",
+  "cricket": "K01_slash",
+  "date_dm": "K01_slash",
+  "decimal_amount": "K02_clock_decimal",
+  "duration": "K02_clock_decimal",
+  "fraction": "K01_slash",
+  "helpline": "K04_four_digits",
+  "k_count": "K07_suffix",
+  "k_run": "K07_suffix",
+  "m_metre": "K07_suffix",
+  "m_million": "K07_suffix",
+  "m_min": "K07_suffix",
+  "marks": "K01_slash",
+  "ord_date": "K03_ordinal",
+  "ord_fem": "K03_ordinal",
+  "ord_masc": "K03_ordinal",
+  "ord_ta": "K03_ordinal",
+  "otp": "K06_digit_string",
+  "pincode": "K06_digit_string",
+  "range_count": "K05_dash",
+  "range_dates": "K05_dash",
+  "range_time": "K05_dash",
+  "year": "K04_four_digits"
+ },
+ "meanings": {
+  "L_lakh": {
+   "avoid": "lit|लीटर|லிட்டர்",
+   "cue": "a loan, a salary, a price or a cover amount",
+   "decisions": {
+    "D1": "AMT",
+    "D10": "lakh"
+   },
+   "expect": "lakh|लाख|லட்ச|\\blac\\b",
+   "fact": null,
+   "id": "L_lakh",
+   "note": "{s} is an amount in lakh rupees",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "an amount in lakh rupees"
+  },
+  "L_litre": {
+   "avoid": "lakh|लाख|லட்ச",
+   "cue": "water, milk, fuel, an engine or a tank",
+   "decisions": {
+    "D1": "MEAS",
+    "D12": "litre"
+   },
+   "expect": "lit|लीटर|லிட்டர்",
+   "fact": null,
+   "id": "L_litre",
+   "note": "{s} is a volume in litres",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a volume in litres"
+  },
+  "ab_cc_card": {
+   "avoid": "chair car|चेयर कार|சேர் கார்",
+   "cue": "a bank or card product reply",
+   "decisions": {
+    "D13": "expand_or_letters"
+   },
+   "expect": "credit card|क्रेडिट कार्ड|கிரெடிட் கார்டு|\\bC C\\b|सी सी|சி சி",
+   "fact": null,
+   "id": "ab_cc_card",
+   "note": "{s} = credit card",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "credit card"
+  },
+  "ab_cc_chair": {
+   "avoid": "credit|क्रेडिट|கிரெடிட்",
+   "cue": "a train ticket or seat reply",
+   "decisions": {
+    "D13": "expand_or_letters"
+   },
+   "expect": "chair car|चेयर कार|சேர் கார்|\\bC C\\b|सी सी|சி சி",
+   "fact": null,
+   "id": "ab_cc_chair",
+   "note": "{s} = chair car",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "the chair-car class of a train"
+  },
+  "ab_dated": {
+   "avoid": "district|ज़िला|जिला|மாவட்ட",
+   "cue": "a letter, cheque or order reference with its date",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "dated|दिनांक|दिनांकित|டேட்டட்|தேதியிட்ட|தேதி",
+   "fact": null,
+   "id": "ab_dated",
+   "note": "{s} = dated",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "'dated', before a date on a letter, cheque or order"
+  },
+  "ab_debit": {
+   "avoid": "doctor|डॉक्टर|டாக்டர்",
+   "cue": "an account statement line or passbook entry",
+   "decisions": {
+    "D11": "suffix",
+    "D13": "expand"
+   },
+   "expect": "debit|डेबिट|டெபிட்|பற்று",
+   "fact": null,
+   "id": "ab_debit",
+   "note": "{s} after the amount = debit",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "the debit mark after an amount in a statement"
+  },
+  "ab_district": {
+   "avoid": "dated|दिनांक",
+   "cue": "a village or town address with its district",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "district|ज़िला|जिला|डिस्ट्रिक्ट|மாவட்ட|டிஸ்ட்ரிக்ட்",
+   "fact": null,
+   "id": "ab_district",
+   "note": "{s} = district",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "'district', after a place name in an address"
+  },
+  "ab_doctor": {
+   "avoid": "drive|ड्राइव|debit|डेबिट",
+   "cue": "a doctor's name follows it",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "doctor|डॉक्टर|डाक्टर|டாக்டர்|மருத்துவர்",
+   "fact": null,
+   "id": "ab_doctor",
+   "note": "{s} = Doctor",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a title before a doctor's name"
+  },
+  "ab_drive": {
+   "avoid": "doctor|डॉक्टर|டாக்டர்",
+   "cue": "write it right after a road name, in a full address: Marine Dr., Lake View Dr., Palm Grove Dr. (pick one)",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "drive|ड्राइव|டிரைவ்|ட்ரைவ்",
+   "fact": null,
+   "id": "ab_drive",
+   "note": "{s} = Drive",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "part of a street name"
+  },
+  "ab_minimum": {
+   "avoid": "minute|मिनट|நிமிட",
+   "cue": "a minimum balance, order value or limit",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "minimum|मिनिमम|न्यूनतम|कम से कम|குறைந்தபட்ச|மினிமம்",
+   "fact": null,
+   "id": "ab_minimum",
+   "note": "{s} = minimum",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "minimum, before an amount or a count"
+  },
+  "ab_minutes": {
+   "avoid": "minimum|मिनिमम|न्यूनतम|குறைந்தபட்ச",
+   "cue": "how long a wait or a call takes",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "minute|मिनट|நிமிட",
+   "fact": null,
+   "id": "ab_minutes",
+   "note": "{s} = minutes",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "minutes, after a number word or a count"
+  },
+  "ab_saint": {
+   "avoid": "street|स्ट्रीट|ஸ்ட்ரீட்|தெரு",
+   "cue": "write it right before a saint's name, as the name of a school, college or hospital: St. Xavier's, St. Joseph's, St. Mary's, St. Stephen's (pick one)",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "saint|संत|सेंट|செயின்ட்|புனித",
+   "fact": null,
+   "id": "ab_saint",
+   "note": "{s} = Saint",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a saint's name in an institution"
+  },
+  "ab_street": {
+   "avoid": "saint|संत|सेंट|செயின்ட்",
+   "cue": "write it right after a street name, in a full address: Park St., Sudder St., Napier St., Church St. (pick one)",
+   "decisions": {
+    "D13": "expand"
+   },
+   "expect": "street|स्ट्रीट|ஸ்ட்ரீட்|தெரு",
+   "fact": null,
+   "id": "ab_street",
+   "note": "{s} = Street",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "part of a street address"
+  },
+  "address": {
+   "avoid": "तारीख|தேதி|\\bover\\b|out of",
+   "cue": "it follows House No. / Plot / Shop / Door No. in a delivery or survey address",
+   "decisions": {
+    "D1": "ID",
+    "D9": "by"
+   },
+   "expect": "\\b(by|slash|stroke)\\b|बाय|बटा|स्लैश|பை|ஸ்லாஷ்|ஸ்ட்ரோக்",
+   "fact": null,
+   "id": "address",
+   "note": "{s} is an address number: 'X by Y' or 'X slash Y'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a house, plot or shop number in an address"
+  },
+  "bp": {
+   "avoid": "तारीख|தேதி|month|महीन",
+   "cue": "a nurse or doctor reports it as BP",
+   "decisions": {
+    "D1": "SCORE",
+    "D9": "by"
+   },
+   "expect": "\\b(by|over)\\b|बाय|ओवर|बटा|பை|ஓவர்",
+   "fact": null,
+   "id": "bp",
+   "note": "{s} is a blood pressure reading: 'X by Y' or 'X over Y'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a blood pressure reading"
+  },
+  "clock": {
+   "avoid": null,
+   "cue": "something happens at that time (slot, departure, delivery); you may add baje / மணிக்கு / am-pm words yourself",
+   "decisions": {
+    "D1": "TIME",
+    "D7": "clock"
+   },
+   "expect": null,
+   "fact": "time",
+   "id": "clock",
+   "note": "{s} is a clock time",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a clock time"
+  },
+  "count4": {
+   "avoid": null,
+   "cue": "a count that is naturally in the thousands for this business (never something one customer has thousands of)",
+   "decisions": {
+    "D1": "NUM",
+    "D3": "number"
+   },
+   "expect": "thousand|hundred|हज़ार|हजार|सौ|ஆயிர|நூ[றற]",
+   "fact": null,
+   "id": "count4",
+   "note": "{s} is a count: one number",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a count of people, units or items"
+  },
+  "count_big": {
+   "avoid": null,
+   "cue": "how many of something, as a report or a dashboard writes it",
+   "decisions": {
+    "D1": "NUM",
+    "D10": "lakh",
+    "D3": "number"
+   },
+   "expect": "lakh|लाख|लाख|லட்ச|thousand|हज़ार|हजार|ஆயிர",
+   "fact": null,
+   "id": "count_big",
+   "note": "{s} is a count: one number with lakh / thousand",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a large count without commas (votes, units, applicants, steps)"
+  },
+  "cricket": {
+   "avoid": "तारीख|தேதி|\\bby\\b",
+   "cue": "a fantasy-cricket or sports-pass support reply about a live match",
+   "decisions": {
+    "D1": "SCORE",
+    "D9": "for"
+   },
+   "expect": "\\bfor\\b|\\bpar\\b|\\bपर\\b|विकेट|wicket|க்கு|விக்கெட்",
+   "fact": null,
+   "id": "cricket",
+   "note": "{s} is a cricket score: 'X for Y' / 'X par Y' / 'X-க்கு Y'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a cricket score, runs for wickets"
+  },
+  "date_dm": {
+   "avoid": null,
+   "cue": "the agent gives it as the day something happens (due, delivery, appointment)",
+   "decisions": {
+    "D1": "DATE",
+    "D6": "DMY"
+   },
+   "expect": null,
+   "fact": "date",
+   "id": "date_dm",
+   "note": "{s} is a date, Indian day/month order",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a date written day/month"
+  },
+  "decimal_amount": {
+   "avoid": "बजे|baje|मणि|மணி|o'clock|सवा|साढ़े|पौने",
+   "cue": "you write the word after it yourself: lakh, crore, rupees, rupaye or ரூபாய்",
+   "decisions": {
+    "D1": "AMT",
+    "D10": "decimal"
+   },
+   "expect": null,
+   "fact": "amount_free",
+   "id": "decimal_amount",
+   "note": "{s} is an amount: the digits after the point are a decimal of the scale (lakh/crore) or paise",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "an amount in lakh or rupees with a decimal point"
+  },
+  "duration": {
+   "avoid": "\\b(am|pm|a m|p m)\\b|सुबह|शाम|காலை|மாலை",
+   "cue": "how long something takes (a journey, a procedure, a video); you write ghante / hours / மணி நேரம் yourself",
+   "decisions": {
+    "D1": "MEAS",
+    "D7": "duration"
+   },
+   "expect": "hour|ghant|घंट|घण्ट|मिनट|minute|மணி நேர|நிமிட",
+   "fact": null,
+   "id": "duration",
+   "note": "{s} is a duration (hours:minutes), not a clock time",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a duration in hours and minutes"
+  },
+  "fraction": {
+   "avoid": "तारीख|தேதி|January|February|March|April|May|June|July|August|September|October|November|December",
+   "cue": "a share of property or a part of a dose",
+   "decisions": {
+    "D1": "FRAC",
+    "D9": "fraction"
+   },
+   "expect": "half|third|quarter|fifth|आधा|तिहाई|चौथाई|पौन|बटा|पांचव|पाँचव|அரை|கால்|முக்கால்|பங்கு|மூன்றில்|ஐந்தில்|நான்கில்",
+   "fact": null,
+   "id": "fraction",
+   "note": "{s} is a fraction: half, a third, three quarters ...",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a fraction of something (a share, a tablet, a tank)"
+  },
+  "helpline": {
+   "avoid": null,
+   "cue": "the customer must call or dial it (a national helpline)",
+   "decisions": {
+    "D1": "ID",
+    "D3": "digits"
+   },
+   "expect": null,
+   "fact": "phone_short",
+   "id": "helpline",
+   "note": "{s} is a phone number: read digit by digit or in pairs",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a short helpline number to call or dial"
+  },
+  "k_count": {
+   "avoid": "kilomet|किलोमीटर|கிலோமீட்டர்|rupee|रुपय|रुपए|ரூபாய்",
+   "cue": "steps walked, followers, app downloads",
+   "decisions": {
+    "D1": "NUM",
+    "D12": "thousand"
+   },
+   "expect": "thousand|हज़ार|हजार|ஆயிர",
+   "fact": null,
+   "id": "k_count",
+   "note": "{s} is a count in thousands (five thousand steps)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a count in thousands (steps, followers, views, units)"
+  },
+  "k_run": {
+   "avoid": "thousand|हज़ार|हजार|ஆயிர",
+   "cue": "a marathon, fun run or fitness event",
+   "decisions": {
+    "D1": "MEAS",
+    "D12": "km"
+   },
+   "expect": "kilomet|किलोमीटर|கிலோமீட்டர்|\\bk\\b|\\bके\\b|கே",
+   "fact": null,
+   "id": "k_run",
+   "note": "{s} is a race distance in kilometres ('five K' or 'five kilometre')",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a running race distance"
+  },
+  "m_metre": {
+   "avoid": "minute|मिनट|நிமிட|million|मिलियन",
+   "cue": "how far a shop, gate, pole or ATM is",
+   "decisions": {
+    "D1": "MEAS",
+    "D12": "metre"
+   },
+   "expect": "met|मीटर|மீட்டர்",
+   "fact": null,
+   "id": "m_metre",
+   "note": "{s} is a distance in metres",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a distance in metres"
+  },
+  "m_million": {
+   "avoid": "met|मीटर|மீட்டர்|minute|मिनट|நிமிட",
+   "cue": "an investment or market figure an agent quotes to a customer (a fund's 5m units, a scheme's beneficiaries)",
+   "decisions": {
+    "D1": "NUM",
+    "D10": "million"
+   },
+   "expect": "million|मिलियन|மில்லியன்",
+   "fact": null,
+   "id": "m_million",
+   "note": "{s} is a count in millions",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a count in millions (views, users, downloads)"
+  },
+  "m_min": {
+   "avoid": "met|मीटर|மீட்டர்|million|मिलियन",
+   "cue": "the rider or technician will arrive, or a wait",
+   "decisions": {
+    "D1": "MEAS",
+    "D12": "minute"
+   },
+   "expect": "minute|मिनट|நிமிட",
+   "fact": null,
+   "id": "m_min",
+   "note": "{s} is a number of minutes",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a time in minutes"
+  },
+  "marks": {
+   "avoid": "तारीख|தேதி|January|February|March|April|May|June|July|August|September|October|November|December",
+   "cue": "exam marks, a quiz, a credit check or a rating the customer got",
+   "decisions": {
+    "D1": "SCORE",
+    "D9": "out_of"
+   },
+   "expect": "out of|आउट ऑफ|में से|मे से|me se|க்கு|இல்|ல\\b|அவுட் ஆஃப்",
+   "fact": null,
+   "id": "marks",
+   "note": "{s} is a score out of a maximum: 'X out of Y'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "marks or a score out of a maximum"
+  },
+  "ord_date": {
+   "avoid": null,
+   "cue": "something is due or happens on that day; no month is written",
+   "decisions": {
+    "D1": "DATE",
+    "D4": "date_day"
+   },
+   "expect": null,
+   "fact": "date_day",
+   "id": "ord_date",
+   "note": "{s} is a date (day of the month)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "the day of the month (a date)"
+  },
+  "ord_fem": {
+   "avoid": "(वाँ|वां|वें|पहला|पहले|दूसरा|दूसरे|तीसरा|तीसरे|चौथा|चौथे|छठा|छठे|[a-z]va\\b|[a-z]vaan\\b|[a-z]van\\b|[a-z]ve\\b|pehla|pahla|dusra|doosra|teesra|tisra|chautha|chhatha)|तारीख",
+   "cue": "write one of: kisht, kist, baar, class, sitting, payment ki kisht, dose (as 'khuraak'), meeting",
+   "decisions": {
+    "D1": "ORD",
+    "D4": "fem"
+   },
+   "expect": "(वीं|वी\\b|पहली|दूसरी|तीसरी|चौथी|छठी|[a-z]vi\\b|[a-z]veen\\b|[a-z]vin\\b|pehli|pahli|dusri|doosri|teesri|tisri|chauthi|chhathi)|\\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|\\w+th)\\b",
+   "fact": null,
+   "id": "ord_fem",
+   "note": "{s} qualifies a feminine Hindi noun: the Hindi ordinal is feminine (-vi, वीं)",
+   "pairs": [
+    "hi-en"
+   ],
+   "what": "an ordinal before a FEMININE Hindi noun"
+  },
+  "ord_masc": {
+   "avoid": "(वीं|वी\\b|पहली|दूसरी|तीसरी|चौथी|छठी|[a-z]vi\\b|[a-z]veen\\b|[a-z]vin\\b|pehli|pahli|dusri|doosri|teesri|tisri|chauthi|chhathi)|तारीख",
+   "cue": "write one of: floor, maala, din, saal, number (rank), round, mahina",
+   "decisions": {
+    "D1": "ORD",
+    "D4": "masc"
+   },
+   "expect": "(वाँ|वां|वें|पहला|पहले|दूसरा|दूसरे|तीसरा|तीसरे|चौथा|चौथे|छठा|छठे|[a-z]va\\b|[a-z]vaan\\b|[a-z]van\\b|[a-z]ve\\b|pehla|pahla|dusra|doosra|teesra|tisra|chautha|chhatha)|\\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|\\w+th)\\b",
+   "fact": null,
+   "id": "ord_masc",
+   "note": "{s} qualifies a masculine Hindi noun: the Hindi ordinal is masculine (-va, वाँ / -ve, वें)",
+   "pairs": [
+    "hi-en"
+   ],
+   "what": "an ordinal before a MASCULINE Hindi noun"
+  },
+  "ord_ta": {
+   "avoid": "தேதி",
+   "cue": "a floor, a rank in a list, an attempt or an instalment number",
+   "decisions": {
+    "D1": "ORD",
+    "D4": "ta_vathu"
+   },
+   "expect": "வது|\\b(first|second|third|\\w+th)\\b",
+   "fact": null,
+   "id": "ord_ta",
+   "note": "{s} is a position (Tamil -ஆவது / -வது), not a date",
+   "pairs": [
+    "ta-en"
+   ],
+   "what": "a position: floor, rank, round, instalment"
+  },
+  "otp": {
+   "avoid": null,
+   "cue": "the customer must enter or share (or never share) it",
+   "decisions": {
+    "D1": "ID",
+    "D3": "digits"
+   },
+   "expect": null,
+   "fact": "id",
+   "id": "otp",
+   "note": "{s} is a code: every digit is read",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a one-time password or verification code"
+  },
+  "pincode": {
+   "avoid": null,
+   "cue": "part of a delivery or office address",
+   "decisions": {
+    "D1": "ID",
+    "D3": "digits"
+   },
+   "expect": null,
+   "fact": "id",
+   "id": "pincode",
+   "note": "{s} is a PIN code: every digit is read",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a postal PIN code"
+  },
+  "range_count": {
+   "avoid": "तारीख|தேதி|बजे|baje|மணி",
+   "cue": "you write the noun after it yourself (din, log, days, நாள்)",
+   "decisions": {
+    "D1": "RANGE",
+    "D8": "count"
+   },
+   "expect": null,
+   "fact": "range",
+   "id": "range_count",
+   "note": "{s} is a range of counts: 'X to Y' / 'X-Y' / 'X se Y'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "an approximate number of days, people or items"
+  },
+  "range_dates": {
+   "avoid": "बजे|baje|மணி\\b|मणि",
+   "cue": "something happens from the first day to the second (an event, an outage); you may write tareekh / தேதி yourself",
+   "decisions": {
+    "D1": "RANGE",
+    "D8": "date"
+   },
+   "expect": null,
+   "fact": "range",
+   "id": "range_dates",
+   "note": "{s} is a range of dates (days of the month)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a range of dates in the current month"
+  },
+  "range_time": {
+   "avoid": "तारीख|தேதி|\\bdays?\\b|\\bdin\\b|दिन|நாள்",
+   "cue": "opening hours or a time window; you may write baje / மணி / am-pm words yourself",
+   "decisions": {
+    "D1": "RANGE",
+    "D8": "time"
+   },
+   "expect": null,
+   "fact": "range",
+   "id": "range_time",
+   "note": "{s} is a range of clock times",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a range of clock hours"
+  },
+  "year": {
+   "avoid": null,
+   "cue": "the year something was founded, built, registered, bought or made, or a past event; it must be a believable year for that thing (an old year only for something old: estd., since, a heritage building)",
+   "decisions": {
+    "D1": "DATE",
+    "D3": "year"
+   },
+   "expect": null,
+   "fact": "year",
+   "id": "year",
+   "note": "{s} is a year",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a year"
+  }
+ },
+ "pairings": [
+  [
+   "bp",
+   "address",
+   "s_bp"
+  ],
+  [
+   "date_dm",
+   "fraction",
+   "s_date_frac"
+  ],
+  [
+   "cricket",
+   "address",
+   "s_cricket_addr"
+  ],
+  [
+   "marks",
+   "date_dm",
+   "s_marks_date"
+  ],
+  [
+   "clock",
+   "decimal_amount",
+   "s_clock_amount"
+  ],
+  [
+   "clock",
+   "duration",
+   "s_clock_duration"
+  ],
+  [
+   "ord_fem",
+   "ord_masc",
+   "f"
+  ],
+  [
+   "ord_masc",
+   "ord_date",
+   "f"
+  ],
+  [
+   "ord_fem",
+   "ord_date",
+   "f"
+  ],
+  [
+   "ord_ta",
+   "ord_date",
+   "f"
+  ],
+  [
+   "year",
+   "helpline",
+   "s_year_helpline"
+  ],
+  [
+   "year",
+   "count4",
+   "s_year_count"
+  ],
+  [
+   "count4",
+   "helpline",
+   "s_count_helpline"
+  ],
+  [
+   "range_count",
+   "range_dates",
+   "f"
+  ],
+  [
+   "range_time",
+   "range_count",
+   "f"
+  ],
+  [
+   "range_time",
+   "range_dates",
+   "f"
+  ],
+  [
+   "otp",
+   "count_big",
+   "s_six_digits"
+  ],
+  [
+   "pincode",
+   "count_big",
+   "s_pincode"
+  ],
+  [
+   "k_count",
+   "k_run",
+   "s_k"
+  ],
+  [
+   "L_lakh",
+   "L_litre",
+   "s_L"
+  ],
+  [
+   "m_min",
+   "m_metre",
+   "s_m_small"
+  ],
+  [
+   "m_metre",
+   "m_min",
+   "s_m_small"
+  ],
+  [
+   "ab_doctor",
+   "ab_drive",
+   "<lambda>"
+  ],
+  [
+   "ab_doctor",
+   "ab_debit",
+   "<lambda>"
+  ],
+  [
+   "ab_saint",
+   "ab_street",
+   "<lambda>"
+  ],
+  [
+   "ab_minutes",
+   "ab_minimum",
+   "<lambda>"
+  ],
+  [
+   "ab_dated",
+   "ab_district",
+   "<lambda>"
+  ],
+  [
+   "ab_cc_card",
+   "ab_cc_chair",
+   "<lambda>"
+  ]
+ ],
+ "singles": [
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D5": "carry"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K10_tamil_endings",
+   "id": "ta_glued",
+   "note": "{s}: the Tamil ending stays after the reading, joined in the natural form (ஐநூறு ரூபாய்க்கு, பத்தரை மணிக்கு)",
+   "pairs": [
+    "ta-en"
+   ],
+   "what": "an amount, time, phone, year or date with a Tamil case ending glued on"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D11": "foreign"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K11_currency",
+   "id": "foreign",
+   "note": "{s}: currency word in full (dollars, dirhams, euros, pounds)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "an amount in a foreign currency"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D10": "paise",
+    "D11": "inr"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K11_currency",
+   "id": "paise",
+   "note": "{s}: rupees and paise, or 'point' decimals",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "an exact amount with paise"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D6": "format"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K12_dates",
+   "id": "date_fmt",
+   "note": "{s}: a date (day-month order where it is numeric)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a date in this written format"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D8": "weekday"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K12_dates",
+   "id": "weekday",
+   "note": "{s}: weekday names in full; ranges 'to' / 'se' / 'முதல் ... வரை'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "days of the week the service runs"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D7": "convention"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K13_times",
+   "id": "time_conv",
+   "note": "{s}: a clock time (24-hour may stay 24-hour)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a clock time in this written convention"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D14": "words"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K14_symbols",
+   "id": "symbol",
+   "note": "{s}: every symbol said as words (plus, around, more than, at the rate of, per, by, into)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a value with a symbol that must be said as words"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D12": "unit"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K15_units",
+   "id": "unit",
+   "note": "{s}: the unit said in full",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a measurement with a unit"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D9": "sports"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K16_sports",
+   "id": "sports",
+   "note": "{s}: 27* = 'twenty seven not out'; 18.4 overs = 'eighteen point four overs'; 4.5/5 = 'four point five out of five'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a cricket or match statistic"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D14": "finance"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K17_finance",
+   "id": "finance",
+   "note": "{s}: Q3 FY25 = 'Q three F Y twenty five'; -1.8% = 'minus one point eight percent'; 1:2 = 'one is to two'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a finance term with a number"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D3": "as_number"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K18_codes",
+   "id": "codes",
+   "note": "{s}: Section 498A = 'four ninety eight A'; seat 23A = 'twenty three A'; v4.2.1 = 'version four point two point one'",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "a code read as a number or by its parts"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D13": "letters_or_word"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K19_acronym",
+   "id": "letters_word",
+   "note": "{s}: read letter by letter unless people say it as a word (NEET, ISRO, SEBI, AIIMS, CIBIL, NACH are words)",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "an acronym"
+  },
+  {
+   "avoid": null,
+   "cue": "",
+   "decisions": {
+    "D1": "both"
+   },
+   "expect": null,
+   "fact": null,
+   "family": "K20_correction",
+   "id": "correction",
+   "note": "{s}: both values are read, in order",
+   "pairs": [
+    "hi-en",
+    "ta-en"
+   ],
+   "what": "the agent corrects a value it just said"
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+  "_comment": "Systems of the v4b evaluation (eval_cbt.py). 'TBD' paths are filled when training ends: converters.new = the chosen Seed-VC arm of our system (ema-8000), converters.vg = the same arm trained on the baseline manifest; a_nn / a_rand / a_vg = OmniVoice final checkpoints. S1 has no IndicTTS Bhojpuri artist, so its Bhojpuri items use a random bank donor (base Seed-VC). Inference (team, 2026-11-28): S3-S7 and VG BLEND (lambda 0.5) the plain enrollment prompt and the converted-donor prompt; S0-S2 and S8 were generated with the joined prompt; S2b = S2 blended (separates the blend effect from Seed-VC training); S7j = S7 joined (blend-vs-join after training). S9 = A-gop (team 2026-11-28). S10 = round-1 trained system (team 2026-11-28). Seed-VC chosen 2026-11-28 by round 1's bar: B-ws (CER lower than B-it in every language and than base; ECAPA, UTMOSv2 not lower). I7_nn_10k / IVG_10k = interim voice-gain check at step 10k (team 2026-11-28), Bhojpuri only, not a reported result.",
+  "converters": {
+    "base": null,
+    "new": "${P2_WORK_DIR}/runs/b_ws_cbt/ema-8000.pth",
+    "vg": "${P2_WORK_DIR}/runs/b_ws_vg/ema-8000.pth",
+    "nov11": "${P2_WORK_DIR}/round1_bhojpuri/runs/b_it_bho/ema-10000.pth",
+    "r1": "${P2_WORK_DIR}/round1/runs/b_it/ema-40000.pth"
+  },
+  "psets": {
+    "ours_base_nn": {
+      "bank": "cbt",
+      "picker": "nn",
+      "converter": "base"
+    },
+    "ours_base_rand": {
+      "bank": "cbt",
+      "picker": "rand",
+      "converter": "base"
+    },
+    "ours_new_nn": {
+      "bank": "cbt",
+      "picker": "nn",
+      "converter": "new"
+    },
+    "ours_new_rand": {
+      "bank": "cbt",
+      "picker": "rand",
+      "converter": "new"
+    },
+    "vg_nn": {
+      "bank": "vg",
+      "picker": "nn",
+      "converter": "vg"
+    },
+    "ours_nov11_nn": {
+      "bank": "cbt",
+      "picker": "nn",
+      "converter": "nov11"
+    },
+    "ours_r1_nn": {
+      "bank": "cbt",
+      "picker": "nn",
+      "converter": "r1"
+    }
+  },
+  "systems": {
+    "S0_zs": {
+      "label": "S0 zero-shot OmniVoice (no cascade)",
+      "ckpt": null,
+      "pset": "zs"
+    },
+    "S1_indictts": {
+      "label": "S1 base cascade, IndicTTS donor (bho: random bank donor)",
+      "ckpt": null,
+      "pset": {
+        "default": "indictts",
+        "bho": "ours_base_rand"
+      }
+    },
+    "S2_cb_base": {
+      "label": "S2 base cascade, nearest bank donor",
+      "ckpt": null,
+      "pset": "ours_base_nn"
+    },
+    "S2b_cb_base_blend": {
+      "label": "S2b base cascade, nearest bank donor, blend 0.5",
+      "ckpt": null,
+      "pset": "ours_base_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S3_svc_new": {
+      "label": "S3 base OmniVoice + new Seed-VC, nearest donor, blend 0.5",
+      "ckpt": null,
+      "pset": "ours_new_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S4_rand_rand": {
+      "label": "S4 A-rand + new Seed-VC, random donor, blend 0.5",
+      "ckpt": "${P2_WORK_DIR}/runs/a_rand/checkpoint-30000",
+      "pset": "ours_new_rand",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S5_rand_nn": {
+      "label": "S5 A-rand + new Seed-VC, nearest donor, blend 0.5",
+      "ckpt": "${P2_WORK_DIR}/runs/a_rand/checkpoint-30000",
+      "pset": "ours_new_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S6_nn_rand": {
+      "label": "S6 A-nn + new Seed-VC, random donor, blend 0.5",
+      "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+      "pset": "ours_new_rand",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S7_nn_nn": {
+      "label": "S7 A-nn + new Seed-VC, nearest donor (proposed system), blend 0.5",
+      "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+      "pset": "ours_new_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S7j_nn_nn_join": {
+      "label": "S7j A-nn + new Seed-VC, nearest donor, JOINED prompt (ablation)",
+      "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-30000",
+      "pset": "ours_new_nn"
+    },
+    "S9_gop_nn": {
+      "label": "S9 A-gop (A-nn + token-domain GOP loss) + new Seed-VC, nearest donor, blend 0.5",
+      "ckpt": "${P2_WORK_DIR}/runs/a_gop/checkpoint-30000",
+      "pset": "ours_new_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S8_nov11": {
+      "label": "S8 Nov-11 Bhojpuri continuation (a_full_bho + B-it-bho), nearest donor",
+      "ckpt": "${P2_WORK_DIR}/round1_bhojpuri/runs/a_full_bho/checkpoint-10000",
+      "pset": "ours_nov11_nn"
+    },
+    "VG": {
+      "label": "VG voice-gain baseline (baseline manifest), nearest donor, blend 0.5",
+      "ckpt": "${P2_WORK_DIR}/runs/a_vg/checkpoint-30000",
+      "pset": "vg_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      }
+    },
+    "S10_r1_full": {
+      "label": "S10 round-1 trained cascade (part2_cascade a_full ckpt-40000 + B-it ema-40000), nearest donor, joined",
+      "ckpt": "${P2_WORK_DIR}/round1/runs/a_full/checkpoint-40000",
+      "pset": "ours_r1_nn"
+    },
+    "I7_nn_10k": {
+      "label": "INTERIM a_nn checkpoint-10000 + new Seed-VC, nearest donor, blend 0.5 (Bhojpuri only)",
+      "ckpt": "${P2_WORK_DIR}/runs/a_nn/checkpoint-10000",
+      "pset": "ours_new_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      },
+      "langs": [
+        "bho"
+      ]
+    },
+    "IVG_10k": {
+      "label": "INTERIM a_vg checkpoint-10000 + VG Seed-VC, nearest donor, blend 0.5 (Bhojpuri only)",
+      "ckpt": "${P2_WORK_DIR}/runs/a_vg/checkpoint-10000",
+      "pset": "vg_nn",
+      "infer": {
+        "mode": "blend",
+        "lam": 0.5
+      },
+      "langs": [
+        "bho"
+      ]
+    }
+  },
+  "comparisons": [
+    [
+      "S7_nn_nn",
+      "S5_rand_nn",
+      "bar_retrieval_training"
+    ],
+    [
+      "S7_nn_nn",
+      "S6_nn_rand",
+      "retrieval_at_inference"
+    ],
+    [
+      "S7_nn_nn",
+      "S4_rand_rand",
+      "retrieval_train_and_inference"
+    ],
+    [
+      "S7_nn_nn",
+      "S3_svc_new",
+      "omnivoice_training"
+    ],
+    [
+      "S3_svc_new",
+      "S2b_cb_base_blend",
+      "seedvc_training"
+    ],
+    [
+      "S2_cb_base",
+      "S1_indictts",
+      "bank_vs_indictts"
+    ],
+    [
+      "S7_nn_nn",
+      "S0_zs",
+      "proposed_vs_zeroshot"
+    ],
+    [
+      "S7_nn_nn",
+      "S1_indictts",
+      "proposed_vs_base_cascade"
+    ],
+    [
+      "S7_nn_nn",
+      "S8_nov11",
+      "proposed_vs_nov11"
+    ],
+    [
+      "S7_nn_nn",
+      "VG",
+      "voice_gain"
+    ],
+    [
+      "S7_nn_nn",
+      "S7j_nn_nn_join",
+      "blend_vs_join_trained"
+    ],
+    [
+      "S2b_cb_base_blend",
+      "S2_cb_base",
+      "blend_vs_join_base"
+    ],
+    [
+      "S9_gop_nn",
+      "S7_nn_nn",
+      "gop_loss"
+    ],
+    [
+      "S8_nov11",
+      "S10_r1_full",
+      "bhojpuri_continuation"
+    ]
+  ],
+  "voice_gain": [
+    "S7_nn_nn",
+    "VG"
+  ],
+  "listen_systems": [
+    "S0_zs",
+    "S1_indictts",
+    "S2_cb_base",
+    "S2b_cb_base_blend",
+    "S3_svc_new",
+    "S10_r1_full",
+    "S8_nov11",
+    "S5_rand_nn",
+    "S6_nn_rand",
+    "S7j_nn_nn_join",
+    "S7_nn_nn",
+    "S9_gop_nn",
+    "VG"
+  ],
+  "listen_prompt_ref": "S7_nn_nn"
+}

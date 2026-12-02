@@ -1,0 +1,58 @@
+{"expect_lang": "hi", "family": "homograph_lang", "form": "tab", "id": "homograph-000", "kind": "target", "pair": "hi-en", "text": "jab tak aap nahi aate tab tak main ruka rahunga", "word_index": 5}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "tab", "id": "homograph-001", "kind": "target", "pair": "hi-en", "text": "pehle OTP daalo tab aapko refund milega", "word_index": 3}
+{"expect_lang": "en", "family": "homograph_lang", "form": "tab", "id": "homograph-002", "kind": "contrast", "pair": "hi-en", "text": "mera samsung tab kal se charge nahi ho raha", "word_index": 2}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "to", "id": "homograph-003", "kind": "target", "pair": "hi-en", "text": "agar aap kal aao to main bata dunga", "word_index": 4}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "to", "id": "homograph-004", "kind": "target", "pair": "hi-en", "text": "paisa kat gaya to mujhe refund chahiye", "word_index": 3}
+{"expect_lang": "en", "family": "homograph_lang", "form": "to", "id": "homograph-005", "kind": "contrast", "pair": "hi-en", "text": "please send the receipt to my email", "word_index": 4}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "the", "id": "homograph-006", "kind": "target", "pair": "hi-en", "text": "hum kal wahan the jab payment hua", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "the", "id": "homograph-007", "kind": "target", "pair": "hi-en", "text": "aap kahan the jab call aaya", "word_index": 2}
+{"expect_lang": "en", "family": "homograph_lang", "form": "the", "id": "homograph-008", "kind": "contrast", "pair": "hi-en", "text": "please share the ticket number", "word_index": 2}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "do", "id": "homograph-009", "kind": "target", "pair": "hi-en", "text": "mujhe do roti aur ek sabzi chahiye", "word_index": 1}
+{"expect_lang": "en", "family": "homograph_lang", "form": "do", "id": "homograph-010", "kind": "contrast", "pair": "hi-en", "text": "do not share your password with anyone", "word_index": 0}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "main", "id": "homograph-011", "kind": "target", "pair": "hi-en", "text": "main kal subah aapko call karunga", "word_index": 0}
+{"expect_lang": "en", "family": "homograph_lang", "form": "main", "id": "homograph-012", "kind": "contrast", "pair": "hi-en", "text": "main gate pe guard se milna", "word_index": 0}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "me", "id": "homograph-013", "kind": "target", "pair": "hi-en", "text": "paisa mere account me aa gaya", "word_index": 3}
+{"expect_lang": "en", "family": "homograph_lang", "form": "me", "id": "homograph-014", "kind": "contrast", "pair": "hi-en", "text": "please call me after lunch", "word_index": 2}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "hi", "id": "homograph-015", "kind": "target", "pair": "hi-en", "text": "aap hi bata sakte hain ki kya hua", "word_index": 1}
+{"expect_lang": "en", "family": "homograph_lang", "form": "hi", "id": "homograph-016", "kind": "contrast", "pair": "hi-en", "text": "hi sir, your order is on the way", "word_index": 0}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "is", "id": "homograph-017", "kind": "target", "pair": "hi-en", "text": "is baar payment fail ho gaya", "word_index": 0}
+{"expect_lang": "en", "family": "homograph_lang", "form": "is", "id": "homograph-018", "kind": "contrast", "pair": "hi-en", "text": "this is the final reminder", "word_index": 1}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "are", "id": "homograph-019", "kind": "target", "pair": "hi-en", "text": "are bhai ruko zara", "word_index": 0}
+{"expect_lang": "en", "family": "homograph_lang", "form": "are", "id": "homograph-020", "kind": "contrast", "pair": "hi-en", "text": "how are you sir, kaise hain", "word_index": 1}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "he", "id": "homograph-021", "kind": "target", "pair": "hi-en", "text": "ye sahi he ya nahi batao", "word_index": 2}
+{"expect_lang": "en", "family": "homograph_lang", "form": "he", "id": "homograph-022", "kind": "contrast", "pair": "hi-en", "text": "he said the parcel will come tomorrow", "word_index": 0}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "pass", "id": "homograph-023", "kind": "target", "pair": "hi-en", "text": "mera ghar aapke pass hi hai", "word_index": 3}
+{"expect_lang": "en", "family": "homograph_lang", "form": "pass", "id": "homograph-024", "kind": "contrast", "pair": "hi-en", "text": "show your boarding pass at the gate", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "door", "id": "homograph-025", "kind": "target", "pair": "hi-en", "text": "station yahan se bahut door hai", "word_index": 4}
+{"expect_lang": "en", "family": "homograph_lang", "form": "door", "id": "homograph-026", "kind": "contrast", "pair": "hi-en", "text": "delivery boy ne door pe knock kiya", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "mat", "id": "homograph-027", "kind": "target", "pair": "hi-en", "text": "yeh OTP kisi ko mat batana", "word_index": 4}
+{"expect_lang": "en", "family": "homograph_lang", "form": "mat", "id": "homograph-028", "kind": "contrast", "pair": "hi-en", "text": "bathroom ka rubber mat kharab ho gaya", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "log", "id": "homograph-029", "kind": "target", "pair": "hi-en", "text": "bahut saare log line mein khade hain", "word_index": 2}
+{"expect_lang": "en", "family": "homograph_lang", "form": "log", "id": "homograph-030", "kind": "contrast", "pair": "hi-en", "text": "app ka error log bhej dijiye", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "bar", "id": "homograph-031", "kind": "target", "pair": "hi-en", "text": "ek bar aur try kijiye", "word_index": 1}
+{"expect_lang": "en", "family": "homograph_lang", "form": "bar", "id": "homograph-032", "kind": "contrast", "pair": "hi-en", "text": "wo kal raat bar mein tha", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "us", "id": "homograph-033", "kind": "target", "pair": "hi-en", "text": "us din aapko call aaya tha", "word_index": 0}
+{"expect_lang": "en", "family": "homograph_lang", "form": "us", "id": "homograph-034", "kind": "contrast", "pair": "hi-en", "text": "please give us some time", "word_index": 2}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "so", "id": "homograph-035", "kind": "target", "pair": "hi-en", "text": "bachcha abhi so gaya hai", "word_index": 2}
+{"expect_lang": "en", "family": "homograph_lang", "form": "so", "id": "homograph-036", "kind": "contrast", "pair": "hi-en", "text": "so please update your KYC today", "word_index": 0}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "per", "id": "homograph-037", "kind": "target", "pair": "hi-en", "text": "aap ghar per hi rukiye", "word_index": 2}
+{"expect_lang": "en", "family": "homograph_lang", "form": "per", "id": "homograph-038", "kind": "contrast", "pair": "hi-en", "text": "charge is ₹50 per day", "word_index": 3}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "bas", "id": "homograph-039", "kind": "target", "pair": "hi-en", "text": "bas ek minute ruko", "word_index": 0}
+{"expect_lang": "hi", "family": "homograph_lang", "form": "lag", "id": "homograph-040", "kind": "target", "pair": "hi-en", "text": "mujhe lagta hai kuch lag gaya hai", "word_index": 4}
+{"expect_lang": "en", "family": "homograph_lang", "form": "lag", "id": "homograph-041", "kind": "contrast", "pair": "hi-en", "text": "network mein bahut lag aa raha hai", "word_index": 3}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "than", "id": "homograph-042", "kind": "target", "pair": "ta-en", "text": "naan than anga poonen", "word_index": 1}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "than", "id": "homograph-043", "kind": "target", "pair": "ta-en", "text": "avan en annan than da", "word_index": 3}
+{"expect_lang": "en", "family": "homograph_lang", "form": "than", "id": "homograph-044", "kind": "contrast", "pair": "ta-en", "text": "this plan is cheaper than the old one", "word_index": 4}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "ipo", "id": "homograph-045", "kind": "target", "pair": "ta-en", "text": "ipo neenga enga irukeenga", "word_index": 0}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "ipo", "id": "homograph-046", "kind": "target", "pair": "ta-en", "text": "ipo dhan paartha, bill pay panniten", "word_index": 0}
+{"expect_lang": "en", "family": "homograph_lang", "form": "IPO", "id": "homograph-047", "kind": "contrast", "pair": "ta-en", "text": "Tata Capital IPO next week open aagum", "word_index": 2}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "ur", "id": "homograph-048", "kind": "target", "pair": "ta-en", "text": "en ur Madurai pakkathula irukku", "word_index": 1}
+{"expect_lang": "en", "family": "homograph_lang", "form": "ur", "id": "homograph-049", "kind": "contrast", "pair": "ta-en", "text": "please send ur details to the bank", "word_index": 2}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "man", "id": "homograph-050", "kind": "target", "pair": "ta-en", "text": "intha man romba nalla irukku", "word_index": 1}
+{"expect_lang": "en", "family": "homograph_lang", "form": "man", "id": "homograph-051", "kind": "contrast", "pair": "ta-en", "text": "he is a good man sir", "word_index": 4}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "thu", "id": "homograph-052", "kind": "target", "pair": "ta-en", "text": "thu ennada ithu, romba mosam", "word_index": 0}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "per", "id": "homograph-053", "kind": "target", "pair": "ta-en", "text": "unga per enna sir", "word_index": 1}
+{"expect_lang": "en", "family": "homograph_lang", "form": "per", "id": "homograph-054", "kind": "contrast", "pair": "ta-en", "text": "charge is ₹50 per day sir", "word_index": 3}
+{"expect_lang": "ta", "family": "homograph_lang", "form": "en", "id": "homograph-055", "kind": "target", "pair": "ta-en", "text": "en veetuku vaanga", "word_index": 0}
+{"expect_lang": "en", "family": "homograph_lang", "form": "en", "id": "homograph-056", "kind": "contrast", "pair": "ta-en", "text": "bus is en route to Chennai now", "word_index": 2}
+{"expect_lang": "en", "family": "homograph_lang", "form": "sir", "id": "homograph-057", "kind": "contrast", "pair": "ta-en", "text": "sir naan ippo vandhuten", "word_index": 0}

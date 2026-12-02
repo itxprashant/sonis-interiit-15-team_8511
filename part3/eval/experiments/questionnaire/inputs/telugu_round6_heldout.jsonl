@@ -1,0 +1,880 @@
+{"count": 4, "family": "date", "surface": "15 Nov"}
+{"count": 4, "family": "date", "surface": "12 Dec"}
+{"count": 4, "family": "date", "surface": "2nd March"}
+{"count": 4, "family": "date", "surface": "3rd June"}
+{"count": 4, "family": "date", "surface": "5th Aug"}
+{"count": 4, "family": "date", "surface": "21st Sep"}
+{"count": 3, "family": "date", "surface": "August 15, 2026"}
+{"count": 3, "family": "date", "surface": "1st Nov 2026"}
+{"count": 3, "family": "date", "surface": "15/08/2025"}
+{"count": 2, "family": "date", "surface": "14 Dec"}
+{"count": 2, "family": "date", "surface": "3rd March"}
+{"count": 2, "family": "date", "surface": "20 Oct"}
+{"count": 2, "family": "date", "surface": "12 Nov"}
+{"count": 2, "family": "date", "surface": "10 Nov"}
+{"count": 2, "family": "date", "surface": "12/11"}
+{"count": 2, "family": "date", "surface": "7 Sep"}
+{"count": 2, "family": "date", "surface": "16th Nov"}
+{"count": 2, "family": "date", "surface": "15th December"}
+{"count": 2, "family": "date", "surface": "12/05/2026"}
+{"count": 1, "family": "date", "surface": "15th july"}
+{"count": 1, "family": "date", "surface": "23rd july"}
+{"count": 1, "family": "date", "surface": "06 june"}
+{"count": 1, "family": "date", "surface": "5th of last month"}
+{"count": 1, "family": "date", "surface": "12/05/2023"}
+{"count": 1, "family": "date", "surface": "15th August"}
+{"count": 1, "family": "date", "surface": "16th of last month"}
+{"count": 1, "family": "date", "surface": "Saturday January 5th"}
+{"count": 1, "family": "date", "surface": "13/11/2026"}
+{"count": 1, "family": "date", "surface": "20/10/2026"}
+{"count": 1, "family": "date", "surface": "8 Nov"}
+{"count": 1, "family": "date", "surface": "18 Dec"}
+{"count": 1, "family": "date", "surface": "31 Oct"}
+{"count": 1, "family": "date", "surface": "14/11"}
+{"count": 1, "family": "date", "surface": "23 Oct"}
+{"count": 1, "family": "date", "surface": "30/11/2026"}
+{"count": 1, "family": "date", "surface": "1st Apr 2027"}
+{"count": 1, "family": "date", "surface": "31 Dec"}
+{"count": 1, "family": "date", "surface": "22/03/2027"}
+{"count": 1, "family": "date", "surface": "22/10"}
+{"count": 1, "family": "date", "surface": "31-10-25"}
+{"count": 1, "family": "date", "surface": "31/10/2026"}
+{"count": 1, "family": "date", "surface": "24 Oct"}
+{"count": 1, "family": "date", "surface": "15-08-25"}
+{"count": 1, "family": "date", "surface": "19/10"}
+{"count": 1, "family": "date", "surface": "1st Dec 2026"}
+{"count": 1, "family": "date", "surface": "31.12.2019"}
+{"count": 1, "family": "date", "surface": "29/6"}
+{"count": 1, "family": "date", "surface": "July 26 2022"}
+{"count": 1, "family": "date", "surface": "18 Aug"}
+{"count": 1, "family": "date", "surface": "20-08-25"}
+{"count": 1, "family": "date", "surface": "5th Nov"}
+{"count": 1, "family": "date", "surface": "15.09.2026"}
+{"count": 1, "family": "date", "surface": "5 Oct"}
+{"count": 1, "family": "date", "surface": "31/12/2026"}
+{"count": 1, "family": "date", "surface": "15.08.2025"}
+{"count": 1, "family": "date", "surface": "5th Oct"}
+{"count": 1, "family": "date", "surface": "12-10-2026"}
+{"count": 1, "family": "date", "surface": "1st Jan 2027"}
+{"count": 1, "family": "date", "surface": "12th Nov"}
+{"count": 1, "family": "date", "surface": "15 Aug"}
+{"count": 1, "family": "date", "surface": "Oct 20"}
+{"count": 1, "family": "date", "surface": "21st May"}
+{"count": 1, "family": "date", "surface": "Dec 25"}
+{"count": 1, "family": "date", "surface": "04/12/2026"}
+{"count": 1, "family": "date", "surface": "Nov 13"}
+{"count": 1, "family": "date", "surface": "25/11"}
+{"count": 1, "family": "date", "surface": "01-04-25"}
+{"count": 1, "family": "date", "surface": "10/06"}
+{"count": 1, "family": "date", "surface": "02.03.2026"}
+{"count": 1, "family": "date", "surface": "09-05-26"}
+{"count": 1, "family": "date", "surface": "09-02-27"}
+{"count": 1, "family": "date", "surface": "Feb 15"}
+{"count": 1, "family": "date", "surface": "16th Jun 2026"}
+{"count": 1, "family": "date", "surface": "7 Nov"}
+{"count": 1, "family": "date", "surface": "10th Jan 2025"}
+{"count": 1, "family": "date", "surface": "June 4, 2026"}
+{"count": 1, "family": "date", "surface": "03/11"}
+{"count": 1, "family": "date", "surface": "2027-10-12"}
+{"count": 1, "family": "date", "surface": "Jul 4"}
+{"count": 1, "family": "date", "surface": "Aug 5"}
+{"count": 1, "family": "date", "surface": "January 28, 2025"}
+{"count": 1, "family": "date", "surface": "27th Jun 2026"}
+{"count": 1, "family": "date", "surface": "16th Jun 2027"}
+{"count": 1, "family": "date", "surface": "05.09.2026"}
+{"count": 1, "family": "date", "surface": "22.08.2027"}
+{"count": 1, "family": "date", "surface": "6th Sep 2025"}
+{"count": 1, "family": "date", "surface": "25 Oct"}
+{"count": 1, "family": "date", "surface": "28th Aug 2026"}
+{"count": 1, "family": "date", "surface": "2025-12-23"}
+{"count": 1, "family": "date", "surface": "17th December"}
+{"count": 1, "family": "date", "surface": "25/03"}
+{"count": 1, "family": "date", "surface": "13/12/2025"}
+{"count": 1, "family": "date", "surface": "21-06-25"}
+{"count": 1, "family": "date", "surface": "19th Dec 2027"}
+{"count": 1, "family": "date", "surface": "13th November"}
+{"count": 1, "family": "date", "surface": "28/02/2026"}
+{"count": 1, "family": "date", "surface": "12-02-25"}
+{"count": 1, "family": "date", "surface": "May 27, 2027"}
+{"count": 1, "family": "date", "surface": "21/07/2026"}
+{"count": 1, "family": "date", "surface": "23 Feb"}
+{"count": 1, "family": "date", "surface": "28th December"}
+{"count": 1, "family": "date", "surface": "17-09-25"}
+{"count": 1, "family": "date", "surface": "6 Sep"}
+{"count": 1, "family": "date", "surface": "14 Jul"}
+{"count": 1, "family": "date", "surface": "09.05.2025"}
+{"count": 1, "family": "date", "surface": "17/01/2026"}
+{"count": 1, "family": "date", "surface": "27.02.2026"}
+{"count": 1, "family": "date", "surface": "10.06.2027"}
+{"count": 1, "family": "date", "surface": "16th February"}
+{"count": 1, "family": "date", "surface": "May 24, 2026"}
+{"count": 1, "family": "date", "surface": "6th January"}
+{"count": 1, "family": "date", "surface": "23 Aug"}
+{"count": 1, "family": "date", "surface": "2027-02-09"}
+{"count": 1, "family": "date", "surface": "April 28, 2025"}
+{"count": 1, "family": "date", "surface": "27/07"}
+{"count": 1, "family": "date", "surface": "June 13, 2027"}
+{"count": 1, "family": "date", "surface": "20-01-26"}
+{"count": 1, "family": "date", "surface": "08.01.2027"}
+{"count": 1, "family": "date", "surface": "25th Jul 2027"}
+{"count": 1, "family": "date", "surface": "15/09"}
+{"count": 1, "family": "date", "surface": "2027-03-04"}
+{"count": 1, "family": "date", "surface": "18th June"}
+{"count": 1, "family": "date", "surface": "2026-11-12"}
+{"count": 1, "family": "date", "surface": "May 26"}
+{"count": 1, "family": "date", "surface": "Apr 26"}
+{"count": 1, "family": "date", "surface": "30th"}
+{"count": 1, "family": "date", "surface": "12"}
+{"count": 1, "family": "date", "surface": "12 Nov '26"}
+{"count": 1, "family": "date", "surface": "Nov 14"}
+{"count": 1, "family": "date", "surface": "05-08-1962"}
+{"count": 1, "family": "date", "surface": "15/11"}
+{"count": 1, "family": "date", "surface": "11/26"}
+{"count": 1, "family": "date", "surface": "Tuesday, 10 Nov"}
+{"count": 1, "family": "date", "surface": "31st July"}
+{"count": 1, "family": "date", "surface": "2026-11-08"}
+{"count": 1, "family": "date", "surface": "15 Nov '26"}
+{"count": 1, "family": "date", "surface": "Nov 16"}
+{"count": 1, "family": "date", "surface": "8.11.2026"}
+{"count": 1, "family": "date", "surface": "Dec '26"}
+{"count": 1, "family": "date", "surface": "02-Nov"}
+{"count": 1, "family": "date", "surface": "02/2027"}
+{"count": 1, "family": "date", "surface": "05-Jan-2027"}
+{"count": 1, "family": "date", "surface": "17 Dec"}
+{"count": 1, "family": "date", "surface": "05/2025"}
+{"count": 1, "family": "date", "surface": "Nov 10"}
+{"count": 1, "family": "date", "surface": "21 Dec 2026"}
+{"count": 1, "family": "date", "surface": "03 Sep"}
+{"count": 3, "family": "year", "surface": "2023"}
+{"count": 3, "family": "year", "surface": "2026"}
+{"count": 2, "family": "year", "surface": "2021"}
+{"count": 2, "family": "year", "surface": "2016"}
+{"count": 2, "family": "year", "surface": "2020"}
+{"count": 1, "family": "year", "surface": "1968"}
+{"count": 1, "family": "year", "surface": "2002"}
+{"count": 1, "family": "year", "surface": "1783"}
+{"count": 1, "family": "year", "surface": "1961"}
+{"count": 1, "family": "year", "surface": "2007"}
+{"count": 1, "family": "year", "surface": "1989"}
+{"count": 1, "family": "year", "surface": "1950"}
+{"count": 1, "family": "year", "surface": "2001"}
+{"count": 5, "family": "range", "surface": "2025-26"}
+{"count": 3, "family": "range", "surface": "7-8"}
+{"count": 3, "family": "range", "surface": "2-3"}
+{"count": 2, "family": "range", "surface": "8-10"}
+{"count": 2, "family": "range", "surface": "10 AM-2 PM"}
+{"count": 2, "family": "range", "surface": "2-3 days"}
+{"count": 2, "family": "range", "surface": "10-12 days"}
+{"count": 2, "family": "range", "surface": "4-5 days"}
+{"count": 2, "family": "range", "surface": "8am-2pm"}
+{"count": 2, "family": "range", "surface": "9 am to 5 pm"}
+{"count": 2, "family": "range", "surface": "₹5,000-20,000"}
+{"count": 2, "family": "range", "surface": "10:30-12:00"}
+{"count": 1, "family": "range", "surface": "2016-17"}
+{"count": 1, "family": "range", "surface": "2018-19"}
+{"count": 1, "family": "range", "surface": "₹850 to ₹1300"}
+{"count": 1, "family": "range", "surface": "1.5/2 lakhs"}
+{"count": 1, "family": "range", "surface": "₹2,500 to ₹10,000"}
+{"count": 1, "family": "range", "surface": "7 to 10"}
+{"count": 1, "family": "range", "surface": "14 hour 15 hours"}
+{"count": 1, "family": "range", "surface": "20K to 25K"}
+{"count": 1, "family": "range", "surface": "6-7"}
+{"count": 1, "family": "range", "surface": "20k-25k"}
+{"count": 1, "family": "range", "surface": "Mon-Fri"}
+{"count": 1, "family": "range", "surface": "2024-25"}
+{"count": 1, "family": "range", "surface": "5 to 13%"}
+{"count": 1, "family": "range", "surface": "₹5,000-10,000"}
+{"count": 1, "family": "range", "surface": "15-25 Nov"}
+{"count": 1, "family": "range", "surface": "7 to 9"}
+{"count": 1, "family": "range", "surface": "9-12"}
+{"count": 1, "family": "range", "surface": "5 to 8 days"}
+{"count": 1, "family": "range", "surface": "10am-6pm"}
+{"count": 1, "family": "range", "surface": "6 to 10"}
+{"count": 1, "family": "range", "surface": "9 am to 4 pm"}
+{"count": 1, "family": "range", "surface": "8-11%"}
+{"count": 1, "family": "range", "surface": "8 am to 2 pm"}
+{"count": 1, "family": "range", "surface": "1 to 4 Feb"}
+{"count": 1, "family": "range", "surface": "₹1,000 to ₹3,000"}
+{"count": 1, "family": "range", "surface": "9 to 16 Dec"}
+{"count": 1, "family": "range", "surface": "3 to 4 ghante"}
+{"count": 1, "family": "range", "surface": "10 to 16 Feb"}
+{"count": 1, "family": "range", "surface": "3 to 8 Aug"}
+{"count": 1, "family": "range", "surface": "₹500-2,000"}
+{"count": 1, "family": "range", "surface": "7 to 12%"}
+{"count": 1, "family": "range", "surface": "7 to 12 din"}
+{"count": 1, "family": "range", "surface": "8-14 km"}
+{"count": 1, "family": "range", "surface": "6-8 Apr"}
+{"count": 1, "family": "range", "surface": "12-17 Feb"}
+{"count": 1, "family": "range", "surface": "8-13 days"}
+{"count": 1, "family": "range", "surface": "8am-4pm"}
+{"count": 1, "family": "range", "surface": "8 to 15 kg"}
+{"count": 1, "family": "range", "surface": "1 to 8 hrs"}
+{"count": 1, "family": "range", "surface": "15 to 20 Jul"}
+{"count": 1, "family": "range", "surface": "₹20,000-80,000"}
+{"count": 1, "family": "range", "surface": "10-12 din"}
+{"count": 1, "family": "range", "surface": "3-4 percent"}
+{"count": 1, "family": "range", "surface": "₹1,000 to ₹2,000"}
+{"count": 1, "family": "range", "surface": "8 to 15 km"}
+{"count": 1, "family": "range", "surface": "2-8 Aug"}
+{"count": 1, "family": "range", "surface": "5 to 10 days"}
+{"count": 1, "family": "range", "surface": "4 to 10"}
+{"count": 1, "family": "range", "surface": "8 to 14 km"}
+{"count": 1, "family": "range", "surface": "10 am to 4 pm"}
+{"count": 1, "family": "range", "surface": "6 to 10 DAYS"}
+{"count": 1, "family": "range", "surface": "8 to 17 Apr"}
+{"count": 1, "family": "range", "surface": "3-12 Oct"}
+{"count": 1, "family": "range", "surface": "11 am to 3 pm"}
+{"count": 1, "family": "range", "surface": "7 to 11"}
+{"count": 1, "family": "range", "surface": "3 to 4"}
+{"count": 1, "family": "range", "surface": "₹1,000-4,000"}
+{"count": 1, "family": "range", "surface": "2-6 days"}
+{"count": 1, "family": "range", "surface": "1 to 9 hrs"}
+{"count": 1, "family": "range", "surface": "₹1,000-2,000"}
+{"count": 1, "family": "range", "surface": "9-16 hrs"}
+{"count": 1, "family": "range", "surface": "15 to 25 Feb"}
+{"count": 1, "family": "range", "surface": "15-24 Dec"}
+{"count": 1, "family": "range", "surface": "3-4"}
+{"count": 1, "family": "range", "surface": "7 to 16 km"}
+{"count": 1, "family": "range", "surface": "'25-'26"}
+{"count": 1, "family": "range", "surface": "6-9 PM"}
+{"count": 1, "family": "range", "surface": "4-6 PM"}
+{"count": 1, "family": "range", "surface": "5-9 PM"}
+{"count": 1, "family": "range", "surface": "3:00-6:00 PM"}
+{"count": 1, "family": "range", "surface": "10 AM - 2 PM"}
+{"count": 1, "family": "range", "surface": "9.30 AM - 12.30 PM"}
+{"count": 5, "family": "phone", "surface": "+91 98765 43210"}
+{"count": 4, "family": "phone", "surface": "022-2345 6789"}
+{"count": 4, "family": "phone", "surface": "1800-425-1234"}
+{"count": 3, "family": "phone", "surface": "1930"}
+{"count": 3, "family": "phone", "surface": "112"}
+{"count": 2, "family": "phone", "surface": "1800 425 3800"}
+{"count": 2, "family": "phone", "surface": "+91 80 4718 3000"}
+{"count": 2, "family": "phone", "surface": "1800-266-1234"}
+{"count": 1, "family": "phone", "surface": "9634198334"}
+{"count": 1, "family": "phone", "surface": "9723482487"}
+{"count": 1, "family": "phone", "surface": "8943744225"}
+{"count": 1, "family": "phone", "surface": "8085904308"}
+{"count": 1, "family": "phone", "surface": "7711909402"}
+{"count": 1, "family": "phone", "surface": "9051386691"}
+{"count": 1, "family": "phone", "surface": "7911357788"}
+{"count": 1, "family": "phone", "surface": "7477616508"}
+{"count": 1, "family": "phone", "surface": "8847238455"}
+{"count": 1, "family": "phone", "surface": "6430700197"}
+{"count": 1, "family": "phone", "surface": "1800 108 888"}
+{"count": 1, "family": "phone", "surface": "6054382820"}
+{"count": 1, "family": "phone", "surface": "7544033719"}
+{"count": 1, "family": "phone", "surface": "6152537675"}
+{"count": 1, "family": "phone", "surface": "7679619503"}
+{"count": 1, "family": "phone", "surface": "6960946353"}
+{"count": 1, "family": "phone", "surface": "76521 20566"}
+{"count": 1, "family": "phone", "surface": "9956689187"}
+{"count": 1, "family": "phone", "surface": "1800 111 222"}
+{"count": 1, "family": "phone", "surface": "+49 9453"}
+{"count": 1, "family": "phone", "surface": "0416-2290348"}
+{"count": 1, "family": "phone", "surface": "99400 22128"}
+{"count": 1, "family": "phone", "surface": "90030-11223"}
+{"count": 1, "family": "phone", "surface": "94431-55002"}
+{"count": 1, "family": "phone", "surface": "1800-547-7233"}
+{"count": 1, "family": "phone", "surface": "+91-9200585573"}
+{"count": 1, "family": "phone", "surface": "1800-748-9627"}
+{"count": 1, "family": "phone", "surface": "1800-410-1346"}
+{"count": 1, "family": "phone", "surface": "+91 83208 96693"}
+{"count": 1, "family": "phone", "surface": "8255149461"}
+{"count": 1, "family": "phone", "surface": "7985150804"}
+{"count": 1, "family": "phone", "surface": "9882853293"}
+{"count": 1, "family": "phone", "surface": "+91-7481268921"}
+{"count": 1, "family": "phone", "surface": "69706-10667"}
+{"count": 1, "family": "phone", "surface": "+91-6210012875"}
+{"count": 1, "family": "phone", "surface": "011-2555 7598"}
+{"count": 1, "family": "phone", "surface": "1800-762-4977"}
+{"count": 1, "family": "phone", "surface": "1800-766-0978"}
+{"count": 1, "family": "phone", "surface": "+91-7474641600"}
+{"count": 1, "family": "phone", "surface": "+91-6645236813"}
+{"count": 1, "family": "phone", "surface": "011-0788 7813"}
+{"count": 1, "family": "phone", "surface": "+91-6629234835"}
+{"count": 1, "family": "phone", "surface": "+91-9741508101"}
+{"count": 1, "family": "phone", "surface": "044-3459 0762"}
+{"count": 1, "family": "phone", "surface": "1800-491-1122"}
+{"count": 1, "family": "phone", "surface": "69222-06632"}
+{"count": 1, "family": "phone", "surface": "14567"}
+{"count": 1, "family": "phone", "surface": "+91-7848521163"}
+{"count": 1, "family": "phone", "surface": "88628-62967"}
+{"count": 1, "family": "phone", "surface": "011-1480 4590"}
+{"count": 1, "family": "phone", "surface": "080-3325 9965"}
+{"count": 1, "family": "phone", "surface": "022-9955 1318"}
+{"count": 1, "family": "phone", "surface": "080-0463 7556"}
+{"count": 1, "family": "phone", "surface": "011-1203 1991"}
+{"count": 1, "family": "phone", "surface": "97062-17894"}
+{"count": 1, "family": "phone", "surface": "7907414224"}
+{"count": 1, "family": "phone", "surface": "+91 80042 35685"}
+{"count": 1, "family": "phone", "surface": "+91 75538 40654"}
+{"count": 1, "family": "phone", "surface": "044-9028 6200"}
+{"count": 1, "family": "phone", "surface": "080-2650 3914"}
+{"count": 1, "family": "phone", "surface": "+91-9243763225"}
+{"count": 1, "family": "phone", "surface": "022-7371 3362"}
+{"count": 1, "family": "phone", "surface": "+91-9786728390"}
+{"count": 1, "family": "phone", "surface": "6478401309"}
+{"count": 1, "family": "phone", "surface": "60362-79834"}
+{"count": 1, "family": "phone", "surface": "73628-75662"}
+{"count": 1, "family": "phone", "surface": "6616980217"}
+{"count": 1, "family": "phone", "surface": "+91 72566 25057"}
+{"count": 1, "family": "phone", "surface": "+91 75493 40817"}
+{"count": 1, "family": "phone", "surface": "+91 98755 45522"}
+{"count": 1, "family": "phone", "surface": "6807766400"}
+{"count": 1, "family": "phone", "surface": "+91 63054 41697"}
+{"count": 1, "family": "phone", "surface": "79934-77556"}
+{"count": 1, "family": "phone", "surface": "84181-88681"}
+{"count": 1, "family": "phone", "surface": "+91 99516 58889"}
+{"count": 1, "family": "phone", "surface": "+91 89131 09198"}
+{"count": 1, "family": "phone", "surface": "81511-66778"}
+{"count": 1, "family": "phone", "surface": "+91-7385665839"}
+{"count": 1, "family": "phone", "surface": "+91 71774 49128"}
+{"count": 1, "family": "phone", "surface": "080-1684 8329"}
+{"count": 1, "family": "phone", "surface": "1800-582-8672"}
+{"count": 1, "family": "phone", "surface": "+91-8573015661"}
+{"count": 1, "family": "phone", "surface": "+91 66529 83482"}
+{"count": 1, "family": "phone", "surface": "6600890826"}
+{"count": 1, "family": "phone", "surface": "1800-068-4799"}
+{"count": 1, "family": "phone", "surface": "9119907935"}
+{"count": 1, "family": "phone", "surface": "1800-098-0406"}
+{"count": 1, "family": "phone", "surface": "+91-6869936535"}
+{"count": 1, "family": "phone", "surface": "8502073367"}
+{"count": 1, "family": "phone", "surface": "75854-03006"}
+{"count": 1, "family": "phone", "surface": "1800-249-3832"}
+{"count": 1, "family": "phone", "surface": "1800-429-8936"}
+{"count": 1, "family": "phone", "surface": "1800-609-4891"}
+{"count": 1, "family": "phone", "surface": "85665-39249"}
+{"count": 1, "family": "phone", "surface": "+91-6217495134"}
+{"count": 1, "family": "phone", "surface": "022-7994 7281"}
+{"count": 1, "family": "phone", "surface": "69980-90163"}
+{"count": 1, "family": "phone", "surface": "+91 70126 67121"}
+{"count": 1, "family": "phone", "surface": "6370128526"}
+{"count": 1, "family": "phone", "surface": "+91-7933680786"}
+{"count": 1, "family": "phone", "surface": "6861303751"}
+{"count": 1, "family": "phone", "surface": "81877-64888"}
+{"count": 1, "family": "phone", "surface": "+91 96157 33746"}
+{"count": 1, "family": "phone", "surface": "95158-95614"}
+{"count": 1, "family": "phone", "surface": "044-7914 7923"}
+{"count": 1, "family": "phone", "surface": "+91-9675525858"}
+{"count": 1, "family": "phone", "surface": "7966264599"}
+{"count": 1, "family": "phone", "surface": "+91-7870088333"}
+{"count": 1, "family": "phone", "surface": "7509063601"}
+{"count": 1, "family": "phone", "surface": "6395225796"}
+{"count": 1, "family": "phone", "surface": "1800-571-9048"}
+{"count": 1, "family": "phone", "surface": "+91-9580234089"}
+{"count": 1, "family": "phone", "surface": "80233-66991"}
+{"count": 1, "family": "phone", "surface": "9117565126"}
+{"count": 1, "family": "phone", "surface": "7815530667"}
+{"count": 1, "family": "phone", "surface": "6766594799"}
+{"count": 1, "family": "phone", "surface": "+91 81464 53695"}
+{"count": 1, "family": "phone", "surface": "+91-8104815332"}
+{"count": 1, "family": "phone", "surface": "99271-14899"}
+{"count": 1, "family": "phone", "surface": "+91 72405 17867"}
+{"count": 1, "family": "phone", "surface": "+91 86608 27647"}
+{"count": 1, "family": "phone", "surface": "+91 61842 80529"}
+{"count": 1, "family": "phone", "surface": "81140-91981"}
+{"count": 1, "family": "phone", "surface": "9590285369"}
+{"count": 1, "family": "phone", "surface": "1800-460-3933"}
+{"count": 1, "family": "phone", "surface": "+91 64641 23855"}
+{"count": 1, "family": "phone", "surface": "9135523010"}
+{"count": 1, "family": "phone", "surface": "90040-23090"}
+{"count": 1, "family": "phone", "surface": "+91-8481605813"}
+{"count": 1, "family": "phone", "surface": "6226100315"}
+{"count": 1, "family": "phone", "surface": "011-0113 4634"}
+{"count": 1, "family": "phone", "surface": "72047-58022"}
+{"count": 1, "family": "phone", "surface": "64266-81516"}
+{"count": 1, "family": "phone", "surface": "022-4868 6082"}
+{"count": 1, "family": "phone", "surface": "1800 180 1961"}
+{"count": 1, "family": "phone", "surface": "020-6601 7788"}
+{"count": 1, "family": "phone", "surface": "1800 11 4000"}
+{"count": 1, "family": "phone", "surface": "7718 955 555"}
+{"count": 5, "family": "id", "surface": "MH 12 AB 1234"}
+{"count": 3, "family": "id", "surface": "ABCPS1234F"}
+{"count": 2, "family": "id", "surface": "2348765902"}
+{"count": 2, "family": "id", "surface": "4521873690"}
+{"count": 2, "family": "id", "surface": "204117"}
+{"count": 2, "family": "id", "surface": "1-2-345"}
+{"count": 2, "family": "id", "surface": "600 017"}
+{"count": 2, "family": "id", "surface": "*121*2#"}
+{"count": 2, "family": "id", "surface": "192.168.1.1"}
+{"count": 2, "family": "id", "surface": "108"}
+{"count": 2, "family": "id", "surface": "1930"}
+{"count": 2, "family": "id", "surface": "400002003"}
+{"count": 2, "family": "id", "surface": "004512"}
+{"count": 2, "family": "id", "surface": "Zomato*Order 9981"}
+{"count": 1, "family": "id", "surface": "9888145438"}
+{"count": 1, "family": "id", "surface": "1234xyz"}
+{"count": 1, "family": "id", "surface": "6210728259"}
+{"count": 1, "family": "id", "surface": "7590252073"}
+{"count": 1, "family": "id", "surface": "7781151986"}
+{"count": 1, "family": "id", "surface": "6537172504"}
+{"count": 1, "family": "id", "surface": "8910087388"}
+{"count": 1, "family": "id", "surface": "7069953803"}
+{"count": 1, "family": "id", "surface": "6798155998"}
+{"count": 1, "family": "id", "surface": "R123456789"}
+{"count": 1, "family": "id", "surface": "3456"}
+{"count": 1, "family": "id", "surface": "CR123456789"}
+{"count": 1, "family": "id", "surface": "AX12457891"}
+{"count": 1, "family": "id", "surface": "647797964963"}
+{"count": 1, "family": "id", "surface": "67504413235"}
+{"count": 1, "family": "id", "surface": "IN-365760"}
+{"count": 1, "family": "id", "surface": "ORD764815328186"}
+{"count": 1, "family": "id", "surface": "YB20240516-123"}
+{"count": 1, "family": "id", "surface": "HB8841207"}
+{"count": 1, "family": "id", "surface": "2145678390"}
+{"count": 1, "family": "id", "surface": "XXXX7788"}
+{"count": 1, "family": "id", "surface": "XXXX9087"}
+{"count": 1, "family": "id", "surface": "7740192233"}
+{"count": 1, "family": "id", "surface": "OD2847561903"}
+{"count": 1, "family": "id", "surface": "LN00918273"}
+{"count": 1, "family": "id", "surface": "CLM-20458"}
+{"count": 1, "family": "id", "surface": "#DSP20931"}
+{"count": 1, "family": "id", "surface": "1127"}
+{"count": 1, "family": "id", "surface": "50712290184"}
+{"count": 1, "family": "id", "surface": "UK-945"}
+{"count": 1, "family": "id", "surface": "DL 01 CA 9087"}
+{"count": 1, "family": "id", "surface": "#EV20931"}
+{"count": 1, "family": "id", "surface": "100234567891"}
+{"count": 1, "family": "id", "surface": "MH370"}
+{"count": 1, "family": "id", "surface": "0156 -00705880 - 190001"}
+{"count": 1, "family": "id", "surface": "2018 PN22"}
+{"count": 1, "family": "id", "surface": "TN 09 BK 2210"}
+{"count": 1, "family": "id", "surface": "2210456"}
+{"count": 1, "family": "id", "surface": "HT-77412"}
+{"count": 1, "family": "id", "surface": "DSP90312"}
+{"count": 1, "family": "id", "surface": "EV-902215"}
+{"count": 1, "family": "id", "surface": "XXXX6721"}
+{"count": 1, "family": "id", "surface": "2026045817"}
+{"count": 1, "family": "id", "surface": "LIC4457821"}
+{"count": 1, "family": "id", "surface": "RX778123"}
+{"count": 1, "family": "id", "surface": "SR7731"}
+{"count": 1, "family": "id", "surface": "#TKT8841"}
+{"count": 1, "family": "id", "surface": "DL7845120932"}
+{"count": 1, "family": "id", "surface": "2055273642"}
+{"count": 1, "family": "id", "surface": "61343872297"}
+{"count": 1, "family": "id", "surface": "8396090597"}
+{"count": 1, "family": "id", "surface": "3295 6421 5219"}
+{"count": 1, "family": "id", "surface": "TXN789232018098"}
+{"count": 1, "family": "id", "surface": "91615436"}
+{"count": 1, "family": "id", "surface": "TXN550765743387"}
+{"count": 1, "family": "id", "surface": "6242031740"}
+{"count": 1, "family": "id", "surface": "2274211462"}
+{"count": 1, "family": "id", "surface": "10403"}
+{"count": 1, "family": "id", "surface": "150869"}
+{"count": 1, "family": "id", "surface": "58525901858287"}
+{"count": 1, "family": "id", "surface": "IDIB0515366"}
+{"count": 1, "family": "id", "surface": "845245250042"}
+{"count": 1, "family": "id", "surface": "CNRB0670919"}
+{"count": 1, "family": "id", "surface": "CN-926013330"}
+{"count": 1, "family": "id", "surface": "SBIN0643698"}
+{"count": 1, "family": "id", "surface": "REG-19314501"}
+{"count": 1, "family": "id", "surface": "14028"}
+{"count": 1, "family": "id", "surface": "SG-990"}
+{"count": 1, "family": "id", "surface": "UK-4008"}
+{"count": 1, "family": "id", "surface": "P-833555447"}
+{"count": 1, "family": "id", "surface": "QP-7570"}
+{"count": 1, "family": "id", "surface": "#2927029042"}
+{"count": 1, "family": "id", "surface": "36478088"}
+{"count": 1, "family": "id", "surface": "OD7325276075"}
+{"count": 1, "family": "id", "surface": "ORD-6943584982"}
+{"count": 1, "family": "id", "surface": "TXN287653398133"}
+{"count": 1, "family": "id", "surface": "14537767"}
+{"count": 1, "family": "id", "surface": "10198"}
+{"count": 1, "family": "id", "surface": "180017"}
+{"count": 1, "family": "id", "surface": "3760 2848 6965"}
+{"count": 1, "family": "id", "surface": "REG-42032942"}
+{"count": 1, "family": "id", "surface": "NKXFZ5821O"}
+{"count": 1, "family": "id", "surface": "UK-2390"}
+{"count": 1, "family": "id", "surface": "16793"}
+{"count": 1, "family": "id", "surface": "23 BH 2481 MO"}
+{"count": 1, "family": "id", "surface": "POL/456318465"}
+{"count": 1, "family": "id", "surface": "MPKCQ9009E"}
+{"count": 1, "family": "id", "surface": "MRN-58945776"}
+{"count": 1, "family": "id", "surface": "753314816978"}
+{"count": 1, "family": "id", "surface": "431978686"}
+{"count": 1, "family": "id", "surface": "REG-28107362"}
+{"count": 1, "family": "id", "surface": "LMKHT5907Z"}
+{"count": 1, "family": "id", "surface": "MSQHH5180B"}
+{"count": 1, "family": "id", "surface": "GJ 35 BB 1439"}
+{"count": 1, "family": "id", "surface": "POL/260696431"}
+{"count": 1, "family": "id", "surface": "XXXX6009"}
+{"count": 1, "family": "id", "surface": "UTIB0590761"}
+{"count": 1, "family": "id", "surface": "XXXXXX5540"}
+{"count": 1, "family": "id", "surface": "150272361503"}
+{"count": 1, "family": "id", "surface": "CNRB0667049"}
+{"count": 1, "family": "id", "surface": "992618676086"}
+{"count": 1, "family": "id", "surface": "KL 37 RA 2431"}
+{"count": 1, "family": "id", "surface": "6875228008"}
+{"count": 1, "family": "id", "surface": "OD5804806571"}
+{"count": 1, "family": "id", "surface": "56898817186"}
+{"count": 1, "family": "id", "surface": "817411"}
+{"count": 1, "family": "id", "surface": "560037"}
+{"count": 1, "family": "id", "surface": "#7680106594"}
+{"count": 1, "family": "id", "surface": "ICIC0630314"}
+{"count": 1, "family": "id", "surface": "PB 48 XE 6145"}
+{"count": 1, "family": "id", "surface": "6790398655"}
+{"count": 1, "family": "id", "surface": "CN-462000418"}
+{"count": 1, "family": "id", "surface": "147949"}
+{"count": 1, "family": "id", "surface": "TXN393451195712"}
+{"count": 1, "family": "id", "surface": "SG-937"}
+{"count": 1, "family": "id", "surface": "CN-145494260"}
+{"count": 1, "family": "id", "surface": "545418295"}
+{"count": 1, "family": "id", "surface": "18405"}
+{"count": 1, "family": "id", "surface": "6E-604"}
+{"count": 1, "family": "id", "surface": "4719 9402 5949"}
+{"count": 1, "family": "id", "surface": "236565642223"}
+{"count": 1, "family": "id", "surface": "76659461"}
+{"count": 1, "family": "id", "surface": "TXN389380549429"}
+{"count": 1, "family": "id", "surface": "6483028876"}
+{"count": 1, "family": "id", "surface": "11355"}
+{"count": 1, "family": "id", "surface": "24 BH 2237 OV"}
+{"count": 1, "family": "id", "surface": "****0912"}
+{"count": 1, "family": "id", "surface": "ICIC0196406"}
+{"count": 1, "family": "id", "surface": "20032320"}
+{"count": 1, "family": "id", "surface": "IDIB0717349"}
+{"count": 1, "family": "id", "surface": "35303151510428"}
+{"count": 1, "family": "id", "surface": "****6131"}
+{"count": 1, "family": "id", "surface": "HDFC0669312"}
+{"count": 1, "family": "id", "surface": "APP53183403"}
+{"count": 1, "family": "id", "surface": "OLGPU7337B"}
+{"count": 1, "family": "id", "surface": "14913"}
+{"count": 1, "family": "id", "surface": "QP-771"}
+{"count": 1, "family": "id", "surface": "6943004803"}
+{"count": 1, "family": "id", "surface": "****2396"}
+{"count": 1, "family": "id", "surface": "2834033943"}
+{"count": 1, "family": "id", "surface": "ORD-7583103497"}
+{"count": 1, "family": "id", "surface": "APP26087054"}
+{"count": 1, "family": "id", "surface": "LCIFZ9065M"}
+{"count": 1, "family": "id", "surface": "957766498487"}
+{"count": 1, "family": "id", "surface": "OD5141216343"}
+{"count": 1, "family": "id", "surface": "417409325632"}
+{"count": 1, "family": "id", "surface": "44857931"}
+{"count": 1, "family": "id", "surface": "4413543055"}
+{"count": 1, "family": "id", "surface": "39748193"}
+{"count": 1, "family": "id", "surface": "EWZCH6568K"}
+{"count": 1, "family": "id", "surface": "6895 6429 5187"}
+{"count": 1, "family": "id", "surface": "XXXXXX0272"}
+{"count": 1, "family": "id", "surface": "OD8229115936"}
+{"count": 1, "family": "id", "surface": "OLIHF0100M"}
+{"count": 1, "family": "id", "surface": "47888915173847"}
+{"count": 1, "family": "id", "surface": "64729-30687"}
+{"count": 1, "family": "id", "surface": "702988"}
+{"count": 1, "family": "id", "surface": "332110343268"}
+{"count": 1, "family": "id", "surface": "YXKPE6410Z"}
+{"count": 1, "family": "id", "surface": "57307949932872"}
+{"count": 1, "family": "id", "surface": "49857214278839"}
+{"count": 1, "family": "id", "surface": "40370809436"}
+{"count": 1, "family": "id", "surface": "APP42090954"}
+{"count": 1, "family": "id", "surface": "REG-90821044"}
+{"count": 1, "family": "id", "surface": "YYWHE9340U"}
+{"count": 1, "family": "id", "surface": "3059 8276 5871"}
+{"count": 1, "family": "id", "surface": "6905867182"}
+{"count": 1, "family": "id", "surface": "CNRB0238781"}
+{"count": 1, "family": "id", "surface": "LYZCN1321B"}
+{"count": 1, "family": "id", "surface": "SQAPP2031Y"}
+{"count": 1, "family": "id", "surface": "REG-89473210"}
+{"count": 1, "family": "id", "surface": "14777"}
+{"count": 1, "family": "id", "surface": "29141114520"}
+{"count": 1, "family": "id", "surface": "APP44776723"}
+{"count": 1, "family": "id", "surface": "94350099620"}
+{"count": 1, "family": "id", "surface": "MRN-17150941"}
+{"count": 1, "family": "id", "surface": "266131"}
+{"count": 1, "family": "id", "surface": "208262"}
+{"count": 1, "family": "id", "surface": "4840524525"}
+{"count": 1, "family": "id", "surface": "MRN-69981532"}
+{"count": 1, "family": "id", "surface": "404081595451"}
+{"count": 1, "family": "id", "surface": "XXXXXX3210"}
+{"count": 1, "family": "id", "surface": "APP45252198"}
+{"count": 1, "family": "id", "surface": "4580 8786 7025"}
+{"count": 1, "family": "id", "surface": "OD5256667752"}
+{"count": 1, "family": "id", "surface": "19367"}
+{"count": 1, "family": "id", "surface": "MRN-66181591"}
+{"count": 1, "family": "id", "surface": "726989400"}
+{"count": 1, "family": "id", "surface": "27822273"}
+{"count": 1, "family": "id", "surface": "698353162464"}
+{"count": 1, "family": "id", "surface": "MRN-76110716"}
+{"count": 1, "family": "id", "surface": "45704475996773"}
+{"count": 1, "family": "id", "surface": "2350308278"}
+{"count": 1, "family": "id", "surface": "1208396696"}
+{"count": 1, "family": "id", "surface": "XCSHP0905C"}
+{"count": 1, "family": "id", "surface": "OD5421720146"}
+{"count": 1, "family": "id", "surface": "25703286140529"}
+{"count": 1, "family": "id", "surface": "78614439"}
+{"count": 1, "family": "id", "surface": "11707"}
+{"count": 1, "family": "id", "surface": "6614 3889 0937"}
+{"count": 1, "family": "id", "surface": "REG-79786483"}
+{"count": 1, "family": "id", "surface": "REG-26820359"}
+{"count": 1, "family": "id", "surface": "336123"}
+{"count": 1, "family": "id", "surface": "AI-827"}
+{"count": 1, "family": "id", "surface": "11949"}
+{"count": 1, "family": "id", "surface": "P-625864595"}
+{"count": 1, "family": "id", "surface": "TXN723031088774"}
+{"count": 1, "family": "id", "surface": "2709655565"}
+{"count": 1, "family": "id", "surface": "15485"}
+{"count": 1, "family": "id", "surface": "8942712510"}
+{"count": 1, "family": "id", "surface": "****1815"}
+{"count": 1, "family": "id", "surface": "BARB0269345"}
+{"count": 1, "family": "id", "surface": "XXXX5612"}
+{"count": 1, "family": "id", "surface": "825725854410"}
+{"count": 1, "family": "id", "surface": "P-523793148"}
+{"count": 1, "family": "id", "surface": "4430 2443 4077"}
+{"count": 1, "family": "id", "surface": "60896424078"}
+{"count": 1, "family": "id", "surface": "IDIB0389555"}
+{"count": 1, "family": "id", "surface": "20809811"}
+{"count": 1, "family": "id", "surface": "REG-36114976"}
+{"count": 1, "family": "id", "surface": "59696510836"}
+{"count": 1, "family": "id", "surface": "8572222634"}
+{"count": 1, "family": "id", "surface": "SG-7486"}
+{"count": 1, "family": "id", "surface": "6239521963"}
+{"count": 1, "family": "id", "surface": "IDIB0627988"}
+{"count": 1, "family": "id", "surface": "8442222576"}
+{"count": 1, "family": "id", "surface": "RJ 12 UR 4206"}
+{"count": 1, "family": "id", "surface": "TS 29 CB 9218"}
+{"count": 1, "family": "id", "surface": "6163666810"}
+{"count": 1, "family": "id", "surface": "11359"}
+{"count": 1, "family": "id", "surface": "31528424907412"}
+{"count": 1, "family": "id", "surface": "OD7806839562"}
+{"count": 1, "family": "id", "surface": "****7742"}
+{"count": 1, "family": "id", "surface": "63194374"}
+{"count": 1, "family": "id", "surface": "BARB0925965"}
+{"count": 1, "family": "id", "surface": "861367425"}
+{"count": 1, "family": "id", "surface": "****3802"}
+{"count": 1, "family": "id", "surface": "799110"}
+{"count": 1, "family": "id", "surface": "400009"}
+{"count": 1, "family": "id", "surface": "4643961054"}
+{"count": 1, "family": "id", "surface": "TN 32 NY 8435"}
+{"count": 1, "family": "id", "surface": "489315"}
+{"count": 1, "family": "id", "surface": "WB 30 KP 5375"}
+{"count": 1, "family": "id", "surface": "8376 3808 5367"}
+{"count": 1, "family": "id", "surface": "210299"}
+{"count": 1, "family": "id", "surface": "28574045447099"}
+{"count": 1, "family": "id", "surface": "OD3814952615"}
+{"count": 1, "family": "id", "surface": "16700"}
+{"count": 1, "family": "id", "surface": "28312892"}
+{"count": 1, "family": "id", "surface": "55164841839"}
+{"count": 1, "family": "id", "surface": "CN-369999950"}
+{"count": 1, "family": "id", "surface": "3439307293"}
+{"count": 1, "family": "id", "surface": "4745019328"}
+{"count": 1, "family": "id", "surface": "57487782"}
+{"count": 1, "family": "id", "surface": "599158"}
+{"count": 1, "family": "id", "surface": "IOBA0754198"}
+{"count": 1, "family": "id", "surface": "ORD-7446968061"}
+{"count": 1, "family": "id", "surface": "WB 14 DV 0354"}
+{"count": 1, "family": "id", "surface": "8258 1867 1842"}
+{"count": 1, "family": "id", "surface": "HDDCD8617L"}
+{"count": 1, "family": "id", "surface": "ORD-4086646863"}
+{"count": 1, "family": "id", "surface": "671829840"}
+{"count": 1, "family": "id", "surface": "TXN228117168032"}
+{"count": 1, "family": "id", "surface": "4034766091"}
+{"count": 1, "family": "id", "surface": "APP54054285"}
+{"count": 1, "family": "id", "surface": "ZEKCR9369P"}
+{"count": 1, "family": "id", "surface": "REG-49345798"}
+{"count": 1, "family": "id", "surface": "HZGPA1490A"}
+{"count": 1, "family": "id", "surface": "034922"}
+{"count": 1, "family": "id", "surface": "2536 1346 2808"}
+{"count": 1, "family": "id", "surface": "QP-9435"}
+{"count": 1, "family": "id", "surface": "8220020910"}
+{"count": 1, "family": "id", "surface": "P-999840254"}
+{"count": 1, "family": "id", "surface": "583885277089"}
+{"count": 1, "family": "id", "surface": "4104685804"}
+{"count": 1, "family": "id", "surface": "4999651736"}
+{"count": 1, "family": "id", "surface": "13092"}
+{"count": 1, "family": "id", "surface": "67065699590660"}
+{"count": 1, "family": "id", "surface": "CNRB0162769"}
+{"count": 1, "family": "id", "surface": "HDFC0038615"}
+{"count": 1, "family": "id", "surface": "206295591804"}
+{"count": 1, "family": "id", "surface": "POL/441057261"}
+{"count": 1, "family": "id", "surface": "3613 0698 6389"}
+{"count": 1, "family": "id", "surface": "84107813349"}
+{"count": 1, "family": "id", "surface": "****3980"}
+{"count": 1, "family": "id", "surface": "6169408245"}
+{"count": 1, "family": "id", "surface": "8957994033"}
+{"count": 1, "family": "id", "surface": "52160264"}
+{"count": 1, "family": "id", "surface": "4605 8954 5527"}
+{"count": 1, "family": "id", "surface": "354919414"}
+{"count": 1, "family": "id", "surface": "****1018"}
+{"count": 1, "family": "id", "surface": "616519"}
+{"count": 1, "family": "id", "surface": "QVYFE5811I"}
+{"count": 1, "family": "id", "surface": "51033742"}
+{"count": 1, "family": "id", "surface": "91591536"}
+{"count": 1, "family": "id", "surface": "tnreginet.gov.in"}
+{"count": 1, "family": "id", "surface": "112"}
+{"count": 1, "family": "id", "surface": "OD7894100445"}
+{"count": 1, "family": "id", "surface": "P-165666711"}
+{"count": 1, "family": "id", "surface": "XXXXXX6764"}
+{"count": 1, "family": "id", "surface": "9063 3060 5203"}
+{"count": 1, "family": "id", "surface": "484807137"}
+{"count": 1, "family": "id", "surface": "POL/767558307"}
+{"count": 1, "family": "id", "surface": "813640192111"}
+{"count": 1, "family": "id", "surface": "OAPHG5590U"}
+{"count": 1, "family": "id", "surface": "VLOCM9007M"}
+{"count": 1, "family": "id", "surface": "MRN-98000766"}
+{"count": 1, "family": "id", "surface": "40356581"}
+{"count": 1, "family": "id", "surface": "13306"}
+{"count": 1, "family": "id", "surface": "OD3893410438"}
+{"count": 1, "family": "id", "surface": "2619781434"}
+{"count": 1, "family": "id", "surface": "6824208210"}
+{"count": 1, "family": "id", "surface": "17423735"}
+{"count": 1, "family": "id", "surface": "ACGPN8181P"}
+{"count": 1, "family": "id", "surface": "REG-77144913"}
+{"count": 1, "family": "id", "surface": "MRN-16420795"}
+{"count": 1, "family": "id", "surface": "IOBA0235720"}
+{"count": 1, "family": "id", "surface": "7608063595"}
+{"count": 1, "family": "id", "surface": "kiran.bisht@okaxis"}
+{"count": 1, "family": "id", "surface": "DL 8C AF 0009"}
+{"count": 1, "family": "id", "surface": "meena.k@okicici"}
+{"count": 1, "family": "id", "surface": "12685"}
+{"count": 1, "family": "id", "surface": "0472"}
+{"count": 1, "family": "id", "surface": "LIC-TN/5543/2019"}
+{"count": 1, "family": "id", "surface": "ABCPE1234F"}
+{"count": 1, "family": "id", "surface": "234F"}
+{"count": 1, "family": "id", "surface": "12671"}
+{"count": 1, "family": "id", "surface": "33 1234 5678 90"}
+{"count": 1, "family": "id", "surface": "3344 5566 7788"}
+{"count": 1, "family": "id", "surface": "600 028"}
+{"count": 1, "family": "id", "surface": "2N7K9Q"}
+{"count": 1, "family": "id", "surface": "src/utils/date_parser.py"}
+{"count": 1, "family": "id", "surface": "localhost:8080"}
+{"count": 1, "family": "id", "surface": "TPL-C210"}
+{"count": 1, "family": "id", "surface": "HR26DQ5544"}
+{"count": 1, "family": "id", "surface": "#INC0098231"}
+{"count": 1, "family": "id", "surface": "12002"}
+{"count": 1, "family": "id", "surface": "PSLV-C62"}
+{"count": 1, "family": "id", "surface": "98.3"}
+{"count": 1, "family": "id", "surface": "CC/4521/2026"}
+{"count": 1, "family": "id", "surface": "fix/login-null-check"}
+{"count": 1, "family": "id", "surface": "YL-DL04"}
+{"count": 1, "family": "id", "surface": "kqz-vmhd-tru"}
+{"count": 1, "family": "id", "surface": "fastag.tn@axisbank"}
+{"count": 1, "family": "id", "surface": "SR-13"}
+{"count": 1, "family": "id", "surface": "S1-S4"}
+{"count": 1, "family": "id", "surface": "DOM-77821"}
+{"count": 1, "family": "id", "surface": "GSLV-F16"}
+{"count": 1, "family": "id", "surface": "93.5"}
+{"count": 1, "family": "id", "surface": "2600512345"}
+{"count": 1, "family": "id", "surface": "2217/2026"}
+{"count": 4, "family": "email", "surface": "meena.iyer@gmail.com"}
+{"count": 4, "family": "email", "surface": "kavya.nair@gmail.com"}
+{"count": 4, "family": "email", "surface": "rahul_k92@gmail.com"}
+{"count": 3, "family": "email", "surface": "sneha.r@gmail.com"}
+{"count": 3, "family": "email", "surface": "vikram.nair@gmail.com"}
+{"count": 3, "family": "email", "surface": "suresh.s@gmail.com"}
+{"count": 3, "family": "email", "surface": "sneha.sharma@gmail.com"}
+{"count": 3, "family": "email", "surface": "vikram.s@gmail.com"}
+{"count": 3, "family": "email", "surface": "meena.sharma@gmail.com"}
+{"count": 2, "family": "email", "surface": "www.uidai.gov.in"}
+{"count": 2, "family": "email", "surface": "grievance@tnebnet.org"}
+{"count": 2, "family": "email", "surface": "kavya.iyer@axl"}
+{"count": 2, "family": "email", "surface": "divya.s@okhdfcbank"}
+{"count": 2, "family": "email", "surface": "kavya.s@gmail.com"}
+{"count": 2, "family": "email", "surface": "divya.nair@gmail.com"}
+{"count": 2, "family": "email", "surface": "rahul.nair@gmail.com"}
+{"count": 2, "family": "email", "surface": "arjun.s@upi"}
+{"count": 2, "family": "email", "surface": "sneha.iyer@gmail.com"}
+{"count": 2, "family": "email", "surface": "sneha.k@gmail.com"}
+{"count": 1, "family": "email", "surface": "ram123@yesbank"}
+{"count": 1, "family": "email", "surface": "anil.verma@okaxis"}
+{"count": 1, "family": "email", "surface": "spphaniarci. res. in"}
+{"count": 1, "family": "email", "surface": "rahul.sharma@oksbi"}
+{"count": 1, "family": "email", "surface": "meena15@okicici"}
+{"count": 1, "family": "email", "surface": "6631687608@ybl"}
+{"count": 1, "family": "email", "surface": "8005415348@paytm"}
+{"count": 1, "family": "email", "surface": "sneha.s@gmail.com"}
+{"count": 1, "family": "email", "surface": "divya.k@oksbi"}
+{"count": 1, "family": "email", "surface": "tnreginet.gov.in"}
+{"count": 1, "family": "email", "surface": "meena3@ybl"}
+{"count": 1, "family": "email", "surface": "suresh.nair@gmail.com"}
+{"count": 1, "family": "email", "surface": "7773598806@upi"}
+{"count": 1, "family": "email", "surface": "rahul65@oksbi"}
+{"count": 1, "family": "email", "surface": "vikram.sharma@oksbi"}
+{"count": 1, "family": "email", "surface": "9536259996@paytm"}
+{"count": 1, "family": "email", "surface": "suresh87@paytm"}
+{"count": 1, "family": "email", "surface": "arjun.iyer@ibl"}
+{"count": 1, "family": "email", "surface": "divya.r@okaxis"}
+{"count": 1, "family": "email", "surface": "8887320054@paytm"}
+{"count": 1, "family": "email", "surface": "care@1mg.com"}
+{"count": 1, "family": "email", "surface": "kavya30@oksbi"}
+{"count": 1, "family": "email", "surface": "vikram.nair@okaxis"}
+{"count": 1, "family": "email", "surface": "meena.s@axl"}
+{"count": 1, "family": "email", "surface": "8047557367@upi"}
+{"count": 1, "family": "email", "surface": "arjun93@oksbi"}
+{"count": 1, "family": "email", "surface": "kavya.iyer@upi"}
+{"count": 1, "family": "email", "surface": "6517452940@upi"}
+{"count": 1, "family": "email", "surface": "sneha59@upi"}
+{"count": 1, "family": "email", "surface": "divya.nair@oksbi"}
+{"count": 1, "family": "email", "surface": "vikram.r@gmail.com"}
+{"count": 1, "family": "email", "surface": "6630678455@paytm"}
+{"count": 1, "family": "email", "surface": "6252579355@ybl"}
+{"count": 1, "family": "email", "surface": "sneha4@okhdfcbank"}
+{"count": 1, "family": "email", "surface": "kavya94@ybl"}
+{"count": 1, "family": "email", "surface": "7256651750@ybl"}
+{"count": 1, "family": "email", "surface": "rahul.s@axl"}
+{"count": 1, "family": "email", "surface": "kavya.k@okicici"}
+{"count": 1, "family": "email", "surface": "7436361387@paytm"}
+{"count": 1, "family": "email", "surface": "meena72@okicici"}
+{"count": 1, "family": "email", "surface": "divya.iyer@ybl"}
+{"count": 1, "family": "email", "surface": "kavya45@ibl"}
+{"count": 1, "family": "email", "surface": "6839283625@upi"}
+{"count": 1, "family": "email", "surface": "sneha.nair@upi"}
+{"count": 1, "family": "email", "surface": "9469477056@upi"}
+{"count": 1, "family": "email", "surface": "sneha88@okaxis"}
+{"count": 1, "family": "email", "surface": "9294072506@ybl"}
+{"count": 1, "family": "email", "surface": "kavya96@paytm"}
+{"count": 1, "family": "email", "surface": "divya70@oksbi"}
+{"count": 1, "family": "email", "surface": "meena.s@gmail.com"}
+{"count": 1, "family": "email", "surface": "meena.sharma@oksbi"}
+{"count": 1, "family": "email", "surface": "sneha48@axl"}
+{"count": 1, "family": "email", "surface": "7357368070@ybl"}
+{"count": 1, "family": "email", "surface": "kavya.k@paytm"}
+{"count": 1, "family": "email", "surface": "9536945201@ybl"}
+{"count": 1, "family": "email", "surface": "8387972931@paytm"}
+{"count": 1, "family": "email", "surface": "arjun.k@paytm"}
+{"count": 1, "family": "email", "surface": "7189350026@paytm"}
+{"count": 1, "family": "email", "surface": "7804800165@paytm"}
+{"count": 1, "family": "email", "surface": "7859669673@paytm"}
+{"count": 1, "family": "email", "surface": "divya.nair@okhdfcbank"}
+{"count": 1, "family": "email", "surface": "6440040734@ybl"}
+{"count": 1, "family": "email", "surface": "kavya.nair@okaxis"}
+{"count": 1, "family": "email", "surface": "sneha.s@ibl"}
+{"count": 1, "family": "email", "surface": "divya64@ybl"}
+{"count": 1, "family": "email", "surface": "6669686061@paytm"}
+{"count": 1, "family": "email", "surface": "kavya.r@axl"}
+{"count": 1, "family": "email", "surface": "7072982070@ybl"}
+{"count": 1, "family": "email", "surface": "6449424222@paytm"}
+{"count": 1, "family": "email", "surface": "meena.sharma@ibl"}
+{"count": 1, "family": "email", "surface": "6653236514@paytm"}
+{"count": 1, "family": "email", "surface": "6750532861@upi"}
+{"count": 1, "family": "email", "surface": "sneha.iyer@axl"}
+{"count": 1, "family": "email", "surface": "9217612962@paytm"}
+{"count": 1, "family": "email", "surface": "suresh.sharma@okicici"}
+{"count": 1, "family": "email", "surface": "arjun.sharma@ybl"}
+{"count": 1, "family": "email", "surface": "sneha.sharma@ybl"}
+{"count": 1, "family": "email", "surface": "rahul16@ybl"}
+{"count": 1, "family": "email", "surface": "suresh8@upi"}
+{"count": 1, "family": "email", "surface": "9188232227@ybl"}
+{"count": 1, "family": "email", "surface": "9764294381@upi"}
+{"count": 1, "family": "email", "surface": "divya.sharma@gmail.com"}
+{"count": 1, "family": "email", "surface": "rahul.k@paytm"}
+{"count": 1, "family": "email", "surface": "7319972834@upi"}
+{"count": 1, "family": "email", "surface": "divya.k@ibl"}
+{"count": 1, "family": "email", "surface": "8788815144@upi"}
+{"count": 1, "family": "email", "surface": "6661399526@paytm"}
+{"count": 1, "family": "email", "surface": "kavya7@okaxis"}
+{"count": 1, "family": "email", "surface": "arjun.nair@paytm"}
+{"count": 1, "family": "email", "surface": "7414549454@paytm"}
+{"count": 1, "family": "email", "surface": "vikram67@okaxis"}
+{"count": 1, "family": "email", "surface": "kavya6@upi"}
+{"count": 1, "family": "email", "surface": "9375426613@paytm"}
+{"count": 1, "family": "email", "surface": "arjun89@upi"}
+{"count": 1, "family": "email", "surface": "meena18@paytm"}
+{"count": 1, "family": "email", "surface": "sneha73@okaxis"}
+{"count": 1, "family": "email", "surface": "suresh.s@paytm"}
+{"count": 1, "family": "email", "surface": "8167522622@upi"}
+{"count": 1, "family": "email", "surface": "divya7@oksbi"}
+{"count": 1, "family": "email", "surface": "8711689336@upi"}
+{"count": 1, "family": "email", "surface": "kavya.sharma@oksbi"}
+{"count": 1, "family": "email", "surface": "6463559693@upi"}
+{"count": 1, "family": "email", "surface": "divya.s@ibl"}
+{"count": 1, "family": "email", "surface": "meena.k@upi"}
+{"count": 1, "family": "email", "surface": "6818935130@upi"}
+{"count": 1, "family": "email", "surface": "l2.support@tnfiber.in"}

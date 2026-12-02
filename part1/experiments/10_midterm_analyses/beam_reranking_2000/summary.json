@@ -1,0 +1,861 @@
+{
+  "clips": 1866,
+  "development_clips": 379,
+  "heldout_clips": 1487,
+  "split_rule": "numeric idx % 5 == 0 is development; others are held-out",
+  "normalization": "src_final.score_asr.norm_light",
+  "length_penalty_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "development_length_penalty_scores": {
+    "0.0": {
+      "clips": 379,
+      "word_errors": 2189,
+      "reference_words": 6261,
+      "wer": 0.34962466059734865,
+      "char_errors": 3527,
+      "reference_chars": 27488,
+      "cer": 0.12831053550640278
+    },
+    "0.25": {
+      "clips": 379,
+      "word_errors": 2193,
+      "reference_words": 6261,
+      "wer": 0.35026353617632966,
+      "char_errors": 3535,
+      "reference_chars": 27488,
+      "cer": 0.12860157159487776
+    },
+    "0.5": {
+      "clips": 379,
+      "word_errors": 2198,
+      "reference_words": 6261,
+      "wer": 0.3510621306500559,
+      "char_errors": 3535,
+      "reference_chars": 27488,
+      "cer": 0.12860157159487776
+    },
+    "0.75": {
+      "clips": 379,
+      "word_errors": 2202,
+      "reference_words": 6261,
+      "wer": 0.3517010062290369,
+      "char_errors": 3547,
+      "reference_chars": 27488,
+      "cer": 0.1290381257275902
+    },
+    "1.0": {
+      "clips": 379,
+      "word_errors": 2212,
+      "reference_words": 6261,
+      "wer": 0.35329819517648936,
+      "char_errors": 3571,
+      "reference_chars": 27488,
+      "cer": 0.12991123399301513
+    },
+    "1.25": {
+      "clips": 379,
+      "word_errors": 2242,
+      "reference_words": 6261,
+      "wer": 0.35808976201884685,
+      "char_errors": 3626,
+      "reference_chars": 27488,
+      "cer": 0.13191210710128057
+    },
+    "1.5": {
+      "clips": 379,
+      "word_errors": 2252,
+      "reference_words": 6261,
+      "wer": 0.3596869509662993,
+      "char_errors": 3637,
+      "reference_chars": 27488,
+      "cer": 0.13231228172293363
+    },
+    "2.0": {
+      "clips": 379,
+      "word_errors": 2262,
+      "reference_words": 6261,
+      "wer": 0.3612841399137518,
+      "char_errors": 3660,
+      "reference_chars": 27488,
+      "cer": 0.13314901047729918
+    }
+  },
+  "heldout_length_penalty_scores": {
+    "0.0": {
+      "clips": 1487,
+      "word_errors": 8861,
+      "reference_words": 25006,
+      "wer": 0.3543549548108454,
+      "char_errors": 14409,
+      "reference_chars": 110844,
+      "cer": 0.12999350438454044
+    },
+    "0.25": {
+      "clips": 1487,
+      "word_errors": 8869,
+      "reference_words": 25006,
+      "wer": 0.354674878029273,
+      "char_errors": 14424,
+      "reference_chars": 110844,
+      "cer": 0.1301288297066147
+    },
+    "0.5": {
+      "clips": 1487,
+      "word_errors": 8893,
+      "reference_words": 25006,
+      "wer": 0.3556346476845557,
+      "char_errors": 14461,
+      "reference_chars": 110844,
+      "cer": 0.1304626321677312
+    },
+    "0.75": {
+      "clips": 1487,
+      "word_errors": 8924,
+      "reference_words": 25006,
+      "wer": 0.3568743501559626,
+      "char_errors": 14508,
+      "reference_chars": 110844,
+      "cer": 0.1308866515102306
+    },
+    "1.0": {
+      "clips": 1487,
+      "word_errors": 8953,
+      "reference_words": 25006,
+      "wer": 0.35803407182276253,
+      "char_errors": 14565,
+      "reference_chars": 110844,
+      "cer": 0.13140088773411282
+    },
+    "1.25": {
+      "clips": 1487,
+      "word_errors": 8974,
+      "reference_words": 25006,
+      "wer": 0.35887387027113493,
+      "char_errors": 14608,
+      "reference_chars": 110844,
+      "cer": 0.13178882032405903
+    },
+    "1.5": {
+      "clips": 1487,
+      "word_errors": 8988,
+      "reference_words": 25006,
+      "wer": 0.3594337359033832,
+      "char_errors": 14666,
+      "reference_chars": 110844,
+      "cer": 0.13231207823607954
+    },
+    "2.0": {
+      "clips": 1487,
+      "word_errors": 9064,
+      "reference_words": 25006,
+      "wer": 0.36247300647844516,
+      "char_errors": 14841,
+      "reference_chars": 110844,
+      "cer": 0.13389087366027932
+    }
+  },
+  "chosen_length_penalty": 0.0,
+  "raw_margin_tuning": {
+    "selected_threshold": 0.0,
+    "development_scores": {
+      "0.0": {
+        "clips": 379,
+        "word_errors": 2189,
+        "reference_words": 6261,
+        "wer": 0.34962466059734865,
+        "char_errors": 3527,
+        "reference_chars": 27488,
+        "cer": 0.12831053550640278
+      },
+      "0.05": {
+        "clips": 379,
+        "word_errors": 2195,
+        "reference_words": 6261,
+        "wer": 0.35058297396582017,
+        "char_errors": 3539,
+        "reference_chars": 27488,
+        "cer": 0.12874708963911524
+      },
+      "0.1": {
+        "clips": 379,
+        "word_errors": 2199,
+        "reference_words": 6261,
+        "wer": 0.3512218495448011,
+        "char_errors": 3546,
+        "reference_chars": 27488,
+        "cer": 0.12900174621653085
+      },
+      "0.2": {
+        "clips": 379,
+        "word_errors": 2202,
+        "reference_words": 6261,
+        "wer": 0.3517010062290369,
+        "char_errors": 3554,
+        "reference_chars": 27488,
+        "cer": 0.12929278230500582
+      },
+      "0.3": {
+        "clips": 379,
+        "word_errors": 2198,
+        "reference_words": 6261,
+        "wer": 0.3510621306500559,
+        "char_errors": 3554,
+        "reference_chars": 27488,
+        "cer": 0.12929278230500582
+      },
+      "0.5": {
+        "clips": 379,
+        "word_errors": 2198,
+        "reference_words": 6261,
+        "wer": 0.3510621306500559,
+        "char_errors": 3546,
+        "reference_chars": 27488,
+        "cer": 0.12900174621653085
+      },
+      "1.0": {
+        "clips": 379,
+        "word_errors": 2210,
+        "reference_words": 6261,
+        "wer": 0.3529787573869989,
+        "char_errors": 3567,
+        "reference_chars": 27488,
+        "cer": 0.12976571594877764
+      },
+      "2.0": {
+        "clips": 379,
+        "word_errors": 2212,
+        "reference_words": 6261,
+        "wer": 0.35329819517648936,
+        "char_errors": 3571,
+        "reference_chars": 27488,
+        "cer": 0.12991123399301513
+      }
+    }
+  },
+  "hybrid_tuning": {
+    "hybrid_raw_word_dev": {
+      "selected_weight": 16.0,
+      "development_scores": {
+        "0.0": {
+          "clips": 379,
+          "word_errors": 2189,
+          "reference_words": 6261,
+          "wer": 0.34962466059734865,
+          "char_errors": 3527,
+          "reference_chars": 27488,
+          "cer": 0.12831053550640278
+        },
+        "0.25": {
+          "clips": 379,
+          "word_errors": 2186,
+          "reference_words": 6261,
+          "wer": 0.34914550391311294,
+          "char_errors": 3520,
+          "reference_chars": 27488,
+          "cer": 0.1280558789289872
+        },
+        "0.5": {
+          "clips": 379,
+          "word_errors": 2186,
+          "reference_words": 6261,
+          "wer": 0.34914550391311294,
+          "char_errors": 3520,
+          "reference_chars": 27488,
+          "cer": 0.1280558789289872
+        },
+        "1.0": {
+          "clips": 379,
+          "word_errors": 2186,
+          "reference_words": 6261,
+          "wer": 0.34914550391311294,
+          "char_errors": 3518,
+          "reference_chars": 27488,
+          "cer": 0.12798311990686845
+        },
+        "2.0": {
+          "clips": 379,
+          "word_errors": 2184,
+          "reference_words": 6261,
+          "wer": 0.34882606612362244,
+          "char_errors": 3516,
+          "reference_chars": 27488,
+          "cer": 0.12791036088474972
+        },
+        "4.0": {
+          "clips": 379,
+          "word_errors": 2184,
+          "reference_words": 6261,
+          "wer": 0.34882606612362244,
+          "char_errors": 3523,
+          "reference_chars": 27488,
+          "cer": 0.1281650174621653
+        },
+        "8.0": {
+          "clips": 379,
+          "word_errors": 2184,
+          "reference_words": 6261,
+          "wer": 0.34882606612362244,
+          "char_errors": 3520,
+          "reference_chars": 27488,
+          "cer": 0.1280558789289872
+        },
+        "16.0": {
+          "clips": 379,
+          "word_errors": 2176,
+          "reference_words": 6261,
+          "wer": 0.34754831496566047,
+          "char_errors": 3507,
+          "reference_chars": 27488,
+          "cer": 0.12758294528521535
+        }
+      }
+    },
+    "hybrid_raw_char_dev": {
+      "selected_weight": 16.0,
+      "development_scores": {
+        "0.0": {
+          "clips": 379,
+          "word_errors": 2189,
+          "reference_words": 6261,
+          "wer": 0.34962466059734865,
+          "char_errors": 3527,
+          "reference_chars": 27488,
+          "cer": 0.12831053550640278
+        },
+        "0.25": {
+          "clips": 379,
+          "word_errors": 2188,
+          "reference_words": 6261,
+          "wer": 0.3494649417026034,
+          "char_errors": 3523,
+          "reference_chars": 27488,
+          "cer": 0.1281650174621653
+        },
+        "0.5": {
+          "clips": 379,
+          "word_errors": 2187,
+          "reference_words": 6261,
+          "wer": 0.3493052228078582,
+          "char_errors": 3521,
+          "reference_chars": 27488,
+          "cer": 0.12809225844004657
+        },
+        "1.0": {
+          "clips": 379,
+          "word_errors": 2187,
+          "reference_words": 6261,
+          "wer": 0.3493052228078582,
+          "char_errors": 3519,
+          "reference_chars": 27488,
+          "cer": 0.1280194994179278
+        },
+        "2.0": {
+          "clips": 379,
+          "word_errors": 2187,
+          "reference_words": 6261,
+          "wer": 0.3493052228078582,
+          "char_errors": 3520,
+          "reference_chars": 27488,
+          "cer": 0.1280558789289872
+        },
+        "4.0": {
+          "clips": 379,
+          "word_errors": 2188,
+          "reference_words": 6261,
+          "wer": 0.3494649417026034,
+          "char_errors": 3523,
+          "reference_chars": 27488,
+          "cer": 0.1281650174621653
+        },
+        "8.0": {
+          "clips": 379,
+          "word_errors": 2186,
+          "reference_words": 6261,
+          "wer": 0.34914550391311294,
+          "char_errors": 3516,
+          "reference_chars": 27488,
+          "cer": 0.12791036088474972
+        },
+        "16.0": {
+          "clips": 379,
+          "word_errors": 2182,
+          "reference_words": 6261,
+          "wer": 0.34850662833413193,
+          "char_errors": 3511,
+          "reference_chars": 27488,
+          "cer": 0.12772846332945284
+        }
+      }
+    },
+    "hybrid_beam_word_dev": {
+      "selected_weight": 0.1,
+      "development_scores": {
+        "0.0": {
+          "clips": 379,
+          "word_errors": 2212,
+          "reference_words": 6261,
+          "wer": 0.35329819517648936,
+          "char_errors": 3571,
+          "reference_chars": 27488,
+          "cer": 0.12991123399301513
+        },
+        "0.005": {
+          "clips": 379,
+          "word_errors": 2212,
+          "reference_words": 6261,
+          "wer": 0.35329819517648936,
+          "char_errors": 3575,
+          "reference_chars": 27488,
+          "cer": 0.13005675203725262
+        },
+        "0.01": {
+          "clips": 379,
+          "word_errors": 2212,
+          "reference_words": 6261,
+          "wer": 0.35329819517648936,
+          "char_errors": 3575,
+          "reference_chars": 27488,
+          "cer": 0.13005675203725262
+        },
+        "0.02": {
+          "clips": 379,
+          "word_errors": 2212,
+          "reference_words": 6261,
+          "wer": 0.35329819517648936,
+          "char_errors": 3575,
+          "reference_chars": 27488,
+          "cer": 0.13005675203725262
+        },
+        "0.05": {
+          "clips": 379,
+          "word_errors": 2201,
+          "reference_words": 6261,
+          "wer": 0.35154128733429163,
+          "char_errors": 3555,
+          "reference_chars": 27488,
+          "cer": 0.12932916181606519
+        },
+        "0.1": {
+          "clips": 379,
+          "word_errors": 2200,
+          "reference_words": 6261,
+          "wer": 0.3513815684395464,
+          "char_errors": 3551,
+          "reference_chars": 27488,
+          "cer": 0.1291836437718277
+        },
+        "0.2": {
+          "clips": 379,
+          "word_errors": 2204,
+          "reference_words": 6261,
+          "wer": 0.3520204440185274,
+          "char_errors": 3551,
+          "reference_chars": 27488,
+          "cer": 0.1291836437718277
+        }
+      }
+    }
+  },
+  "selector_definitions": {
+    "word_mbr_uniform": "minimum mean candidate-to-candidate normalized word edit distance",
+    "word_mbr_raw": "same risk weighted by softmax(raw log-probability / 1.0)",
+    "word_mbr_beam": "same risk weighted by softmax(beam score / 0.02)",
+    "char_mbr_uniform": "minimum mean candidate-to-candidate normalized character edit distance",
+    "char_mbr_raw": "same risk weighted by softmax(raw log-probability / 1.0)",
+    "ridge_reranker": "Ridge(alpha=10) fit on development per-candidate WER; features use only scores, lengths, ranks and candidate consensus",
+    "length_penalty_dev": "maximize raw log-probability / generated_token_count^alpha; alpha chosen on development",
+    "hybrid_raw_word_dev": "maximize raw log-probability minus development-tuned weight times raw-posterior expected candidate word distance",
+    "hybrid_raw_char_dev": "maximize raw log-probability minus development-tuned weight times raw-posterior expected candidate character distance",
+    "hybrid_beam_word_dev": "maximize length-adjusted beam score minus development-tuned weight times raw-posterior expected candidate word distance",
+    "raw_margin_dev": "choose raw-logprob winner only when its logprob exceeds beam1 by a development-tuned threshold"
+  },
+  "metrics": {
+    "development": {
+      "beam1": {
+        "clips": 379,
+        "word_errors": 2212,
+        "reference_words": 6261,
+        "wer": 0.35329819517648936,
+        "char_errors": 3571,
+        "reference_chars": 27488,
+        "cer": 0.12991123399301513
+      },
+      "raw_logprob": {
+        "clips": 379,
+        "word_errors": 2189,
+        "reference_words": 6261,
+        "wer": 0.34962466059734865,
+        "char_errors": 3527,
+        "reference_chars": 27488,
+        "cer": 0.12831053550640278
+      },
+      "word_mbr_uniform": {
+        "clips": 379,
+        "word_errors": 2205,
+        "reference_words": 6261,
+        "wer": 0.35218016291327264,
+        "char_errors": 3546,
+        "reference_chars": 27488,
+        "cer": 0.12900174621653085
+      },
+      "word_mbr_raw": {
+        "clips": 379,
+        "word_errors": 2196,
+        "reference_words": 6261,
+        "wer": 0.3507426928605654,
+        "char_errors": 3548,
+        "reference_chars": 27488,
+        "cer": 0.1290745052386496
+      },
+      "word_mbr_beam": {
+        "clips": 379,
+        "word_errors": 2213,
+        "reference_words": 6261,
+        "wer": 0.3534579140712346,
+        "char_errors": 3553,
+        "reference_chars": 27488,
+        "cer": 0.12925640279394646
+      },
+      "char_mbr_uniform": {
+        "clips": 379,
+        "word_errors": 2215,
+        "reference_words": 6261,
+        "wer": 0.3537773518607251,
+        "char_errors": 3552,
+        "reference_chars": 27488,
+        "cer": 0.12922002328288706
+      },
+      "char_mbr_raw": {
+        "clips": 379,
+        "word_errors": 2203,
+        "reference_words": 6261,
+        "wer": 0.35186072512378214,
+        "char_errors": 3545,
+        "reference_chars": 27488,
+        "cer": 0.12896536670547148
+      },
+      "ridge_reranker": {
+        "clips": 379,
+        "word_errors": 2215,
+        "reference_words": 6261,
+        "wer": 0.3537773518607251,
+        "char_errors": 3592,
+        "reference_chars": 27488,
+        "cer": 0.13067520372526192
+      },
+      "length_penalty_dev": {
+        "clips": 379,
+        "word_errors": 2189,
+        "reference_words": 6261,
+        "wer": 0.34962466059734865,
+        "char_errors": 3527,
+        "reference_chars": 27488,
+        "cer": 0.12831053550640278
+      },
+      "hybrid_raw_word_dev": {
+        "clips": 379,
+        "word_errors": 2176,
+        "reference_words": 6261,
+        "wer": 0.34754831496566047,
+        "char_errors": 3507,
+        "reference_chars": 27488,
+        "cer": 0.12758294528521535
+      },
+      "hybrid_raw_char_dev": {
+        "clips": 379,
+        "word_errors": 2182,
+        "reference_words": 6261,
+        "wer": 0.34850662833413193,
+        "char_errors": 3511,
+        "reference_chars": 27488,
+        "cer": 0.12772846332945284
+      },
+      "hybrid_beam_word_dev": {
+        "clips": 379,
+        "word_errors": 2200,
+        "reference_words": 6261,
+        "wer": 0.3513815684395464,
+        "char_errors": 3551,
+        "reference_chars": 27488,
+        "cer": 0.1291836437718277
+      },
+      "raw_margin_dev": {
+        "clips": 379,
+        "word_errors": 2189,
+        "reference_words": 6261,
+        "wer": 0.34962466059734865,
+        "char_errors": 3527,
+        "reference_chars": 27488,
+        "cer": 0.12831053550640278
+      },
+      "reference_oracle": {
+        "clips": 379,
+        "word_errors": 1799,
+        "reference_words": 6261,
+        "wer": 0.2873342916467018,
+        "char_errors": 2853,
+        "reference_chars": 27488,
+        "cer": 0.1037907450523865
+      }
+    },
+    "heldout": {
+      "beam1": {
+        "clips": 1487,
+        "word_errors": 8953,
+        "reference_words": 25006,
+        "wer": 0.35803407182276253,
+        "char_errors": 14565,
+        "reference_chars": 110844,
+        "cer": 0.13140088773411282
+      },
+      "raw_logprob": {
+        "clips": 1487,
+        "word_errors": 8861,
+        "reference_words": 25006,
+        "wer": 0.3543549548108454,
+        "char_errors": 14409,
+        "reference_chars": 110844,
+        "cer": 0.12999350438454044
+      },
+      "word_mbr_uniform": {
+        "clips": 1487,
+        "word_errors": 8979,
+        "reference_words": 25006,
+        "wer": 0.35907382228265217,
+        "char_errors": 14677,
+        "reference_chars": 110844,
+        "cer": 0.13241131680560067
+      },
+      "word_mbr_raw": {
+        "clips": 1487,
+        "word_errors": 8895,
+        "reference_words": 25006,
+        "wer": 0.3557146284891626,
+        "char_errors": 14487,
+        "reference_chars": 110844,
+        "cer": 0.13069719605932661
+      },
+      "word_mbr_beam": {
+        "clips": 1487,
+        "word_errors": 8946,
+        "reference_words": 25006,
+        "wer": 0.3577541390066384,
+        "char_errors": 14556,
+        "reference_chars": 110844,
+        "cer": 0.13131969254086825
+      },
+      "char_mbr_uniform": {
+        "clips": 1487,
+        "word_errors": 8977,
+        "reference_words": 25006,
+        "wer": 0.35899384147804525,
+        "char_errors": 14538,
+        "reference_chars": 110844,
+        "cer": 0.13115730215437912
+      },
+      "char_mbr_raw": {
+        "clips": 1487,
+        "word_errors": 8899,
+        "reference_words": 25006,
+        "wer": 0.3558745900983764,
+        "char_errors": 14422,
+        "reference_chars": 110844,
+        "cer": 0.13011078633033812
+      },
+      "ridge_reranker": {
+        "clips": 1487,
+        "word_errors": 8964,
+        "reference_words": 25006,
+        "wer": 0.35847396624810046,
+        "char_errors": 14689,
+        "reference_chars": 110844,
+        "cer": 0.13251957706326006
+      },
+      "length_penalty_dev": {
+        "clips": 1487,
+        "word_errors": 8861,
+        "reference_words": 25006,
+        "wer": 0.3543549548108454,
+        "char_errors": 14409,
+        "reference_chars": 110844,
+        "cer": 0.12999350438454044
+      },
+      "hybrid_raw_word_dev": {
+        "clips": 1487,
+        "word_errors": 8875,
+        "reference_words": 25006,
+        "wer": 0.35491482044309364,
+        "char_errors": 14457,
+        "reference_chars": 110844,
+        "cer": 0.1304265454151781
+      },
+      "hybrid_raw_char_dev": {
+        "clips": 1487,
+        "word_errors": 8875,
+        "reference_words": 25006,
+        "wer": 0.35491482044309364,
+        "char_errors": 14405,
+        "reference_chars": 110844,
+        "cer": 0.1299574176319873
+      },
+      "hybrid_beam_word_dev": {
+        "clips": 1487,
+        "word_errors": 8942,
+        "reference_words": 25006,
+        "wer": 0.3575941773974246,
+        "char_errors": 14522,
+        "reference_chars": 110844,
+        "cer": 0.13101295514416658
+      },
+      "raw_margin_dev": {
+        "clips": 1487,
+        "word_errors": 8861,
+        "reference_words": 25006,
+        "wer": 0.3543549548108454,
+        "char_errors": 14409,
+        "reference_chars": 110844,
+        "cer": 0.12999350438454044
+      },
+      "reference_oracle": {
+        "clips": 1487,
+        "word_errors": 7357,
+        "reference_words": 25006,
+        "wer": 0.2942093897464608,
+        "char_errors": 11836,
+        "reference_chars": 110844,
+        "cer": 0.10678070080473458
+      }
+    }
+  },
+  "heldout_paired_bootstrap": {
+    "raw_logprob": {
+      "wer_gain_pp": 0.367911701191714,
+      "bootstrap_95_percent_interval_pp": [
+        0.1987742909105992,
+        0.5406982965717673
+      ]
+    },
+    "word_mbr_uniform": {
+      "wer_gain_pp": -0.10397504598896265,
+      "bootstrap_95_percent_interval_pp": [
+        -0.29272864136286747,
+        0.08904572596377229
+      ]
+    },
+    "word_mbr_raw": {
+      "wer_gain_pp": 0.2319443333599936,
+      "bootstrap_95_percent_interval_pp": [
+        0.06367967151559188,
+        0.40946255101191154
+      ]
+    },
+    "word_mbr_beam": {
+      "wer_gain_pp": 0.02799328161241302,
+      "bootstrap_95_percent_interval_pp": [
+        -0.11190636450872575,
+        0.17012589690319427
+      ]
+    },
+    "char_mbr_uniform": {
+      "wer_gain_pp": -0.09597696552827321,
+      "bootstrap_95_percent_interval_pp": [
+        -0.30790718195586275,
+        0.11821126880092822
+      ]
+    },
+    "char_mbr_raw": {
+      "wer_gain_pp": 0.21594817243861472,
+      "bootstrap_95_percent_interval_pp": [
+        0.03187934191113217,
+        0.39102406639004134
+      ]
+    },
+    "ridge_reranker": {
+      "wer_gain_pp": -0.04398944253379189,
+      "bootstrap_95_percent_interval_pp": [
+        -0.26134994793530675,
+        0.168235709290814
+      ]
+    },
+    "length_penalty_dev": {
+      "wer_gain_pp": 0.367911701191714,
+      "bootstrap_95_percent_interval_pp": [
+        0.1987742909105992,
+        0.5406982965717673
+      ]
+    },
+    "hybrid_raw_word_dev": {
+      "wer_gain_pp": 0.3119251379668879,
+      "bootstrap_95_percent_interval_pp": [
+        0.1415527395826288,
+        0.4791552282307657
+      ]
+    },
+    "hybrid_raw_char_dev": {
+      "wer_gain_pp": 0.3119251379668879,
+      "bootstrap_95_percent_interval_pp": [
+        0.15297013856269404,
+        0.47502214717260455
+      ]
+    },
+    "hybrid_beam_word_dev": {
+      "wer_gain_pp": 0.04398944253379189,
+      "bootstrap_95_percent_interval_pp": [
+        -0.04032274326244087,
+        0.130920024388908
+      ]
+    },
+    "raw_margin_dev": {
+      "wer_gain_pp": 0.367911701191714,
+      "bootstrap_95_percent_interval_pp": [
+        0.1987742909105992,
+        0.5406982965717673
+      ]
+    }
+  },
+  "heldout_raw_vs_challengers_bootstrap": {
+    "word_mbr_raw": {
+      "wer_gain_pp": -0.1359673678317204,
+      "bootstrap_95_percent_interval_pp": [
+        -0.297309563357849,
+        0.03639304488475536
+      ]
+    },
+    "char_mbr_raw": {
+      "wer_gain_pp": -0.15196352875309926,
+      "bootstrap_95_percent_interval_pp": [
+        -0.3189399197529436,
+        0.016018100516148312
+      ]
+    },
+    "hybrid_raw_word_dev": {
+      "wer_gain_pp": -0.05598656322482604,
+      "bootstrap_95_percent_interval_pp": [
+        -0.18680945933263873,
+        0.0808875936669495
+      ]
+    },
+    "hybrid_raw_char_dev": {
+      "wer_gain_pp": -0.05598656322482604,
+      "bootstrap_95_percent_interval_pp": [
+        -0.14692481425957993,
+        0.03261014212707736
+      ]
+    },
+    "ridge_reranker": {
+      "wer_gain_pp": -0.4119011437255059,
+      "bootstrap_95_percent_interval_pp": [
+        -0.6223179348981439,
+        -0.20468501245762816
+      ]
+    }
+  }
+}

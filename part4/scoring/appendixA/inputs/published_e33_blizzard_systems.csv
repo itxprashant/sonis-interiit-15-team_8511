@@ -1,0 +1,157 @@
+lang,test,model,system,mean_score,mos
+hi,RD,e31_raw (default),A,73.623,4.681
+hi,RD,e31_raw (default),B,70.671,3.207
+hi,RD,e31_raw (default),C,63.375,3.489
+hi,RD,e31_raw (default),D,68.383,2.775
+hi,RD,e31_raw (default),E,70.801,2.623
+hi,RD,e31_raw (default),F,69.944,3.935
+hi,RD,e31_raw (default),G,63.394,2.257
+hi,RD,e31_raw (default),H,65.964,2.826
+hi,RD,e31_raw (default),I,73.628,2.761
+hi,RD,e31_raw (default),J,65.231,3.254
+hi,RD,e10b_anc0,A,72.061,4.681
+hi,RD,e10b_anc0,B,69.111,3.207
+hi,RD,e10b_anc0,C,65.289,3.489
+hi,RD,e10b_anc0,D,69.952,2.775
+hi,RD,e10b_anc0,E,69.495,2.623
+hi,RD,e10b_anc0,F,68.952,3.935
+hi,RD,e10b_anc0,G,66.005,2.257
+hi,RD,e10b_anc0,H,67.902,2.826
+hi,RD,e10b_anc0,I,72.498,2.761
+hi,RD,e10b_anc0,J,68.401,3.254
+hi,RD,UTMOS,A,4.042,4.681
+hi,RD,UTMOS,B,2.516,3.207
+hi,RD,UTMOS,C,2.504,3.489
+hi,RD,UTMOS,D,2.372,2.775
+hi,RD,UTMOS,E,2.688,2.623
+hi,RD,UTMOS,F,3.396,3.935
+hi,RD,UTMOS,G,2.658,2.257
+hi,RD,UTMOS,H,2.713,2.826
+hi,RD,UTMOS,I,2.924,2.761
+hi,RD,UTMOS,J,2.568,3.254
+hi,SUS,e31_raw (default),A,74.301,4.44
+hi,SUS,e31_raw (default),B,73.769,2.609
+hi,SUS,e31_raw (default),C,67.983,3.285
+hi,SUS,e31_raw (default),D,73.702,2.729
+hi,SUS,e31_raw (default),E,72.48,2.981
+hi,SUS,e31_raw (default),F,71.41,3.928
+hi,SUS,e31_raw (default),G,66.264,2.357
+hi,SUS,e31_raw (default),H,68.394,3.01
+hi,SUS,e31_raw (default),I,73.637,3.246
+hi,SUS,e31_raw (default),J,69.659,3.106
+hi,SUS,e10b_anc0,A,73.398,4.44
+hi,SUS,e10b_anc0,B,72.173,2.609
+hi,SUS,e10b_anc0,C,68.658,3.285
+hi,SUS,e10b_anc0,D,73.029,2.729
+hi,SUS,e10b_anc0,E,70.021,2.981
+hi,SUS,e10b_anc0,F,70.052,3.928
+hi,SUS,e10b_anc0,G,67.471,2.357
+hi,SUS,e10b_anc0,H,70.419,3.01
+hi,SUS,e10b_anc0,I,73.292,3.246
+hi,SUS,e10b_anc0,J,72.627,3.106
+hi,SUS,UTMOS,A,4.054,4.44
+hi,SUS,UTMOS,B,3.031,2.609
+hi,SUS,UTMOS,C,2.648,3.285
+hi,SUS,UTMOS,D,2.704,2.729
+hi,SUS,UTMOS,E,2.999,2.981
+hi,SUS,UTMOS,F,3.876,3.928
+hi,SUS,UTMOS,G,3.046,2.357
+hi,SUS,UTMOS,H,3.021,3.01
+hi,SUS,UTMOS,I,3.466,3.246
+hi,SUS,UTMOS,J,2.906,3.106
+hi,ML,e31_raw (default),A,72.602,4.739
+hi,ML,e31_raw (default),B,70.483,1.826
+hi,ML,e31_raw (default),C,64.346,3.25
+hi,ML,e31_raw (default),D,68.171,2.337
+hi,ML,e31_raw (default),E,71.22,3.174
+hi,ML,e31_raw (default),F,69.429,2.884
+hi,ML,e31_raw (default),G,64.292,2.036
+hi,ML,e10b_anc0,A,71.085,4.739
+hi,ML,e10b_anc0,B,68.672,1.826
+hi,ML,e10b_anc0,C,65.771,3.25
+hi,ML,e10b_anc0,D,69.423,2.337
+hi,ML,e10b_anc0,E,69.385,3.174
+hi,ML,e10b_anc0,F,68.137,2.884
+hi,ML,e10b_anc0,G,66.406,2.036
+hi,ML,UTMOS,A,4.014,4.739
+hi,ML,UTMOS,B,2.346,1.826
+hi,ML,UTMOS,C,2.423,3.25
+hi,ML,UTMOS,D,2.315,2.337
+hi,ML,UTMOS,E,2.761,3.174
+hi,ML,UTMOS,F,3.38,2.884
+hi,ML,UTMOS,G,2.577,2.036
+ta,RD,e31_raw (default),A,84.6,4.725
+ta,RD,e31_raw (default),B,70.364,2.225
+ta,RD,e31_raw (default),C,53.23,2.768
+ta,RD,e31_raw (default),D,57.407,2.646
+ta,RD,e31_raw (default),E,81.779,2.468
+ta,RD,e31_raw (default),F,52.036,3.561
+ta,RD,e31_raw (default),G,58.727,2.411
+ta,RD,e31_raw (default),H,61.526,3.029
+ta,RD,e31_raw (default),I,78.237,3.236
+ta,RD,e31_raw (default),J,53.768,2.743
+ta,RD,e10b_anc0,A,83.881,4.725
+ta,RD,e10b_anc0,B,65.982,2.225
+ta,RD,e10b_anc0,C,51.77,2.768
+ta,RD,e10b_anc0,D,58.475,2.646
+ta,RD,e10b_anc0,E,79.975,2.468
+ta,RD,e10b_anc0,F,50.684,3.561
+ta,RD,e10b_anc0,G,58.055,2.411
+ta,RD,e10b_anc0,H,59.575,3.029
+ta,RD,e10b_anc0,I,75.482,3.236
+ta,RD,e10b_anc0,J,53.289,2.743
+ta,RD,UTMOS,A,3.886,4.725
+ta,RD,UTMOS,B,1.531,2.225
+ta,RD,UTMOS,C,2.221,2.768
+ta,RD,UTMOS,D,1.687,2.646
+ta,RD,UTMOS,E,2.302,2.468
+ta,RD,UTMOS,F,2.594,3.561
+ta,RD,UTMOS,G,2.568,2.411
+ta,RD,UTMOS,H,2.577,3.029
+ta,RD,UTMOS,I,2.272,3.236
+ta,RD,UTMOS,J,1.758,2.743
+ta,SUS,e31_raw (default),A,78.668,4.648
+ta,SUS,e31_raw (default),B,70.229,2.186
+ta,SUS,e31_raw (default),C,53.936,3.305
+ta,SUS,e31_raw (default),D,59.396,2.638
+ta,SUS,e31_raw (default),E,55.503,3.019
+ta,SUS,e31_raw (default),F,55.079,3.219
+ta,SUS,e31_raw (default),I,75.283,2.976
+ta,SUS,e31_raw (default),J,55.328,3.014
+ta,SUS,e10b_anc0,A,77.877,4.648
+ta,SUS,e10b_anc0,B,66.17,2.186
+ta,SUS,e10b_anc0,C,53.021,3.305
+ta,SUS,e10b_anc0,D,61.197,2.638
+ta,SUS,e10b_anc0,E,54.412,3.019
+ta,SUS,e10b_anc0,F,53.844,3.219
+ta,SUS,e10b_anc0,I,72.726,2.976
+ta,SUS,e10b_anc0,J,54.346,3.014
+ta,SUS,UTMOS,A,4.166,4.648
+ta,SUS,UTMOS,B,1.778,2.186
+ta,SUS,UTMOS,C,2.519,3.305
+ta,SUS,UTMOS,D,1.993,2.638
+ta,SUS,UTMOS,E,2.176,3.019
+ta,SUS,UTMOS,F,2.865,3.219
+ta,SUS,UTMOS,I,2.613,2.976
+ta,SUS,UTMOS,J,2.042,3.014
+ta,ML,e31_raw (default),A,77.75,4.664
+ta,ML,e31_raw (default),B,70.159,2.186
+ta,ML,e31_raw (default),C,52.313,2.889
+ta,ML,e31_raw (default),D,59.685,2.339
+ta,ML,e31_raw (default),E,76.997,4.05
+ta,ML,e31_raw (default),F,53.635,3.264
+ta,ML,e31_raw (default),G,58.466,2.593
+ta,ML,e10b_anc0,A,76.947,4.664
+ta,ML,e10b_anc0,B,66.026,2.186
+ta,ML,e10b_anc0,C,51.134,2.889
+ta,ML,e10b_anc0,D,60.382,2.339
+ta,ML,e10b_anc0,E,75.383,4.05
+ta,ML,e10b_anc0,F,52.245,3.264
+ta,ML,e10b_anc0,G,57.074,2.593
+ta,ML,UTMOS,A,4.276,4.664
+ta,ML,UTMOS,B,1.648,2.186
+ta,ML,UTMOS,C,2.281,2.889
+ta,ML,UTMOS,D,1.676,2.339
+ta,ML,UTMOS,E,2.569,4.05
+ta,ML,UTMOS,F,2.549,3.264
+ta,ML,UTMOS,G,2.314,2.593

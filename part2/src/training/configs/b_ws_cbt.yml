@@ -1,0 +1,25 @@
+# Seed-VC of the final system: b_ws_r1 ckpt-40000 continued (weights + EMA, fresh optimizer) on the shared clips + the final system's Bhojpuri clips (natural share), 8000 steps. Its ema-8000.pth converts the final system's training prompts.
+base_config: configs/presets/config_dit_mel_seed_uvit_whisper_small_wavenet.yml   # relative to P2_SEEDVC_CODE
+model_overrides: {}
+run:
+  output_dir: "{WORK}/final/runs/b_ws_cbt"
+  init_from: "{WORK}/shared/runs/b_ws_r1/ckpt-40000.pt"
+  manifests: "{WORK}/shared/manifests/vc.parquet,{WORK}/final/manifests/vc_bho.parquet"
+  clean_map: null
+train:
+  content: ws
+  it_layer: -1
+  batch_size: 16
+  steps: 8000
+  lr: 5.0e-5
+  weight_decay: 0.01
+  warmup: 500
+  grad_clip: 10.0
+  ema: 0.999
+  cross_prob: 0.5
+  ref_sec: [3.0, 10.0]
+  max_target_sec: 15.0
+  num_workers: 3
+  log_every: 50
+  save_every: 2000
+  seed: 0

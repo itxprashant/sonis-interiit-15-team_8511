@@ -1,0 +1,156 @@
+{
+ "source": "final.jsonl",
+ "exported": "2026-11-04T16:03:03.583Z",
+ "reviews": {
+  "legacy:099": {
+   "verdict": "fix",
+   "comment": "confirm should be confirmed",
+   "spans": {},
+   "t": "2026-11-04T15:18:29.064Z"
+  },
+  "legacy:278": {
+   "verdict": "fix",
+   "comment": "kate hain, not kata hai",
+   "spans": {},
+   "t": "2026-11-04T15:18:41.902Z"
+  },
+  "naamapadam_hi:7d2f4ab2bd21": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:27:31.203Z"
+  },
+  "cucom_agent:f9b247c4e360": {
+   "verdict": "fix",
+   "comment": "HDFC",
+   "spans": {},
+   "t": "2026-11-04T15:27:52.099Z"
+  },
+  "cucom_agent:f1158a8b9b8d": {
+   "verdict": "ok",
+   "comment": " ",
+   "spans": {},
+   "t": "2026-11-04T15:38:11.971Z"
+  },
+  "cucom_user:0adf3663c949": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:38:46.152Z"
+  },
+  "cucom_agent:8216ec349a05": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:38:48.991Z"
+  },
+  "cucom_user:b9271e59c172": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:38:50.169Z"
+  },
+  "cucom_agent:1b49084ee69e": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:46:51.208Z"
+  },
+  "cucom_user:2759bb80f4fa": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:47:01.304Z"
+  },
+  "naamapadam_hi:e8d117cf1ab8": {
+   "verdict": "fix",
+   "comment": "rupay should be included in the class",
+   "spans": {},
+   "t": "2026-11-04T15:47:53.360Z"
+  },
+  "comi_lid_test:ed97896fd6e2": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:52:01.522Z"
+  },
+  "comi_lid_test:b5af7aab3ee7": {
+   "verdict": "fix",
+   "comment": "nabbe hazar crore is ok, edit",
+   "spans": {},
+   "t": "2026-11-04T15:52:48.591Z"
+  },
+  "comi_lid_test:57ed4bf72b41": {
+   "verdict": "ok",
+   "comment": "dakshin sudani pound is a currency bro",
+   "spans": {},
+   "t": "2026-11-04T15:53:54.406Z"
+  },
+  "naamapadam_hi:7b35f137a1d1": {
+   "verdict": "drop",
+   "comment": "why is ka kiraya twice mf",
+   "spans": {},
+   "t": "2026-11-04T15:54:39.567Z"
+  },
+  "comi_lid_test:f0703204c6fc": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T15:59:53.052Z"
+  },
+  "comi_lid_test:13d971b44204": {
+   "verdict": "fix",
+   "comment": "take baje inside the prompt",
+   "spans": {},
+   "t": "2026-11-04T16:00:16.368Z"
+  },
+  "naamapadam_hi:d161f74e9657": {
+   "verdict": "fix",
+   "comment": "noo it is range!",
+   "spans": {},
+   "t": "2026-11-04T16:01:28.519Z"
+  },
+  "comi:a4d1e44e5c14": {
+   "verdict": "drop",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:01:34.259Z"
+  },
+  "phinc:d38f14c34567": {
+   "verdict": "drop",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:02:29.744Z"
+  },
+  "comi:a568899309cf": {
+   "verdict": "drop",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:02:31.263Z"
+  },
+  "comi:e991a66d42a7": {
+   "verdict": "drop",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:02:32.703Z"
+  },
+  "phinc:f9d26acdc9cf": {
+   "verdict": "drop",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:02:53.106Z"
+  },
+  "cmu_dog:c7124ad4716d": {
+   "verdict": "ok",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:02:54.575Z"
+  },
+  "phinc:900a88b90518": {
+   "verdict": "drop",
+   "comment": "",
+   "spans": {},
+   "t": "2026-11-04T16:02:59.743Z"
+  }
+ }
+}

@@ -1,0 +1,279 @@
+{
+  "labels_file": "results/vaani_jh_v1/ref_labels_v2/ref_labels.csv",
+  "class_weights": [
+    0.5941627621650696,
+    3.154977321624756
+  ],
+  "hyperparameters": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch": 256,
+    "epochs": 200,
+    "patience": 20,
+    "seed": 42
+  },
+  "splits": {
+    "train": {
+      "clips": 5578,
+      "hindi": 884,
+      "speakers": 324
+    },
+    "valid": {
+      "clips": 1080,
+      "hindi": 189,
+      "speakers": 293
+    },
+    "test": {
+      "clips": 1080,
+      "hindi": 190,
+      "speakers": 296
+    }
+  },
+  "best_epoch_balanced": 59,
+  "best_epoch_acc": 59,
+  "epochs_run": 79,
+  "test_best": {
+    "clips": 1080,
+    "accuracy": 0.9037037037037037,
+    "balanced_accuracy": 0.8753400354819634,
+    "cohen_kappa": 0.6932823593664662,
+    "hindi_recall": 0.8315789473684211,
+    "hindi_precision": 0.6869565217391305,
+    "bhojpuri_recall": 0.9191011235955057,
+    "bhojpuri_precision": 0.9623529411764706,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        818,
+        72
+      ],
+      [
+        32,
+        158
+      ]
+    ]
+  },
+  "test_best_by_threshold": {
+    "0.3": {
+      "clips": 1080,
+      "accuracy": 0.8425925925925926,
+      "balanced_accuracy": 0.8651685393258427,
+      "cohen_kappa": 0.57361820715281,
+      "hindi_recall": 0.9,
+      "hindi_precision": 0.531055900621118,
+      "bhojpuri_recall": 0.8303370786516854,
+      "bhojpuri_precision": 0.974934036939314,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          739,
+          151
+        ],
+        [
+          19,
+          171
+        ]
+      ]
+    },
+    "0.5": {
+      "clips": 1080,
+      "accuracy": 0.9037037037037037,
+      "balanced_accuracy": 0.8753400354819634,
+      "cohen_kappa": 0.6932823593664662,
+      "hindi_recall": 0.8315789473684211,
+      "hindi_precision": 0.6869565217391305,
+      "bhojpuri_recall": 0.9191011235955057,
+      "bhojpuri_precision": 0.9623529411764706,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          818,
+          72
+        ],
+        [
+          32,
+          158
+        ]
+      ]
+    },
+    "0.7": {
+      "clips": 1080,
+      "accuracy": 0.9148148148148149,
+      "balanced_accuracy": 0.8448255470136015,
+      "cohen_kappa": 0.7012627781118462,
+      "hindi_recall": 0.7368421052631579,
+      "hindi_precision": 0.7692307692307693,
+      "bhojpuri_recall": 0.952808988764045,
+      "bhojpuri_precision": 0.9443207126948775,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          848,
+          42
+        ],
+        [
+          50,
+          140
+        ]
+      ]
+    },
+    "0.9": {
+      "clips": 1080,
+      "accuracy": 0.9009259259259259,
+      "balanced_accuracy": 0.7432584269662921,
+      "cohen_kappa": 0.5874330596215638,
+      "hindi_recall": 0.5,
+      "hindi_precision": 0.8878504672897196,
+      "bhojpuri_recall": 0.9865168539325843,
+      "bhojpuri_precision": 0.9023638232271326,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          878,
+          12
+        ],
+        [
+          95,
+          95
+        ]
+      ]
+    }
+  },
+  "test_best_acc": {
+    "clips": 1080,
+    "accuracy": 0.9037037037037037,
+    "balanced_accuracy": 0.8753400354819634,
+    "cohen_kappa": 0.6932823593664662,
+    "hindi_recall": 0.8315789473684211,
+    "hindi_precision": 0.6869565217391305,
+    "bhojpuri_recall": 0.9191011235955057,
+    "bhojpuri_precision": 0.9623529411764706,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        818,
+        72
+      ],
+      [
+        32,
+        158
+      ]
+    ]
+  },
+  "test_best_acc_by_threshold": {
+    "0.3": {
+      "clips": 1080,
+      "accuracy": 0.8425925925925926,
+      "balanced_accuracy": 0.8651685393258427,
+      "cohen_kappa": 0.57361820715281,
+      "hindi_recall": 0.9,
+      "hindi_precision": 0.531055900621118,
+      "bhojpuri_recall": 0.8303370786516854,
+      "bhojpuri_precision": 0.974934036939314,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          739,
+          151
+        ],
+        [
+          19,
+          171
+        ]
+      ]
+    },
+    "0.5": {
+      "clips": 1080,
+      "accuracy": 0.9037037037037037,
+      "balanced_accuracy": 0.8753400354819634,
+      "cohen_kappa": 0.6932823593664662,
+      "hindi_recall": 0.8315789473684211,
+      "hindi_precision": 0.6869565217391305,
+      "bhojpuri_recall": 0.9191011235955057,
+      "bhojpuri_precision": 0.9623529411764706,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          818,
+          72
+        ],
+        [
+          32,
+          158
+        ]
+      ]
+    },
+    "0.7": {
+      "clips": 1080,
+      "accuracy": 0.9148148148148149,
+      "balanced_accuracy": 0.8448255470136015,
+      "cohen_kappa": 0.7012627781118462,
+      "hindi_recall": 0.7368421052631579,
+      "hindi_precision": 0.7692307692307693,
+      "bhojpuri_recall": 0.952808988764045,
+      "bhojpuri_precision": 0.9443207126948775,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          848,
+          42
+        ],
+        [
+          50,
+          140
+        ]
+      ]
+    },
+    "0.9": {
+      "clips": 1080,
+      "accuracy": 0.9009259259259259,
+      "balanced_accuracy": 0.7432584269662921,
+      "cohen_kappa": 0.5874330596215638,
+      "hindi_recall": 0.5,
+      "hindi_precision": 0.8878504672897196,
+      "bhojpuri_recall": 0.9865168539325843,
+      "bhojpuri_precision": 0.9023638232271326,
+      "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+        [
+          878,
+          12
+        ],
+        [
+          95,
+          95
+        ]
+      ]
+    }
+  },
+  "test_jharkhand_model_vaani_jh_v1_same_clips": {
+    "clips": 1080,
+    "accuracy": 0.887962962962963,
+    "balanced_accuracy": 0.7809284447072737,
+    "cohen_kappa": 0.5925163704396632,
+    "hindi_recall": 0.6157894736842106,
+    "hindi_precision": 0.7090909090909091,
+    "bhojpuri_recall": 0.946067415730337,
+    "bhojpuri_precision": 0.9202185792349726,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        842,
+        48
+      ],
+      [
+        73,
+        117
+      ]
+    ]
+  },
+  "test_old_filter_same_clips": {
+    "clips": 1080,
+    "accuracy": 0.7564814814814815,
+    "balanced_accuracy": 0.5583382613837966,
+    "cohen_kappa": 0.12197836166924265,
+    "hindi_recall": 0.25263157894736843,
+    "hindi_precision": 0.28402366863905326,
+    "bhojpuri_recall": 0.8640449438202247,
+    "bhojpuri_precision": 0.8441273326015367,
+    "confusion_rows_true_cols_pred[bhojpuri,hindi]": [
+      [
+        769,
+        121
+      ],
+      [
+        142,
+        48
+      ]
+    ]
+  }
+}

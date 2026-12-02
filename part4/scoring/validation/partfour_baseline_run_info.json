@@ -1,0 +1,110 @@
+{
+  "system": "Part 4 baselines (one public evaluator per criterion)",
+  "code": {
+    "commit": "54cbe640073eb14513472775600180a0530c6361",
+    "note": "given with $P4_CODE_COMMIT, not read from git"
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "Linux-5.14.0-570.12.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.0",
+    "soundfile": "0.14.0",
+    "librosa": "1.0.0",
+    "onnxruntime": "1.31.1",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2",
+    "av": "19.0.2"
+  },
+  "baselines": {
+    "naturalness": {
+      "model": "UTMOS22 strong (SpeechMOS port, third_party/speechmos)",
+      "checkpoint_url": "https://github.com/tarepan/SpeechMOS/releases/download/v1.0.0/utmos22_strong_step7459_v1.pt",
+      "checkpoint_sha256": "38aa51ab79e2a4e09a1449758a4b37e9cbb2e8235a49662a732d33a9ba1e9bff",
+      "command": "naturalness.score --model utmos"
+    },
+    "speaker_similarity": {
+      "model": "microsoft/wavlm-base-plus-sv",
+      "revision": "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+      "command": "speaker_similarity.score --method wavlm_sv"
+    },
+    "pronunciation": {
+      "model": "ai4bharat/indic-conformer-600m-multilingual",
+      "revision": "2a77d305038dfc502fd9464e7d028b90381976cb",
+      "tokenizers": "AI4Bharat/IndicVoices@1d4c3cf3842760e6a03c7f8bac5de30a2740a956",
+      "command": "baselines.pron_indicconformer_gop",
+      "run_info": null
+    }
+  },
+  "seed": 0,
+  "command": [
+    "scoring/make_part4_outputs.py",
+    "--input_manifest",
+    "PART_FOUR_DATASET/inputs/manifest.csv",
+    "--seed",
+    "0",
+    "--python",
+    "python3.14",
+    "--device",
+    "cpu",
+    "--pron_python",
+    "python3.11",
+    "--no_lock",
+    "--output_dir",
+    "baseline"
+  ],
+  "lock": "none",
+  "rows": 300,
+  "criteria": [
+    "naturalness",
+    "pronunciation",
+    "speaker_similarity"
+  ],
+  "stage_exit_codes": {
+    "naturalness": 0,
+    "speaker_similarity": 0,
+    "pronunciation": 0
+  },
+  "input_manifest_sha256": "a47409156cd825e546706ec99d2876bb33cb382e910d0e8e48ecdadc235a9bcf",
+  "output_csv": "part4_baseline_scores.csv",
+  "output_csv_sha256": "c980776db765f0afb8910122b7eefc2d68fcf9d5779e42953bb90e754aa4d083",
+  "fallback_log_lines": {
+    "naturalness": [],
+    "speaker_similarity": [],
+    "pronunciation": []
+  },
+  "neutral_fallback_counts": {
+    "naturalness": {
+      "tamil": {
+        "neutral": 0,
+        "scorable": 150
+      },
+      "hindi": {
+        "neutral": 0,
+        "scorable": 150
+      }
+    },
+    "pronunciation": {
+      "tamil": {
+        "neutral": 0,
+        "scorable": 150
+      },
+      "hindi": {
+        "neutral": 0,
+        "scorable": 150
+      }
+    },
+    "speaker_similarity": {
+      "tamil": {
+        "neutral": 0,
+        "scorable": 150
+      },
+      "hindi": {
+        "neutral": 0,
+        "scorable": 150
+      }
+    }
+  }
+}

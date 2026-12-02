@@ -1,0 +1,30 @@
+# part2_codebook_train (2026-11-27), arm B-ws: round-1 B-ws ckpt-40000 continued (--init_from: weights + EMA,
+# fresh optimizer) on round-1 vc.parquet + this root's Bhojpuri vc_bho.parquet at natural share (no upsampling).
+# Same config for our system (cache/train_cbt) and the voice-gain baseline (P2C_TRAIN=cache/train_vg): only the
+# Bhojpuri manifest differs. Budget (team): <= 4.2 h -> 8000 steps at the measured real rate (round 1, bs 16:
+# B-ws 0.531, B-it 0.554 steps/s). Batch size: re-probed 2026-11-27 (logs/train_seedvc/bench_*), rule in README.
+# Track B, arm B-ws: Seed-VC v1 fine-tuned on Indic speech, whisper-small content encoder (as released).
+# Model architecture = the upstream preset; only the training section is ours. Measured numbers: see bench notes.
+base_config: configs/presets/config_dit_mel_seed_uvit_whisper_small_wavenet.yml   # relative to third_party/seed-vc
+model_overrides: {}
+train:
+  content: ws
+  it_layer: -1
+  # Measured 2026-10-29 (A100-80GB, worst case 10 s ref + 15 s target, s/step | samples/s | peak GB):
+  #   bs 8: 1.22 | 6.57 | 13.9   bs 16: 2.25 | 7.10 | 25.1   bs 24: 3.15 | 7.63 | 36.2   bs 32: 4.36 | 7.33 | 47.4
+  # Knee at 16 (+7 % samples/s for +44 % memory at 24). Real census clips at bs 16: 2.14 s/step (0.468 steps/s),
+  # ~117 s of audio per step, data wait 0.07 %, peak 23.6 GB -> 70k steps ~42 h (before the GPU log-mel change).
+  batch_size: 16
+  steps: 8000            # budget 4.2 h at the measured rate
+  lr: 5.0e-5              # below upstream's 1e-4: fine-tuning from the released checkpoint
+  weight_decay: 0.01
+  warmup: 500             # continuation from round 1 (plan, team-approved)
+  grad_clip: 10.0         # upstream
+  ema: 0.999
+  cross_prob: 0.5         # share of [other clip of the speaker | target] samples
+  ref_sec: [3.0, 10.0]
+  max_target_sec: 15.0
+  num_workers: 3          # 4 cpus per GPU
+  log_every: 50
+  save_every: 2000
+  seed: 0

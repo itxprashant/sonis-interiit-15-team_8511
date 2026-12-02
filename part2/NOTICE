@@ -1,0 +1,118 @@
+Part 2 (voice cloning): the licences of what this folder ships, and the notices that its third-party licences require.
+data_manifest.csv lists every data source and model with its licence, revision and the hours used. The licence texts
+this file names are in LICENSES/.
+
+
+1. Shipped trained weights and donor banks (the weights download, large_files.tsv)
+
+  weights/omnivoice_lora/                         "Higgs Audio 2 OmniVoice LoRA (final)"
+  weights/voice_gain_baseline/omnivoice_lora/     "Higgs Audio 2 OmniVoice LoRA (voice-gain baseline)"
+      LoRA adapters and language prompt vectors for k2-fsa/OmniVoice (revision c5fdb5cc). Released under CC-BY-NC,
+      the licence of the OmniVoice pre-trained weights ("The pre-trained model is licensed under the CC-BY-NC",
+      OmniVoice model card). Non-commercial use only.
+      The final adapter (weights/omnivoice_lora/) and the final GOP recogniser (weights/gop_recognizer/) were trained
+      on the Part 1 pipeline manifest's Bhojpuri transcripts, which are transcriptions by bodhan-ai/indic-transcribe-core:
+      under the Indic Open Model License v1.0 (section 0) they are Derivatives of that model, and they are also made
+      available under that licence (LICENSES/INDIC_OPEN_MODEL_LICENSE-1.0.md). The voice-gain baseline's adapter and
+      recogniser are trained on the Vaani human transcripts of the baseline manifest instead.
+  weights/gop_recognizer/, weights/voice_gain_baseline/gop_recognizer/   "Higgs Audio 2 GOP Recogniser"
+      The letter recogniser used as the GOP-loss judge while training those adapters. It reads OmniVoice's Higgs codec
+      tokens. Released under CC-BY-NC, the same terms as the adapters.
+  weights/seedvc/, weights/voice_gain_baseline/seedvc/
+      Fine-tuned from Plachta/Seed-VC (revision 257283f9), which is GPL-3.0; released under GPL-3.0
+      (LICENSES/GPL-3.0.txt). Corresponding source: the Seed-VC code at https://github.com/Plachtaa/seed-vc, commit
+      51383efd921027683c89e5348211d93ff12ac2a8, and these files of this folder, which are licensed under GPL-3.0
+      (LICENSES/GPL-3.0.txt): src/training/seedvc/, src/training/configs/b_*.yml, include/seedvc_content.py and
+      src/inference/convert.py.
+  bank/, bank_voice_gain_baseline/
+      The donor banks of the final system and of the voice-gain baseline. CC-BY-4.0; see section 3.
+
+
+2. Higgs Audio 2 tokenizer (audio_tokenizer/ inside k2-fsa/OmniVoice)
+
+OmniVoice encodes and decodes audio with Boson AI's Higgs Audio v2 tokenizer. The tokenizer is licensed under the Boson
+Higgs Audio 2 Community License, which is based on the Meta Llama 3 Community License. Copies of both agreements:
+LICENSES/BOSON_HIGGS_AUDIO_2_COMMUNITY_LICENSE.txt (= audio_tokenizer/LICENSE in the OmniVoice download) and
+LICENSES/META_LLAMA_3_COMMUNITY_LICENSE.txt. The tokenizer is not redistributed here: scripts/download.sh fetches it together with OmniVoice. Its licence asks for these notices:
+
+  Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and
+  Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.
+
+  Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright (c) Meta Platforms, Inc. All Rights
+  Reserved.
+  Boson Higgs Audio 2 is licensed under the Boson Community License, Copyright (c) Boson AI USA, Inc. All Rights
+  Reserved.
+
+The licence also says (section 1.b.i): "If you use the Higgs Materials to create, modify, enhance, train, fine tune, or
+otherwise improve an AI model or similar software, which is distributed or made available, you shall also include
+'Higgs Audio 2' at the beginning of any such AI model or software name." Everything released here that was trained on
+or runs with OmniVoice's Higgs codec is therefore named starting with "Higgs Audio 2":
+
+  Higgs Audio 2 Cross-Lingual Voice Cloning                 this Part 2 system: code and both variants
+  Higgs Audio 2 OmniVoice LoRA (final)                      weights/omnivoice_lora/
+  Higgs Audio 2 OmniVoice LoRA (voice-gain baseline)        weights/voice_gain_baseline/omnivoice_lora/
+  Higgs Audio 2 GOP Recogniser                              weights/gop_recognizer/, weights/voice_gain_baseline/gop_recognizer/
+
+The folder names are unchanged, so the paths and SHA-256 hashes in large_files.tsv and freeze.txt still apply.
+
+
+3. Donor banks (bank/, bank_voice_gain_baseline/): CC-BY-4.0 attribution
+
+Every audio file (clips/, raw/) and every transcript (bank.parquet) of both banks comes from one of these datasets.
+Each is licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/):
+
+  Vaani, ARTPARK-IISc           https://huggingface.co/datasets/ARTPARK-IISc/Vaani (revision 9e6ed4f9)
+                                Bhojpuri, Hindi and Tamil clips
+  IndicVoices, AI4Bharat        https://huggingface.co/datasets/ai4bharat/IndicVoices        Hindi and Tamil clips
+  IndicVoices-R, AI4Bharat      https://huggingface.co/datasets/ai4bharat/indicvoices_r      Hindi and Tamil clips
+  Svarah, AI4Bharat             https://huggingface.co/datasets/ai4bharat/Svarah             Indian English clips
+
+Each bank's clips_manifest.csv names the source dataset and source row of every clip (clip_id = dataset|language|...).
+
+Changes made to the audio:
+  - every clip is decoded, resampled to 24 kHz mono, peak-normalised to 0.9 and written as 16-bit PCM WAV;
+  - each file in raw/ joins several clips of one speaker, with 0.3 s gaps, into one recording of at most 10 s;
+    its file name is a hash of the original name.
+No other change is made. The embeddings (emb_ecapa.npy, means.json) are computed from these clips.
+
+
+4. Training data that is not redistributed
+
+  Indic TTS (English voices, through the mirror SPRINGLab/IndicTTS-English)
+      Used under the Indic TTS End User License Agreement, which lets derived works be distributed freely and asks
+      that this copyright notice be kept:
+      "COPYRIGHT 2016 TTS Consortium, TDIL, Meity represented by Hema A Murthy & S Umesh, DEPARTMENT OF Computer
+      Science and Engineering and Electrical Engineering, IIT Madras. ALL RIGHTS RESERVED"
+  Kathbath and Rasa (AI4Bharat), LibriTTS-R, and the bank datasets above
+      CC-BY-4.0; sources and revisions are in data_manifest.csv.
+
+
+5. Models used but not shipped (downloaded by scripts/download.sh at pinned revisions)
+
+  bodhan-ai/indic-transcribe-flex and bodhan-ai/indic-transcribe-core (gated): Indic Open Model License v1.0
+      (LICENSES/INDIC_OPEN_MODEL_LICENSE-1.0.md).
+      Built with indic-transcribe-flex from Bodhan AI / AI4Bharat.
+      Built with indic-transcribe-core from Bodhan AI / AI4Bharat.
+      That licence's prohibited uses include voice clones of identifiable people made without their consent. The
+      system clones the enrollment clips of the PS evaluation (PS Appendix D) and, in development, held-out speakers
+      of public datasets released for speech research.
+  The other models and their licences are listed in data_manifest.csv and in README.md ("Models and data").
+
+6. Optional research weights: the emotion mode of experiments/31_emotion_lora_ea4/ (root large_files.tsv; not used for
+   any submitted output)
+
+  experiments/31_emotion_lora_ea4/weights/ea4b_delta.pt          "Higgs Audio 2 Emotion LoRA EA4B"
+  experiments/31_emotion_lora_ea4/weights/ea4h_delta.pt          "Higgs Audio 2 Emotion LoRA EA4H"
+  experiments/31_emotion_lora_ea4/weights/joint_b1_stage2.pt     "Higgs Audio 2 Joint B1 Emotion Model"
+      All three are trained from the OmniVoice weights and work with OmniVoice's Higgs codec tokens. They are released
+      under CC-BY-NC, non-commercial use only, and named starting with "Higgs Audio 2" as section 2 requires. The two
+      LoRA deltas modify the final generator (weights/omnivoice_lora), an Indic Open Model License v1.0 Derivative
+      (section 1), so they are also made available under that licence.
+      Their training data and the models they use are listed in data_manifest.csv:
+        - ESD (Emotional Speech Dataset): research use only, as the dataset's README states. Cite Zhou et al., ICASSP
+          2021 and Speech Communication 2022.
+        - CREMA-D: Open Database License v1.0 for the database, Database Contents License v1.0 for its contents.
+        - ai4bharat/Rasa, LibriTTS-R and the section 3 datasets: CC-BY-4.0.
+        - IndicTTS-English: the notice in section 4.
+      The prosody planner reads features of google/gemma-3-270m-it, which is not redistributed and is used under the
+      Gemma Terms of Use.

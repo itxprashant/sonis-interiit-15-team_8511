@@ -1,0 +1,5 @@
+# Extra packages for the research scripts, on top of pronunciation/requirements.txt (same venv, Python 3.11).
+pyarrow==26.0.1
+soxr==1.1.0
+matplotlib==3.11.2
+huggingface_hub==0.36.2

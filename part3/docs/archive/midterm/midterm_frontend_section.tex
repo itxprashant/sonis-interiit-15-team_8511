@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,tikz,array,microtype,caption}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\begin{document}
+
+\section*{Part 3 (``Say it right''): text frontend, baseline and first results}
+
+\textbf{System.} A learned tagger feeds a deterministic renderer in front of the TTS (Fig.~\ref{fig:pipe}). A MuRIL tagger with a CRF head labels every word with one of 14 types and a spoken language (hi/en/ta). The renderer turns each tagged span into a spoken reading from Appendix~B and transliterates Latin-written Hindi and Tamil with IndicXlit, reranked by MuRIL. \textbf{Tags:} PLAIN, NAME, ABBREVIATION, LETTERS, MONEY, MEASURE, DATETIME, RANGE, CARDINAL, ORDINAL, FRACTION, PHONE, EMAIL, ID.
+
+\begin{figure}[h]\centering\small
+\begin{tikzpicture}[node distance=5mm,
+  box/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner sep=3pt,fill=blue!6},
+  io/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner sep=3pt,fill=gray!15},
+  ar/.style={-{Stealth[length=2mm]}}]
+\node[io] (raw) {raw agent\\reply};
+\node[box,right=of raw] (tag) {MuRIL tagger\\14 types + lang};
+\node[box,right=of tag] (route) {route\\tags $\to$ reader\\kinds};
+\node[box,right=of route] (parse) {parse\\span $\to$ spec\\(value, unit)};
+\node[box,right=of parse] (read) {Appendix~B\\reading\\(hi / en / ta)};
+\node[io,right=of read] (tts) {tidy\\$\to$ TTS};
+\node[box,below=5mm of route,fill=orange!10] (xl) {names + words:\\lookup, else IndicXlit\\+ MuRIL rerank};
+\draw[ar] (raw)--(tag); \draw[ar] (tag)--(route); \draw[ar] (route)--(parse);
+\draw[ar] (parse)--(read); \draw[ar] (read)--(tts);
+\draw[ar] (route)--(xl); \draw[ar] (xl)-|(tts);
+\end{tikzpicture}
+\caption{Frontend. Facts go through parse and reading; names and Latin-written Hindi/Tamil words go through the transliteration branch.}\label{fig:pipe}
+\end{figure}
+
+\textbf{Data.} \emph{Training:} about 411k real agent-style and chat sentences (Hinglish, Tamil--English, Tanglish; sources include SETU, CivicDex, Sangraha, PHINC, COMI LID), labelled by Gemma~4~31B with a frozen prompt and checked against a 425-item double-annotated gold set (tag accuracy 98.5\%). Words where the labeller was unsure ($p<0.99$, 3.4\%) are masked from the loss. \emph{Evaluation:} 1,706 agent replies written by Gemma~4~31B from class-balanced plans, then human-reviewed and patched, each with all accepted readings. Replies are split 70/30 (stratified by class and language pair) into validation (1,187; tuning) and a frozen test set (519: 269 hi-en, 250 ta-en). The 100 hand-written mid-term replies (50 + 50) are held out separately.
+
+\textbf{Baseline and setup.} The baseline is sarvam-m 24B with the Appendix~C prompt (4-bit, greedy, thinking off). All systems run on the 519 test replies and are scored on two levels: \emph{text} (an accepted reading is said, nothing forbidden, strict) and \emph{heard} (TTS with OmniVoice, then ASR). The \texttt{oracle} row sends the gold spoken sentence through the same TTS and ASR, so it is the ceiling for heard scores. ``Given gold tags'' isolates the renderer from the tagger, which gives a controlled comparison.
+
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{All (519)} & \multicolumn{2}{c}{Reply score} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+System & Facts & Names & Reply (95\% CI) & hi-en & ta-en & ms/reply\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Text}}\\
+Raw input (floor)                 & 0.0  & 37.5 & 7.1 (5.7--8.6)  & 1.1  & 13.6 & --\\
+Baseline: sarvam-m 24B            & 27.2 & 47.5 & 30.9 (27.5--34.1) & 39.9 & 21.2 & 116.1\\
+\textbf{Ours, end to end}         & \textbf{89.1} & \textbf{91.6} & \textbf{87.1} (84.5--89.5) & 89.8 & 84.2 & 1.6\\
+Ours, given gold tags             & 91.6 & 92.0 & 90.2 (88.0--92.3) & 94.7 & 85.3 & 1.6\\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Heard (TTS $\to$ ASR)}}\\
+Baseline: sarvam-m 24B            & 56.6 & 65.1 & 54.6 (50.7--58.4) & 71.3 & 36.7 & --\\
+\textbf{Ours}                     & \textbf{86.3} & \textbf{96.2} & \textbf{84.4} (81.5--87.1) & 90.1 & 78.4 & --\\
+Gold spoken text (ceiling)        & 94.1 & 97.5 & 94.2 (92.2--95.9) & 97.8 & 90.3 & --\\
+\bottomrule
+\end{tabular}
+\caption{Test results (\%). \emph{Facts}: an accepted Appendix~B reading is said word for word (MONEY, DATETIME, PHONE, ID, EMAIL, RANGE). \emph{Names}: the name is said correctly. \emph{Reply score}: per reply, the share of its facts and names that are right, averaged over replies; the CI is a bootstrap over replies. ms/reply is CPU time for the frontend, or the LLM call for the baseline.}\label{tab:res}
+\end{table}
+
+\textbf{Early results and failure analysis.} Our end-to-end text reply score is 87.1 against 30.9 for the baseline, a paired gain of +56.2 (95\% CI +52.4 to +60.0), at about 70$\times$ lower latency. 72.8\% of the baseline's facts are lost in the LLM rewrite itself. Ours loses 5.2\% of facts to the tagger, 5.7\% to the renderer and 4.3\% to TTS and ASR. Tamil--English is weaker than Hindi--English (84.2 vs 89.8 on text), and heard scores fall further (78.4 vs 90.1), mostly through clock times and dates. The weakest tag types are RANGE (tagger recall 21.6\%), ABBREVIATION (44.0\%), CARDINAL and FRACTION (about 54\%), so the revised plan targets synthetic training data for these types and Tamil--English time and date readings in the renderer.
+
+\end{document}

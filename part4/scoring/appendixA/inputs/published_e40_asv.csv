@@ -1,0 +1,2 @@
+ckpt,asv_n_bona,asv_n_spoof,asv_auc,asv_auc_lo,asv_auc_hi,asv_eer
+df,25,25,0.9808,0.936,1.0,0.04

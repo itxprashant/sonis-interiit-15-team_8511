@@ -1,0 +1,25 @@
+# Track B, arm B-ws: Seed-VC v1 fine-tuned on Indic speech, whisper-small content encoder (as released).
+# Model architecture = the upstream preset; only the training section is ours. Measured numbers: see bench notes.
+base_config: configs/presets/config_dit_mel_seed_uvit_whisper_small_wavenet.yml   # relative to third_party/seed-vc
+model_overrides: {}
+train:
+  content: ws
+  it_layer: -1
+  # Measured 2026-10-29 (A100-80GB, probe run, worst case 10 s ref + 15 s target, s/step | samples/s | peak GB):
+  #   bs 8: 1.22 | 6.57 | 13.9   bs 16: 2.25 | 7.10 | 25.1   bs 24: 3.15 | 7.63 | 36.2   bs 32: 4.36 | 7.33 | 47.4
+  # Knee at 16 (+7 % samples/s for +44 % memory at 24). Real census clips at bs 16: 2.14 s/step (0.468 steps/s),
+  # ~117 s of audio per step, data wait 0.07 %, peak 23.6 GB -> 70k steps ~42 h (before the GPU log-mel change).
+  batch_size: 16
+  steps: 40000            # ~1 pass over the ~1,260 h vc manifest; ~20 h at ~1.7-1.8 s/step (team limit: runs <= ~25 h, 2026-10-29)
+  lr: 5.0e-5              # below upstream's 1e-4: fine-tuning from the released checkpoint
+  weight_decay: 0.01
+  warmup: 2000
+  grad_clip: 10.0         # upstream
+  ema: 0.999
+  cross_prob: 0.5         # share of [other clip of the speaker | target] samples
+  ref_sec: [3.0, 10.0]
+  max_target_sec: 15.0
+  num_workers: 3          # 4 cpus per GPU
+  log_every: 50
+  save_every: 5000        # every checkpoint is kept (~1.6 GB each)
+  seed: 0

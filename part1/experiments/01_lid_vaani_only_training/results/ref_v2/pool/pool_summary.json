@@ -1,0 +1,223 @@
+{
+  "classifier": "results/ref_v2/train/classifier.joblib",
+  "clips": 287456,
+  "hours": 489.8291153472222,
+  "old_filter": {
+    "dropped_clips": 69670,
+    "dropped_hours": 114.62886762152779
+  },
+  "by_threshold": {
+    "0.5": {
+      "dropped_clips": 91353,
+      "dropped_share_clips": 0.3177982021596349,
+      "dropped_hours": 147.9132310590278,
+      "kept_hours": 341.9158842881945,
+      "agreement_with_old_filter": 0.6457301291328064
+    },
+    "0.7": {
+      "dropped_clips": 66702,
+      "dropped_share_clips": 0.23204246910831572,
+      "dropped_hours": 107.31431736111111,
+      "kept_hours": 382.5147979861111,
+      "agreement_with_old_filter": 0.6887593231659802
+    },
+    "0.9": {
+      "dropped_clips": 38351,
+      "dropped_share_clips": 0.13341520093509962,
+      "dropped_hours": 62.27167480902777,
+      "kept_hours": 427.55744053819444,
+      "agreement_with_old_filter": 0.7308144550818212
+    }
+  },
+  "by_district": {
+    "UttarPradesh_Deoria": {
+      "clips": 54498.0,
+      "hours": 97.362,
+      "drop_share_0.5": 0.262,
+      "drop_share_0.7": 0.181,
+      "old_drop_share": 0.25
+    },
+    "UttarPradesh_Gorakhpur": {
+      "clips": 45774.0,
+      "hours": 83.156,
+      "drop_share_0.5": 0.326,
+      "drop_share_0.7": 0.245,
+      "old_drop_share": 0.26
+    },
+    "UttarPradesh_Ghazipur": {
+      "clips": 52615.0,
+      "hours": 80.383,
+      "drop_share_0.5": 0.22,
+      "drop_share_0.7": 0.149,
+      "old_drop_share": 0.189
+    },
+    "Bihar_Saran": {
+      "clips": 28679.0,
+      "hours": 58.877,
+      "drop_share_0.5": 0.673,
+      "drop_share_0.7": 0.586,
+      "old_drop_share": 0.312
+    },
+    "Bihar_EastChamparan": {
+      "clips": 24835.0,
+      "hours": 38.701,
+      "drop_share_0.5": 0.267,
+      "drop_share_0.7": 0.173,
+      "old_drop_share": 0.228
+    },
+    "Bihar_Gopalganj": {
+      "clips": 16866.0,
+      "hours": 34.155,
+      "drop_share_0.5": 0.288,
+      "drop_share_0.7": 0.184,
+      "old_drop_share": 0.197
+    },
+    "UttarPradesh_Varanasi": {
+      "clips": 16890.0,
+      "hours": 28.776,
+      "drop_share_0.5": 0.403,
+      "drop_share_0.7": 0.273,
+      "old_drop_share": 0.298
+    },
+    "Bihar_Muzaffarpur": {
+      "clips": 19678.0,
+      "hours": 28.618,
+      "drop_share_0.5": 0.139,
+      "drop_share_0.7": 0.078,
+      "old_drop_share": 0.139
+    },
+    "Bihar_WestChamparan": {
+      "clips": 7502.0,
+      "hours": 10.391,
+      "drop_share_0.5": 0.439,
+      "drop_share_0.7": 0.334,
+      "old_drop_share": 0.361
+    },
+    "Bihar_Kaimur": {
+      "clips": 7638.0,
+      "hours": 9.519,
+      "drop_share_0.5": 0.283,
+      "drop_share_0.7": 0.207,
+      "old_drop_share": 0.302
+    },
+    "Jharkhand_Palamu": {
+      "clips": 3740.0,
+      "hours": 3.697,
+      "drop_share_0.5": 0.255,
+      "drop_share_0.7": 0.168,
+      "old_drop_share": 0.257
+    },
+    "Bihar_Vaishali": {
+      "clips": 1054.0,
+      "hours": 2.369,
+      "drop_share_0.5": 0.468,
+      "drop_share_0.7": 0.338,
+      "old_drop_share": 0.409
+    },
+    "Bihar_Sitamarhi": {
+      "clips": 885.0,
+      "hours": 1.9,
+      "drop_share_0.5": 0.498,
+      "drop_share_0.7": 0.351,
+      "old_drop_share": 0.233
+    },
+    "Bihar_Patna": {
+      "clips": 1073.0,
+      "hours": 1.799,
+      "drop_share_0.5": 0.232,
+      "drop_share_0.7": 0.147,
+      "old_drop_share": 0.254
+    },
+    "Bihar_Katihar": {
+      "clips": 1067.0,
+      "hours": 1.604,
+      "drop_share_0.5": 0.39,
+      "drop_share_0.7": 0.249,
+      "old_drop_share": 0.145
+    },
+    "Bihar_Begusarai": {
+      "clips": 663.0,
+      "hours": 1.541,
+      "drop_share_0.5": 0.576,
+      "drop_share_0.7": 0.43,
+      "old_drop_share": 0.557
+    },
+    "Bihar_Supaul": {
+      "clips": 774.0,
+      "hours": 1.413,
+      "drop_share_0.5": 0.749,
+      "drop_share_0.7": 0.601,
+      "old_drop_share": 0.389
+    },
+    "Jharkhand_Sahebganj": {
+      "clips": 654.0,
+      "hours": 1.391,
+      "drop_share_0.5": 0.235,
+      "drop_share_0.7": 0.127,
+      "old_drop_share": 0.066
+    },
+    "Bihar_Lakhisarai": {
+      "clips": 547.0,
+      "hours": 1.235,
+      "drop_share_0.5": 0.724,
+      "drop_share_0.7": 0.589,
+      "old_drop_share": 0.227
+    },
+    "Bihar_Samastipur": {
+      "clips": 356.0,
+      "hours": 0.785,
+      "drop_share_0.5": 0.371,
+      "drop_share_0.7": 0.281,
+      "old_drop_share": 0.292
+    },
+    "WestBengal_Alipurduar": {
+      "clips": 835.0,
+      "hours": 0.552,
+      "drop_share_0.5": 0.205,
+      "drop_share_0.7": 0.123,
+      "old_drop_share": 0.177
+    },
+    "Bihar_Gaya": {
+      "clips": 142.0,
+      "hours": 0.343,
+      "drop_share_0.5": 0.599,
+      "drop_share_0.7": 0.366,
+      "old_drop_share": 0.007
+    },
+    "Bihar_Araria": {
+      "clips": 174.0,
+      "hours": 0.31,
+      "drop_share_0.5": 0.471,
+      "drop_share_0.7": 0.356,
+      "old_drop_share": 0.695
+    },
+    "Karnataka_Dharwad": {
+      "clips": 124.0,
+      "hours": 0.3,
+      "drop_share_0.5": 0.806,
+      "drop_share_0.7": 0.597,
+      "old_drop_share": 0.984
+    },
+    "Bihar_Bhagalpur": {
+      "clips": 167.0,
+      "hours": 0.275,
+      "drop_share_0.5": 0.533,
+      "drop_share_0.7": 0.419,
+      "old_drop_share": 0.437
+    },
+    "Jharkhand_Jamtara": {
+      "clips": 120.0,
+      "hours": 0.26,
+      "drop_share_0.5": 0.242,
+      "drop_share_0.7": 0.175,
+      "old_drop_share": 0.0
+    },
+    "Jharkhand_Ranchi": {
+      "clips": 106.0,
+      "hours": 0.117,
+      "drop_share_0.5": 0.217,
+      "drop_share_0.7": 0.075,
+      "old_drop_share": 0.302
+    }
+  }
+}

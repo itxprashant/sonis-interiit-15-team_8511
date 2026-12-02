@@ -1,0 +1,22 @@
+digraph bench {
+  rankdir=LR; nodesep=0.22; ranksep=0.30;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f6fb", color="#5b6b8c", fontname="Helvetica", fontsize=9.5, margin="0.10,0.05"];
+  edge [color="#5b6b8c", arrowsize=0.6, fontname="Helvetica", fontsize=8.5];
+  set [label="Eval set (SET)\nclean 1,706 (validation / test);\ndev-R 1,312; hand-written 100;\nhard 26. Facts, names, others\nwith accepted and forbidden\nreadings", shape=folder, fillcolor="#fffaf0", color="#b5793a"];
+  gold [label="gold tags"];
+  san [label="input sanitizer\n(SANITIZE, on)"];
+  tagst [label="tag stage\nfinal_v7 B_s4"];
+  dec [label="spans@decode"];
+  e2e [label="spans@e2e\n(planner + renderer;\nspans_noplan: renderer alone)"];
+  base [label="baseline@e2e\nSarvam-M 24B,\nAppendix C prompt,\nreply as written"];
+  textv [label="text verdict (strict)\naccepted reading said,\nno forbidden one", fillcolor="#e9f5ec", color="#3c7a4a"];
+  tts [label="TTS\nOmniVoice through\nthe voice bridge\n(RIME_BRIDGE)"];
+  asr [label="ASR\nIndic-Transcribe core / flex,\nfaster-whisper"];
+  heard [label="heard verdict\n-> reply score\n(PS measure)", fillcolor="#e9f5ec", color="#3c7a4a"];
+  judge [label="LLM judge (opt-in)\nGemma 4 31B, xgrammar", style="rounded,dashed,filled", fillcolor="#ffffff"];
+  oracle [label="oracle: gold spoken text\nthrough the same TTS + ASR\n(the ceiling)", style="rounded,dashed,filled", fillcolor="#ffffff"];
+  set -> gold -> dec; set -> san -> tagst -> e2e; set -> base;
+  dec -> textv; e2e -> textv; base -> textv;
+  e2e -> tts; base -> tts; tts -> asr -> heard;
+  textv -> judge [style=dashed]; oracle -> tts [style=dashed];
+}

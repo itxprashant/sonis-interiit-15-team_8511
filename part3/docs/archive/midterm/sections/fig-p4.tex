@@ -1,0 +1,50 @@
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=2.5mm and 3mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2pt, minimum height=7mm},
+  frozen/.style={box, fill=black!10},
+  fitted/.style={box, fill=fblue!15, draw=fblue},
+  io/.style={align=center, font=\scriptsize, inner sep=1pt},
+  rowlab/.style={font=\scriptsize\bfseries, text width=17mm, align=left},
+  arr/.style={-{Stealth[length=1.4mm]}, thin}
+]
+% Naturalness
+\node[rowlab] (nl) {Naturalness};
+\node[io, right=1mm of nl] (n0) {audio};
+\node[frozen, right=of n0] (n1) {MMS-300m\\layers 2, 3, 4, 6};
+\node[box, right=of n1] (n2) {mean +\\std};
+\node[fitted, right=of n2] (n3) {remove 2\\nuisance dirs};
+\node[fitted, right=of n3] (n4) {ridge\\heads};
+\node[io, right=of n4] (n5) {score\\1--5};
+\foreach \a/\b in {n0/n1,n1/n2,n2/n3,n3/n4,n4/n5} \draw[arr] (\a)--(\b);
+% Pronunciation
+\node[rowlab, below=9mm of nl] (pl) {Pronunciation};
+\node[io, right=1mm of pl] (p0) {audio\\+ text};
+\node[frozen, right=of p0] (p1) {CTC model\\Hi phonemes,\\Ta letters};
+\node[box, right=of p1] (p2) {GOP vs each\\PS partner};
+\node[box, right=of p2] (p3) {mean of\\worst 10\%};
+\node[io, right=of p3] (p4) {score\\0--1};
+\node[box, below=2mm of p2] (p5) {intended vs\\contrast text};
+\node[io, right=of p5] (p6) {predicted\\word};
+\foreach \a/\b in {p0/p1,p1/p2,p2/p3,p3/p4,p5/p6} \draw[arr] (\a)--(\b);
+\draw[arr] (p1.south) |- (p5.west);
+% Speaker similarity
+\node[rowlab, below=17mm of pl] (sl) {Speaker\\similarity};
+\node[io, right=1mm of sl] (s0) {reference\\+ clip};
+\node[frozen, right=of s0] (s1) {CAM++,\\ECAPA};
+\node[box, right=of s1] (s2) {cosine\\each};
+\node[fitted, right=of s2] (s3) {AS-norm\\440-clip cohort};
+\node[fitted, right=of s3] (s4) {sum,\\calibration};
+\node[io, right=of s4] (s5) {match\\probability};
+\foreach \a/\b in {s0/s1,s1/s2,s2/s3,s3/s4,s4/s5} \draw[arr] (\a)--(\b);
+% Legend
+\node[frozen, below=4mm of s1.south west, anchor=north west, minimum height=2.5mm, minimum width=4mm] (lg1) {};
+\node[io, right=1mm of lg1, anchor=west] (lt1) {frozen released model};
+\node[fitted, right=5mm of lt1, minimum height=2.5mm, minimum width=4mm] (lg2) {};
+\node[io, right=1mm of lg2, anchor=west] {fitted by us};
+\end{tikzpicture}}
+\caption{Part~4. Grey: frozen released models. Blue: parts fitted by us; the nuisance directions and ridge heads on MANGO and raw real speech, the cohort and calibration on development speakers. The pronunciation scorer fits nothing.}
+\label{fig:p4}
+\end{figure}

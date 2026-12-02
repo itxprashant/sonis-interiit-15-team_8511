@@ -1,0 +1,20 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "scope": "Chhattisgarhi, Magahi and Maithili (all stages), plus the romanization of all four languages; GPU-hours = wall time x GPUs of every job, failed runs included: the stage figures (other ... asr) already contain the failed runs, so total = their sum (87.8, rounded), and failed_runs (10.5) is the part of that total spent on failed runs, not an addition",
+  "measured_on": "2026-11-27",
+  "other": 0.1,
+  "byt5_correction": 12.7,
+  "lid": 23.0,
+  "byt5_training": 1.8,
+  "romanization": 13.9,
+  "asr": 36.2,
+  "failed_runs": 10.5,
+  "total": 87.8,
+  "bhojpuri_approx": {
+    "note": "Bhojpuri ran earlier; approximate GPU-hours from job wall times in the project log (not every ASR hour was logged). For comparison, the full-pool Vaani-LID pass alone is recorded as ~9 A100-h in experiments/01_lid_vaani_only_training.",
+    "lid": "16",
+    "asr": "6--7",
+    "byt5_correction": "9"
+  },
+  "total_all_four_languages_approx": "about 119-120 A100 GPU-hours: total 87.8 + Bhojpuri about 31-32 (lid 16, asr 6-7, byt5_correction 9; estimated from job wall times)"
+}

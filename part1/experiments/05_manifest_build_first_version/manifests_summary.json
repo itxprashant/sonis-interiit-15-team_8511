@@ -1,0 +1,42 @@
+{
+  "pipeline_manifest": {
+    "pairs": 202497,
+    "hours": 374.3,
+    "by_text_source": {
+      "asr": {
+        "pairs": 95348,
+        "hours": 176.8
+      },
+      "asr+byt5": {
+        "pairs": 95525,
+        "hours": 176.5
+      },
+      "human": {
+        "pairs": 11624,
+        "hours": 20.9
+      }
+    },
+    "other_language_top1_pairs": 42272
+  },
+  "dropped_unusable_human": 966,
+  "duplicate_audio_removed": 40,
+  "transcribed_clips_in_base": 12590,
+  "checks": {
+    "unique_pair_id": true,
+    "no_repeated_audio": true,
+    "audio_files_present": true,
+    "audio_hash_sample_300_ok": true
+  },
+  "baseline": {
+    "rebuilt_pairs": 14249,
+    "existing_pairs": 14249,
+    "in_both": 14249,
+    "only_rebuilt": 0,
+    "only_existing": 0,
+    "same_transcript_in_both": 14233,
+    "existing_audio_files_present": 14249,
+    "IDENTICAL": false
+  },
+  "sha256_pipeline_manifest.csv": "e5a73c90180f3006d199822228f70730ca45f476102876962805dde2c07b5212",
+  "sha256_baseline_pipeline_manifest.csv": "722bf7eec24f2a8046f41d65309aa307e17ace6f68c0a68a8582e8235594fae0"
+}

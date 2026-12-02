@@ -1,0 +1,32 @@
+{
+ "hi": {
+  "_note": "The ninth stage's replication round (README), written on 22 Nov 2026 before any audio of cases_hi_v12: each Hindi recommendation unchanged; H4X42 is L's reference.",
+  "architecture": [
+   "S4X42p",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "S4X42p"
+  ],
+  "judged_one_call": "Y4205",
+  "one_call": [
+   "Y4205"
+  ],
+  "slow": "HtW331"
+ },
+ "ta": {
+  "_note": "The ninth stage's replication round (README), written on 22 Nov 2026 before any audio of cases_ta_v12: each Tamil recommendation unchanged; H4X42 is L's reference.",
+  "architecture": [
+   "S4X42pr",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "S4X42pr"
+  ],
+  "judged_one_call": "X42",
+  "one_call": [
+   "X42"
+  ],
+  "slow": "HtW331"
+ }
+}

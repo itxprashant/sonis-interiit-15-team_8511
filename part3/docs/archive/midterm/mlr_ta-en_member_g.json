@@ -1,0 +1,510 @@
+{
+ "test": "mixed_language_reading",
+ "pair": "ta-en",
+ "version": "cc26d2ba",
+ "listener": "Member G",
+ "native": "Tamil",
+ "exported_at": "2026-11-12T15:17:46.236Z",
+ "answers": [
+  {
+   "code": "1b2c97",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "169e82",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "'vill' must be read as village "
+  },
+  {
+   "code": "aeadc4",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": "\"rupees\" was pronounced wrongly. it must be pronounced as \"roobai\", and some hindi words were used in betwen"
+  },
+  {
+   "code": "23ab34",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": "pauses not natural, some eng words were not pronounced properly"
+  },
+  {
+   "code": "8d3b76",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "74f048",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 3,
+   "rate": 1,
+   "note": "48 wasn't told in tamil"
+  },
+  {
+   "code": "624742",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 3,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "cce4cc",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 7,
+   "rate": 1,
+   "note": "the voice message had some extra lines, rectify"
+  },
+  {
+   "code": "b6cd53",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "'data' pronounced wrongly"
+  },
+  {
+   "code": "db5eee",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 3,
+   "rate": 1,
+   "note": "pause needed after கணக்கா. charge-ஆ must be read without a pause"
+  },
+  {
+   "code": "a84373",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 3,
+   "rate": 1,
+   "note": "45/2 must not be read with 'slash'. 1:00 was read wrongly in tamil"
+  },
+  {
+   "code": "112685",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "wrong language"
+  },
+  {
+   "code": "d07a4a",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "account-க்கு must be read without pause after hyphen"
+  },
+  {
+   "code": "ac5cb2",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": "'no.' was not read. work-ஆல- no pause before suffix"
+  },
+  {
+   "code": "124798",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "'check' and 'charge' not pronounced properly"
+  },
+  {
+   "code": "dd0508",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": "'payment' pronounced incorrectly"
+  },
+  {
+   "code": "a27468",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "wrong language"
+  },
+  {
+   "code": "226eea",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "ticket-ஐ should be read together"
+  },
+  {
+   "code": "8f51b4",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "extra message read out "
+  },
+  {
+   "code": "2f8dda",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": "Sem VI and other eng words pronounced wrongly."
+  },
+  {
+   "code": "955940",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "Adv.- should be read as advocate"
+  },
+  {
+   "code": "76afe9",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "Vill and Dy not pronounced properly\n"
+  },
+  {
+   "code": "607386",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "fe7608",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "0066d0",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "6bc0ae",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "a411c4",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "0893a4",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "b00821",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "P-300720928-ல should be read without pause"
+  },
+  {
+   "code": "2ea504",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "006998",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "extra message present"
+  },
+  {
+   "code": "8eea50",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "994a6e",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "a8d733",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "46104b",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "6fa398",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "1eb916",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "0e25a4",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "dd02d7",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "626d45",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "72e39a",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "85c175",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "9ece67",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "1f09d5",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "021960",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "60221c",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "960783",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "d918f6",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "6f2e41",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "ae2f4d",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  }
+ ]
+}

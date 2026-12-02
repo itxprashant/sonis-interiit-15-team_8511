@@ -1,0 +1,138 @@
+{
+  "clips": 13138,
+  "ref_label_counts": {
+    "unclear": 6126,
+    "bhojpuri": 5911,
+    "hindi": 1101
+  },
+  "hindi_share_among_clear": 0.15701654306902452,
+  "old_filter_vs_ref": {
+    "clips": 7012,
+    "accuracy": 0.7614090131203651,
+    "hindi_recall": 0.3215258855585831,
+    "hindi_precision": 0.2765625,
+    "bhojpuri_recall": 0.8433429199796989,
+    "bhojpuri_precision": 0.869678995115143,
+    "balanced_accuracy": 0.582434402769141,
+    "cohen_kappa": 0.15463962991456692,
+    "confusion_rows_ref_cols_filter": {
+      "bhojpuri": {
+        "bhojpuri": 4985,
+        "hindi": 747
+      },
+      "hindi": {
+        "bhojpuri": 926,
+        "hindi": 354
+      }
+    }
+  },
+  "new_filter_vs_ref": {
+    "clips": 7012,
+    "accuracy": 0.869937250427838,
+    "hindi_recall": 0.6666666666666666,
+    "hindi_precision": 0.5738858483189992,
+    "bhojpuri_recall": 0.9077990187785485,
+    "bhojpuri_precision": 0.9359846502703646,
+    "balanced_accuracy": 0.7872328427226076,
+    "cohen_kappa": 0.5390101730064194,
+    "confusion_rows_ref_cols_filter": {
+      "bhojpuri": {
+        "bhojpuri": 5366,
+        "hindi": 367
+      },
+      "hindi": {
+        "bhojpuri": 545,
+        "hindi": 734
+      }
+    }
+  },
+  "old_p_hindi_by_ref_label": {
+    "bhojpuri": 0.0924068764577136,
+    "hindi": 0.2022196011303421,
+    "unclear": 0.10387848541488474
+  },
+  "new_p_hindi_by_ref_label": {
+    "bhojpuri": 0.0887821725903151,
+    "hindi": 0.6760578339254197,
+    "unclear": 0.1591885817034254
+  },
+  "corpus_CER_by_ref_label": {
+    "bhojpuri": 0.1170240614515204,
+    "hindi": 0.07559089423810042,
+    "unclear": 0.143927909050261
+  },
+  "by_district": {
+    "UttarPradesh_Gorakhpur": {
+      "clips": 2622.0,
+      "ref_hindi": 0.127,
+      "ref_bhojpuri": 0.485,
+      "ref_unclear": 0.387
+    },
+    "UttarPradesh_Deoria": {
+      "clips": 2440.0,
+      "ref_hindi": 0.043,
+      "ref_bhojpuri": 0.515,
+      "ref_unclear": 0.442
+    },
+    "UttarPradesh_Ghazipur": {
+      "clips": 2412.0,
+      "ref_hindi": 0.015,
+      "ref_bhojpuri": 0.499,
+      "ref_unclear": 0.486
+    },
+    "Bihar_Muzaffarpur": {
+      "clips": 1560.0,
+      "ref_hindi": 0.004,
+      "ref_bhojpuri": 0.494,
+      "ref_unclear": 0.503
+    },
+    "Bihar_Saran": {
+      "clips": 1194.0,
+      "ref_hindi": 0.421,
+      "ref_bhojpuri": 0.192,
+      "ref_unclear": 0.387
+    },
+    "Bihar_Gopalganj": {
+      "clips": 830.0,
+      "ref_hindi": 0.034,
+      "ref_bhojpuri": 0.47,
+      "ref_unclear": 0.496
+    },
+    "Bihar_EastChamparan": {
+      "clips": 769.0,
+      "ref_hindi": 0.02,
+      "ref_bhojpuri": 0.54,
+      "ref_unclear": 0.441
+    },
+    "UttarPradesh_Varanasi": {
+      "clips": 593.0,
+      "ref_hindi": 0.024,
+      "ref_bhojpuri": 0.214,
+      "ref_unclear": 0.762
+    },
+    "Jharkhand_Palamu": {
+      "clips": 285.0,
+      "ref_hindi": 0.004,
+      "ref_bhojpuri": 0.404,
+      "ref_unclear": 0.593
+    },
+    "Bihar_Katihar": {
+      "clips": 65.0,
+      "ref_hindi": 0.0,
+      "ref_bhojpuri": 0.585,
+      "ref_unclear": 0.415
+    },
+    "Bihar_Sitamarhi": {
+      "clips": 53.0,
+      "ref_hindi": 0.321,
+      "ref_bhojpuri": 0.208,
+      "ref_unclear": 0.472
+    },
+    "WestBengal_Alipurduar": {
+      "clips": 51.0,
+      "ref_hindi": 0.0,
+      "ref_bhojpuri": 0.314,
+      "ref_unclear": 0.686
+    }
+  }
+}

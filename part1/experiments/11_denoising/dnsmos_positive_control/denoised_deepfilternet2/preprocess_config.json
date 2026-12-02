@@ -1,0 +1,24 @@
+{
+  "input": "denoising_trial",
+  "audio_root": "denoising_trial",
+  "output_dir": "denoising_trial/denoised_deepfilternet2",
+  "sr": 16000,
+  "active_db": 35.0,
+  "min_speech_s": 2.0,
+  "min_snr_wada_db": 20.0,
+  "min_snr_vad_db": null,
+  "target_peak_dbfs": -3.0,
+  "max_gain": 4.0,
+  "highpass_hz": 70.0,
+  "highpass_order": 4,
+  "frame_s": 0.025,
+  "hop_s": 0.01,
+  "df_model": "DeepFilterNet2",
+  "skip": [
+    "duration",
+    "highpass",
+    "normalize",
+    "snr",
+    "trim"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+ "margin": 1.3610479213918252,
+ "base": "base",
+ "note": "system L12 of frontend/experiments/short_sense_pair (README 'The read (1 Dec ~22:20)'): one frozen MuRIL (base/ = the muril-base-cased the adapters were trained on), twelve LoRA adapters (r16, alpha 32, q/k/v/dense, all 12 layers; span: lr 5e-4, 3 epochs, EMA 0.999, head proto, form masked; pair: lr 2e-4, 6 epochs, head cls, form in quotes), runs r1-r6 of each, seed 4; decider mean, rule first_rf; margin set on dev-R tune (the smallest margin whose count right is not below the rules').",
+ "parts": [
+  {
+   "dir": "span_r1",
+   "head": "proto",
+   "mark": false,
+   "from": "short_sense_pair/runs/p5b_span_5e-4_e3_r1/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r2",
+   "head": "proto",
+   "mark": false,
+   "from": "short_sense_pair/runs/p5b_span_5e-4_e3_r2/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r3",
+   "head": "proto",
+   "mark": false,
+   "from": "short_sense_pair/runs/p5b_span_5e-4_e3_r3/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r4",
+   "head": "proto",
+   "mark": false,
+   "from": "short_sense_pair/runs/p5b_span_5e-4_e3_r4/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r5",
+   "head": "proto",
+   "mark": false,
+   "from": "short_sense_pair/runs/p5b_span_5e-4_e3_r5/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "span_r6",
+   "head": "proto",
+   "mark": false,
+   "from": "short_sense_pair/runs/p5b_span_5e-4_e3_r6/best_proto",
+   "data": [
+    "contraction_t.jsonl",
+    "gemma_t.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r1",
+   "head": "cls",
+   "mark": true,
+   "from": "short_sense_pair/runs/p5b_pair_2e-4_e6_r1/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r2",
+   "head": "cls",
+   "mark": true,
+   "from": "short_sense_pair/runs/p5b_pair_2e-4_e6_r2/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r3",
+   "head": "cls",
+   "mark": true,
+   "from": "short_sense_pair/runs/p5b_pair_2e-4_e6_r3/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r4",
+   "head": "cls",
+   "mark": true,
+   "from": "short_sense_pair/runs/p5b_pair_2e-4_e6_r4/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r5",
+   "head": "cls",
+   "mark": true,
+   "from": "short_sense_pair/runs/p5b_pair_2e-4_e6_r5/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  },
+  {
+   "dir": "pair_r6",
+   "head": "cls",
+   "mark": true,
+   "from": "short_sense_pair/runs/p5b_pair_2e-4_e6_r6/best_cls",
+   "data": [
+    "contraction.jsonl"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,tikz,array,microtype,caption,xcolor,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\partthree}{\textbf{Part 3.} }
+\begin{document}
+\small
+\noindent\textit{Part 3 text for the interim report. Section numbers follow the outline; each block is the Part 3 share of a shared section.}
+
+%------------------------------------------------------------------
+\setcounter{section}{0}\setcounter{subsection}{1}
+\subsection{Problem and Contribution}
+\partthree Agent replies break text normalisation in three ways. We found that the reading language of a span is not the language of its script: in ``Aapka 5 tarikh ko due hai'' the date is Hindi, while an English clock time inside a Tamil reply is best said in English, and the digits do not say which. We also found that romanised text hides the language of a word (\textit{kal}, \textit{vanakkam}) and forces us to transliterate names instead of expanding them. Finally, we saw that errors are not equally costly: a fluent but wrong amount is worse than a stiff correct one, and an LLM rewrite makes exactly that mistake. We therefore separate the two jobs. A small tagger decides what each word is and which language to speak it in, and a deterministic renderer produces only readings that Appendix~B accepts, so the facts cannot change.
+
+\subsection{Hypotheses}
+\partthree We test three claims. \textbf{H1:} a tagger plus a rule renderer beats the sarvam-m 24B baseline on facts and names in both Hindi--English and Tamil--English, with a paired confidence interval that excludes zero. \textbf{H2:} an LLM rewrite fails mainly by changing facts, while the renderer fails mainly on rare formats it does not know, so more data and rules can fix our failures but not the baseline's. \textbf{H3:} TTS and ASR cause most of the loss between our text and the listener, so heard scores keep the same ordering as text scores and stay within a bounded distance of a gold-text ceiling. We expect H1 because a rule that reads $2.5$ crore as \textit{dhai karod rupaye} cannot invent a different amount, whereas a sampled LLM can.
+
+%------------------------------------------------------------------
+\setcounter{section}{1}\setcounter{subsection}{2}
+\subsection{Part 3: Reading Mixed-Language Replies}
+Finite-state grammars~\cite{ebden2015,nemo2021} remain the safe choice for facts, because neural normalisers~\cite{sproat2016,zhang2019} make rare but unrecoverable errors such as a wrong digit. These grammars, however, are written per language, applied per sentence and expect clean input, so they cannot read a Hindi number inside a Tamil reply. Researchers have studied romanised Indic text as transliteration~\cite{dakshina2020,aksharantar2023} and as code-mixed corpora~\cite{phinc2020}, and contextual encoders such as MuRIL~\cite{muril2021} handle it well, but this work does not say how to speak a \emph{fact}. We target that gap: the joint decision of span type and reading language, scored against the readings listeners accept rather than one reference string. Two caveats apply to our approach. The learned tagger can miss a span that a grammar would read perfectly, and Gemma's labels carry Gemma's mistakes.
+
+%------------------------------------------------------------------
+\setcounter{section}{2}\setcounter{subsection}{0}
+\subsection{Baselines}
+\partthree The baseline is sarvam-m 24B run with the Appendix~C prompt, at 4-bit, greedy decoding and thinking off, exactly as the problem statement specifies. It receives the raw reply and returns text for the TTS. Two further rows bracket it. The \emph{raw} row passes the input through unchanged and is the floor. The \emph{oracle} row sends the gold spoken sentence through the same TTS and ASR, so it measures the error of the speech pipeline alone and is the ceiling for every heard score.
+
+\subsection{Development Data}
+We develop on our own agent-reply set (Section~4.3), which we split 70/30 by span class and language pair. We tune only on the 1,187-reply validation split and report on the frozen 519-reply test split (269 Hindi--English, 250 Tamil--English). The test replies never touch training, prompts or rules.
+
+\subsection{Measures and Confidence Intervals}
+\emph{Facts} is our strictest verdict: the output must say an accepted Appendix~B reading word for word, after we fold spelling, script and spacing, and must contain no forbidden reading. \emph{Names} counts a name as right when its accepted pronunciation is said. \emph{Reply score} is the problem statement's listener-facing view: for each reply we take the share of its facts and names that are right, then average over replies, so a reply with one fact counts as much as one with eight. We report 95\% bootstrap intervals over replies and pair system differences on the same replies. As a guard against an over-strict scorer we also report a lenient control that only checks the numbers can be parsed back out; it is an upper bound and we never quote it as accuracy.
+
+\subsection{Controlled Comparisons}
+We changed one thing at a time. \emph{Ours given gold tags} against \emph{ours end to end} isolates the cost of tagger errors from renderer errors. \emph{Text} against \emph{heard} isolates what TTS and ASR lose from what we write. \emph{Ours} against \emph{baseline} on the same replies and the same TTS and ASR isolates the effect of the frontend, since voice, speed and recogniser are held fixed. We read heard scores from three ASR views (two recognisers, one with mixed-script output) so that no single recogniser's quirks decide a result.
+
+\subsection{Error Categories}
+We assign every lost fact to exactly one stage: the \emph{tagger} (the span got no run of its class), the \emph{normaliser} (tagged correctly, no accepted reading produced), the \emph{frontend LLM} (the baseline rewrote it wrongly), or \emph{TTS/ASR} (right in text, not heard). We also break results down by span class, by language pair and by data slice.
+
+%------------------------------------------------------------------
+\setcounter{section}{3}\setcounter{subsection}{2}
+\subsection{Part 3: Agent Replies}
+Our set holds 1,706 agent replies in banking, health, travel and government-service settings, in both pairs (Hindi--English in Latin script; Tamil--English with Tamil script and Latin English words). We did not collect these from users. We wrote class-balanced plans that name the facts each reply must contain, had Gemma~4~31B write replies from them, and then put every reply through human review and code checks; we keep fixes as logged patches rather than silent edits. Each reply lists every accepted reading under Appendix~B for its amounts, dates, times and IDs. We deliberately built a hard-case slice with the scarce classes (fractions, ranges, ordinals, codes) that random text rarely contains. We wrote the 100 mid-term replies, 50 per pair with at most 40 words each, by hand without a model, and keep them as a separate set. \todo{name recordings: none recorded yet in \texttt{answers/names/}; add one accepted-pronunciation clip per name before submission.}
+
+The tagger's training data comes from elsewhere: about 411{,}000 real sentences of Hinglish, Tamil--English and Tanglish chat and service text, which Gemma~4~31B labelled with a prompt we froze after checking it against 425 double-annotated gold items (tag accuracy 98.5\%). We mask the words on which the labeller was unsure ($p<0.99$, 3.4\%) from the loss rather than relabelling them. The tag set is PLAIN, NAME, ABBREVIATION, LETTERS, MONEY, MEASURE, DATETIME, RANGE, CARDINAL, ORDINAL, FRACTION, PHONE, EMAIL and ID, plus a spoken language (hi, en or ta) for every word.
+
+%------------------------------------------------------------------
+\setcounter{section}{4}\setcounter{subsection}{2}
+\subsection{Part 3: Mixed-Language Replies}
+Figure~\ref{fig:pipe} shows the system and Table~\ref{tab:res} the first results on the frozen test split.
+
+\begin{figure}[h]\centering\small
+\begin{tikzpicture}[node distance=4.5mm,
+  box/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner sep=3pt,fill=blue!6},
+  io/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner sep=3pt,fill=gray!15},
+  ar/.style={-{Stealth[length=2mm]}}]
+\node[io] (raw) {raw agent\\reply};
+\node[box,right=of raw] (tag) {MuRIL tagger\\14 types + lang};
+\node[box,right=of tag] (route) {route\\tags $\to$ reader\\kinds};
+\node[box,right=of route] (parse) {parse\\span $\to$ spec\\(value, unit)};
+\node[box,right=of parse] (read) {Appendix~B\\reading\\(hi / en / ta)};
+\node[io,right=of read] (tts) {tidy\\$\to$ TTS};
+\node[box,below=5mm of route,fill=orange!10] (xl) {names, romanised words:\\lookup, else IndicXlit\\+ MuRIL rerank};
+\draw[ar] (raw)--(tag); \draw[ar] (tag)--(route); \draw[ar] (route)--(parse);
+\draw[ar] (parse)--(read); \draw[ar] (read)--(tts);
+\draw[ar] (route)--(xl); \draw[ar] (xl)-|(tts);
+\end{tikzpicture}
+\caption{The frontend. Facts pass through parse and reading; names and romanised words take the transliteration branch.}\label{fig:pipe}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{All (519 replies)} & \multicolumn{2}{c}{Reply score} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+System & Facts & Names & Reply (95\% CI) & hi-en & ta-en & ms/reply\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Text}}\\
+Raw input (floor)          & 0.0  & 37.5 & 7.1 (5.7--8.6)    & 1.1  & 13.6 & --\\
+Baseline: sarvam-m 24B     & 27.2 & 47.5 & 30.9 (27.5--34.1) & 39.9 & 21.2 & 116.1\\
+\textbf{Ours, end to end}  & \textbf{89.1} & \textbf{91.6} & \textbf{87.1} (84.5--89.5) & 89.8 & 84.2 & 1.6\\
+Ours, given gold tags      & 91.6 & 92.0 & 90.2 (88.0--92.3) & 94.7 & 85.3 & 1.6\\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Heard (TTS $\to$ ASR)}}\\
+Baseline: sarvam-m 24B     & 56.6 & 65.1 & 54.6 (50.7--58.4) & 71.3 & 36.7 & --\\
+\textbf{Ours}              & \textbf{86.3} & \textbf{96.2} & \textbf{84.4} (81.5--87.1) & 90.1 & 78.4 & --\\
+Gold spoken text (ceiling) & 94.1 & 97.5 & 94.2 (92.2--95.9) & 97.8 & 90.3 & --\\
+\bottomrule
+\end{tabular}
+\caption{Frozen test split, all values in \%. Facts, names and reply score are defined in Section~3.3. Latency is wall-clock per reply: CPU for the frontend, an LLM call for the baseline, so the two are not on equal hardware.}\label{tab:res}
+\end{table}
+
+On text, our end-to-end reply score is 87.1 against 30.9 for the baseline, a paired difference of $+56.2$ (95\% CI $+52.4$ to $+60.0$), which supports H1 in both pairs. The baseline mostly fails by itself: it loses 72.8\% of all facts in its own rewrite, before any speech is involved, and Tamil--English is hit hardest (only 11.5\% of Tamil--English names are said correctly). Ours loses 5.2\% of facts at the tagger, 5.7\% at the renderer and 4.3\% in TTS and ASR. Given gold tags the score rises by 3.1 points (CI $+1.7$ to $+4.6$), so tagger errors cost less than a third of what is lost overall. Heard scores keep the ordering: 84.4 for ours against 54.6 for the baseline and 94.2 for the gold-text ceiling, which is consistent with H3. Tamil--English is the weaker pair for us as well (84.2 against 89.8 on text), and its heard score falls further.
+
+%------------------------------------------------------------------
+\setcounter{section}{5}\setcounter{subsection}{0}
+\subsection{Failure Analysis}
+\partthree Residual errors concentrate in a few places. In the tagger, the rare classes are the weak ones: token-level accuracy is 21.6\% on RANGE, 44.0\% on ABBREVIATION and about 54\% on CARDINAL and FRACTION, against 96--99\% for MONEY, DATETIME, PHONE and NAME. Among facts that count towards the score, end-to-end accuracy is 93--99\% for dates, IDs, phones and emails but only 48.9\% for ranges, which are read as clock times or dates when the tagger misses the cue. In the renderer, the largest gaps are the spoken forms of ordinals, measures and abbreviations (all around 50--55\%) and Tamil--English times, which we read in Tamil words although listeners and ASR do better with English ``four P M''; a \texttt{12/11} written date is also read as two bare numbers. Slice results show the cost of ignoring rare formats: our score is 98 on the abbreviation slice but 80 on real-world replies and on the balance slice built for scarce classes.
+
+\subsection{Changes from the Failure Analysis}
+\partthree We will (i) write targeted synthetic training data for RANGE, FRACTION, ORDINAL, IDs and lowercase names, label it with the same frozen prompt, and retrain for more epochs, since the tagger is under-trained rather than capacity-limited; (ii) add English clock times and ordinal dates for Tamil--English, and fix the \texttt{dd/mm} reading in the renderer; (iii) put a lookup table of common spellings in front of transliteration, since most ``errors'' there are spelling variants rather than wrong sounds; and (iv) extend the scorer to treat \textit{kaalai/maalai/iravu} as AM/PM so it does not penalise correct Tamil time words.
+
+\subsection{Experiments to Freeze}
+\partthree Before the end-term evaluation we freeze the labelling prompt, the tagger checkpoint and its training data, the renderer and its tables, and the Gemma 31B generation settings, and we record checkpoints, prompts and decoding settings in the data manifest. Two experiments remain open to compare against the frozen baseline: the retrained tagger on the added data, and the revised Tamil--English times.
+
+\subsection{Risks}
+\partthree Our labels and our evaluation replies both come from Gemma, so a shared blind spot would raise our scores without helping listeners; the hand-written 100 and the hand review guard against this, and a hand check of 120 disputed tagger errors found the labeller right in only 45\% of them, so we do not treat its labels as ground truth. Heard scores depend on one TTS and one family of ASR, so we report three ASR views and the oracle ceiling. The tagger is weakest on noisy chat, where real-world replies score below the clean slices. Finally, a deterministic renderer cannot read formats it has never seen, which we address by routing unparsed spans through a spelled-out fallback so nothing is silently dropped.
+
+%------------------------------------------------------------------
+\setcounter{section}{6}
+\section{Our Choices}
+\partthree The problem statement does not say how to read a number inside a mixed sentence, so we let the tagger decide the reading language per span (using Gemma's language labels, which listeners heard correctly 94.5\% of the time against 90.4\% for a rule) and read it in that language. Where several readings are accepted we pick one canonical reading and keep the full list for scoring. We chose a rule renderer rather than a second LLM so that facts cannot be altered. We mask uncertain labels instead of relabelling them, and we treat a frontend that matches the labeller as good enough.
+
+\section{Compute and Data}
+\partthree We train the tagger on one A100 on the institute cluster, and Gemma~4~31B (FP8) labels our data and writes the evaluation replies on the same hardware. We serve the baseline with vLLM. We train on public Indic and code-mixed corpora (SETU, CivicDex, Sangraha, PHINC, COMI LID and others) plus our own synthetic text, and we use only open models: MuRIL, IndicXlit, Gemma~4~31B, sarvam-m, OmniVoice and Indic-Transcribe. We freeze all prompts and settings.
+
+\begin{thebibliography}{99}\footnotesize
+\bibitem{sproat2001} R.~Sproat et al. Normalization of non-standard words. \emph{Computer Speech \& Language}, 2001.
+\bibitem{ebden2015} P.~Ebden, R.~Sproat. The Kestrel TTS text normalization system. \emph{Natural Language Engineering}, 2015.
+\bibitem{sproat2016} R.~Sproat, N.~Jaitly. RNN approaches to text normalization: a challenge. arXiv:1611.00068, 2016.
+\bibitem{zhang2019} H.~Zhang et al. Neural models of text normalization for speech applications. \emph{Computational Linguistics}, 2019.
+\bibitem{nemo2021} Y.~Zhang et al. NeMo inverse text normalization: from development to production. Interspeech, 2021.
+\bibitem{gorman2016} K.~Gorman, R.~Sproat. Minimally supervised number normalization. \emph{TACL}, 2016.
+\bibitem{muril2021} S.~Khanuja et al. MuRIL: Multilingual representations for Indian languages. arXiv:2103.10730, 2021.
+\bibitem{dakshina2020} B.~Roark et al. Processing South Asian languages written in the Latin script: the Dakshina dataset. LREC, 2020.
+\bibitem{aksharantar2023} Y.~Madhani et al. Aksharantar: Open Indic-language transliteration datasets and models. ACL, 2023.
+\bibitem{phinc2020} V.~Srivastava, M.~Singh. PHINC: a parallel Hinglish social media code-mixed corpus for machine translation. WNUT, 2020.
+\end{thebibliography}
+\end{document}

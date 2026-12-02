@@ -1,0 +1,510 @@
+{
+ "test": "mixed_language_reading",
+ "pair": "ta-en",
+ "version": "cc26d2ba",
+ "listener": "Member H",
+ "native": "Tamil",
+ "exported_at": "2026-11-12T16:45:26.509Z",
+ "answers": [
+  {
+   "code": "1b2c97",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 5,
+   "rate": 1,
+   "note": "paytm and payment werent sounded right"
+  },
+  {
+   "code": "169e82",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "aeadc4",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 8,
+   "rate": 1.25,
+   "note": "2000 said in hindi do hazaar"
+  },
+  {
+   "code": "23ab34",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": "pauses not natural, some eng words were not pronounced properly"
+  },
+  {
+   "code": "8d3b76",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "74f048",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 4,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "624742",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "cce4cc",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 7,
+   "rate": 1,
+   "note": "the voice message had some extra lines, rectify"
+  },
+  {
+   "code": "b6cd53",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "'data' pronounced wrongly"
+  },
+  {
+   "code": "db5eee",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "a84373",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 3,
+   "rate": 1,
+   "note": "45/2 must not be read with 'slash'. 1:00 was read wrongly in tamil"
+  },
+  {
+   "code": "112685",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1.25,
+   "note": "in hindi :cry"
+  },
+  {
+   "code": "d07a4a",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "account-க்கு must be read without pause after hyphen"
+  },
+  {
+   "code": "ac5cb2",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "towards the end the spacing was almost not there. Fine ig, but should be improved ideally"
+  },
+  {
+   "code": "124798",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "it said w dot e f, not sure why it didnt say w e f or w dot e dot f"
+  },
+  {
+   "code": "dd0508",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "a27468",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "wrong language"
+  },
+  {
+   "code": "226eea",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "ticket-ஐ should be read together"
+  },
+  {
+   "code": "8f51b4",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 5,
+   "rate": 1.25,
+   "note": "hariharan not pronounced correctly, random things in the end"
+  },
+  {
+   "code": "2f8dda",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "class X11 and sem Vi were not pronounced right\nthe office -க்கு is also not pronounced right"
+  },
+  {
+   "code": "955940",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "76afe9",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "Vill and Dy not pronounced properly\n"
+  },
+  {
+   "code": "607386",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "fe7608",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "0066d0",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "6bc0ae",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "pauses given at wrong times and not given at the times it should have been given"
+  },
+  {
+   "code": "a411c4",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "0893a4",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "b00821",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": "P-300720928-ல should be read without pause"
+  },
+  {
+   "code": "2ea504",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "006998",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1.25,
+   "note": "kathiravan not pronounced right, random thigns in the end"
+  },
+  {
+   "code": "8eea50",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "in hindi, added random stuff in the end"
+  },
+  {
+   "code": "994a6e",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "a8d733",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "46104b",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "6fa398",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "1eb916",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "0e25a4",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "dd02d7",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "2/3 share-ஐ\nadded something while saying this\nsmtg like out of 2-3 shares only one share can be approved"
+  },
+  {
+   "code": "626d45",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "72e39a",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "85c175",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "9ece67",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "technician-ஐ not pronounced correct same with phone-ஐ"
+  },
+  {
+   "code": "1f09d5",
+   "q1": false,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "021960",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 2,
+   "rate": 1.25,
+   "note": "Sorry, adjust not pronouned right"
+  },
+  {
+   "code": "60221c",
+   "q1": false,
+   "q2": true,
+   "q3": true,
+   "pass": false,
+   "plays": 1,
+   "rate": 1.25,
+   "note": "KOCH pronouned as coach together"
+  },
+  {
+   "code": "960783",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 1,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "d918f6",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "pass": false,
+   "plays": 2,
+   "rate": 1,
+   "note": ""
+  },
+  {
+   "code": "6f2e41",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  },
+  {
+   "code": "ae2f4d",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "pass": true,
+   "plays": 1,
+   "rate": 1.25,
+   "note": ""
+  }
+ ]
+}

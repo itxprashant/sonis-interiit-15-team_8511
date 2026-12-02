@@ -1,0 +1,49 @@
+language,comparison,measure,n_items,diff,lo,hi,old_lo,old_hi
+Hindi,p6 - current,one-error AUC,210,0.224410,0.196757,0.249535,0.198294,0.247508
+Hindi,optionc - current,one-error AUC,210,0.243957,0.217268,0.267914,0.222009,0.264392
+Hindi,optionc - p6,one-error AUC,210,0.019546,0.008197,0.034206,0.008030,0.030920
+Hindi,p6 - current,three-error AUC,210,0.039796,0.023492,0.056304,0.021938,0.058937
+Hindi,optionc - current,three-error AUC,210,0.038980,0.022676,0.055714,0.022120,0.057009
+Hindi,optionc - p6,three-error AUC,210,-0.000816,-0.002834,0.000794,-0.003651,0.000670
+Hindi,p6 - current,paired win rate,210,0.011905,-0.014286,0.038095,-0.014423,0.037559
+Hindi,optionc - current,paired win rate,210,0.021429,-0.002381,0.045238,0.000000,0.042857
+Hindi,optionc - p6,paired win rate,210,0.009524,-0.009524,0.030952,-0.007335,0.026573
+Hindi,p6 - current,word-ID accuracy,2101,0.026654,0.017135,0.036649,0.015506,0.036745
+Hindi,optionc - current,word-ID accuracy,2101,0.044265,0.033793,0.056164,0.032902,0.054537
+Hindi,optionc - p6,word-ID accuracy,2101,0.017611,0.009995,0.026178,0.010741,0.023540
+Hindi,p6 - current,word-ID accuracy aspiration,187,0.037433,0.012195,0.066667,,
+Hindi,optionc - current,word-ID accuracy aspiration,187,0.037433,0.005236,0.071429,,
+Hindi,optionc - p6,word-ID accuracy aspiration,187,0.000000,-0.021622,0.021505,,
+Hindi,p6 - current,word-ID accuracy gemination,35,0.085714,0.000000,0.193548,,
+Hindi,optionc - current,word-ID accuracy gemination,35,0.142857,0.034483,0.275862,,
+Hindi,optionc - p6,word-ID accuracy gemination,35,0.057143,0.000000,0.151515,,
+Hindi,p6 - current,word-ID accuracy length,1313,0.031988,0.020424,0.044376,,
+Hindi,optionc - current,word-ID accuracy length,1313,0.045697,0.033026,0.060325,,
+Hindi,optionc - p6,word-ID accuracy length,1313,0.013709,0.005299,0.022883,,
+Hindi,p6 - current,word-ID accuracy nasal,460,0.004348,-0.016064,0.024145,,
+Hindi,optionc - current,word-ID accuracy nasal,460,0.036957,0.008889,0.065315,,
+Hindi,optionc - p6,word-ID accuracy nasal,460,0.032609,0.010204,0.056893,,
+Hindi,p6 - current,word-ID accuracy place,106,0.018868,-0.017544,0.057692,,
+Hindi,optionc - current,word-ID accuracy place,106,0.037736,-0.008475,0.086538,,
+Hindi,optionc - p6,word-ID accuracy place,106,0.018868,-0.018349,0.058824,,
+Tamil,p6 - current,one-error AUC,210,0.262698,0.236032,0.286463,0.232754,0.286383
+Tamil,optionc - current,one-error AUC,210,0.202302,0.172959,0.228605,0.163504,0.231998
+Tamil,optionc - p6,one-error AUC,210,-0.060397,-0.087120,-0.035952,-0.098022,-0.027240
+Tamil,p6 - current,three-error AUC,210,0.085669,0.054898,0.112902,0.053179,0.116511
+Tamil,optionc - current,three-error AUC,210,0.068855,0.044161,0.093050,0.041402,0.092462
+Tamil,optionc - p6,three-error AUC,210,-0.016814,-0.034195,0.001100,-0.042293,0.005798
+Tamil,p6 - current,paired win rate,210,0.023810,-0.009524,0.057143,-0.014220,0.057971
+Tamil,optionc - current,paired win rate,210,-0.069048,-0.109524,-0.030952,-0.118483,-0.024504
+Tamil,optionc - p6,paired win rate,210,-0.092857,-0.135714,-0.050000,-0.136166,-0.053659
+Tamil,p6 - current,word-ID accuracy,458,-0.008734,-0.032751,0.013100,-0.033473,0.017322
+Tamil,optionc - current,word-ID accuracy,458,0.000000,0.000000,0.000000,0.000000,0.000000
+Tamil,optionc - p6,word-ID accuracy,458,0.008734,-0.013100,0.030568,-0.017322,0.033473
+Tamil,p6 - current,word-ID accuracy gemination,141,-0.021277,-0.046980,0.000000,,
+Tamil,optionc - current,word-ID accuracy gemination,141,0.000000,0.000000,0.000000,,
+Tamil,optionc - p6,word-ID accuracy gemination,141,0.021277,0.000000,0.046875,,
+Tamil,p6 - current,word-ID accuracy length,232,-0.008621,-0.038627,0.021008,,
+Tamil,optionc - current,word-ID accuracy length,232,0.000000,0.000000,0.000000,,
+Tamil,optionc - p6,word-ID accuracy length,232,0.008621,-0.021097,0.038462,,
+Tamil,p6 - current,word-ID accuracy place,85,0.011765,-0.070588,0.098901,,
+Tamil,optionc - current,word-ID accuracy place,85,0.000000,0.000000,0.000000,,
+Tamil,optionc - p6,word-ID accuracy place,85,-0.011765,-0.100000,0.068966,,

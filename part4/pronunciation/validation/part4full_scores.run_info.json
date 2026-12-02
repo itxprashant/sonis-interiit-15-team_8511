@@ -1,0 +1,30 @@
+{
+  "system": "Part 4 pronunciation scorer",
+  "models": {
+    "Hindi": "xnpx/wav2vec2-large-xlsr-ipa-phonemes@b49467edc29244a0deb63afeca52f137f88ecc90",
+    "Tamil": "facebook/mms-1b-all@3d33597edbdaaba14a8e858e2c8caa76e3cec0cd (tam)"
+  },
+  "settings": {
+    "hindi_model": "phoneme",
+    "aggregate": "worst10",
+    "device": "cpu",
+    "score": "mean of the lowest 10% of sigmoid(GOP), at least 3",
+    "unclear": "never output (tau = 0)",
+    "neutral_score": "median of the language in this run, else 0.5"
+  },
+  "manifest": "../PART_4_DS_full/inputs/manifest.csv",
+  "manifest_sha256": "736fcf4e1f16d64d78bdcedb010437addc60a06eee3e34f71ac9de7cbaa2d741",
+  "rows": 284,
+  "fallbacks": [],
+  "neutral_by_language": {
+    "Hindi": 0.8449409026815671,
+    "Tamil": 0.7566824713937024
+  },
+  "command": "python -m pronunciation.score --input_manifest ../PART_4_DS_full/inputs/manifest.csv --output_scores pronunciation/validation/part4full_scores.csv --details pronunciation/validation/part4full_details.csv --explanations pronunciation/validation/part4full_explanations.csv",
+  "date_utc": "2026-11-27T10:07:43+00:00",
+  "python": "3.11.17",
+  "torch": "2.15.0",
+  "transformers": "4.46.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "seconds": 682.1
+}

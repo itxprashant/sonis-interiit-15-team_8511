@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening test</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e2e1dc;--acc:#2f5bd3;--yes:#1f8a4c;--no:#c0392b;--fact:#fff1b8;--name:#cfe8ff}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#20201e;--ink:#ecebe6;--mute:#a09f98;--line:#34332f;--acc:#7c9cf5;--yes:#4cc283;--no:#ef6f60;--fact:#5a4b12;--name:#1d3f5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:1.5rem;margin:.2em 0} h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.mute{color:var(--mute)}
+blockquote{margin:.5em 0;padding:.2em .8em;border-left:3px solid var(--line);color:var(--mute)}
+ol.q li{margin:.5em 0}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.text{background:var(--bg);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:1.05rem;line-height:2}
+mark{border-radius:4px;padding:1px 3px} mark.fact{background:var(--fact);color:inherit} mark.name{background:var(--name);color:inherit}
+mark sup{font-size:.7em;font-weight:700;margin-left:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row>label{flex:1;min-width:140px} .row .grow{flex:2;min-width:200px}
+.yn{display:flex;gap:6px;flex-shrink:0}
+.yn button{font:inherit;min-width:64px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.yn button.on.y{background:var(--yes);border-color:var(--yes);color:#fff} .yn button.on.n{background:var(--no);border-color:var(--no);color:#fff}
+.btn{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)} .btn:disabled{opacity:.45;cursor:not-allowed}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+footer .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:4px;overflow:hidden} .bar i{display:block;height:100%;background:var(--acc);width:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Listening test: __PAIR_NAME__</h1>
+<p class="mute">__N__ clips. Your answers are saved in this browser as you go, so you can close the page and come back on the same device. When you finish, press <b>Download answers</b> and send the file back.</p>
+
+<div class="card" id="intro">
+<h2 style="margin-top:0">What you do</h2>
+<p>Each clip is a voice agent reading one reply. You hear every clip <b>once</b>; there is no replay and no seek. You are not told which system made a clip. Use headphones in a quiet room.</p>
+__INSTRUCTIONS__
+<p>After a clip has played, the written reply appears. Each <mark class="fact">amount, date, time or ID<sup>1</sup></mark> is highlighted and numbered. For each one, type the <b>words you heard</b>, in any script (Latin, Devanagari or Tamil), without changing them to digits or symbols. If you could not make a fact out, type <b>?</b>. Each <mark class="name">name<sup>1</sup></mark> is marked in blue: play the reference recording (as often as you like) and answer whether the reply said the name <b>the same way</b>. Then answer the three yes-or-no questions. Every field is required before the next clip.</p>
+<p><label>Your name <input id="who" type="text" autocomplete="name"></label></p>
+<p><label>Native language(s) <input id="native" type="text"></label></p>
+<button class="btn" id="start">Start</button>
+</div>
+
+<div id="stage" hidden></div>
+</main>
+<footer><div class="in">
+<span id="prog"></span><div class="bar"><i id="bari"></i></div>
+<button class="btn ghost" id="dl">Download answers</button>
+</div></footer>
+
+<script>
+const DATA = __DATA__;
+const KEY = "elt:" + DATA.listener + ":" + DATA.version;
+let S = {who: "", native: "", a: {}, started: false};
+try { const s = localStorage.getItem(KEY); if (s) S = Object.assign(S, JSON.parse(s)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const rec = c => S.a[c.code] || (S.a[c.code] = {played: false, plays: 0, facts: {}, names: {}, q: {}, name_plays: {}, done: false});
+const $ = id => document.getElementById(id);
+const N = DATA.clips.length;
+
+function complete(c, r){
+  for (let n = 1; n <= c.facts; n++) if (!(r.facts[n] || "").trim()) return false;
+  for (const m of c.names) if (typeof r.names[m.n] !== "boolean") return false;
+  return DATA.questions.every(([k]) => typeof r.q[k] === "boolean");
+}
+function current(){ return DATA.clips.findIndex(c => !rec(c).done); }
+function progress(){
+  const n = DATA.clips.filter(c => rec(c).done).length;
+  $("prog").textContent = n + " / " + N + " done"; $("bari").style.width = (100 * n / N) + "%";
+}
+
+function show(){
+  progress();
+  const i = current(), st = $("stage"); st.innerHTML = "";
+  if (i < 0) { st.innerHTML = '<div class="card"><b>All clips done.</b> Press Download answers and send the file back.</div>'; return; }
+  const c = DATA.clips[i], r = rec(c), card = document.createElement("div"); card.className = "card";
+  card.innerHTML = '<h2 style="margin-top:0">Clip ' + (i + 1) + ' of ' + N + '</h2>';
+  const play = document.createElement("button"); play.className = "btn"; play.textContent = r.played ? "Played" : "Play (once)";
+  play.disabled = r.played; card.appendChild(play);
+  const form = document.createElement("div"); form.hidden = !r.played; card.appendChild(form);
+  play.onclick = () => {
+    r.played = true; r.plays++; save(); play.disabled = true; play.textContent = "Playing…";
+    const au = new Audio(c.audio);               // no visible player: nothing to replay or seek
+    au.onended = () => { play.textContent = "Played"; form.hidden = false; };
+    au.onerror = () => { r.played = false; save(); play.disabled = false; play.textContent = "Playback failed: press to try again"; };
+    au.play().catch(() => au.onerror());
+  };
+  if (r.played) play.textContent = "Played";
+  // the reply, facts and names highlighted and numbered
+  const tx = document.createElement("div"); tx.className = "text";
+  for (const s of c.segments) {
+    if (s.kind === "plain") { tx.appendChild(document.createTextNode(s.t)); continue; }
+    const m = document.createElement("mark"); m.className = s.kind; m.appendChild(document.createTextNode(s.t));
+    const sup = document.createElement("sup"); sup.textContent = (s.kind === "name" ? "N" : "") + s.n; m.appendChild(sup); tx.appendChild(m);
+  }
+  form.appendChild(tx);
+  const next = document.createElement("button"); next.className = "btn"; next.textContent = "Next";
+  const upd = () => { next.disabled = !complete(c, r); };
+  for (let n = 1; n <= c.facts; n++) {
+    const row = document.createElement("div"); row.className = "row";
+    const lab = document.createElement("label"); lab.textContent = "Words you heard for " + n;
+    const inp = document.createElement("input"); inp.type = "text"; inp.className = "grow"; inp.value = r.facts[n] || "";
+    inp.setAttribute("aria-label", "Words you heard for " + n);
+    inp.oninput = () => { r.facts[n] = inp.value; save(); upd(); };
+    row.append(lab, inp); form.appendChild(row);
+  }
+  for (const m of c.names) {
+    const row = document.createElement("div"); row.className = "row";
+    const lab = document.createElement("span"); lab.textContent = "Name N" + m.n + ": did the reply say it the same way as the reference?";
+    const ref = document.createElement("button"); ref.className = "btn ghost"; ref.textContent = "Play reference";
+    ref.onclick = () => { r.name_plays[m.n] = (r.name_plays[m.n] || 0) + 1; save(); new Audio(m.audio).play(); };
+    form.appendChild(row); row.append(lab, ref, yn(v => { r.names[m.n] = v; save(); upd(); }, r.names[m.n], "Same", "Different"));
+  }
+  for (const [k, t, b] of DATA.questions) {
+    const row = document.createElement("div"); row.className = "row";
+    const lab = document.createElement("span"); lab.style.flex = "1 1 100%"; lab.innerHTML = "<b></b> ";
+    lab.firstChild.textContent = t + ":"; lab.appendChild(document.createTextNode(b));
+    row.append(lab, yn(v => { r.q[k] = v; save(); upd(); }, r.q[k], "Yes", "No")); form.appendChild(row);
+  }
+  next.onclick = () => { r.done = true; save(); show(); window.scrollTo(0, 0); };
+  form.appendChild(next); upd();
+  st.appendChild(card);
+}
+function yn(set, val, yes, no){
+  const g = document.createElement("div"); g.className = "yn";
+  const b = [[yes, true, "y"], [no, false, "n"]].map(([t, v, cls]) => {
+    const e = document.createElement("button"); e.textContent = t; e.className = cls; g.appendChild(e);
+    e.onclick = () => { set(v); b.forEach(x => x[0].classList.toggle("on", x[1] === v)); };
+    e.classList.toggle("on", val === v); return [e, v];
+  });
+  return g;
+}
+
+$("who").value = S.who; $("native").value = S.native;
+$("who").oninput = () => { S.who = $("who").value.trim(); save(); };
+$("native").oninput = () => { S.native = $("native").value.trim(); save(); };
+function begin(){ $("intro").hidden = true; $("stage").hidden = false; show(); }
+$("start").onclick = () => {
+  if (!S.who || !S.native) { alert("Enter your name and native language(s) first."); return; }
+  S.started = true; save(); begin();
+};
+if (S.started) begin(); else progress();
+
+$("dl").onclick = () => {
+  if (!S.who) { alert("Enter your name first."); return; }
+  const left = DATA.clips.filter(c => !rec(c).done).length;
+  if (left && !confirm(left + " clip(s) are not done. Download anyway?")) return;
+  const answers = DATA.clips.filter(c => rec(c).done).map(c => { const r = rec(c); return {
+    code: c.code, plays: r.plays, name_plays: r.name_plays, q1: r.q.q1, q2: r.q.q2, q3: r.q.q3,
+    facts: Object.keys(r.facts).map(n => ({n: Number(n), text: r.facts[n]})).sort((x, y) => x.n - y.n),
+    names: Object.keys(r.names).map(n => ({n: Number(n), same: r.names[n]})).sort((x, y) => x.n - y.n)}; });
+  const body = JSON.stringify({test: "endterm_listening", listener: DATA.listener, version: DATA.version, pair: DATA.pair,
+    name: S.who, native: S.native, exported_at: new Date().toISOString(), answers}, null, 1);
+  const u = URL.createObjectURL(new Blob([body], {type: "application/json"})), l = document.createElement("a");
+  l.href = u; l.download = "elt_" + DATA.listener + "_" + S.who.replace(/[^A-Za-z0-9._-]+/g, "_") + ".json";
+  document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
+</script>
+</body>
+</html>

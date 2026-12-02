@@ -1,0 +1,27 @@
+# Pinned dependencies of the final system. Each part has its own environment(s); they pin different versions on
+# purpose (for example torch and transformers), so they are never installed together. Use one environment per line:
+#
+#   Part 1 pipeline, Python 3.13 ............ pip install -r part1/requirements.txt
+#        (torch 2.11.0 / torchaudio 2.11.0, CUDA 12.8 build, first: part1/README.md "Installation")
+#   Part 1 romanization re-labelling only ... pip install -r part1/requirements-vllm.txt   (separate environment)
+#   Part 4 naturalness, speaker similarity, scoring, Python 3.14
+#                                         ... pip install -r part4/requirements.txt
+#                                             pip install --no-deps torchaudio==2.11.1   (part4/README.md 1.1)
+#                                             pip install --no-deps --target data/speaker_similarity/pylibs speechbrain==1.1.2 \
+#                                                 HyperPyYAML==1.2.3 ruamel.yaml==0.18.17 ruamel.yaml.clib==0.2.15   (from part4/; README 1.2)
+#        (cd part4 && bash jobs/setup_envs.sh builds both Part 4 environments with these steps)
+#   Part 4 pronunciation and its baselines, Python 3.11
+#                                         ... pip install -r part4/pronunciation/requirements.txt
+#   Part 4 E52 supplementary scorer (optional) ... part4/requirements-naturalness-aux.txt
+#   Part 2 main (inference steps 1, 2, 4-6; training; evaluation), Python 3.13
+#                                         ... pip install -r part2/requirements.txt
+#        (torch 2.11.0 / torchaudio 2.11.0 from the CUDA 12.8 index first: part2/README.md "Environments")
+#   Part 2 DeepFilterNet (step 0, enrollment denoising), Python 3.10
+#                                         ... pip install -r part2/requirements-denoise.txt
+#   Part 2 Seed-VC (step 3, voice conversion), Python 3.13
+#                                         ... pip install -r part2/requirements-seedvc.txt
+#        (cd part2 && bash scripts/setup_envs.sh builds all three)
+#   Part 3 frontend, benchmark and generation, Python 3.13
+#                                         ... pip install -r part3/requirements/part3-eval.txt && pip install -e "part3[dev]"
+#   Part 3 baseline server (vLLM, Sarvam-M), Python 3.10 ... pip install -r part3/requirements/part3-vllm.txt   (separate environment)
+#   Part 3 tagger training (optional), Python 3.13 ... pip install -r part3/requirements/part3-train.txt

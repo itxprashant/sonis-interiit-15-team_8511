@@ -1,0 +1,21 @@
+{
+  "eligible_below_20db": 908,
+  "sample_size": 300,
+  "seed": 42,
+  "with_denoise": {
+    "wer": 0.35155068078668683,
+    "cer": 0.13143104193687852
+  },
+  "without_denoise": {
+    "wer": 0.3426626323751891,
+    "cer": 0.1259403372243839
+  },
+  "wer_gain_denoise_pp": -0.8888048411497707,
+  "cer_gain_denoise_pp": -0.5490704712494604,
+  "clip_word_error_outcomes": {
+    "tied": 209,
+    "denoise_better": 32,
+    "no_denoise_better": 59
+  },
+  "changed_audio_sha256": 300
+}

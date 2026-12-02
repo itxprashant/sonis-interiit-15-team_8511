@@ -1,0 +1,126 @@
+# Part 2 freeze record: the Part 2 section of the team freeze.txt at the repository root (written by part2/tools/freeze_hashes.py; file paths are relative to part2/, commands run from the repository root).
+# Shipped weights (large/weights): final: OmniVoice LoRA a_gop checkpoint 30000, Seed-VC b_ws_cbt ema-8000; voice-gain baseline: OmniVoice LoRA a_vg checkpoint 30000, Seed-VC b_ws_vg ema-8000; a GOP recogniser per system.
+# SHA-256 everywhere; a digest = SHA-256 of the sorted "path<TAB>sha256" lines of its files (every file: freeze_part2_files.tsv).
+
+code:
+  commit: the commit named at the top of ../freeze.txt (part2/ has no history of its own)
+  content digest of the Part 2 source folder (521 files: what git tracks in part2/, without this record and freeze_part2_files.tsv): e59eb6095d2e9bc8cd29c84be70c7f5083dff338cf1da872522cd861aa973c2a
+
+trained weights (large/weights, both systems, each with the GOP recogniser used in its training; hashed 2026-12-02 06:40 UTC):
+  large/weights/gop_recognizer/model.pt   3b403f2407dd6558dd767fd05d22882ace13baf5a1247c0016a1024d7325a3ac   56036034
+  large/weights/gop_recognizer/vocab.json   dd679601c081736d0467227d69d5ad1903361cc02f98acef0752da29ac49e2d2   909
+  large/weights/omnivoice_lora/adapter/adapter_config.json   2e1bf0b3b986e5429efffeb47f7a6ae59a8332f93d12af3a48156dcefc076f7c   1230
+  large/weights/omnivoice_lora/adapter/adapter_model.safetensors   e8ab681ea43b7fbe0326b1aaab3515ecb4d37e2de4dbc2f9752a35721dc5f943   80790104
+  large/weights/omnivoice_lora/prompts/prompts.json   2c6180d374a75c65928e1350a47947e974ac8ecc788a48d31f04af1829d51c7d   158
+  large/weights/omnivoice_lora/prompts/prompts.pt   6950233264401d4c681714521ff692cc4cd8cfa774fd8069f3e90e59a3eef861   14681705
+  large/weights/seedvc/config.yml   70a4260dbaaebe71bc142eabb02d230e808ae9f860febdfe58f026e385f706da   1851
+  large/weights/seedvc/ema-8000.pth   76f1600788052e8cec4b902c3c895074ad121f2833ca186e9668975ee09c380c   412343663
+  large/weights/voice_gain_baseline/gop_recognizer/model.pt   5ff922ae019acd1cf6638b7a89b109903fb97d8b42af61b09b004697dc6d4981   56034498
+  large/weights/voice_gain_baseline/gop_recognizer/vocab.json   9813133ac645d2ca536bf7cb85945123d06d9d0de142005d33b5aa3b25013d97   902
+  large/weights/voice_gain_baseline/omnivoice_lora/adapter/adapter_config.json   1a741992a02a9b738f37e418d5411da346d24cdd572cdbae3fca9ffcfe38840b   1230
+  large/weights/voice_gain_baseline/omnivoice_lora/adapter/adapter_model.safetensors   d28d161a0729ad47e148cf911ef3ad559ce9ea53f6ca9109bff171e81994a11d   80790104
+  large/weights/voice_gain_baseline/omnivoice_lora/prompts/prompts.json   2c6180d374a75c65928e1350a47947e974ac8ecc788a48d31f04af1829d51c7d   158
+  large/weights/voice_gain_baseline/omnivoice_lora/prompts/prompts.pt   c31bb42c38cf20db28ce6f8fcbee8d137d95bca636609cf9800f2740fa56b884   14681705
+  large/weights/voice_gain_baseline/seedvc/config.yml   70a4260dbaaebe71bc142eabb02d230e808ae9f860febdfe58f026e385f706da   1851
+  large/weights/voice_gain_baseline/seedvc/ema-8000.pth   b7a33dc50fc564cd7f2238f53f8666836e44352cfc72c6e1180f4a1d8116f4ee   412343663
+
+donor bank of the final system (large/bank):
+  large/bank/bank.parquet   7d9edfc1d4579bb4fa239a73e74bb117b7fafa742b9b110854fcad21c1f4a87e   738053
+  large/bank/emb_ecapa.npy   b9865a149c7105c7a2c03913949d1db720d1e5f648470fba3c82df7b90e6ad1e   2715776
+  large/bank/means.json   af7e1e8442d301aa1fb5af771ce6320ee86b48efa18707c0d87b50382d540e4a   17218
+  large/bank/clips_manifest.csv   c955f61a246695409a11c1c33f88a2064b8425b55ae262b6b0a66a536015abcb   1610172
+  large/bank/clips/ (8605 files, 2301268416 bytes)   digest 29fb31006d380cb84404ea5a689029de9400e0e94d9122a7dd16b6ec17893ef0
+  large/bank/raw/ (4889 files, 2055411402 bytes)   digest cef5b4eeecdd6acdc0738ec7c702ba96a3d2799e27457063b1c729590180c77d
+
+donor bank of the voice-gain baseline (large/bank_voice_gain_baseline):
+  large/bank_voice_gain_baseline/bank.parquet   8d393e71bdb5d2b9d3bc1a0efafde8b06b248ed1924536d1d0bf939c12056780   664355
+  large/bank_voice_gain_baseline/emb_ecapa.npy   59e55a5f8ee16e07d2d4566610d299d1595e5caca807a050f7700f3b2cc976b0   2715776
+  large/bank_voice_gain_baseline/means.json   748d454e685965b8ac5f60f5752ce337026cb3b295ce30c8b15b6c27d27c35de   17202
+  large/bank_voice_gain_baseline/clips_manifest.csv   ff0e0c96b67e881ed1da2c6245c0494332f828ac3dc47e518ea0d5df32c5b11c   1572989
+  large/bank_voice_gain_baseline/clips/ (8417 files, 2282893786 bytes)   digest 89b2aa11c14b73324f2680c33d2d5dea8fb44afd1b76aa520ce9ec46989ebd33
+  large/bank_voice_gain_baseline/raw/ (3536 files, 1458485124 bytes)   digest 2c34b825c6f9b1d96f07c1cf2274c490c12ee80e182f1468c12179aa4c3fb7ce
+  every large/ file is also listed with its SHA-256 and S3 object version in large_files.tsv
+
+public checkpoints (pinned revisions from include/config.py; file SHA-256, bytes):
+  k2-fsa/OmniVoice @ c5fdb5ccb189668d56333f77ba2629f4cd7535f4 (CC-BY-NC (weights), Apache-2.0 (code); audio_tokenizer/ (Higgs audio tokenizer): Boson Higgs Audio 2 Community License (NOTICE)) -> models/omnivoice: final step 5 base + zero_shot baseline (incl. audio_tokenizer/)
+    digest 9b66a6a243f45ebac96f7473a6c1020c4375828c85a7642a954ee4574cddfc0f (8 files)
+    eefb20806f7104e77c9a5277c9df0f9bb8826b08eb1d4e8ab2b9829b6ef9fac1         2531  models/omnivoice/audio_tokenizer/config.json
+    fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d    805665628  models/omnivoice/audio_tokenizer/model.safetensors
+    ae61eea88558608ee2fa86d2aec9fce8d99a5ff75d09cb7651ccce21ae1d9084          206  models/omnivoice/audio_tokenizer/preprocessor_config.json
+    5e359117e13b420c5e0c925d4aba650d624767131f1d1746928f8b850d5dc372         2238  models/omnivoice/config.json
+    730839316de585f4c8298ec0e1712efc10fb19c6fa4e36eb741cb8d51ebcf6aa   2450344112  models/omnivoice/model.safetensors
+    408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1     11423986  models/omnivoice/tokenizer.json
+    49f78845596a82bf15c83673794bdf9f76f812b11f60ab6a2239d9be65b00676          533  models/omnivoice/tokenizer_config.json
+  bodhan-ai/indic-transcribe-flex @ ecba9bac9013c0340fe814b336897ee51ed80be9 (Indic Open Model License v1.0) -> models/indic-transcribe-flex: final step 4 + zero_shot baseline: automatic enrollment transcript (hi, ta)
+    digest 8ef236d6d9e091d65a7eb6fbc3683ec5d918b262909c975e49fda8714f8b196c (16 files)
+    0c4a21e4b492c8351bc7c2a5f134e9afab4ff88e0933b41cd90a4ddbbc8e02e7          923  models/indic-transcribe-flex/config.json
+    c4f8a41e1aaa29582d74bd8ad959ebca2ed5fd16e5081fa203624c65fcbb5ef0          175  models/indic-transcribe-flex/generation_config.json
+    e6c329b0ded99e0ac61496db30b1a813f130f75eb68f494206e07562ad19569f   4890451120  models/indic-transcribe-flex/model.safetensors
+    7a1ab1b57c723512d10313953b327449e124c3f9be9273c6ee1bdf219576cf3c         1552  models/indic-transcribe-flex/tokenizer_config.json
+  openai/whisper-large-v3 @ 06f233fe06e710322aca913c1bc4249a0d71fce1 (Apache-2.0) -> models/whisper-large-v3: final steps 4 and 6 (word timestamps, en enrollment transcript) + zero_shot baseline (en enrollment transcript); PS CER tool; download record on disk: 06f233fe06e710322aca913c1bc4249a0d71fce1
+    digest 86819cab04a8c3a8034e5bd90df74d2efce2fb5df24bbcda78dc93411d1e72ea (13 files)
+    ad0e8d1e46f4d01f7861a21509e5d0f977d6cc1f367a370603c92541d819807b         1272  models/whisper-large-v3/config.json
+    fbdfa70135de9b1d31553393f14e80aaeb1936ea36576b2ba864055943c09d23         3903  models/whisper-large-v3/generation_config.json
+    a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95   3087130976  models/whisper-large-v3/model.safetensors
+    7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711          340  models/whisper-large-v3/preprocessor_config.json
+    6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca      2480617  models/whisper-large-v3/tokenizer.json
+    844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389       282843  models/whisper-large-v3/tokenizer_config.json
+  speechbrain/spkrec-ecapa-voxceleb @ 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286 (Apache-2.0) -> models/spkrec-ecapa-voxceleb: final step 2 (donor retrieval); download record on disk: 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
+    digest 9d5200ae11be9b8ebce1c5b2b669caccbd00683074d97304598c8292b8de45d5 (8 files)
+    fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535      5534328  models/spkrec-ecapa-voxceleb/classifier.ckpt
+    15ff7afad09adec0936c31493a7397c13f855914f4579a8393fe82649778a664           51  models/spkrec-ecapa-voxceleb/config.json
+    0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2     83316686  models/spkrec-ecapa-voxceleb/embedding_model.ckpt
+    6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41         1919  models/spkrec-ecapa-voxceleb/hyperparams.yaml
+  Plachta/Seed-VC @ 257283f9f41585055e8f858fba4fd044e5caed6e (GPL-3.0) -> models/seed-vc: final step 3 base checkpoint (se_db.pt: Seed-VC training only)
+    digest b284c55f161773cfaef01e173f776abf8879bd7c527f8a524d12e984d5ec9605 (2 files)
+    8ec8841b20bb46df9f7e8e570a6946a4b87b940133c7f0e778487ff33841f720    440312082  models/seed-vc/DiT_seed_v2_uvit_whisper_small_wavenet_bigvgan_pruned.pth
+    a76e1ad4fac609cfa1a5198bf789427c5e7822d656fab1ffed6cd80fc0d381b7    102405286  models/seed-vc/se_db.pt
+  openai/whisper-small @ 973afd24965f72e36ca33b3055d56a652f456b4d (Apache-2.0) -> models/whisper-small: final step 3 content encoder
+    digest c1a50a2d7621f63ed3b8a1401dcdd7c173a7059cfba0105732ce6ddf2bb06498 (11 files)
+    1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b    966995080  models/whisper-small/model.safetensors
+    e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4         1967  models/whisper-small/config.json
+    71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53         3868  models/whisper-small/generation_config.json
+    9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666       184990  models/whisper-small/preprocessor_config.json
+    27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566      2480466  models/whisper-small/tokenizer.json
+    2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce       282683  models/whisper-small/tokenizer_config.json
+  funasr/campplus @ e4b6ede7ce16997aff4ae69fbca1f0175e2afede (Apache-2.0) -> models/campplus: final step 3 style encoder
+    digest 0ef2ef84a3e061d05d17b6797ebdd64af0c70fde7d70f1c94caaa03cf60a8498 (1 files)
+    3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8     28036335  models/campplus/campplus_cn_common.bin
+  nvidia/bigvgan_v2_22khz_80band_256x @ 633ff708ed5b74903e86ff1298cf4a98e921c513 (MIT) -> models/bigvgan-v2-22khz-80band-256x: final step 3 vocoder
+    digest 22ac46c86361f10df16fa17006b97f6a50c789b079e6ea5c79768ad703070184 (2 files)
+    e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced    449228171  models/bigvgan-v2-22khz-80band-256x/bigvgan_generator.pt
+    88a1f47acf747db0b21e97a389d838566147f7a5464583ff5c8d819d870f03ee         1405  models/bigvgan-v2-22khz-80band-256x/config.json
+  microsoft/wavlm-base-plus-sv @ feb593a6c23c1cc3d9510425c29b0a14d2b07b1e (CC-BY-SA-3.0 (microsoft/UniSpeech LICENSE, linked from the model card)) -> models/wavlm-base-plus-sv: PS speaker-similarity tool (scoring); download record on disk: feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+    digest 37b283e2929112765a759bb9204d340ef8329f88cf8f811db03bef339f2bb39b (3 files)
+    c6ac8c0ce55b18d4612677931036fe5ce78093e87361c552a173f00a0bb07514        58639  models/wavlm-base-plus-sv/config.json
+    99272fe8ccfab114b68b478681ea47ee3a1ce62bb788cb92dd6e4f69fb1f1da2          215  models/wavlm-base-plus-sv/preprocessor_config.json
+    e906bce2fa42fb497a1d1a9ecf81548adb7e03b12a5644e32d2f42f0d6500fad    404547053  models/wavlm-base-plus-sv/pytorch_model.bin
+  DeepFilterNet3 (deepfilternet 0.5.6, DeepFilterNet3; fetched by the package, pinned by hash): step 0 enrollment denoising
+    23b92884f63ccf54bb026014604625ab231657b6480df65db4095c4c171e6003      8714073  DeepFilterNet3/checkpoints/model_120.ckpt.best  (= config.py)
+    415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290         2067  DeepFilterNet3/config.ini  (= config.py)
+  Silero VAD 5.1.2 (pip package silero-vad==5.1.2; load_silero_vad() loads silero_vad.jit): step 6 smooth join
+    85c48e1f0ecb604e5d2a268f3ccfb912d4f7e935acdc86af5a3fc5b0aea7b29a      2269612  silero_vad/data/silero_vad.jit
+    2623a2953f6ff3d2c1e61740c6cdb7168133479b267dfef114a4a3cc5bdd788f      2327524  silero_vad/data/silero_vad.onnx
+    1e0b195ad4806595ef4466f419d16fca7e4afcfc6669b8c0b5f76ea87547c769      1280395  silero_vad/data/silero_vad_half.onnx
+  Seed-VC code https://github.com/Plachtaa/seed-vc @ 51383efd921027683c89e5348211d93ff12ac2a8 (config.py); checked-out HEAD 51383efd921027683c89e5348211d93ff12ac2a8
+  OmniVoice package 0.2.1; every other package pinned in requirements*.txt
+
+other public models of include/config.py (training / evaluation only, not loaded by either scored system):
+  bodhan-ai/indic-transcribe-core @ e083ab7dfeeddcb5c0b4a2d7df53f53e7b0f1537 (Indic Open Model License v1.0)
+  myshell-ai/OpenVoiceV2 @ f36e7edfe1684461a8343844af60babc2efbb727 (MIT)
+  sarulab-speech/UTMOSv2 @ 506474f2b33dc77c234d668cc419be1861899cad (MIT)
+  facebook/wav2vec2-base @ 0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8 (Apache-2.0)
+
+generation commands and seeds (run from the repository root, the folder that holds part1/ ... part4/; relative paths resolve against it; one output per input, no selection; existing outputs are never regenerated):
+  inputs (CPU): bash part2/scripts/prepare_inputs.sh --inputs <released>/part2 --own-team 8511 --out scratch/part2/items.csv --report scratch/part2/prepare_report.json
+    items.csv: key, enrollment, enroll_lang, text, lang [, out]; one item per pooled speaker x reference sentence of every other team (our own speakers are left out: PS "every pooled speaker except your own"); key = the pooled item id team_id/item_id; no transcript, no gender: the system transcribes the enrollment itself
+  final (ours): bash part2/scripts/run_inference.sh --batch scratch/part2/items.csv --out-dir outputs/part2/final --system final [--part J --parts N]
+    seed: P2_SEED=42 (seed_everything); item seed seed_for(key) = int(sha1("42|key")[:8], 16), chunk i uses seed_for(key) + i (generation and room tone); seed_everything(seed) before each Seed-VC conversion; cuDNN determinism flags off
+    settings (include/config.py): OmniVoice 32 steps, denoise token True, adapter blend-back 0.75; Seed-VC 30 steps, CFG 0.7; prompt parts <= 7.5 s
+  zero_shot (the PS Part 2 baseline, k2-fsa/OmniVoice above, nothing trained): base OmniVoice cloning the ORIGINAL enrollment; voice-prompt text = the automatic transcript of that enrollment (src/inference/transcript.py: indic-transcribe-flex for hi / ta, whisper-large-v3 for en; never an input); 32 steps, denoise token True; one generation per item
+    command: bash part2/scripts/run_baseline.sh --batch scratch/part2/items.csv --out-dir outputs/part2/zero_shot [--part J --parts N] (= python -m src.inference.baseline_cli; the same items.csv as final)
+    seed: P2_SEED=42 (seed_everything); torch.manual_seed(seed_for(key)) before each item
+  completeness (CPU), for S in final and zero_shot: bash part2/scripts/check_outputs.sh --batch scratch/part2/items.csv --out-dir outputs/part2/$S --manifest scratch/part2/manifest_$S.csv (every item exactly one readable, non-silent 24 kHz 16-bit mono WAV)
+  Part 1 voice (30 held-out Bhojpuri sentences in the voice of the part1_speaker): bash part2/scripts/prepare_part1_voice.sh --sentences <released pooled Part 1 held-out sentences> --speakers <released>/part2 --seed <released seed> --own-team 8511 --out scratch/part1_voice/items.csv --report scratch/part1_voice/report.json (PS Appendix A part1_sentences, m = 30, our own sentences included, and part1_speaker, m = 1), then for SYS in final and voice_gain_baseline: bash part2/scripts/run_inference.sh --batch scratch/part1_voice/items.csv --out-dir outputs/part1/voice/$SYS --system $SYS [--part J --parts N] and bash part2/scripts/check_outputs.sh --batch scratch/part1_voice/items.csv --out-dir outputs/part1/voice/$SYS (lang = bho, the same seeds); voice_gain_baseline = the voice-gain baseline: Bhojpuri training data from the Part 1 baseline manifest
+  PS scoring of the locked outputs (after the answers are released), E="bash part2/scripts/run_evaluation.sh ps_score": $E items --items scratch/part2/items.csv --answers <released answers> --out scratch/part2/ps/items_ps.csv; $E measure --items scratch/part2/ps/items_ps.csv --out scratch/part2/ps --system final=outputs/part2/final --system zero_shot=outputs/part2/zero_shot [--part J --parts N]; $E aggregate --items scratch/part2/ps/items_ps.csv --out scratch/part2/ps --seed <released seed>
+

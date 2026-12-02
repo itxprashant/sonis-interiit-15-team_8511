@@ -1,0 +1,25 @@
+digraph renderer {
+  rankdir=LR; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f6fb", color="#5b6b8c", fontname="Helvetica", fontsize=10, margin="0.12,0.05"];
+  edge [color="#5b6b8c", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+  subgraph cluster_book { label="Rule book  rules/  (Starlark)"; fontname="Helvetica-Bold"; fontsize=10; style=rounded; color="#3c7a4a";
+    idx [label="index.star\nlanguages(en, hi, ta, te)"];
+    common [label="common/<CLASS>.star\nklass(...): grammar root + chain\nrule(...), slot(...), table_lexicon(...)"];
+    lang [label="<code>/language.star, *.star\nlexicon(...), terms, policies\nreader(..., cases=[case(when, let, say)])"];
+    fns [label="<code>/functions.py\nnumerals(...): verbaliser module"];
+  }
+  cache [label="compiled once\nbook_<hash>.json", shape=cylinder, fillcolor="#ffffff"];
+  subgraph cluster_eng { label="Engine (no word of any language)"; fontname="Helvetica-Bold"; fontsize=10; style=rounded; color="#5b6b8c";
+    spansn [label="spans.py\nBIO labels -> spans"];
+    gram [label="grammar.py\nparse span with the class root\n(slots, lexicons, every parse kept)"];
+    values [label="values.py\nvalue builders\namount, time, date, range ..."];
+    eng [label="engine.py + expr.py\nreader cases, safe expressions,\ncontext: prev/next words, attr"];
+    rend [label="render.py\nchain links, composition,\nsweep, tidy hooks"];
+  }
+  lib [label="frontend/common/reading\nverbalisers (number words), tables,\ntokens, per-tag helpers", fillcolor="#fdf0e2", color="#b5793a"];
+  data [label="frontend/data/*.tsv\nevery lookup table", shape=folder, fillcolor="#fffaf0", color="#b5793a"];
+  idx -> cache; common -> cache; lang -> cache; fns -> cache;
+  cache -> gram; cache -> eng;
+  spansn -> rend; rend -> gram -> values -> eng -> rend;
+  lib -> eng; data -> lib; data -> gram [style=dashed, label=" table lexicons"];
+}

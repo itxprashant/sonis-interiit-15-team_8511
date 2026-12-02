@@ -1,0 +1,188 @@
+%----------------------------------------------------------------------------------------------------------------------
+\section{The spelling ranker}\label{sec:spell}
+
+The name reader and the meaning ranker sit next to a third piece that decides pronunciation: how a plain Hindi or Tamil word typed in
+Latin letters is spelled. \say{main} can be \hi{मैं} or \hi{में}; \say{naan} can be \hi{नान} or a mistaken \hi{नां}. A TTS voice says
+what is spelled, so the spelling is the pronunciation. Code: \path{frontend/common/xlit_rerank.py} (the \code{Transliterator}),
+\path{frontend/common/indicxlit.py}, \path{frontend/common/spell_head.py}; training code in \path{spelling_ranker/}.
+
+\subsection{Which words reach it}
+
+A word is spelled here when the tagger labels it with the reply's own language (\code{HI} in a Hindi-English reply, \code{TA} in a
+Tamil-English one) and its core is Latin letters (an apostrophe inside is allowed; edge punctuation is stripped). Then:
+
+\begin{enumerate}
+\item \code{function_words.tsv} first: an unambiguous chat word (ji, ke, pe, hai) gets its fixed spelling and is never ranked.
+  Ambiguous ones (main, me) are left to the ranker.
+\item IndicXlit (AI4Bharat's en$\to$Indic model, 11M parameters, beam 8) gives up to 8 candidates with their log-scores.
+\item A word with one candidate is taken as is; otherwise the chosen mode picks.
+\end{enumerate}
+
+Names never reach this ranker: the name reader uses IndicXlit's first choice for a piece it has no table row for. So head against
+rerank cannot change a name, which is why both give identical name scores.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\code{RIME_XLIT} values (\code{frontend/settings.py}).}
+\label{tab:xlit-modes}
+\begin{tabularx}{\linewidth}{@{}p{22mm}Xp{40mm}@{}}
+\toprule
+Value & How a word's spelling is picked & Loads \\
+\midrule
+\code{rerank} (default) & IndicXlit top 8, each scored $\text{xlit}(c) + 0.2 \cdot \text{PLL}(c)$ with frozen MuRIL-base & IndicXlit + MuRIL-base masked LM (fp16) \\
+\code{head} (opt-in) & IndicXlit top 8, each scored by a trained head on a LoRA view of MuRIL-large & IndicXlit + adapter \code{spell_rawL} (\code{SPELL_HEAD}) on the shared MuRIL-large \\
+\code{top1} & IndicXlit's first choice & IndicXlit \\
+\code{none} & nothing transliterated: words and names stay in Latin letters & nothing \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{rerank: a masked-LM score, no training}
+
+For each candidate $c$, put $c$ in the word's place in the reply (other Latin words at IndicXlit's first choice) and sum, over $c$'s
+subwords, the log-probability MuRIL-base gives each subword when only that subword is masked (pseudo-log-likelihood, Salazar et al.
+2020). The score is $\text{xlit}(c) + \lambda\,\text{PLL}(c)$ with $\lambda = 0.2$, chosen on Dakshina. On 400 Dakshina sentences per
+language (2 Dec), the rerank reads 80.1\% (Hindi) and 81.2\% (Tamil) of words exactly against 73.4 and 70.3 for IndicXlit alone, at about
+12 ms per sentence. MuRIL-large as the masked LM is worse (76.4 / 76.3, 24 ms), so the rerank stays on MuRIL-base.
+
+\subsection{head: a trained spelling ranker}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, every node/.style={font=\footnotesize}]
+\node[data, text width=110mm] (in) {one row per candidate (8 per word, all words of the reply in one batch of up to 256 rows):\\
+\code{[CLS]} left context (24 words) \textbf{candidate} right context (24 words) \code{[SEP]} the typed word \code{[SEP]}};
+\node[model, below=of in, text width=110mm] (enc) {shared frozen MuRIL-large (24 layers) + LoRA on query and value of every layer\\(rank 16, $\alpha$ 32, dropout 0.05), held in a private view: the tagger's weights are untouched};
+\node[proc, below=of enc, text width=110mm] (h) {score $= w \cdot \text{mean}(\text{candidate's hidden states}) + b + a \cdot \text{xlit}(c)$;\quad pick = arg max};
+\draw[arr] (in) -- (enc); \draw[arr] (enc) -- (h);
+\end{tikzpicture}
+\caption{The spelling head (\code{RIME_XLIT=head}). IndicXlit's own score enters with a learned weight $a$, so the head can lean on
+IndicXlit where it is sure. One batched encoder pass per reply replaces the rerank's several masked passes per candidate.}
+\label{fig:head}
+\end{figure}
+
+\paragraph{Training data} (\path{spelling_ranker/README.md} \S2). Take native-script sentences, replace each word by a romanised
+spelling a person typed for it, and ask the model to recover the native word from IndicXlit's candidates in context.
+
+\begin{enumerate}
+\item \textbf{Sentences.} Hindi and Tamil text from the tagging pool (CuCom, MASSIVE, Comi-Lingua, Naamapadam, PHINC, Sangraha,
+  CivicDex; no \code{claude_synth} rows), plus OPUS-100, Samanantar, IndicInstruct chats (Hindi), IndicSentiment reviews and Sangraha
+  verified web text. 3 to 60 words, mostly native; any sentence also in the Dakshina test set removed.
+\item \textbf{Romanisation.} One sampled Latin spelling per native word from human spellings: Dakshina lexicons (weight 3 times the
+  attestation count) and Aksharantar training pairs. 92\% of Hindi and 85\% of Tamil words got one; the rest stay native.
+\item \textbf{Decisions.} IndicXlit top 8 for every typed word, with the context the frontend would see (function words in table form,
+  other Latin words at IndicXlit's first choice). A decision is kept only if the written spelling is among the 8. "Hard" decisions
+  (IndicXlit's first choice wrong) are kept up to 70\% of the cap; easy ones fill the rest.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Set & Hindi & Tamil & Note \\
+\midrule
+train decisions & 241,375 (178,155 hard) & 262,488 (120,085 hard) & 503,863 in all \\
+dev decisions & 2,351 & 4,523 & sentences whose id hash ends in 0 \\
+agent test & 163 & & from 288 hand-written Hinglish agent replies \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Trainer} (\path{spelling_ranker/train/train.py}, job \path{spelling_ranker/jobs/ranker.sh}).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Encoder & public MuRIL-large, frozen (\code{spell_rawL}); earlier variants on the C8 and C8L tagger encoders and on V2 \\
+LoRA & rank 16, $\alpha$ 32, dropout 0.05, query and value of every attention layer (peft) \\
+Head & linear on the mean of the candidate's word pieces, plus the scalar $a$ on IndicXlit's score (initialised at 1) \\
+Loss & cross-entropy over the 8 candidates, target = the written spelling \\
+Optimiser & AdamW, lr 2e-4, weight decay 0.01, gradient clip 1.0, linear warm-up over 5\% then linear decay \\
+Steps & 20,000 steps of 32 decisions (256 encoder rows per step, about 1.3 epochs), bf16 autocast \\
+Evaluation & every 2,000 steps; adapter, head and config saved at each \\
+Seeds & the builders predate the repo's seed-4 rule (\code{random.seed} 7, 13, 11 and \code{Random(0)}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Ablation} (the first V2 adapter, which must not ship; 400 Hindi and 400 Tamil dev decisions, 163 agent decisions; \% right).
+
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Set & IndicXlit first & full & no xlit score & no sentence & neither & LoRA off & 2 words each side \\
+\midrule
+agent & 68.7 & 98.2 & 95.1 & 89.6 & 80.4 & 84.7 & 98.8 \\
+Hindi & 75.5 & 97.8 & 95.5 & 93.5 & 84.0 & 86.5 & 97.0 \\
+Tamil & 93.2 & 96.8 & 92.5 & 94.2 & 82.2 & 94.5 & 97.2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sentence context and the adapter carry the gain; two words of context on each side do about as well as the full window.
+
+\subsection{Results}\label{sec:spell-results}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.92\linewidth, height=58mm, bar width=11pt, ymin=60, ymax=103,
+  symbolic x coords={Hindi dev,Tamil dev,agent (Hindi)}, xtick=data, enlarge x limits=0.25,
+  ylabel={\% decisions right}, ylabel style={font=\small}, tick label style={font=\small},
+  legend style={font=\footnotesize, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none},
+  nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west}, ymajorgrids, grid style={gray!25},
+]
+\addplot[fill=gray!35] coordinates {(Hindi dev,75.97) (Tamil dev,91.24) (agent (Hindi),68.71)};
+\addplot[fill=blue!25] coordinates {(Hindi dev,92.09) (Tamil dev,96.55) (agent (Hindi),95.09)};
+\addplot[fill=orange!55] coordinates {(Hindi dev,98.30) (Tamil dev,98.45) (agent (Hindi),96.32)};
+\legend{IndicXlit first (top1), rerank (default), head (spell\_rawL)}
+\end{axis}
+\end{tikzpicture}
+\caption{Spelling dev sets (Hindi 2,351, Tamil 4,523 decisions; agent 163). Only decisions whose written spelling is in IndicXlit's top
+8 count, so 100 is reachable.}
+\label{fig:spell}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Variant & Encoder & Hindi dev & Tamil dev & agent \\
+\midrule
+IndicXlit first choice & & 75.97 & 91.24 & 68.71 \\
+rerank, $\lambda$ 0.2 (default) & frozen MuRIL-base & 92.09 & 96.55 & 95.09 \\
+V2 head (retired, Claude-written lineage) & V2 tagger, MuRIL-base & 97.49 & 97.30 & 98.16 \\
+C8 head & C8 tagger, MuRIL-base & 97.07 & 97.32 & 96.32 \\
+C8L head & C8L tagger, MuRIL-large & 97.70 & 98.01 & 97.55 \\
+\textbf{spell\_rawL head} (opt-in) & public MuRIL-large & \textbf{98.30} & \textbf{98.45} & 96.32 \\
+\quad same, on the shared-base view at run time & & 98.34 & 98.45 & 96.93 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{On the benchmark.} With the C8L tagger on validation (2 Dec 14:40), head and rerank give identical aggregates: names 91.3
+decode / 91.1 e2e, facts 97.1 / 96.9, others 90.5 / 90.1. The head spells 63 (decode) and 59 (e2e) of 1,187 replies differently and
+changes no reply score: the text scorer does not look at those plain words. On 150 clean replies the head against top1 changed 26
+(words like \hi{मैं}, \hi{के}, \hi{नौकरी}). Speed: about 29 ms per reply with the head against 21 with top1; the rerank's per-reply time
+was not measured on the same replies.
+
+\subsection{Pros, cons and the decision}
+
+\textbf{For the head.} 6 points better than the rerank on Hindi dev and 2 on Tamil; one batched pass per reply; no MuRIL-base in memory
+(it shares the MuRIL-large the tagger already uses when the tagger is the LoRA one; with C8L it opens the shared base once); the tagger's
+labels are unchanged with it loaded (0 of 150).
+
+\textbf{Against the head.} The benchmark cannot see the gain, so its effect on real replies is not measured. It is trained on sampled
+romanisations, not real chat typing, and the only agent-style test is 163 Hindi decisions (no Tamil). Its weights are a folder outside
+git that must match a base; a missing folder fails the build. The Tamil edge-punctuation handling exists only in the rerank path. Its
+training text includes IndicInstruct chats, which are partly model-written; which models wrote them should be checked against PS
+\S9 before it becomes the default.
+
+\textbf{Both.} Neither can pick a spelling outside IndicXlit's top 8, and both read the other words at IndicXlit's first choice, so a
+wrong neighbour can mislead them.
+
+\textbf{Decision (Member A, 2 Dec).} \code{rerank} stays the default; \code{head} stays opt-in. The dev numbers favour the head, but
+the validation text bench cannot separate the two, every benchmark number so far was measured with \code{rerank}, and the head's
+training pack holds model-written chat turns (PS \S9 open). A three-way check at 15:40 also ruled out MuRIL-large as the masked LM
+without an adapter: on the 126 validation replies where the arms differ, word precision against the reference spellings was 87.12
+(rerank, MuRIL-base), 87.77 (head) and 83.60 (rerank, MuRIL-large), and on the spelling dev sets the large masked LM scored 79.95 / 90.15
+(hi / ta) against 92.09 / 96.55 for MuRIL-base.

@@ -1,0 +1,9 @@
+Listen to this Bhojpuri recording and label its speech style. Bhojpuri is known dataset context; do not identify language or transcribe the words. Use the audio, not the topic or meaning of speech.
+
+Return one attribute:
+- speech_style: conversational_speech, read_speech, or unclear. Conversational includes spontaneous informal monologues and dialogue. Read means audible evidence of reading or reciting prepared text. Describing a scene, speaking clearly, or being alone is insufficient evidence of reading. If the distinction cannot be heard, choose unclear.
+
+Return only a JSON object with exactly this structure; no markdown:
+{"audio_caption":"one short description of speech delivery","speech_style":"conversational_speech|read_speech|unclear","confidence":{"speech_style":0.0},"evidence":{"speech_style":"brief audible cue"}}
+
+Use numeric confidence from 0 to 1. Keep all text concise.

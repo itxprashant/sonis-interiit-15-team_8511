@@ -1,0 +1,43 @@
+% Mid-term report.pdf (mid-term guidelines §1.1, §5): at most 6 pages.
+% Everything except the references counts toward the 6 pages. No appendix.
+% Anonymity (guidelines §3): never name the IIT; use the registered team code.
+% Layout copied from the ideaForge report: A4, two columns, Helvetica, 1.15 spacing (see preamble).
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\input{preamble}
+
+\usepackage[hidelinks]{hyperref}
+
+
+
+
+
+\newcommand{\teamid}{IIT XX}
+% Set \showtodosfalse to compile without TODO and review notes (page count as submitted).
+\newif\ifshowtodos \showtodostrue
+\ifshowtodos
+  \newcommand{\memberd}[1]{\textcolor{red}{[MD: #1]}}
+  \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+  \renewcommand{\TODO}[1]{\textbf{\color{red}[TODO: #1]}}
+\else
+  \newcommand{\memberd}[1]{}
+  \newcommand{\todo}[1]{}
+  \renewcommand{\TODO}[1]{}
+\fi
+
+\begin{document}
+% No title page: a compact heading across both columns on page 1.
+\twocolumn[{\centering{\Large\bfseries Mid-Term Report}\par\vspace{2pt}
+  {\normalsize Team \teamid, Inter IIT Tech Meet 15.0}\par\vspace{0.8em}}]
+\input{sections/1-overview}
+\input{sections/p1-bhojpuri}
+\input{sections/p2-cloning}
+\input{sections/p3-replies}
+\input{sections/p4-evaluator}
+\input{sections/8-choices-testsets}
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{references}
+}
+\end{document}

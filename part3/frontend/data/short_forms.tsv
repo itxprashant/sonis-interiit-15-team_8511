@@ -1,0 +1,294 @@
+# Short forms -> spoken words. Hand-written 2026-11-03, only forms that are almost never anything else; checked on the
+# Gemma-labelled real rows (python -m experiments.rule_audit.short_forms_audit). Senses that hang on the words around
+# (dr, st, dt, min, cc, sec, ...) are not here: the SHORT grammar's short_sense reader picks them (rules/en/language.star).
+# Loader: frontend/common/short_forms.py.
+#
+# columns: short <TAB> lang <TAB> expansion <TAB> when <TAB> kind <TAB> on
+#   short      lowercase, matched case-insensitively without edge punctuation. "re:<regex>" = a family of spellings;
+#              "cs:<form>" = matched case-sensitively (C/o care of, c/o complaining of). A key ending in "." needs the dot.
+#   lang       the token's spoken language from the tagger (en / hi / ta): yr is "yaar" only when tagged hi.
+#   expansion  the words to speak.
+#   when       always       every time
+#              cue_or_num   only before a digit or after an ID word (a/c, mob, roll, policy ...): "A/c no." -> number;
+#                           a dotted form also before "of" ("No. of seats")
+#              num_next     only before a digit (Art. 370, Vol 2, u/s 498A)
+#              num_prev     only after a number (100 hp)
+#              num_near     before or after a number (12 Nov, Nov 12)
+#   kind       abbr = a written abbreviation: a single dot after it mid-sentence is its own dot ("Govt. ne" -> "Government ne")
+#              chat = a chat spelling: punctuation after it is kept as written ("nhi. अरे" -> "nahi. अरे")
+#   on         the tagger guard. tag   = only when the tagger called the word a short form or a title (SHORT / TITLE):
+#                                        a tagged-plain "tab", "ref", "cod", "ext" is a word of its own (Hindi tab, cod fish)
+#              plain = also on a word the tagger left plain: a spelling that is no word in English, Hindi or Tamil, with
+#                      one meaning (govt, a/c, w.e.f.), the native dotted forms and the chat spellings (a chat row only in
+#                      its own language: "ur" tagged hi is aur, not your)
+#
+# ===== English: banking, documents, offices =====
+a/c	en	account	always	abbr	plain
+acct	en	account	always	abbr	plain
+accnt	en	account	always	abbr	plain
+acnt	en	account	always	abbr	plain
+amt	en	amount	always	abbr	plain
+avl	en	available	always	abbr	plain
+avbl	en	available	always	abbr	plain
+txn	en	transaction	always	abbr	plain
+txns	en	transactions	always	abbr	plain
+trxn	en	transaction	always	abbr	plain
+ref	en	reference	always	abbr	tag
+regd	en	registered	always	abbr	plain
+recd	en	received	always	abbr	plain
+rcvd	en	received	always	abbr	plain
+pymt	en	payment	always	abbr	plain
+chq	en	cheque	always	abbr	plain
+cust	en	customer	always	abbr	plain
+w.e.f.	en	with effect from	always	abbr	plain
+p.a.	en	per annum	always	abbr	plain
+t&c	en	terms and conditions	always	abbr	plain
+govt	en	government	always	abbr	plain
+dept	en	department	always	abbr	plain
+deptt	en	department	always	abbr	plain
+mgmt	en	management	always	abbr	plain
+mngmt	en	management	always	abbr	plain
+asst	en	assistant	always	abbr	plain
+pvt	en	private	always	abbr	plain
+ltd	en	limited	always	abbr	plain
+univ	en	university	always	abbr	plain
+natl	en	national	always	abbr	plain
+intl	en	international	always	abbr	plain
+docs	en	documents	always	abbr	tag
+reqd	en	required	always	abbr	plain
+appln	en	application	always	abbr	plain
+bldg	en	building	always	abbr	plain
+num	en	number	always	abbr	tag
+numbr	en	number	always	abbr	plain
+nmbr	en	number	always	abbr	plain
+no.	en	number	cue_or_num	abbr	plain
+no	en	number	cue_or_num	abbr	plain
+nos	en	numbers	cue_or_num	abbr	plain
+# ===== English: general =====
+approx	en	approximately	always	abbr	plain
+avg	en	average	always	abbr	plain
+qty	en	quantity	always	abbr	plain
+mnth	en	month	always	abbr	plain
+mnths	en	months	always	abbr	plain
+tmrw	en	tomorrow	always	abbr	plain
+yday	en	yesterday	always	abbr	plain
+bday	en	birthday	always	abbr	plain
+etc	en	et cetera	always	abbr	plain
+i.e.	en	that is	always	abbr	plain
+e.g.	en	for example	always	abbr	plain
+viz	en	namely	always	abbr	plain
+vs	en	versus	always	abbr	plain
+v/s	en	versus	always	abbr	plain
+w.r.t	en	with respect to	always	abbr	plain
+wrt	en	with respect to	always	abbr	plain
+abt	en	about	always	abbr	plain
+thru	en	through	always	abbr	plain
+lvl	en	level	always	abbr	plain
+clg	en	college	always	abbr	plain
+# ===== English: written short forms of forms, addresses, medicine, rail (read as the full word when tagged ABBREVIATION) =====
+# A dotted key ("min.", "dep.") needs the dot: the undotted spelling (SL, Min) stays unexpanded.
+addl	en	additional	always	abbr	plain
+arr.	en	arrival	always	abbr	tag
+bal.	en	balance	always	abbr	tag
+asap	en	as soon as possible	always	abbr	plain
+bps	en	basis points	always	abbr	tag
+cod	en	cash on delivery	always	abbr	tag
+cs:C/o	en	care of	always	abbr	plain
+cs:c/o	en	complaining of	always	abbr	tag
+d/o	en	daughter of	always	abbr	plain
+s/o	en	son of	always	abbr	plain
+cs:W/o	en	wife of	always	abbr	plain
+cs:w/o	en	without	always	abbr	plain
+h/o	en	history of	always	abbr	tag
+dep.	en	departure	always	abbr	tag
+distt	en	district	always	abbr	plain
+dy	en	deputy	always	abbr	tag
+dt.	en	dated	always	abbr	tag
+encl	en	enclosure	always	abbr	plain
+excl.	en	excluding	always	abbr	plain
+incl	en	including	always	abbr	plain
+ext	en	extension	always	abbr	tag
+extn	en	extension	always	abbr	plain
+f/u	en	follow up	always	abbr	plain
+fy	en	financial year	always	abbr	tag
+h.no	en	house number	always	abbr	plain
+hb	en	haemoglobin	always	abbr	tag
+rx	en	prescription	always	abbr	tag
+tab	en	tablet	always	abbr	tag
+tabs	en	tablets	always	abbr	tag
+syp	en	syrup	always	abbr	plain
+inj	en	injection	always	abbr	plain
+cap.	en	capsule	always	abbr	tag
+int.	en	interest	always	abbr	tag
+inv.	en	invoice	always	abbr	tag
+jn	en	junction	always	abbr	tag
+jt.	en	joint	always	abbr	tag
+kwh	en	kilowatt hour	always	abbr	plain
+m/s	en	messers	always	abbr	tag
+max.	en	maximum	always	abbr	tag
+min.	en	minimum	always	abbr	tag
+mkt	en	market	always	abbr	plain
+mtr.	en	meter	always	abbr	tag
+nom.	en	nominee	always	abbr	tag
+nr.	en	near	always	abbr	tag
+o/s	en	outstanding	always	abbr	tag
+opp.	en	opposite	always	abbr	tag
+pcs	en	pieces	always	abbr	tag
+pkt	en	packet	always	abbr	plain
+rd.	en	road	always	abbr	tag
+retd	en	retired	always	abbr	plain
+rly	en	railway	always	abbr	tag
+sh.	en	Shri	always	abbr	tag
+sl.	en	serial	always	abbr	tag
+sr.	en	senior	always	abbr	tag
+cit.	en	citizen	always	abbr	tag
+stn	en	station	always	abbr	plain
+supdt	en	superintendent	always	abbr	plain
+teh	en	tehsil	always	abbr	tag
+vill	en	village	always	abbr	tag
+wt.	en	weight	always	abbr	tag
+/annum	en	per annum	always	abbr	plain
+# ===== English: proposed_abbreviations.csv (30 Nov; docs/research/proposed_abbreviations.md), all behind the tagger =====
+co	en	company	always	abbr	tag
+corp	en	corporation	always	abbr	tag
+bros	en	brothers	always	abbr	tag
+sq	en	square	always	abbr	tag
+art.	en	article	num_next	abbr	tag
+vol	en	volume	num_next	abbr	tag
+fig.	en	figure	num_next	abbr	tag
+u/s	en	under section	num_next	abbr	tag
+ca.	en	circa	num_next	abbr	tag
+ph.	en	phone	num_next	abbr	tag
+hp	en	horsepower	num_prev	abbr	tag
+dist	en	district	always	abbr	tag
+cantt	en	cantonment	always	abbr	tag
+guj	en	Gujarat	always	abbr	tag
+ctrl	en	control	always	abbr	tag
+wkt	en	wicket	always	abbr	tag
+prod.	en	production	always	abbr	tag
+edn.	en	edition	always	abbr	tag
+secy	en	secretary	always	abbr	tag
+prez	en	president	always	abbr	tag
+eg.	en	for example	always	abbr	tag
+rs	en	rupees	always	abbr	tag
+cs:Md.	en	Mohammad	always	abbr	tag
+# a month short form only next to a number (12 Nov, Nov 12): Jan Dhan, Mar Thoma stay as written
+jan	en	January	num_near	abbr	tag
+feb	en	February	num_near	abbr	tag
+mar	en	March	num_near	abbr	tag
+apr	en	April	num_near	abbr	tag
+jun	en	June	num_near	abbr	tag
+jul	en	July	num_near	abbr	tag
+aug	en	August	num_near	abbr	tag
+sep	en	September	num_near	abbr	tag
+sept	en	September	num_near	abbr	tag
+oct	en	October	num_near	abbr	tag
+nov	en	November	num_near	abbr	tag
+dec	en	December	num_near	abbr	tag
+# ===== Hindi / Tamil: dotted native short forms =====
+छ.	hi	छत्रपति	always	abbr	plain
+ரூ.	ta	ரூபாய்	always	abbr	plain
+கி.கி.	ta	கிலோகிராம்	always	abbr	plain
+கி.மீ.	ta	கிலோமீட்டர்	always	abbr	plain
+தொ.பே.	ta	தொலைபேசி	always	abbr	plain
+மி.லி.	ta	மில்லிலிட்டர்	always	abbr	plain
+மு.ப.	ta	முற்பகல்	always	abbr	plain
+மு.ப	ta	முற்பகல்	always	abbr	plain
+பி.ப.	ta	பிற்பகல்	always	abbr	plain
+பி.ப	ta	பிற்பகல்	always	abbr	plain
+வ.எண்	ta	வரிசை எண்	always	abbr	plain
+தி.நகர்	ta	தியாகராய நகர்	always	abbr	plain
+# ===== English: chat spellings =====
+re:^pl+[sz]+e?[sz]*$	en	please	always	chat	plain
+thx	en	thanks	always	chat	plain
+thnx	en	thanks	always	chat	plain
+thanx	en	thanks	always	chat	plain
+thanku	en	thank you	always	chat	plain
+tq	en	thank you	always	chat	plain
+sry	en	sorry	always	chat	plain
+msg	en	message	always	chat	plain
+msgs	en	messages	always	chat	plain
+ppl	en	people	always	chat	plain
+frnd	en	friend	always	chat	plain
+frnds	en	friends	always	chat	plain
+bcoz	en	because	always	chat	plain
+bcz	en	because	always	chat	plain
+becoz	en	because	always	chat	plain
+nxt	en	next	always	chat	plain
+rply	en	reply	always	chat	plain
+cmt	en	comment	always	chat	plain
+cmnt	en	comment	always	chat	plain
+prblm	en	problem	always	chat	plain
+problm	en	problem	always	chat	plain
+gud	en	good	always	chat	plain
+shud	en	should	always	chat	plain
+knw	en	know	always	chat	plain
+luv	en	love	always	chat	plain
+hv	en	have	always	chat	plain
+hav	en	have	always	chat	plain
+btw	en	by the way	always	chat	plain
+idk	en	I don't know	always	chat	plain
+ur	en	your	always	chat	plain
+hlo	en	hello	always	chat	plain
+helo	en	hello	always	chat	plain
+mrng	en	morning	always	chat	plain
+crct	en	correct	always	chat	plain
+dnt	en	don't	always	chat	plain
+# ===== Hindi (romanised chat) =====
+nhi	hi	nahi	always	chat	plain
+kr	hi	kar	always	chat	plain
+krna	hi	karna	always	chat	plain
+krne	hi	karne	always	chat	plain
+krte	hi	karte	always	chat	plain
+krta	hi	karta	always	chat	plain
+krti	hi	karti	always	chat	plain
+krni	hi	karni	always	chat	plain
+krke	hi	karke	always	chat	plain
+kro	hi	karo	always	chat	plain
+krdo	hi	kardo	always	chat	plain
+rha	hi	raha	always	chat	plain
+rhe	hi	rahe	always	chat	plain
+rhi	hi	rahi	always	chat	plain
+skte	hi	sakte	always	chat	plain
+skta	hi	sakta	always	chat	plain
+skti	hi	sakti	always	chat	plain
+bht	hi	bahut	always	chat	plain
+bhut	hi	bahut	always	chat	plain
+bhot	hi	bahut	always	chat	plain
+boht	hi	bahut	always	chat	plain
+bhaut	hi	bahut	always	chat	plain
+mje	hi	mujhe	always	chat	plain
+mjhe	hi	mujhe	always	chat	plain
+muje	hi	mujhe	always	chat	plain
+apko	hi	aapko	always	chat	plain
+hme	hi	hume	always	chat	plain
+tmhe	hi	tumhe	always	chat	plain
+jldi	hi	jaldi	always	chat	plain
+phle	hi	pehle	always	chat	plain
+kbhi	hi	kabhi	always	chat	plain
+smjh	hi	samajh	always	chat	plain
+mtlb	hi	matlab	always	chat	plain
+pta	hi	pata	always	chat	plain
+lgta	hi	lagta	always	chat	plain
+lgti	hi	lagti	always	chat	plain
+btao	hi	batao	always	chat	plain
+btaya	hi	bataya	always	chat	plain
+sbse	hi	sabse	always	chat	plain
+shyd	hi	shayad	always	chat	plain
+zrur	hi	zaroor	always	chat	plain
+jrur	hi	zaroor	always	chat	plain
+dkho	hi	dekho	always	chat	plain
+ghr	hi	ghar	always	chat	plain
+kch	hi	kuch	always	chat	plain
+yr	hi	yaar	always	chat	plain
+yrr	hi	yaar	always	chat	plain
+yrrr	hi	yaar	always	chat	plain
+yarr	hi	yaar	always	chat	plain
+# ===== Tamil (romanised chat) =====
+aprm	ta	apram	always	chat	plain
+apprm	ta	apram	always	chat	plain
+rmba	ta	romba	always	chat	plain
+knjm	ta	konjam	always	chat	plain
+konjm	ta	konjam	always	chat	plain
+thrla	ta	theriyala	always	chat	plain
+vtla	ta	veetla	always	chat	plain

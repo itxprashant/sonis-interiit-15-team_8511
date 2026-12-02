@@ -1,0 +1,13 @@
+run,prompt,digit_recall_digit_set,all_digits_heard,cer_digit_set,cer_long_set,n_digit,n_long
+c1_conv_25k,guidance_blend,0.906,0.807,0.586,0.618,264,160
+c1_conv_25k,joined_cut,0.915,0.837,0.572,0.614,264,160
+c2_conv_long_25k,guidance_blend,0.910,0.845,0.589,0.614,264,160
+c2_conv_long_25k,joined_cut,0.922,0.848,0.566,0.599,264,160
+c3_strong_long_25k,guidance_blend,0.910,0.830,0.575,0.618,264,160
+c3_strong_long_25k,joined_cut,0.900,0.841,0.575,0.619,264,160
+c4_orig_long_25k,guidance_blend,0.897,0.845,0.581,0.619,264,160
+c4_orig_long_25k,joined_cut,0.929,0.883,0.561,0.598,264,160
+c5_conv_long_base_25k,guidance_blend,0.897,0.845,0.598,0.622,264,160
+c5_conv_long_base_25k,joined_cut,0.916,0.879,0.579,0.601,264,160
+c6_conv_long_nogop_25k,guidance_blend,0.906,0.833,0.594,0.632,264,160
+c6_conv_long_nogop_25k,joined_cut,0.925,0.852,0.574,0.617,264,160

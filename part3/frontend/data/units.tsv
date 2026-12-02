@@ -1,0 +1,59 @@
+# Units glued to or following a number (5kg, 2 GB, 20 mins): written form (lower-case, dots removed) -> spoken word per
+# language. English picks singular for quantities <= 1. Unknown units stay as written.
+written	hi	en_singular	en_plural	ta	ta_plural	te	te_plural
+cm	सेंटीमीटर	centimetre	centimetres	சென்டிமீட்டர்		సెంటీమీటర్లు	సెంటీమీటర్లు
+ft	फ़ीट	foot	feet	அடி		ఫీట్	ఫీట్
+g	ग्राम	gram	grams	கிராம்		గ్రాములు	గ్రాములు
+gb	जीबी	GB	GB	ஜிபி		జిబి	జిబి
+gm	ग्राम	gram	grams	கிராம்		గ్రాములు	గ్రాములు
+gms	ग्राम	gram	grams	கிராம்		గ్రాములు	గ్రాములు
+h	घंटे	hour	hours	மணி நேரம்		గంటలు	గంటలు
+hr	घंटे	hour	hours	மணி நேரம்		గంటలు	గంటలు
+hrs	घंटे	hour	hours	மணி நேரம்		గంటలు	గంటలు
+hz	हर्ट्ज़	hertz	hertz	ஹெர்ட்ஸ்		హెర్ట్జ్	హెర్ట్జ్
+inch	इंच	inch	inches	இன்ச்		ఇంచులు	ఇంచులు
+inches	इंच	inch	inches	இன்ச்		ఇంచులు	ఇంచులు
+kb	केबी	KB	KB	கேபி		కిలోబైట్	కిలోబైట్
+kg	किलो	kilo	kilos	கிலோ		కిలోలు	కిలోలు
+kgs	किलोग्राम	kilogram	kilograms	கிலோ		కిలోగ్రాములు	కిలోగ్రాములు
+km	किलोमीटर	kilometre	kilometres	கிலோமீட்டர்		కిలోమీటర్లు	కిలోమీటర్లు
+kmph	किलोमीटर प्रति घंटा	kilometre per hour	kilometres per hour	கிலோமீட்டர் பர் ஹவர்		kilometre per hour	kilometres per hour
+kms	किलोमीटर	kilometre	kilometres	கிலோமீட்டர்		కిలోమీటర్లు	కిలోమీటర్లు
+kw	किलोवॉट	kilowatt	kilowatts	கிலோவாட்		కిలోవాట్స్	కిలోవాట్స్
+kwh	यूनिट	kilo watt hour	kilo watt hours	கிலோ வாட் ஹவர்		కిలో వాట్ గంటలు	కిలో వాట్ గంటలు
+l	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+liter	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+liters	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+litre	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+litres	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+lt	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+ltr	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+ltrs	लीटर	litre	litres	லிட்டர்		లీటర్లు	లీటర్లు
+mah	एम ए एच	m A h	m A h	எம் ஏ எச்		m A h	m A h
+mb	एमबी	MB	MB	எம்பி		ఎంబీ	ఎంబీ
+mbps	एमबीपीएस	MBPS	MBPS	எம்பிபிஎஸ்		ఎంబిపిఎస్	ఎంబిపిఎస్
+mg	मिलीग्राम	milligram	milligrams	மில்லிகிராம்		మిల్లీగ్రాములు	మిల్లీగ్రాములు
+min	मिनट	minute	minutes	நிமிடம்	நிமிடங்கள்	నిమిషాలు	నిమిషాలు
+mins	मिनट	minute	minutes	நிமிடம்	நிமிடங்கள்	నిమిషాలు	నిమిషాలు
+ml	मिलीलीटर	millilitre	millilitres	மில்லி லிட்டர்		మిల్లీలీటర్లు	మిల్లీలీటర్లు
+mm	मिलीमीटर	millimetre	millimetres	மில்லிமீட்டர்		మిల్లీమీటర్లు	మిల్లీమీటర్లు
+mp	मेगापिक्सल	megapixel	megapixels	மெகாபிக்சல்		మెగాపిక్సెల్స్	మెగాపిక్సెల్స్
+mtr	मीटर	metre	metres	மீட்டர்		మీటర్లు	మీటర్లు
+mtrs	मीटर	metre	metres	மீட்டர்		మీటర్లు	మీటర్లు
+sec	सेकंड	second	seconds	வினாடி		సెకన్లు	సెకన్లు
+secs	सेकंड	second	seconds	வினாடி		సెకన్లు	సెకన్లు
+tb	टीबी	TB	TB	டிபி		టిబి	టిబి
+w	वॉट	watt	watts	வாட்		వాట్స్	వాట్స్
+°	डिग्री	degree	degrees	டிகிரி		డిగ్రీలు	డిగ్రీలు
+°c	डिग्री सेल्सियस	degree Celsius	degrees Celsius	டிகிரி செல்சியஸ்		డిగ్రీల సెల్సియస్	డిగ్రీల సెల్సియస్
+°f	डिग्री फ़ारेनहाइट	degree Fahrenheit	degrees Fahrenheit	டிகிரி ஃபாரன்ஹீட்		ఫారెన్‌హీట్ డిగ్రీలు	ఫారెన్‌హీట్ డిగ్రీలు
+m	मीटर	metre	metres	மீட்டர்	மீட்டர்	మీటర్లు	మీటర్లు
+sq.ft	स्क्वायर फीट	square foot	square feet	சதுர அடி	சதுர அடி	చదరపు అడుగులు	చదరపు అడుగులు
+sqft	स्क्वायर फीट	square foot	square feet	சதுர அடி	சதுர அடி	చదరపు అడుగులు	చదరపు అడుగులు
+mg/dl	मिलीग्राम प्रति डेसीलीटर	milligram per decilitre	milligrams per decilitre	மில்லிகிராம் பெர் டெசிலிட்டர்	மில்லிகிராம் பெர் டெசிலிட்டர்	మిల్లీగ్రాములు పర్ డెసిలీటర్	మిల్లీగ్రాములు పర్ డెసిలీటర్
+g/dl	ग्राम प्रति डेसीलीटर	gram per decilitre	grams per decilitre	கிராம் பெர் டெசிலிட்டர்	கிராம் பெர் டெசிலிட்டர்	gram per decilitre	grams per decilitre
+km/h	किलोमीटर प्रति घंटा	kilometre per hour	kilometres per hour	கிலோமீட்டர் பெர் ஹவர்	கிலோமீட்டர் பெர் ஹவர்	kilometre per hour	kilometres per hour
+lpa	लाख प्रति वर्ष	lakh per annum	lakh per annum	லட்சம் per annum	லட்சம் per annum	lakh per annum	lakh per annum
+ஜிபி	जीबी	GB	GB	ஜிபி	ஜிபி	GB	GB
+எம்பி	एमबी	MB	MB	எம்பி	எம்பி	MB	MB
+மிமீ	मिलीमीटर	millimetre	millimetres	மில்லிமீட்டர்	மில்லிமீட்டர்	millimetre	millimetres

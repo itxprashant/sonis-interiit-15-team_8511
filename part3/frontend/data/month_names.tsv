@@ -1,0 +1,14 @@
+# Spoken month names per language (Hindi: the usual spelling without nukta for February).
+month	en	en_abbr	hi	ta	te
+1	January	Jan	जनवरी	ஜனவரி	జనవరి
+2	February	Feb	फरवरी	பிப்ரவரி	ఫిబ్రవరి
+3	March	Mar	मार्च	மார்ச்	మార్చి
+4	April	Apr	अप्रैल	ஏப்ரல்	ఏప్రిల్
+5	May	May	मई	மே	మే
+6	June	Jun	जून	ஜூன்	జూన్
+7	July	Jul	जुलाई	ஜூலை	జూలై
+8	August	Aug	अगस्त	ஆகஸ்ட்	ఆగస్టు
+9	September	Sep	सितंबर	செப்டம்பர்	సెప్టెంబర్
+10	October	Oct	अक्टूबर	அக்டோபர்	అక్టోబర్
+11	November	Nov	नवंबर	நவம்பர்	నవంబర్
+12	December	Dec	दिसंबर	டிசம்பர்	డిసెంబర్

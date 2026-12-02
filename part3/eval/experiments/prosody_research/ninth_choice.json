@@ -1,0 +1,34 @@
+{
+ "hi": {
+  "_note": "Written on 21 Nov 2026 before any audio of cases_hi_v9. One call: Y4205, carried by the third line's rule on development replies (prosody_hi_boost_01 with prosody_spk_18: F1-F3 hold, 133 facts and codes against X42's 130, similarity against X42 -0.000 [-0.008, +0.007]); X42 is in the round as N2's reference only. Slow prompts: HtV42, carried to cases_hi_v8, held in one held-out slow voice of three; this is a new round, declared after that one was read, for the Hindi slow arm the third line's own rule picks on development replies among the arms that pass S1-S6 (HtY4205, HtY421, HtY422: the largest fall in unmarked pauses, HtY421, -0.667 [-0.905, -0.429]; S6 -0.021 [-0.026, -0.015]). The fourth line (S4V42p) is still running; if it is carried, its run on cases_hi_v9 will be frozen before any clip of this round is read.",
+  "_note_voicegen": "Read on 21 Nov 2026 (layer_pilot.py over prosody_hi_voicegen_01 with prosody_spk_23), before any clip of cases_hi_v9 was read (prosody_hi_ninth_confirm_01 and _slow_01 had been pulled, not read): S4V42p passes the sentence line's criteria for the Part 2 speaker (0.785, +0.002 [-0.004, +0.008]; L 0.94 s) and N3 holds in the FLEURS control (S4V42p - S4X42p +0.086 [+0.055, +0.121]; S4V42p +0.024 against A, no clip under 0.5). Carried to cases_hi_v9 as a supplement (ninth_confirm_hi_v1b: the Part 2 speaker and the FLEURS control, A, the plan, H4X42 as L's reference, S4X42p as N3's, S4V42p judged). Tamil: S4V42p fails K1 (43 of 45 on the 15-25 s messages), not carried.",
+  "judged_architecture": [
+   "S4V42p"
+  ],
+  "judged_one_call": "Y4205",
+  "one_call": [
+   "Y4205",
+   "X42"
+  ],
+  "slow": "HtY421",
+  "voicegen_architecture": [
+   "S4V42p",
+   "S4X42p",
+   "H4X42"
+  ]
+ },
+ "ta": {
+  "_note": "Tamil: nothing of the third line carried; the fourth line (S4V42p) still running when written.",
+  "_note_sentroom": "Read on 21 Nov 2026 (layer_pilot.py over prosody_ta_sentroom_01 with prosody_spk_26), before any audio of cases_ta_v9: S4X42pr (S4X42p with each sentence's speech at its own one-call length) passes K1-K4, L and F3 (unmarked pauses -0.092 [-0.174, -0.010], inside a fact -0.033 [-0.065, -0.008]; L 1.03 s; 0.805, -0.002 [-0.008, +0.003]); S4Lc41pr passes with the lower similarity (0.799). Carried to cases_ta_v9 (ninth_confirm_ta_v1: the Part 2 speaker and the FLEURS control, A, the plan, S4X42pr judged, H4Lc41r and H4X42 as references, H4X42 also L's), frozen before any clip of the Tamil slow round on cases_ta_v9 (queued) was read.",
+  "_note_slow": "Read on 21 Nov 2026 (layer_pilot.py over prosody_ta_softslow_01 with prosody_spk_25), before any audio of the Tamil slow voices on cases_ta_v9: Hs (the prompt's pauses cut to 0.25 s, the plan's held silences, the package's pushes) passes S1-S6 (unmarked pauses -0.492 [-0.809, -0.175]; similarity -0.002 [-0.007, +0.003]); HsY421 passes (-0.365); HsX42 fails S6. The largest fall among those that pass: Hs, carried to the three held-out Tamil slow voices (ninth_confirm_slow_ta_v1; two of three).",
+  "architecture": [
+   "S4X42pr",
+   "H4Lc41r",
+   "H4X42"
+  ],
+  "judged_architecture": [
+   "S4X42pr"
+  ],
+  "slow": "Hs"
+ }
+}

@@ -1,0 +1,301 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage{booktabs,tabularx,longtable,enumitem,array}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\urlstyle{tt}
+\newcommand{\code}[1]{{\footnotesize\path{#1}}}
+\newcommand{\inferred}{\textsuperscript{\textbf{inferred}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.12}
+\definecolor{fin}{HTML}{DCE9F7}
+\definecolor{finb}{HTML}{1F4E8C}
+\definecolor{gone}{HTML}{EEEEEE}
+\definecolor{goneb}{HTML}{777777}
+\definecolor{okc}{HTML}{8CC084}
+\definecolor{optc}{HTML}{F2B866}
+\definecolor{rmc}{HTML}{D98A8A}
+\title{The Part 3 text frontend: the pipeline, how it changed, and why\\[2pt]\large Including what happened to the plan / reading-choice step}
+\author{Repo \code{~/projects/rime-v5r}, branch \code{merge/v5-prosody-questionnaire}}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=blue!4,colframe=finb,title={Short answer}]
+There is no single ``BERT plan step'' in the repo. Four things fit that description, and none was removed because it scored badly in the final system.
+\begin{enumerate}
+\item \textbf{The P2 sense resolver} (\code{plan2}, MuRIL + LoRA, 20--22 Nov). It was gated once on 22 Nov. It passed 1 of 4 gates and was \emph{not promoted}.
+\item \textbf{The P1 planner} (\code{plan}, rules, 20 Nov). It lifted dev-R meaning from 80.7 to 96.2 (decode). It stayed opt-in and sat in front of the \emph{regex} renderer. The final span renderer never called it.
+\item \textbf{The WFST n-best + BERT context scorer} (2 Nov). A study of choosing between readings (including \code{St.} = Saint or Street). It was never wired in.
+\item \textbf{The tagger's attribute heads} (MuRIL, v6/v7). They did not replace the planner but now carry part of its job.
+\end{enumerate}
+The code for P1, P2 and the WFST was physically removed on branch \code{tagger-interim} (commit \code{60dfc2e}, 29 Nov, 00:37). That was a clean-up to ``the final system only''. The files do not record a head-to-head test of P1 against the span renderer (section~\ref{sec:answer}).
+\end{tcolorbox}
+
+\section{The pipeline today}
+
+
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Step & What it does & Where \\
+\midrule
+Tagger & Labels each word with a class, a language and a context attribute (\code{ORDINAL.fem}, \code{SCORE.by}, \code{MEASURE.glued}, \ldots). Trained on 127,947 rows written and labelled by open models. & \code{tagger/v7.py}, \code{docs/tagger.md} \\
+Transliteration & Writes Roman Hindi and Tamil words in native script. A MuRIL masked-LM picks among IndicXlit's 8 spellings. Short forms on plain words expand here. & \code{frontend/common/}, \code{frontend/renderer/pipeline.py} \\
+Span renderer & Reads each span by class, language and attribute. Every written shape and every word lives in Starlark rules, not in Python. & \code{frontend/renderer/rules/} \\
+TTS, ASR, scorer & The benchmark half. Not part of the shipped frontend. & \code{eval/runner/} \\
+\bottomrule
+\end{tabularx}
+
+Not in the default path: the sanitizer, the handoff, the editor, retrieval, the fallback. \code{SpanFrontend} has no call to the sanitizer \emph{(read in \code{pipeline.py})}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[yscale=0.84,
+  every node/.style={font=\small},
+  fin/.style={draw=finb,fill=fin,thick,rounded corners=3pt,align=center,minimum width=6.4cm,minimum height=0.95cm,text width=6.2cm},
+  gone/.style={draw=goneb,fill=gone,dashed,thick,rounded corners=3pt,align=center,font=\footnotesize,text width=4.4cm,inner sep=3pt},
+  arr/.style={-{Stealth[length=2.4mm]},thick,finb},
+  darr/.style={-{Stealth[length=2mm]},dashed,goneb,thick},
+  dbl/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},dashed,goneb,thick}]
+\node[fin] (raw) at (0,0) {\textbf{Raw agent reply}\\hi-en or ta-en, raw text};
+\node[fin] (tag) at (0,-2.1) {\textbf{Tagger} \code{tagger/v7.py}, final\_v7 \texttt{B\_s4}\\MuRIL + CRF + language head + attribute heads\\per word: class (16 leaves), language, attribute};
+\node[fin] (xl) at (0,-4.4) {\textbf{Transliteration}\\function-word table, IndicXlit top-8,\\MuRIL rerank (lam 0.2); names via names table};
+\node[fin] (rend) at (0,-6.9) {\textbf{Span renderer} \code{frontend/renderer/}\\class grammar $\to$ resolver (short forms, names)\\$\to$ trim $\to$ baseline; Starlark rule book, tables};
+\node[fin] (sp) at (0,-9.0) {\textbf{Spoken text}};
+\node[fin] (tts) at (0,-10.4) {\textbf{TTS} (OmniVoice, Part 2 voice)};
+\node[fin] (asr) at (0,-11.8) {\textbf{ASR} (Indic-Transcribe core)};
+\node[fin] (sc) at (0,-13.2) {\textbf{Scorer}: facts, names, reply score};
+\foreach \a/\b in {raw/tag,tag/xl,xl/rend,rend/sp,sp/tts,tts/asr,asr/sc} \draw[arr] (\a) -- (\b);
+% left: removed / reference
+\node[gone] (san) at (-6.9,-1.05) {\textbf{Sanitizer}\\opt-in (\texttt{sanitize=True}); not in the span pipeline};
+\node[gone] (plan) at (-6.9,-4.5) {\textbf{Planner P1 (rules), P2 (MuRIL sense resolver)}\\runner \texttt{plan}, \texttt{plan2}; rewrote ambiguous spans for the regex renderer. Not promoted; code removed on \texttt{tagger-interim}};
+\node[gone] (reg) at (-6.9,-8.0) {\textbf{Regex renderer, WFST}, WFST n-best + BERT scorer\\mid-term system and references; scorer never wired in};
+\draw[darr] (raw.west) -| (san.north);
+\draw[darr] (san.south) |- ([yshift=0.28cm]tag.west);
+\draw[darr] ([yshift=-0.28cm]tag.west) -| (plan.north);
+\draw[darr] (plan.south) |- ([yshift=0.4cm]rend.west);
+\draw[dbl] (reg.east) -- ([yshift=-0.4cm]rend.west);
+% right: opt-in / research
+\node[gone] (edit) at (6.9,-4.4) {\textbf{Editor, retrieval readers}\\opt-in research readers for numeric spans; never the default};
+\node[gone] (fb) at (6.9,-7.9) {\textbf{LLM fallback} (\texttt{regex\_fb})\\Gemma + MuRIL rerank for spans rules cannot read. Must not ship (PS \S9)};
+\node[gone] (hand) at (6.9,-10.3) {\textbf{Handoff}\\phrase-by-phrase delivery plan; opt-in};
+\draw[darr] (xl.east) -- (edit.west);
+\draw[darr] (edit.south) |- ([yshift=0.4cm]rend.east);
+\draw[dbl] (fb.west) -- ([yshift=-0.4cm]rend.east);
+\draw[darr] (sp.east) -| (hand.north);
+\draw[darr] (hand.west) -- (tts.east);
+% legend
+\node[fin,minimum width=3.2cm,text width=3.0cm,font=\scriptsize,minimum height=0.5cm] (l1) at (-5.4,-14.6) {in the final system};
+\node[gone,minimum width=3.2cm,text width=3.0cm,font=\scriptsize] (l2) at (-2.4,-14.6) {opt-in, reference or removed};
+\end{tikzpicture}}
+\caption{The final pipeline (solid blue) and where the opt-in, reference and removed steps sat (dashed grey). Source: \protect\code{frontend/renderer/pipeline.py}, \protect\code{docs/frontend.md}, \protect\code{docs/archive.md}, \protect\code{docs/LOGBOOK.md} (29 Nov).}
+\label{fig:pipe}
+\end{figure}
+
+\section{Timeline}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.455cm,y=1cm,font=\scriptsize]
+\newcommand{\gbar}[5]{\fill[#4] ({#2-1},{-0.46*#1}) rectangle ({#3},{-0.46*#1-0.34});\node[anchor=west,inner sep=1.5pt] at ({#3+0.15},{-0.46*#1-0.17}) {#5};}
+\newcommand{\glab}[2]{\node[anchor=east] at (-0.3,{-0.46*#1-0.17}) {#2};}
+\newcommand{\gbarin}[5]{\fill[#4] ({#2-1},{-0.46*#1}) rectangle ({#3},{-0.46*#1-0.34});\node[anchor=west,inner sep=1.5pt] at ({#2-0.85},{-0.46*#1-0.17}) {#5};}
+\foreach \d in {1,5,...,29} {\draw[gray!50] ({\d-1},0.15) -- ({\d-1},-6.5); \node[above] at ({\d-1},0.15) {\d\,Nov};}
+\draw[red!60!black,thick] (11,0.15) -- (11,-6.5);
+\node[red!60!black,anchor=north west] at (11.1,-6.5) {mid-term 12 Nov};
+\glab{1}{V1/V2 tagger}\gbarin{1}{2}{19}{rmc}{retired (Claude rows found 17 Nov)}
+\glab{2}{WFST + BERT rerank}\gbar{2}{2}{2}{rmc}{study, never wired}
+\glab{3}{WFST frontend}\gbar{3}{2}{4}{optc}{reference}
+\glab{4}{Regex renderer}\gbarin{4}{3}{28}{optc}{mid-term system; reference from 28 Nov}
+\glab{5}{LLM fallback}\gbar{5}{4}{11}{rmc}{audit 27 Nov: adapter not shippable}
+\glab{6}{Tagger v5, v6 attrs}\gbar{6}{18}{20}{okc}{ideas kept}
+\glab{7}{Planner P1}\gbar{7}{19}{20}{optc}{opt-in}
+\glab{8}{Sense resolver P2}\gbar{8}{20}{22}{rmc}{gate 22 Nov: no}
+\glab{9}{Editor, retrieval}\gbar{9}{17}{22}{optc}{opt-in research}
+\glab{10}{Handoff, prosody}\gbarin{10}{18}{28}{optc}{opt-in; prosody run closed 28 Nov}
+\glab{11}{Sanitizer}\gbar{11}{26}{27}{optc}{opt-in}
+\glab{12}{Span renderer}\gbar{12}{27}{29}{okc}{final, wired 29 Nov}
+\glab{13}{final\_v7 tagger}\gbar{13}{28}{29}{okc}{final, test read 29 Nov}
+\end{tikzpicture}
+\caption{Timeline, 1--29 Nov 2026. Green: in the final system. Orange: kept opt-in or as a reference. Red: retired, failed its gate, or never wired. Bar ends are approximate to the day and come from LOGBOOK entry dates and commit dates. The v6 attribute work and the P1 planner are dated 19 or 20 Nov in different files (\protect\code{docs/plans/frontend_v7_planner.md} says 19 Nov; the LOGBOOK entry and commit \protect\code{8a5d723} say 20 Nov).}
+\end{figure}
+
+\section{Each step: why it was added, kept or removed}
+
+Every number is from a file named in the last column. Entries marked \inferred{} are my reading, not a stated reason.
+
+\subsection{Tagger}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Version & Fate & Why, with numbers & Source \\
+\midrule\endhead
+V1 (softmax) vs V2 (CRF), 2 Nov & V2 picked & Fact F1 on test\_in 90.1 vs 89.4. Name F1 80.6 vs 79.3. Test\_c 92.3 vs 91.2. & \code{docs/LOGBOOK.md} 2026-11-02 \\
+V2\_s1234 & \textbf{Retired.} Must never ship. & A source audit on 17 Nov found 30,409 Claude-written rows in \code{gemma_v1}. PS \S9 allows only open-model, licensed human or code-made training text. Dropping those rows under the old recipe cost about 0.7 facts (93.9 to 93.2, validation). & \code{docs/reports/v5_merge_and_ps_audit.md} \S3--4 \\
+v5 tagger \texttt{e2\_v5\_plus\_v1}, 18--19 Nov & Replaced the next week & Test, read once: facts 94.2 $\to$ 94.9, others 83.2 $\to$ 85.0, reply 93.5 $\to$ 94.6 [93.0, 95.9]. All the gain is Tamil-English (reply 91.4 $\to$ 93.8). Eval-aligned labels on 5,000 rows beat old labels on 355k rows: facts 94.4 vs 93.2, others 84.2 vs 75.0. & \code{v5_merge_and_ps_audit.md} \S3 \\
+Attributes, v6, 19 Nov & \textbf{Kept.} \texttt{RIME\_ATTRS} on by default. & Gold attributes add only +0.3 others (4 spans) on validation, so the headroom is small. The pre-registered \texttt{L\_final} gave 0 losses and +2 spans (others 88.5 $\to$ 88.7), so rule 3 promoted it. \texttt{m\_ind}, with a trained encoder, gave +5 spans and 0 losses. Raw Gemma attributes made the renderer worse (others $-$0.4, facts $-$0.5). & \code{docs/reports/tagger_v6_goal2.md}; LOGBOOK 2026-11-19 \\
+final\_v7 \texttt{B\_s4}, 28--29 Nov & \textbf{Final.} & Relative language labels (\texttt{native}/\texttt{en}), v7 subheads, 127,947 training rows. Six runs, 30k steps. Pick on dev-R spans@e2e facts: A 92.27, B 92.04 ($-$0.23, inside the 0.3 margin), so B and best seed B\_s4. Test, read once: facts 95.4 (hi 97.0, ta 93.6), names 91.2, others 87.5, reply 94.6 (93.1--96.0). & \code{tagger/experiments/final_v7/STATE.md}; LOGBOOK 2026-11-29 \\
+\bottomrule
+\end{longtable}
+
+The ladder shows that labels mattered more than model size. The v5a relabel was the largest single step on others (73.6 $\to$ 81.9 on 58k real rows, \code{docs/reports/tagger_report/tagger_report.tex}).
+
+\subsection{Transliteration}
+IndicXlit alone proposes 8 spellings. A MuRIL masked-LM rerank picks one. On 40 Dakshina sentences it moved word exact-match from 63.3 to 73.3 (Hindi) and 68.4 to 79.9 (Tamil) (LOGBOOK 2026-11-03). An n-gram ranker was tried on 10 Nov. It won on Dakshina (hi 90.0 vs 85.3) but lost on agent replies (79.2\% vs 83.7\% of replies fully right), so the MuRIL rerank stayed (LOGBOOK 2026-11-10). A LoRA picker on the tagger's MuRIL gave a heard reply score of 91.0 against 91.2 for the table picker, so it changed little (\code{docs/midterm/RESULTS.md}). The old standalone \code{normaliser/xlit.py} was replaced by the IndicXlit port (\code{docs/archive.md}).
+
+\subsection{Renderers}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Step & Fate & Why, with numbers & Source \\
+\midrule\endhead
+WFST grammars (pynini), 2--3 Nov & Reference only; code removed on \texttt{tagger-interim} & Grammar-proper parse rose 9.5\% $\to$ 91.1\% on 11,265 spans. On gold tags ours beat WFST (reply 97.8 vs 94.7, paired +3.1). After grammar fixes the gap shrank to $-$0.4 (CI $-$1.2 to +0.5). Text reply score, run v1: ours 95.8, WFST 94.3. The regex frontend parsed more RANGE, MONEY and DATETIME and was 20--100x faster. Why regex shipped at mid-term: the repo gives no single reason \inferred{} (coverage and speed fit the numbers). & LOGBOOK 2026-11-03 (three entries); \code{docs/archive.md} \\
+Regex renderer + V2, mid-term & Superseded 28 Nov; kept as reference & Heard reply score on test: ours 91.2 (hi 94.4, ta 87.7) vs sarvam-m 67.6 (80.4, 53.8). Rules-only 89.4, gold tags 93.8, gold text 95.9. 91.2 $\to$ 91.7 with today's regex + v5 (+0.5 [$-$1.4, +2.6], not significant); hand-written 82.6 $\to$ 85.4 (+2.8 [+0.2, +5.4]). & \code{docs/midterm/RESULTS.md}, \code{results_part3.csv}; LOGBOOK 2026-11-22 \\
+Regex rulebook, 27 Nov & Same output, new form & Readers moved to Starlark: 0 differences on 34,314 renders; 1.89 vs 2.42 ms per reply. & LOGBOOK 2026-11-27 \\
+Renderer v5 (regex), 18--19 Nov & Kept as reference & On gold tags, validation others: abbreviations 51.6 $\to$ 95.3, measures 57.2 $\to$ 85.1, symbols 60.1 $\to$ 92.9, fractions 74.7 $\to$ 97.0, ordinals 68.4 $\to$ 79.7, IDs 54.8 $\to$ 71.8. & \code{v5_merge_and_ps_audit.md} \S3 \\
+Span renderer, 28 Nov & \textbf{Final} (Member A's decision, wired 29 Nov) & Validation e2e reply / others: m\_ind+regex 94.5 / 88.9, m\_ind+spans 94.0 / 88.1. dev-R tune others: spans 91.0, regex 86.0. After TTS and ASR (validation): spans 91.2 vs regex 92.0, CIs overlap. So it was \emph{not} a score win at the time of the decision. The files say it reads the tagger's spans directly, with no label bridge. A language-free engine plus rule book is the likely reason \inferred{}. Open gaps to regex: RANGE 94.7 vs 97.1, ABBREVIATION 90.5 vs 92.8, MONEY 89.5 vs 91.3. & LOGBOOK 2026-11-28 (two entries); \code{docs/architecture.md}; \code{docs/frontend.md} \\
+\bottomrule
+\end{longtable}
+
+\subsection{LLM fallback (\texttt{regex\_fb})}
+\begin{itemize}
+\item \textbf{Added 4 Nov.} Only 0.93\% of spans escalate (0.18 per reply). A Gemma E4B / 1B adapter picks among readings the renderer builds, then a MuRIL rerank (LOGBOOK 2026-11-04).
+\item \textbf{Weak on its own.} 7 Nov: the adapter scored about 66\% on holy validation spans (ta-en about 50\%), so low tagger confidence alone was not a reason to override a rule reading. 9 Nov: true accuracy of the r4 adapter 84.6\% on 896 spans. The number lock raised holy spans right from 82.8 to 90.1 (10 Nov).
+\item \textbf{No score effect.} The mid-term text notes it fired on 20 test spans and moved no score. This sentence is in a commented block of \code{docs/midterm/sections/p3-replies.tex}.
+\item \textbf{Removed for provenance.} The adapter \texttt{out4\_1b\_r4} was trained on data built from Claude templates, which PS \S9 forbids. Audit item A2. \texttt{holy.sh} has no \texttt{FB\_ADAPTER} default since 29 Nov and the frontend code was removed on \texttt{tagger-interim} (\code{v5_merge_and_ps_audit.md} \S4; LOGBOOK 2026-11-29).
+\end{itemize}
+
+\subsection{Planner P1, sense resolver P2, WFST + BERT scorer}
+Details are in section~\ref{sec:answer}.
+
+\subsection{Editor and retrieval research}
+\begin{itemize}
+\item \textbf{What.} A learned editor picks an executable edit (operation plus source interval) over rule-built candidates. The backbone is Sarvam-M, not MuRIL. Retrieval ranks readings with a MuRIL LoRA and a verified example bank.
+\item \textbf{Numbers.} Source-preserving MONEY reader: 542 $\to$ 562 of 600 spans (a model-judge proxy). Constructed numeric cohorts: 720/720. Constructed context cohorts: 492/720 for the wide heads, with Tamil weak. Retrieval selector: evidence 479/598 vs no-evidence 484/598, so no gain. First editor: ties the fixed learned incumbent at 720/720.
+\item \textbf{Fate.} Opt-in, never the default. ``No broad production replacement, human listening improvement \ldots\ has been established'' (\code{docs/research/part3_research_checkpoint_2026_11_18.md} \S1, \S7). Code stays in \code{frontend/editor/} and \code{frontend/retrieval/}.
+\end{itemize}
+
+\subsection{Sanitizer and handoff}
+\begin{itemize}
+\item \textbf{Sanitizer (27 Nov).} On 14 format changes, replies said the same went 52.8\% $\to$ 99.8\%, values lost 360 $\to$ 0. Clean validation stays 95.44 (0 facts lost). Audit item A7 asked for it before the freeze. It is opt-in and not called by \code{SpanFrontend} \inferred{}: no file says it was dropped on purpose. Source: \code{docs/frontend.md} ``Opt-in options''.
+\item \textbf{Handoff (25 Nov).} Phrase-by-phrase delivery: Tamil 15--25 s messages 26 $\to$ 37 and 30 $\to$ 39 of 39 facts heard. It costs 2--4x generation time. Not confirmed for slow voice prompts. The prosody\_goal run closed on 28 Nov with its A2 and A3 parts research-only. The \texttt{pause.py} predictor did not beat ``pause at the comma''. Sources: \code{docs/frontend.md}; LOGBOOK 2026-11-28.
+\end{itemize}
+
+\section{Why was the plan / reading-choice step removed, and what handles abbreviation ambiguity now?}\label{sec:answer}
+
+\subsection{Which component was it?}
+The evidence does not point to one component. I list the candidates by how well they match ``a BERT step that chose between conflicting readings''.
+
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Candidate & What it did, and its fate & Source \\
+\midrule
+\textbf{P2 sense resolver} (\texttt{plan2}) &
+MuRIL + rank-16 LoRA + a head over 19 surface families and 63 senses (\texttt{Dr}: doctor, debit, drive, dear; \texttt{min}: minutes, minimum; \texttt{25m}; \texttt{x/y}; \ldots). It rewrote a span only if the top sense was not the default and $p\ge\tau$ ($\tau=0.65$). Built 20--21 Nov (commit \code{2550459}); gated once on 22 Nov. Not promoted. Best match for ``BERT'' and ``chose between readings''. &
+\code{docs/plans/sense_resolver_p2.md}; \code{frontend/experiments/sense_p2/README.md} (Result) \\
+\textbf{P1 planner} (\texttt{plan}) &
+Rule scores from tagger labels, attributes and cue words (\code{cues.py}) for \texttt{Dr/St/Dt/min}, \texttt{25m/5k}, \texttt{x/y}, clock-shaped durations. Rewrote the source for the regex renderer. Not BERT, but the real ``plan'' step. Added 20 Nov, opt-in. &
+\code{docs/plans/frontend_v7_planner.md}; LOGBOOK 2026-11-20 \\
+\textbf{WFST n-best + BERT scorer} &
+2 Nov plan: the grammar lists every reading, a context scorer (MuRIL cross-encoder or span head) chooses. Abbreviations were ``the main use of context'' (\texttt{St.} = Saint or Street). Run at reduced scale in one debug job. Never wired. &
+\code{docs/plans/wfst_bert_rerank.md}; LOGBOOK 2026-11-02 (two entries) \\
+Tagger attribute heads &
+MuRIL heads giving a context value per span. Still in the final tagger. Not a removal. &
+\code{docs/tags_v6.md}; \code{docs/plans/final_tagger_run.md} \\
+Editor; regex\_fb &
+Do not fit: the editor uses Sarvam-M and numerics only; the fallback is a Gemma LLM that reads spans, not a chooser between senses. &
+\S3 above \\
+\bottomrule
+\end{tabularx}
+
+\subsection{What the numbers were}
+\textbf{P1 planner.} Meaning verdict on dev-R (planted items, 1,245 on tune, 522 on hold):
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+set & oracle & regex@decode & plan@decode & plan@e2e (B0) \\
+\midrule
+tune (n=1,245) & 98.3 & 80.8 & 98.3 & 93.3 (regex@e2e 76.7) \\
+hold, read once (n=522) & 98.9 & 80.7 & \textbf{96.2} & \textbf{94.1} (regex@e2e 80.5) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hold others, strict: 63.3 $\to$ 81.2 at decode; judge v2: 70.3 $\to$ 89.1. On eval validation the planner was neutral but lost 4 spans and gained 3 before fixes; the gate criterion ``plan $\ge$ regex'' failed by 0.2 others. The 4 losses were three general bugs (\texttt{2/3} read as marks through the cue \texttt{attempt}; \texttt{DD Dt.}; \texttt{11:45 hrs-}\ldots{} with a case ending). They were fixed after the gate and \emph{not re-read} on validation (LOGBOOK 2026-11-20). The facts judge drop on hi-en (93.9 $\to$ 92.9) was reply gating, not span losses (LOGBOOK 2026-11-20).
+
+\textbf{P2 gate, 22 Nov (one run, seed 4, jobs 195043 and 195047).}
+\begin{center}\small
+\begin{tabular}{@{}p{7.6cm}p{5.4cm}c@{}}
+\toprule
+Gate & Result & Pass? \\
+\midrule
+1. P1-family sense accuracy above P1; harmful rewrites $\le$ half of P1's & resolver 90.1 [88.9, 91.3] vs P1 50.2; harmful 14 vs 3 (limit 1.5) & no \\
+2. dev-S macro accuracy $\ge$ 85, precision $\ge$ 95 & macro 90.6, precision 96.7 & yes \\
+3. dev-R hold meaning $\ge$ P1 $-$ 1.0 & plan2 92.0 / 91.6 vs P1 96.2 / 94.1 & no \\
+4. validation: $\le$ 1 span lost, net $\ge$ +1 & plan2: 31 of 1,187 replies changed, 31 lost / 23 gained; P1: 7 changed, 2 lost / 8 gained & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+Causes read from the diffs: the rewrite writes English sense words (the Hindi and Tamil words for minutes became \texttt{minutes}) where the renderer already spoke the localised word; Tamil date ordinals lose \texttt{thethi}; and real sense biases (metre read as minutes, thousand as karat, BP as ``by'', \texttt{Dt} as District). dev-S labels are Qwen read by Qwen, so part of gates 1--2 is model agreement. dev-S v2 is spent, so a P2b needs a new test set (\code{frontend/experiments/sense_p2/README.md}).
+
+\textbf{WFST + BERT scorer, 2 Nov.} On the reading-language task: always-Hindi prior 66.7\%; MuRIL cross-encoder (A2) 70.3 (+3.6, paired CI +0.9 to +6.3); span head (A3) 70.8; zero-shot MuRIL PLL 38.2. On the abbreviation probe (E6, n=21): MuRIL 90.5, chance 49.2. The first run was corrected (an items bug had dropped 40\% of facts). Small gains, a tiny abbreviation sample, and no wiring (LOGBOOK 2026-11-02, correction entry).
+
+\subsection{Why each one went}
+\begin{enumerate}
+\item \textbf{P2: failed its pre-registered gate} (3 of 4 gates, including harm 14 vs 3). P1 stays; \texttt{plan2} stays opt-in (LOGBOOK 2026-11-22). This is the one measured reason.
+\item \textbf{P1: not removed for a failed test.} It stayed opt-in after 19--22 Nov (\code{AGENTS.md}, \code{docs/reports/v5_merge_and_ps_audit.md}). On 28 Nov the final system became \emph{m\_ind plus the span renderer}. P1 is built for the regex renderer: it rewrites source words and rebuilds labels in the regex renderer's input form. The span renderer has no call to it (\code{eval/runner/frontends.py} wires \texttt{plan} to \code{frontend.planner.render} only). On 29 Nov \texttt{tagger-interim} deleted \code{frontend/planner/}, \code{sense_p2/}, the senses tooling and the bench frontends \texttt{plan} and \texttt{plan2}, together with the WFST, regex renderer, handoff and old tagger experiments. Its message: ``everything else that composed or compared systems was removed''; the code stays at commit \code{b88b2bc} on branch \code{docs/audit} (\code{docs/archive/README.md} on \texttt{tagger-interim}). On \emph{this} branch the files are still present and unused.
+\item \textbf{WFST + BERT scorer:} a one-day study with small gains and no integration. It was never in a shipped pipeline. The WFST code itself was removed in the same clean-up.
+\end{enumerate}
+I found no LOGBOOK entry that compares P1 with the span renderer. So ``P1 lost to something'' is \emph{not} established. The files support ``P1 was never ported to the final renderer and was removed with the other non-final code''.
+
+\subsection{What handles abbreviation and sense ambiguity now}
+Four layers, from the tagger down. All of it is in the final path.
+\begin{enumerate}
+\item \textbf{Tables list only unambiguous forms.} A form with two meanings is left out of \code{short_forms.tsv} on purpose. This is stated in \code{docs/abbreviations.md} on branch \texttt{research/prosody-goal} (commit \code{d1e8ade}); \code{frontend/data/README.md} has the same rule for function words. The rule book's tables are the same shared tables \inferred{}.
+\item \textbf{The tagger separates classes.} \texttt{TITLE} (before a person's name) vs \texttt{SHORT}. Convention B4: \texttt{Dr.} with no name is \texttt{SHORT}. The \texttt{SHORT.sense} head was rejected: ``short-form senses stay in the renderer'' (decision D6, \code{docs/plans/final_tagger_run.md}).
+\item \textbf{The renderer picks the sense from nearby words.} \code{rules/common/SHORT.star} and \code{rules/lib/readers.star} hold a \texttt{short\_sense} reader for \texttt{Dt}, \texttt{min}, \texttt{Dr}, \texttt{St} and \texttt{CC}. Examples: \texttt{min} before a noun of amount is ``minimum'', else ``minutes''; \texttt{Dr} next to a ledger word or an amount is ``debit'', before a road word ``Drive'', else ``Doctor''; \texttt{Dt.} before a date is ``dated'', else ``district''. These cue lists look like the P1 deciders moved into the rule book \inferred{} (same word classes: ledger, road, document, amount nouns). No file says they were ported.
+\item \textbf{Attribute heads carry the number-shaped cases.} \texttt{MEASURE.glued} (default, metre, minute, km, karat, litre) covers \texttt{25m}, \texttt{5k}, \texttt{22k}. \texttt{SCORE.relation} (for, out\_of, by, ratio, versus) covers \texttt{x/y}. \texttt{ORDINAL.form}, \texttt{ID.form}, \texttt{EMAIL.owner} cover the rest (\code{docs/plans/final_tagger_run.md} \S1). The renderer reads them in \code{rules/common/MEASURE.star} and \code{SCORE.star}. This is the part of P1 (D12, D9) that the tagger now learns instead of a rule.
+\end{enumerate}
+\textbf{Known gaps.}
+\begin{itemize}
+\item No measured meaning score for the final system. The dev-R ``meaning verdict'' (\code{eval/scoring/devr_meaning.py}) was run for regex, plan and plan2 only. I found no run for \texttt{spans}.
+\item ABBREVIATION others: m\_ind+spans 90.5 vs regex 92.8 on validation (LOGBOOK 2026-11-28).
+\item The \texttt{short\_sense} lexicon covers 5 keys. P2's families \texttt{Cr}, \texttt{Sec}, \texttt{Pt}, \texttt{Col}, \texttt{Sr} are not in it \inferred{}. Forms with several readings fall to the short-form table or are read as written.
+\item Acronyms read two ways (\texttt{PIN}, \texttt{SIM}) were left to the voice model in the regex frontend (\code{docs/abbreviations.md}). I did not check the span renderer for this.
+\item Clock-shaped durations (P1 D7, \texttt{2:15 ghante}): I did not find a final-system counterpart.
+\end{itemize}
+
+\section{Glossary}
+\begin{description}[leftmargin=3cm,style=nextline]
+\item[decode] The renderer alone. It gets the gold labels. Isolates reading quality (\texttt{<frontend>@decode}).
+\item[e2e] The whole pipeline on raw text with the tagger's own labels. Measures tagging plus reading (\texttt{@e2e}).
+\item[oracle] Two meanings. \texttt{@oracle}: the e2e text goes through TTS and ASR. Plain \texttt{oracle}: the gold spoken text through TTS and ASR, the ceiling (about 95--96 on test). Source: \code{eval/runner/README.md}.
+\item[facts] Spans the PS scores: amounts, dates, times, ranges, IDs, phones, e-mails. \textbf{Names} are scored with them.
+\item[others] Spans the PS does not score here: ordinals, fractions, measures, abbreviations, symbols. We tune on them anyway.
+\item[reply score] The share of a reply's facts and names that are right, averaged over replies. The PS measure. Others do not count.
+\item[written] The verdict on the frontend's output text.
+\item[heard] The verdict on the ASR transcript of the TTS audio of that text. Bounded by the gold-text ceiling, not by 100.
+\item[strict / judge v2] Strict: an accepted reading is present and no forbidden one. Judge v2: Gemma 4 31B under constrained decoding. It agrees with a hand reading 95\% of the time.
+\item[dev-R, dev-S] dev-R: 1,312 hard Gemma-written replies for tuning the renderer (tune 923, hold 389). dev-S: the sense-probe set for P2, now spent.
+\end{description}
+
+\section{Claims I could not verify}
+\begin{itemize}
+\item That the ``BERT plan step'' Member A heard about is P2, P1 or the WFST scorer. The files fit all three.
+\item Why regex was chosen over WFST at mid-term, and why the span renderer was chosen over regex. Only the scores are recorded (\inferred).
+\item That the \texttt{short\_sense} reader descends from P1's cue lists. The cue classes match, but no commit message says so.
+\item Whether anyone ran P1 on top of the span renderer. I found no such run.
+\item The audio bench with \texttt{B\_s4} was not run (\code{STATE.md}). \code{final_vs_midterm} has a README but no result file.
+\item The editor and retrieval numbers come from a 18 Nov checkpoint document. Later runs exist in the LOGBOOK that I did not read in full.
+\item Bar ends in the timeline are approximate to the day.
+\item \texttt{docs/abbreviations.md} exists only on branch \texttt{research/prosody-goal}, not here. I read it with \texttt{git show}.
+\end{itemize}
+\end{document}

@@ -1,0 +1,465 @@
+%----------------------------------------------------------------------------------------------------------------------
+\section{The short-form meaning ranker}\label{sec:sense}
+
+Code: \path{frontend/planner/sense_pair.py} (L12 and B), \path{frontend/planner/sense_mlm.py} (l2r and the shared target and apply
+code), table \path{frontend/data/short_senses.tsv}. Study: \path{frontend/experiments/short_sense_pair/README.md} (1,127 lines,
+phases 1--5b) and \path{frontend/experiments/short_sense_rerank/README.md} (the first benchmark).
+
+\subsection{What it decides}
+
+Some short forms have several meanings, and the right one depends on the reply: \say{Dr. Mehta} is Doctor, \say{Dr 5,000} on a
+statement is debit. The ranker handles 9 such families with 24 meanings between them. Dr.\ had a 25th, \say{Dear}, until 2 Dec 16:40:
+Member A removed it, since reading \say{Dr. Mehta} as \say{Dear Mehta} is worse than any other miss and no rule ever wrote Dear. A family not in this table stays with the rules.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Family & Meanings & Examples of what decides \\
+\midrule
+Dr & doctor, debit, drive (dear until 16:40) & a name after it; a ledger or amount; an address \\
+St & saint, street, station & a name of a saint, school or hospital; an address; a railway \\
+Dt & dated, district & a document (notice, order, letter); a place \\
+Cr & credit, crore & a ledger; an amount in rupees \\
+Sec & second(s), secretary, section, sector & a timer; an office; a law; a city sector \\
+Pt & pandit, patient, point & a name; a hospital; a score or list \\
+Col & colonel, colony, column & a name; an address; a form or sheet \\
+Sr & senior, serial & a post or citizen; a number \\
+min & minimum, minutes & a balance or amount; a time \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Which forms reach it}
+
+The ranker reads a word only if all of these hold (\code{_target} in \path{sense_mlm.py}, shared by all three ranker kinds):
+
+\begin{enumerate}
+\item The tagger labelled it \code{SHORT}, \code{TITLE} or \code{ABBREVIATION}, or \code{LETTERS} with its dot (\say{MG St.}).
+  A plain word is the tagger's call that it is a word: \say{Dr ko dikhao} tagged \code{EN} is never read; \say{ST category}
+  (letters, no dot) is spelled.
+\item Its letters are ASCII, optionally with opening punctuation before and a full stop, punctuation or a glued Tamil ending after
+  (\say{Dr.}, \say{(Sec.}, \say{Cr-\ta{ஐ}}). \say{Dr.Mehta} with no space is not read.
+\item Its lower-case letters are a family key (\code{secs} and \code{mins} fall back to sec and min), and a lower-case
+  \say{st} after a number (\say{21 st}) is an ordinal, not read.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\small
+\caption{\code{RIME_SENSE}: values (\code{frontend/settings.py}). The value is read once when the frontend is built.}
+\label{tab:sense-modes}
+\begin{tabularx}{\linewidth}{@{}p{30mm}p{25mm}X@{}}
+\toprule
+Value & System & What it does \\
+\midrule
+\code{lora} (default; also \code{on}, \code{1}, \code{true}, \code{yes}) & 2 adapters (L12 before) & one frozen MuRIL-large (the shared encoder) and LoRA adapters, any number of them, in \code{SENSE_LORA}: since 2 Dec 17:40 two (cluster \path{$W/models/sense_lora_large_2}); the twelve on MuRIL-large \path{$W/models/sense_lora_large_a}; the MuRIL-base L12 \path{models/sense_lora}, 1.1 GB \\
+\code{pair} & B & six fully fine-tuned MuRIL-base scorers; weights in \code{SENSE_PAIR} (default \path{models/sense_pair}, 5.7 GB) \\
+\code{l2r} & MuRIL l2r & no training: MuRIL-base's masked-LM score of each meaning word in the form's place; reads only forms the rules left as written; margin 2 nats \\
+\code{off} (also \code{0}, \code{false}, \code{no}, empty) & rules alone & planner D13 and the renderer's \code{short_sense} and TITLE readers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\code{mlm} is not a value: it raises an error (pinned by \code{test_sense} in \path{test_settings.py}). For \code{lora} and \code{pair},
+\code{build_frontend} checks the weights folder before anything loads and names the variable to set if it is missing.
+
+\subsection{The decision: rules first, overruled only when sure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\footnotesize},
+  dec/.style={draw, diamond, aspect=2.6, fill=yellow!12, align=center, inner sep=1pt, font=\scriptsize}]
+\node[proc, text width=40mm] (r1) {render the reply with the rules\\(planner D13, \code{short_sense}); keep a trace};
+\node[proc, below=of r1, text width=40mm] (sc) {L12 scores every meaning of each\\target form; mix = mean log-probability};
+\node[proc, below=of sc, text width=40mm] (rs) {\code{rules_sense}: what the rules said\\(a meaning, as written, or other)};
+\node[dec, below=6mm of rs] (d1) {rules left it\\as written?};
+\node[dec, below=7mm of d1] (d2) {top = the\\rules' meaning?};
+\node[dec, below=7mm of d2] (d3) {margin $\ge$ 2.41?\\(L12: 1.68 / 1.361)};
+\node[hit, right=16mm of d1, text width=36mm] (pick) {\textbf{pick}: word $\to$ the meaning's English\\word (shape kept, dot dropped),\\label $\to$ \code{EN}; render again};
+\node[box, left=12mm of d3, text width=26mm] (keep) {\textbf{no pick}: the rules'\\reading stands};
+\draw[arr] (r1) -- (sc); \draw[arr] (sc) -- (rs); \draw[arr] (rs) -- (d1);
+\draw[arr] (d1) -- node[note, above]{yes} (pick);
+\draw[arr] (d1) -- node[note, right]{no} (d2);
+\draw[arr] (d2) -| node[note, above, pos=0.25]{yes} (keep);
+\draw[arr] (d2) -- node[note, right]{no} (d3);
+\draw[arr] (d3) -- node[note, above]{no} (keep);
+\draw[arr] (d3.east) -- node[note, below]{yes: overrule} ++(30mm,0) |- ([yshift=-4mm]pick.south) -- (pick.south);
+\end{tikzpicture}
+\caption{The shipped decision rule \code{first_rf} (\code{SensePair.pick}). A form the rules left as written gets the ranker's top
+meaning at any margin; a form the rules read is changed only when the ranker disagrees by at least the margin. There is no
+separate abstain output: below the margin the first rendering is the answer.}
+\label{fig:sense-flow}
+\end{figure}
+
+Two details matter in practice. First, a pick is applied by rewriting the word (\say{Dr.} becomes \say{Doctor}, \say{30 secs}
+becomes \say{30 seconds}, \say{Cr-\ta{ஐ}} becomes \say{Crore-\ta{ஐ}}) and labelling it \code{EN}, so the second rendering reads it as an
+English word and no transliteration touches it. Second, the reply is rendered twice only when a pick is made; a reply with no target
+costs about 0.03 ms in this stage.
+
+The margin 1.361 nats was set by the rule used for B: the smallest margin on a grid (0, 20 quantiles of the run's own margins,
+infinity) at which the count right on dev-R tune is not below the rules' count. It is one number for every meaning. The same rule
+gives 1.68 nats for the twelve MuRIL-large adapters and 2.41 for the shipped two (\S\ref{sec:sense-large}).
+
+\subsection{L12: the model}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\footnotesize}]
+\node[data, text width=58mm] (inS) {\textbf{span input}: the reply (40 words each side)\\with the form replaced by \code{[MASK]}};
+\node[data, right=10mm of inS, text width=64mm] (inP) {\textbf{pair input}, one per spelling of each meaning:\\\code{[CLS]} reply with the form in quotes \code{[SEP]}\\reply with the spelling in its place \code{[SEP]}};
+\node[model, below=8mm of inS, text width=58mm] (encS) {frozen MuRIL-base, 12 layers\\+ 6 span LoRA adapters (stacked)\\\textit{one forward for all six}};
+\node[model, below=8mm of inP, text width=64mm] (encP) {the same frozen MuRIL-base\\+ 6 pair LoRA adapters (stacked)\\\textit{one forward for all six}};
+\node[proc, below=of encS, text width=58mm] (hS) {mean of the form's subword vectors;\\scaled cosine to 25 learned meaning vectors};
+\node[proc, below=of encP, text width=64mm] (hP) {linear head on \code{[CLS]}; a meaning scores the\\best of its spellings};
+\node[proc, below=8mm of $(hS)!0.5!(hP)$, text width=90mm] (mix) {each part: log-softmax over the form's meanings $\to$ \textbf{mean over the 12 parts}\\top meaning, margin = top $-$ second (nats); spelling written = the pair parts' best spelling};
+\draw[arr] (inS) -- (encS); \draw[arr] (inP) -- (encP); \draw[arr] (encS) -- (hS); \draw[arr] (encP) -- (hP);
+\draw[arr] (hS) -- (mix); \draw[arr] (hP) -- (mix);
+\end{tikzpicture}
+\caption{L12 at run time. Every adapter is LoRA rank 16, $\alpha$ 32, on the query, key, value and three dense layers of all 12 MuRIL
+layers (72 linears, about 2.65M parameters each). The stacked engine holds all twelve A and B matrices and computes
+$y = Wx + s\,B(Ax)$ for each part in one batched pass. The default since 2 Dec 17:40 is the same model with one part of each kind
+(span run 1, pair run 6) on the 24-layer MuRIL-large; the mix is the mean of the two (\S\ref{sec:sense-large}).}
+\label{fig:l12}
+\end{figure}
+
+The two kinds of part see the form differently, on purpose. The span parts mask the form, so they decide from context alone and
+cannot be fooled by its spelling (they also cannot use it: \say{DR} in capitals is a cue they lose). The pair parts see the form and
+compare the reply with each candidate reading, like a reader asking "does this sentence still make sense with Doctor here?".
+
+\subsection{Training data}\label{sec:sense-data}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\footnotesize}]
+\node[data, text width=36mm] (pool) {tagging pool: real human text\\(CuCom, Naamapadam, Tanglish,\\Comi-Lingua, MuCS, MASSIVE, \ldots)};
+\node[proc, right=of pool, text width=38mm] (con) {contraction: find the full word\\(doctor, \hi{डॉक्टर}, \ta{டாக்டர்}) and\\replace it by Dr / Dr. / DR / dr.};
+\node[data, right=of con, text width=30mm] (H) {\textbf{H}: 10,792 rows\\train 9,767, val 1,025};
+\node[model, below=9mm of pool, text width=36mm] (gem) {Gemma 4 31B-it writes agent\\replies with the full word\\(25 meanings $\times$ 4 cells $\times$\\30 requests $\times$ 5)};
+\node[proc, right=of gem, text width=38mm] (con2) {keep rule + the same contraction};
+\node[data, right=of con2, text width=30mm] (G) {\textbf{G}: 14,001 rows\\train 12,591, val 1,410};
+\node[model, below=9mm of con2, text width=38mm] (t) {teacher: Gemma 4 31B-it picks\\the meaning (letter log-prob,\\both option orders)};
+\node[data, right=of t, text width=30mm] (HGt) {span adapters: H + G,\\teacher's hard labels\\on train rows (22,358)};
+\node[data, above=5mm of H, text width=30mm] (Hp) {pair adapters: H only,\\written labels (9,767)};
+\draw[arr] (pool) -- (con); \draw[arr] (con) -- (H); \draw[arr] (gem) -- (con2); \draw[arr] (con2) -- (G);
+\draw[arr] (H) -- (Hp);
+\draw[arr] (H.south) -- ++(0,-3mm) -| ([xshift=6mm]t.north);
+\draw[arr] (G) -- ([xshift=-2mm]G.south |- t.north) -| ([xshift=-6mm]t.north);
+\draw[arr] (t) -- (HGt);
+\end{tikzpicture}
+\caption{How the L12 training data was built. Every training sentence is human-written (H) or Gemma-written (G); every label is the
+word that was contracted, or Gemma 31B's choice. Every source is allowed under PS \S9; loaders drop any \code{claude*} row (none
+were present).}
+\label{fig:sense-data}
+\end{figure}
+
+\paragraph{H: contraction of real text.} Take a real sentence that contains a meaning's full word (English in any case, or a
+Devanagari or Tamil spelling such as \hi{करोड़}, \hi{ज़िला}, \ta{மாவட்டம்}, \ta{நிமிடம்}) and replace it by a short form of the family.
+The label is the word that was replaced. The short form's shape is drawn from the same list for every meaning of a family
+(Key., Key, KEY, key.) so the shape carries no label. Filters: exact duplicates out (14); any row sharing an 8-word window with
+dev-S, any eval set or dev-R out (384); validation is 10\% by id hash; at most 1,500 training rows per meaning. Seed 4.
+
+The known skew: contraction learns which meaning fits the context given how often the \emph{full} words appear, not how often each
+meaning is written short. Real text says "Dear Asha" far more than agents write "Dr. Asha" for it, which pulls Dr toward dear.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrr@{\hspace{6mm}}lrr@{\hspace{6mm}}lrr@{}}
+\toprule
+Meaning & train & val & Meaning & train & val & Meaning & train & val \\
+\midrule
+doctor & 587 & 68 & crore & 1,500 & 150 & pandit & 125 & 14 \\
+debit & 662 & 75 & credit & 744 & 89 & patient & 92 & 6 \\
+drive & 62 & 5 & second & 126 & 10 & point & 368 & 46 \\
+dear & 58 & 5 & secretary & 951 & 97 & colonel & 75 & 8 \\
+saint & 58 & 10 & section & 379 & 30 & colony & 73 & 0 \\
+street & 146 & 18 & sector & 222 & 22 & column & 230 & 18 \\
+station & 392 & 34 & minimum & 432 & 53 & senior & 152 & 14 \\
+dated & \textbf{14} & 3 & minutes & 1,500 & 150 & serial & 118 & 13 \\
+district & 701 & 87 & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{G: Gemma-written agent replies.} The thin meanings (dated 14 rows, dear 58, saint 58, drive 62) needed more data.
+Gemma 4 31B-it (vLLM, JSON-schema output, thinking off, temperature 1.0, top-p 0.95, a seed per request from its id) wrote 5 replies per
+request for every meaning in 4 cells (Hindi-English and Tamil-English, Roman and native script), with a domain, length, tone, names and
+places drawn by code. The prompt (wrapped here):
+
+{\small\begin{verbatim}
+You write the text that the voice agent of an Indian {domain} company sends to a customer.
+Write {n} different replies.
+
+Language: {lang}
+Length: each reply is {length}.
+Tone: {tone}.
+Each reply must contain the English word "{word}" exactly once, written in full in English
+letters (never shortened), used as: {use}.
+Do not use these words anywhere in a reply: {avoid}.
+Make the replies different from each other: different numbers, dates, amounts and situations.
+Where a reply needs a person's name use one of these (a different one per reply): {names}.
+Where it needs a place use one of: {places}.
+Answer with JSON only: {"replies": [...]}
+\end{verbatim}}
+
+15,000 replies were asked for in 3,000 requests (714 s on one A100). A reply was kept if it had the full word exactly once, no other
+meaning of the family, no short form already, and no 8-word overlap with an eval or dev set: 14,001 kept (514 overlap, 482 without
+the word, 3 with it twice), about 560 per meaning. The same contraction then made the short forms.
+
+\paragraph{Teacher labels.} Gemma 4 31B-it, prompted zero-shot, read every training row and chose the meaning:
+
+{\small\begin{verbatim}
+A customer-service agent wrote this reply (Hindi-English or Tamil-English, Roman or native
+script). A text-to-speech system must read the short form marked [[ ]] aloud as a full word.
+
+Reply: {text}
+
+Which word does [[{form}]] stand for here?
+A) ...  B) ...
+
+Answer with the letter only.
+\end{verbatim}}
+
+(The code marks the form with the brackets U+27E6 and U+27E7.) A meaning's score is the log-probability of its letter, averaged over
+the listed and the reversed option order. The teacher disagreed with the contracted label on 2.2\% of H's training rows and 7.5\% of
+G's; 476 of the 949 disagreements were Gemma's "Dear Asha" contracted to "Dr. Asha", which a reader hears as doctor. The span adapters
+train on the teacher's top meaning (hard labels); validation rows keep their written label.
+
+\subsection{Trainer configuration}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The runs behind the twelve MuRIL-base adapters of L12 (\code{finetune.py}; run folders \code{p5b_span_5e-4_e3_r1..6} and
+\code{p5b_pair_2e-4_e6_r1..6}). The MuRIL-large runs (\code{$W/sense_large/}) keep every setting except the rates: span 2.5e-4,
+pair 1e-4 for 3 epochs. The shipped two are span run 1 and pair run 6 of that set.}
+\label{tab:sense-trainer}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & 6 span adapters & 6 pair adapters \\
+\midrule
+Base & \code{google/muril-base-cased}, frozen & same \\
+LoRA & rank 16, $\alpha$ 32, dropout 0.1, all 12 layers, query / key / value / dense (72 linears) & same \\
+Input & form masked, mean over the form's subwords & form in quotes, candidate copy as segment B \\
+Heads trained (shipped) & linear and prototype (prototype) & cosine and \code{[CLS]} linear (\code{[CLS]}) \\
+Data & H + G, teacher hard labels: 22,358 train, 2,435 val & H, written labels: 9,767 train, 1,025 val \\
+Learning rate & 5e-4 (adapters and head) & 2e-4 \\
+Epochs / steps & 3 / 4,192 & 6 / 3,662 \\
+Batch & 16 forms (all candidates of each form encoded) & 16 forms \\
+Optimiser & AdamW, weight decay 0.01, gradient clip 1.0; linear warm-up over 10\% of steps, then linear decay to 0 & same \\
+EMA & 0.999 (saved and evaluated weights are the average) & none \\
+Loss & cross-entropy over the form's meanings; a meaning's score = log-sum-exp over its spellings & same \\
+Precision & bf16 autocast, heads in fp32, max length 512 & same \\
+Checkpoint & best step by validation macro accuracy, per head & same \\
+Seeds & seed 4; run $k$ draws its torch and data-order seeds with \code{rng_for(..., f"run{k}")}, $k=1..6$ & same \\
+Hardware & cluster A100; six runs share one GPU (about 22 min per span run, 30 per pair run) & same \\
+Run 1 best val macro & prototype 95.29 & \code{[CLS]} 98.12 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The settings came from a pilot grid on run 1 (learning rate 2e-4, 5e-4, 1e-3 by 3 or 6 epochs, read on contraction validation rows):
+span 5e-4 / 3 epochs (95.62), pair 2e-4 / 6 epochs (98.12; 1e-3 / 6 epochs diverged to 76.53). Ties went to fewer epochs, then the lower
+rate. The whole study (phases 1--3 with reruns) used about 18.7 standard-queue GPU-hours over 155 jobs.
+
+\subsection{How L12 was reached}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{History of the short-form meaning ranker, 30 Nov -- 2 Dec. Bars for the LoRA phases were B's numbers: dev-S $\ge$ 94.47,
+dev-R hold $\ge$ 110, validation wrong $\le$ 1, dev-R tune $\ge$ 289.}
+\label{tab:sense-history}
+\begin{tabularx}{\linewidth}{@{}p{20mm}Xp{50mm}@{}}
+\toprule
+When & What & Outcome \\
+\midrule
+30 Nov & rules (D13, \code{short_sense}); first benchmark of rules against MuRIL masked-LM scoring & rules 73.4 dev-S; MuRIL first 89.4 but on dev-R it overruled right readings ("Dr. \textit{name}" as Dear 44 times) \\
+1 Dec AM & \textbf{l2r wired}: rules first, MuRIL only where the rules leave the form, margin 2 nats (Member A: rules first) & dev-S 79.6; dev-R output unchanged \\
+1 Dec 00:50--07:20 & study phases 1--3: zero-shot embeddings (near chance), a trained pair model (did not reproduce), data arms H / G / HG, a sweep of about 424 candidates, distillation from Gemma 31B, Gemma E4B LoRA choosers & best mix (9 scorers incl. 3 Gemma E4B adapters): tune 294, dev-S 98.8, hold 113; not wired (E4B, 0.75 s per form) \\
+1 Dec 11:00--14:15 & MuRIL-only mixes; a per-meaning prior fit on dev-R & prior withdrawn by Member A (it encodes dev-R's mix of meanings) \\
+1 Dec 14:25 & \textbf{B wired}: 3 span + 3 pair full fine-tunes, \code{first_rf}, margin 0.634 & tune 290, dev-S 94.97, hold 110, validation 1 wrong; 5.7 GB, 51 ms per form \\
+1 Dec 15:10 & phase 4: fewer scorers, weight soup, distillation into one model, faster engines & none passed every bar; B stayed \\
+1 Dec 18:45 & phase 5, L5: one MuRIL, 5 LoRA adapters on the top 4 layers & dev-S 92.85, validation 4 wrong: fail (pair adapters weak) \\
+1 Dec 19:30 & phase 5b, L6: 6 adapters on all 12 layers, two independent sets & set 1 mean 95.07 / 6 wrong; set 2 94.36 / 2 wrong: both fail \\
+1 Dec 22:20 & \textbf{L12}: all twelve adapters, \code{mean} (rule written before the read) & tune 290, dev-S 95.27, hold 111, validation 2 wrong; wired 22:40 \\
+1 Dec 23:00 & stacked engine replaces per-adapter peft & 320 ms $\to$ 35.6 ms per form, no answer changes \\
+2 Dec 13:13 & adapters load on a view of the shared base encoder & 217 decisions, 0 differ \\
+2 Dec 15:05--15:30 & L12 retrained on MuRIL-large & one form short of base on each gate (\S\ref{sec:sense-large}) \\
+2 Dec 15:50 & \textbf{L12 large made the default} (\path{sense_lora_large_a}, margin 1.68) & one MuRIL-large for tagger and meanings; validation bench scores equal \\
+2 Dec 16:40 & \textbf{Dr.'s Dear meaning removed} (\code{short_senses.tsv}, Member A) & dev-R tune 290 / 294, validation 98 / 99; 3 forms changed, all Dear to doctor \\
+2 Dec 17:40 & \textbf{2 adapters made the default}: span run 1 + pair run 6, \code{mean}, margin 2.41; pair chosen by a rule declared before the read (Member A: \say{pick 1 span + 1 pair}) & tune 290, dev-S 95.13, hold 111, validation 2 wrong (the twelve: 290 / 94.71 / 111 / 1); runtime check passed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Why twelve adapters and not six: phase 5b trained two independent sets of six (runs 1--3 and 4--6 of each recipe). Their mean
+readings disagreed in opposite directions (dev-S 95.07 against 94.36; validation 6 against 2 wrong), which looks like seed noise.
+The rule written before the read: wire all twelve with \code{mean} unless that reads below both sets on dev-S and validation. It read
+above both on dev-S (95.27) and level with set 2 on validation (2), so L12 was wired. Member A's instruction was "LoRA default, B
+opt-in", and the adapter set "whichever generalises well".
+
+\subsection{Results}\label{sec:sense-results}
+
+Three sets measure the ranker. None is human-written agent text with these forms, and all were read more than once, so none is a
+clean held-out number.
+\begin{itemize}
+\item \textbf{dev-S}: 1,928 gold forms of the 9 families, written by Qwen3.8-27B; gold is a blind Qwen call agreeing with the brief.
+  Score: macro accuracy over the families.
+\item \textbf{dev-R} tune (294 forms) and hold (113), written by Gemma 4 31B, which is also the teacher. Tune set the margin.
+\item \textbf{Validation}: 99 forms (84 of them Dr = doctor), aggregates only.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=a, ybar, width=0.55\linewidth, height=55mm, bar width=14pt, ymin=60, ymax=102,
+  symbolic x coords={rules,l2r,B,L12,L12-large,2-large}, xtick=data, enlarge x limits=0.12,
+  ylabel={dev-S macro accuracy}, ylabel style={font=\small}, tick label style={font=\scriptsize}, x tick label style={rotate=35, anchor=north east},
+  nodes near coords, nodes near coords style={font=\scriptsize}, ymajorgrids, grid style={gray!25},
+]
+\addplot[fill=blue!25] coordinates {(rules,73.4) (l2r,79.6) (B,94.97) (L12,95.27) (L12-large,97.39) (2-large,95.13)};
+\end{axis}
+\begin{axis}[
+  at={(a.east)}, anchor=west, xshift=16mm, ybar, width=0.42\linewidth, height=55mm, bar width=14pt, ymin=0, ymax=9,
+  symbolic x coords={rules,l2r,B,L12,L12-large,2-large}, xtick=data, enlarge x limits=0.12,
+  ylabel={validation forms wrong (of 99)}, ylabel style={font=\small}, tick label style={font=\scriptsize}, x tick label style={rotate=35, anchor=north east},
+  nodes near coords, nodes near coords style={font=\scriptsize}, ymajorgrids, grid style={gray!25},
+]
+\addplot[fill=orange!55] coordinates {(rules,7) (l2r,5) (B,1) (L12,2) (L12-large,3) (2-large,2)};
+\end{axis}
+\end{tikzpicture}
+\caption{The shipped settings in order. L12-large is the twelve MuRIL-large adapters (15:05 arm, Dear still a meaning of Dr.);
+2-large is the two-adapter default (Dear removed). Higher is better on the left, lower on the right. "l2r" here is the rules-first
+l2r that was the default before B.}
+\label{fig:sense-bars}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Every setting on every set. dev-R columns count forms right; rules alone get 289 / 294 tune and 107 / 113 hold.}
+\label{tab:sense-results}
+\begin{tabular}{@{}lccccrr@{}}
+\toprule
+System & margin & dev-R tune & dev-S & dev-R hold & val. wrong & size, speed \\
+\midrule
+rules alone & & 289 & 73.4 & 107 & 7 & \\
+rules first + l2r & 2.0 & & 79.6 & & 5 & 0.5 s per form (CPU) \\
+B (\code{pair}) & 0.634 & 290 & 94.97 & 110 & 1 & 5.7 GB, 51 ms \\
+L5 mean & 2.45 & 289 & 92.85 & 111 & 4 & \\
+L6 mean, set 1 & 1.65 & 290 & 95.07 & 111 & 6 & \\
+L6 mean, set 2 & 1.34 & 291 & 94.36 & 111 & 2 & \\
+L12 mean, MuRIL-base (default 1 Dec 22:40) & 1.361 & 290 & 95.27 & 111 & 2 & 1.1 GB, 35.6 ms \\
+L12 mean, MuRIL-large (default 2 Dec 15:50) & 1.68 & 289 & 97.39 & 110 & 3 & shared base \\
+same, Dr.\ without Dear (default 16:40) & 1.68 & 290 & 94.71 & 111 & 1 & shared base \\
+\textbf{2 adapters, MuRIL-large} (\code{lora}, default 17:40) & \textbf{2.41} & \textbf{290} & \textbf{95.13} & \textbf{111} & \textbf{2} & shared base, 62 ms \\
+L12 linear decider & 2.42 & 289 & 95.18 & 111 & 2 & \\
+L12 vote & 4 & 289 & 94.30 & 111 & 1 & \\
+\midrule
+9-scorer mix with Gemma E4B (not wired) & 0 & 294 & 98.8 & 113 & 1 & 0.75 s per form \\
+Gemma 4 31B prompted (the teacher) & & 291 & 98.0 & 111 & & not a candidate \\
+Gemma 4 E4B zero-shot & & 261 & 83.2 & 100 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{With the real tagger.} On validation through the bench's text stages (tagger B\_s4, 1 Dec), B read 98 of 99 forms right
+at decode level and 97 end to end; l2r 94 / 92; rules 91 / 90. B changed 5 span readings against l2r and 11 against the rules, all for the
+better (Dr. read as doctor where the rules said drive, Pt. as patient, Asst. Dr., Lt. Col.). L12's two misses on validation are B's
+own \say{Dt.} (dated read as district, WC-65) and one Tamil-English doctor read as drive.
+
+The benchmark's fact score cannot see any of this: short forms are scored in the group "others", not as facts, so the headline
+numbers in \path{docs/results.md} are the same with the ranker on or off.
+
+\paragraph{Speed and size.} L12: 1.1 GB of weights, 35.6 ms per form (p95 35.6), GPU peak 3.1 GB, load 11.5 s, two encoder forwards
+per reply. The first L12 wiring through peft, one adapter at a time, took 320 ms per form; the stacked engine gives the same answers
+(largest mixed log-probability difference 0.026). B: 5.7 GB, 51 ms per form, 6 forwards. On a CPU, B took 422 ms per form; L12 on a
+CPU was not measured. The two-adapter default took about 62 ms per form on its runtime check, no faster than the twelve at one form
+per call: the time goes to launching GPU work, not to the adapters.
+
+\subsection{The MuRIL-large retrain}\label{sec:sense-large}
+
+Member A asked (2 Dec 11:45) for every adapter, the tagger's included, to sit on one frozen MuRIL-large. The twelve adapters were
+retrained on MuRIL-large (\path{$W/sense_large/}) with the same data and recipe.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System (\code{mean}, \code{first_rf}) & margin & dev-R tune & dev-S & dev-R hold & val. wrong \\
+\midrule
+L12 on MuRIL-base (default until 15:50) & 1.361 & 290 & 95.27 & 111 & 2 \\
+L12 large, 15:30 (span 2.5e-4, pair 2e-4) & & 289 & 96.95 & 109 & 10 \\
+L12 large, 15:05 (pair 1e-4, 3 epochs), default 15:50 & 1.68 & 289 & 97.39 & 110 & 3 \\
+same, Dr.\ without Dear (16:40) & 1.68 & 290 & 94.71 & 111 & 1 \\
+\textbf{span run 1 + pair run 6, without Dear, default 17:40} & 2.41 & 290 & \textbf{95.13} & 111 & 2 \\
+\quad same, \code{linear} decider & & 291 & 96.28 & 111 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The span recipe's learning rate 5e-4 diverged on MuRIL-large (validation to chance) and was rerun at 2.5e-4. The first large set's pair
+adapters were overconfident: 8 of its 10 validation misses are doctor read as dear or drive. A gentler pair recipe (1e-4, 3 epochs,
+chosen on tune and dev-S) brought validation to 3 wrong. Every gate is one form short of the base L12, so it is not parity. The
+\code{linear} decider passes B's bars, but it was looked at after validation, so choosing it would be choosing on validation.
+
+The large set (arm a) was still built at 15:50 (\path{$W/models/sense_lora_large_a}, its \code{base} a link to the shared
+MuRIL-large) and made the default on \code{main}. The reason is the shared base: the tagger adapter, the spelling adapter and these twelve
+now run on one MuRIL-large in memory instead of a MuRIL-large plus a MuRIL-base. On the validation bench (same code and tagger) the
+aggregate scores are equal and 3 replies differ: the large set reads Dr.\ before two Hindi names as \say{Dear} (wrong; base: doctor),
+the base set reads Dr.\ before a Tamil-script name as \say{Drive} (wrong; large: doctor). The large set overrules the rules 5 times
+there against the base set's 2, and costs 9.9 against 7.2 ms per reply. The base L12 (\path{models/sense_lora}) still loads by
+pointing \code{SENSE_LORA} at it.
+
+At 16:40 Member A removed Dr.'s Dear meaning from \code{short_senses.tsv} (job 243448, the large set through the runtime). dev-R tune went
+from 289 to 290 / 294 and validation from 96 to 98 / 99; exactly 3 forms changed, all Dear to doctor. The large set is now at or above
+the base L12 (290 / 97) on both.
+
+At 17:40 Member A asked for one span and one pair adapter (\say{pick 1 span + 1 pair}). The pair was chosen on stored scores with Dear
+dropped, by a rule declared before the read: span run 1 with pair run 6, \code{mean}, margin 2.4128 by the usual rule. It reads 290 on
+tune, 95.13 on dev-S, 111 on hold and 2 wrong on validation (Dt.\ dated read as district, twice), against the twelve's 290 / 94.71 /
+111 / 1; a six-adapter set read 291 / 95.19 / 111 / 1. The runtime check (job 243959) loads both parts on the one MuRIL-large the
+tagger adapter uses; it reads 291 on tune (one form off the stored 290, bf16) and 97 / 99 on validation. Weights:
+\path{$W/models/sense_lora_large_2}, its \code{base} a link to the shared encoder.
+
+\subsection{Pros, cons and failure cases}\label{sec:sense-fail}
+
+\textbf{What it does well.}
+\begin{itemize}
+\item It reads context the rules cannot: "Sir Dr." before a Tamil-script name (the rules look for a capital after Dr, and Tamil
+  script has none),
+  Pt. with no cue word, Dr. before a name (doctor) against Dr in a ledger (debit), St. Saint against Street.
+\item Rules first: below the margin the rules stand, so the ranker adds errors only where it is confident and wrong.
+\item Trained on data (human text plus open-model text), no hand-set per-meaning bias.
+\item Small for what it does: two adapters on the MuRIL-large the tagger already holds (the MuRIL-base L12: 1.1 GB, 35.6 ms per form).
+\end{itemize}
+
+\textbf{What it does badly.}
+\begin{itemize}
+\item It is measured only on LLM-written text (Qwen for dev-S, Gemma 31B for dev-R, which is also the teacher), all read several
+  times. 290 of 294 on tune is optimistic: about 424 candidates were ranked on those forms.
+\item Seed noise is as large as the differences between settings: single adapters range from 0 to 4 validation misses (span) and 4 to
+  10 (pair), and GPU training is not bit-reproducible. Two parts average away less of this noise than twelve.
+\item The margin is one number fit on 294 forms. Under bf16, batching moves a mixed score by up to 0.05--0.07 nats, enough to flip a
+  form near the margin (D361, form 5, flipped this way under B).
+\item The span parts mask the form, so a capital DR or a dotted Dr. is not a cue to them.
+\item It only sees what the tagger labels: a form tagged as a plain word or inside an ID span (WC-68) is never read.
+\item Only 9 families. Rev., Ch., Ft., Mt., wk and Sch. stay with the rules.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Open short-form misses from \code{docs/wrong_cases.md}.}
+\label{tab:sense-wc}
+\begin{tabularx}{\linewidth}{@{}lp{44mm}p{30mm}X@{}}
+\toprule
+Id & Input & Got $\to$ want & Cause \\
+\midrule
+WC-N27 & AMOUNT KE SAATH Dr MARK & doctor $\to$ debit & the tagger calls MARK a name; L12 overrules the rules' debit \\
+WC-N28 & Dt. wala notice; case-\ta{ல} Dt. order & District $\to$ dated & L12 overrules the rules' right reading \\
+WC-65 & Dt. application-\ta{ல} & district $\to$ dated & "application" is not in the document-word list; L12 margin 0.17 \\
+WC-68 & Dt. inside an ID span & not read & tagger labels it \code{B-ID.en}; no ranker sees it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Opinion.} The two adapters are a fair default for the freeze: they read level with the twelve on dev-R, above them on dev-S
+and one form worse on validation, which is inside the seed noise above, and the rules-first rule caps the damage. The Dt misses
+(WC-N28, WC-65, and both of the two-adapter set's validation misses) are the weak point: dated is the thinnest meaning in the training
+data (14 human rows), and the ranker is confidently wrong there. If there were time for one more change, it would be a guard that keeps the
+rules' dated for Dt. before a document word (notice, order, letter, application) so the ranker cannot overrule it, tuned on dev-R.

@@ -1,0 +1,29 @@
+candidates 9081, usable (UTMOSv2 + CER + Part 4 embeddings + ECAPA) 9081
+bho f: 1171 -> UTMOSv2 >= 2.02: 820 -> CER <= 0.15: 775 (median CER of the UTMOS-passing 0.038)
+bho m: 1182 -> UTMOSv2 >= 2.03: 827 -> CER <= 0.15: 771 (median CER of the UTMOS-passing 0.037)
+en f: 409 -> UTMOSv2 >= 2.43: 286 -> CER <= 0.15: 264 (median CER of the UTMOS-passing 0.013)
+en m: 358 -> UTMOSv2 >= 2.53: 250 -> CER <= 0.15: 232 (median CER of the UTMOS-passing 0.000)
+hi f: 1663 -> UTMOSv2 >= 1.83: 1164 -> CER <= 0.15: 1070 (median CER of the UTMOS-passing 0.047)
+hi m: 1529 -> UTMOSv2 >= 1.98: 1070 -> CER <= 0.15: 969 (median CER of the UTMOS-passing 0.046)
+ta f: 1627 -> UTMOSv2 >= 2.00: 1139 -> CER <= 0.15: 1090 (median CER of the UTMOS-passing 0.056)
+ta m: 1142 -> UTMOSv2 >= 2.04: 800 -> CER <= 0.15: 724 (median CER of the UTMOS-passing 0.066)
+bho f: farthest-point kept 500 of 775
+bho m: farthest-point kept 500 of 771
+en f: farthest-point kept 264 of 264
+en m: farthest-point kept 232 of 232
+hi f: farthest-point kept 500 of 1070
+hi m: farthest-point kept 500 of 969
+ta f: farthest-point kept 500 of 1090
+ta m: farthest-point kept 500 of 724
+bank: 3496 {'bho': 1000, 'en': 496, 'hi': 1000, 'ta': 1000}
+
+nearest-donor combined similarity (mean of centred CAM++ and ECAPA cosines), same gender where known:
+query set | target lang | current bank mean / p5 | farthest-point bank mean / p5
+train (n=2000) | hi | 0.511 / 0.371 | 0.498 / 0.372
+train (n=2000) | ta | 0.492 / 0.366 | 0.484 / 0.365
+train (n=2000) | en | 0.408 / 0.285 | 0.405 / 0.281
+train (n=2000) | bho | 0.497 / 0.350 | 0.495 / 0.352
+enroll (n=12) | hi | 0.479 / 0.408 | 0.484 / 0.390
+enroll (n=12) | ta | 0.447 / 0.394 | 0.466 / 0.396
+enroll (n=12) | en | 0.527 / 0.349 | 0.527 / 0.349
+enroll (n=12) | bho | 0.440 / 0.383 | 0.424 / 0.363

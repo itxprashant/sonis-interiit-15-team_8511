@@ -1,0 +1,13 @@
+state,district,original,kept,original_share,kept_share,dropped,retained_pct
+Bihar,Gaya,20371,5791,29.4,14.19,14580,28.43
+Bihar,Lakhisarai,17034,12092,24.58,29.62,4942,70.99
+Bihar,Jahanabad,10910,7001,15.75,17.15,3909,64.17
+Jharkhand,Palamu,8528,5972,12.31,14.63,2556,70.03
+Bihar,Samastipur,7109,6259,10.26,15.33,850,88.04
+Bihar,Jamui,2887,2354,4.17,5.77,533,81.54
+Bihar,Patna,1430,1018,2.06,2.49,412,71.19
+Jharkhand,Garhwa,414,7,0.6,0.02,407,1.69
+Bihar,Bhagalpur,239,187,0.34,0.46,52,78.24
+Jharkhand,Sahebganj,171,95,0.25,0.23,76,55.56
+Bihar,Madhepura,118,3,0.17,0.01,115,2.54
+Bihar,Begusarai,77,39,0.11,0.1,38,50.65

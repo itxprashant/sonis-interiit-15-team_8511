@@ -1,0 +1,150 @@
+{"defects": [], "id": "devr:hi-en:K195b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K169b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K072a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K093b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K146a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K054a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K049b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K069b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K090b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K100b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K074b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K175a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K056a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K129b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K183b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K095a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K020b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K112b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K018a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K189a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K180a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K012b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K003a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K008a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:K079b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["text"], "id": "devr:ta-en:K053b", "note": "'ஒரு-ஐ press' odd spelling of 'press 1'", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:K016b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:ta-en:K092b", "note": "5/8: Tamil alts ஐந்து எட்டில் ஒரு பங்கு / ஐந்து எட்டாவது are not 5/8", "status_after_repair": "fixed: settle_fraction drops unread Tamil fractions", "verdict": "defect"}
+{"defects": [], "id": "devr:ta-en:K063a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K021b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K010a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K139b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K072b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K062b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K016a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K022b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:ta-en:K189a", "note": "4:15: alt காலாறு மணி is not a word, no hour", "status_after_repair": "fixed: hour:none check", "verdict": "defect"}
+{"defects": [], "id": "devr:ta-en:K119a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K168a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K026b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K085b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K178a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K034b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K137a", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K134b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K058b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["class", "wrong_value_alt"], "id": "devr:ta-en:K173b", "note": "209198 applicants is a count, tagged ID; digit-by-digit alt accepted", "status_after_repair": "fixed: settle_row count_not_id", "verdict": "defect"}
+{"defects": [], "id": "devr:ta-en:K061b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K149b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:K142b", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C261", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C088", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:hi-en:C078", "note": "alt 'two thousand five hundred and rupees'", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:hi-en:C244", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C213", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C145", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C280", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C259", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C300", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C042", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C311", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C200", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C221", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C135", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C262", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C058", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C174", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["class", "wrong_value_alt"], "id": "devr:hi-en:C275", "note": "698507 entries tagged ID; digit-by-digit alt accepted", "status_after_repair": "fixed: settle_row count_not_id", "verdict": "defect"}
+{"defects": [], "id": "devr:hi-en:C087", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C292", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C173", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C160", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:C019", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value"], "id": "devr:hi-en:C282", "note": "'7th tareekh' planted ord_masc: gold सातवें तारीख, want सात तारीख", "status_after_repair": "fixed: row dropped by devr.text_problems", "verdict": "defect"}
+{"defects": [], "id": "devr:hi-en:C125", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C308", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:C021", "note": "count alt 'two one zero two seven six'", "status_after_repair": "fixed: settle_count", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:C294", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C112", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["class"], "id": "devr:ta-en:C247", "note": "Mon-Sat tagged ID (readings right)", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:C110", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C208", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C010", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C035", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:C104", "note": "NAV ₹86.9635 preferred reading awkward (96 paise 35)", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:C152", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["text"], "id": "devr:ta-en:C182", "note": "'43* score-ஆ இல்ல cash-ஆ?' is not believable agent text", "status_after_repair": "open: critic G2 passed it", "verdict": "defect"}
+{"defects": [], "id": "devr:ta-en:C284", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C023", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C315", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C136", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C224", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C126", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C146", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["spelling"], "id": "devr:ta-en:C172", "note": "qtl Tamil spelling குயிட்டல் (குவிண்டால்)", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:C068", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C072", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C142", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C196", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:C211", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D060", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:hi-en:D397", "note": "3:45 hours: alts 'three point four five hours', 'तीन बजकर पैंतालीस मिनट'", "status_after_repair": "fixed: settle_duration", "verdict": "defect"}
+{"defects": [], "id": "devr:hi-en:D124", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D108", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["span"], "id": "devr:hi-en:D210", "note": "'senior manager' tagged CARDINAL (reads as itself)", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:hi-en:D362", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D279", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D153", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D218", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D015", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D104", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D329", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:hi-en:D076", "note": "alt 'तीन बजकर शून्य मिनट'", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:hi-en:D249", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D127", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:hi-en:D266", "note": "17:45: alt 'half to six p m'", "status_after_repair": "fixed: 'half to' read as :30", "verdict": "defect"}
+{"defects": [], "id": "devr:hi-en:D322", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:hi-en:D290", "note": "99*: alt 'ninety nine star'", "status_after_repair": "fixed: not_out:star", "verdict": "defect"}
+{"defects": [], "id": "devr:hi-en:D004", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D390", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D170", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D206", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:hi-en:D019", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["text", "wrong_value"], "id": "devr:hi-en:D247", "note": "'Please Dt. 7/11 marks waali marksheet' garbled; '10th class' planted ord_masc -> दसवाँ", "status_after_repair": "fixed: row dropped by devr.text_problems", "verdict": "defect"}
+{"defects": [], "id": "devr:hi-en:D032", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D179", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D101", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D234", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D354", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D209", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:D231", "note": "00:45 preferred 'நள்ளிரவு பூஜ்ஜியம் நாற்பத்தைந்து நிமிடம்' awkward", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:D310", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:D065", "note": "1975 helpline alt 'பத்தொன்பதின் எழுபத்தைந்து' odd", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:D325", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D338", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D008", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:ta-en:D078", "note": "8-10 மணிக்குள்ள: alt 'eight to ten hours' (duration for a clock window)", "status_after_repair": "fixed: range:clock_read_as_duration", "verdict": "defect"}
+{"defects": [], "id": "devr:ta-en:D075", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:D080", "note": "CC alt 'சி ஏ சி'", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:D044", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:D358", "note": "158821 Tamil 'இருபது ஒன்று' (இருபத்தொன்று)", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:D368", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["reading"], "id": "devr:ta-en:D322", "note": "221/8 alt 'all out eight'", "status_after_repair": "", "verdict": "minor"}
+{"defects": [], "id": "devr:ta-en:D045", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": ["wrong_value_alt"], "id": "devr:ta-en:D229", "note": "2019 (year): alt 'two zero one nine'", "status_after_repair": "fixed: year check", "verdict": "defect"}
+{"defects": [], "id": "devr:ta-en:D267", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D088", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D187", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D306", "note": "", "status_after_repair": "", "verdict": "ok"}
+{"defects": [], "id": "devr:ta-en:D323", "note": "", "status_after_repair": "", "verdict": "ok"}

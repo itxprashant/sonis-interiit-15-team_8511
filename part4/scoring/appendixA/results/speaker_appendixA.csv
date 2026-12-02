@@ -1,0 +1,49 @@
+pool,system,measure,item_unit,n_items,estimate,item_lo,item_hi,spk_lo,spk_hi,old_lo,old_hi,spk_matches_published,status
+S6 TEST,campp+ecapa,top1,query clip,278,0.856115,0.816547,0.895683,0.760456,0.933333,0.760500,0.933300,True,recomputed
+S6 TEST,wavlm_sv@raw,top1,query clip,278,0.428058,0.377698,0.489209,0.310078,0.541139,,,,recomputed
+S6 TEST,ecapa+rdn2_b6_mel,top1,query clip,278,0.852518,0.812950,0.892086,0.755906,0.933824,0.755900,0.933800,True,recomputed
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1,query clip,278,0.845324,0.802158,0.884892,0.750000,0.923954,0.750000,0.924000,True,recomputed
+S6 TEST,campp+ecapa,top1_Hindi,query clip,171,0.795322,0.730994,0.853801,0.651852,0.912371,0.651900,0.912400,True,recomputed
+S6 TEST,wavlm_sv@raw,top1_Hindi,query clip,171,0.374269,0.304094,0.444444,0.230769,0.508475,,,,recomputed
+S6 TEST,ecapa+rdn2_b6_mel,top1_Hindi,query clip,171,0.783626,0.719298,0.847953,0.629921,0.908163,0.629900,0.908200,True,recomputed
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1_Hindi,query clip,171,0.777778,0.713450,0.842105,0.630435,0.887500,0.630400,0.887500,True,recomputed
+S6 TEST,campp+ecapa,top1_Tamil,query clip,107,0.953271,0.906542,0.990654,0.835165,1.000000,0.835200,1.000000,True,recomputed
+S6 TEST,wavlm_sv@raw,top1_Tamil,query clip,107,0.514019,0.420561,0.607477,0.303571,0.686747,,,,recomputed
+S6 TEST,ecapa+rdn2_b6_mel,top1_Tamil,query clip,107,0.962617,0.925234,0.990654,0.868132,1.000000,0.868100,1.000000,True,recomputed
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1_Tamil,query clip,107,0.953271,0.906542,0.990654,0.835165,1.000000,0.835200,1.000000,True,recomputed
+S6 TEST,campp+ecapa,eer_all,verification trial,280126,0.019424,0.015158,0.024983,0.007992,0.032648,0.008000,0.032600,True,recomputed
+S6 TEST,wavlm_sv@raw,eer_all,verification trial,280126,0.071896,0.063768,0.077148,0.058306,0.085549,,,,recomputed
+S6 TEST,ecapa+rdn2_b6_mel,eer_all,verification trial,280126,0.016678,0.012011,0.021709,0.005353,0.030207,0.005400,0.030200,True,recomputed
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_all,verification trial,280126,0.017332,0.012365,0.021663,0.006829,0.031001,0.006800,0.031000,True,recomputed
+S6 TEST,campp+ecapa,eer_Hindi,verification trial,42778,0.037519,0.029275,0.048772,0.014458,0.066670,0.014500,0.066700,True,recomputed
+S6 TEST,wavlm_sv@raw,eer_Hindi,verification trial,42778,0.075275,0.067621,0.086024,0.057190,0.101954,,,,recomputed
+S6 TEST,ecapa+rdn2_b6_mel,eer_Hindi,verification trial,42778,0.034626,0.025963,0.044387,0.013121,0.062796,0.013100,0.062800,True,recomputed
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_Hindi,verification trial,42778,0.034626,0.025999,0.043623,0.013121,0.064270,0.013100,0.064300,True,recomputed
+S6 TEST,campp+ecapa,eer_Tamil,verification trial,103740,0.007288,0.001848,0.012188,0.000166,0.018487,0.000200,0.018500,True,recomputed
+S6 TEST,wavlm_sv@raw,eer_Tamil,verification trial,103740,0.070312,0.064024,0.078908,0.054567,0.086796,,,,recomputed
+S6 TEST,ecapa+rdn2_b6_mel,eer_Tamil,verification trial,103740,0.003078,0.001497,0.007447,0.000067,0.007877,0.000100,0.007900,True,recomputed
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_Tamil,verification trial,103740,0.006156,0.001495,0.011836,0.000078,0.015218,0.000100,0.015200,True,recomputed
+S5 kathbath Hindi,campp+ecapa,top1,query clip,368,0.937500,0.913043,0.961957,0.899457,0.967391,0.899500,0.967400,True,recomputed
+S5 kathbath Hindi,ecapa+rdn2_b6_mel,top1,query clip,368,0.929348,0.904891,0.953804,0.891304,0.964674,0.891300,0.964700,True,recomputed
+S5 kathbath Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1,query clip,368,0.932065,0.907609,0.956522,0.894022,0.964674,0.894000,0.964700,True,recomputed
+S5 kathbath Hindi,campp+ecapa,eer_all,verification trial,67528,0.039853,0.027947,0.053638,0.022220,0.063406,0.022200,0.063400,True,recomputed
+S5 kathbath Hindi,ecapa+rdn2_b6_mel,eer_all,verification trial,67528,0.039853,0.027228,0.056601,0.018117,0.067032,0.018100,0.067000,True,recomputed
+S5 kathbath Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_all,verification trial,67528,0.043456,0.030141,0.054814,0.020184,0.065222,0.020200,0.065200,True,recomputed
+S5 kathbath Tamil,campp+ecapa,top1,query clip,204,0.975490,0.950980,0.990196,0.946078,0.995098,0.946100,0.995100,True,recomputed
+S5 kathbath Tamil,ecapa+rdn2_b6_mel,top1,query clip,204,0.975490,0.950980,0.995098,0.955882,0.995098,0.955900,0.995100,True,recomputed
+S5 kathbath Tamil,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1,query clip,204,0.975490,0.950980,0.995098,0.955882,0.990196,0.955900,0.990200,True,recomputed
+S5 kathbath Tamil,campp+ecapa,eer_all,verification trial,20706,0.042492,0.026227,0.056634,0.019540,0.071878,0.019500,0.071900,True,recomputed
+S5 kathbath Tamil,ecapa+rdn2_b6_mel,eer_all,verification trial,20706,0.035940,0.016950,0.057756,0.009130,0.075162,0.009100,0.075200,True,recomputed
+S5 kathbath Tamil,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_all,verification trial,20706,0.039216,0.021401,0.052992,0.013070,0.065412,0.013100,0.065400,True,recomputed
+S5 lahaja Hindi,campp+ecapa,top1,query clip,384,0.986979,0.973958,0.997396,0.969072,1.000000,0.969100,1.000000,True,recomputed
+S5 lahaja Hindi,ecapa+rdn2_b6_mel,top1,query clip,384,0.994792,0.986979,1.000000,0.986842,1.000000,0.986800,1.000000,True,recomputed
+S5 lahaja Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1,query clip,384,0.997396,0.992188,1.000000,0.992021,1.000000,0.992000,1.000000,True,recomputed
+S5 lahaja Hindi,campp+ecapa,eer_all,verification trial,79800,0.010120,0.006623,0.016613,0.004997,0.019883,0.005000,0.019900,True,recomputed
+S5 lahaja Hindi,ecapa+rdn2_b6_mel,eer_all,verification trial,79800,0.006667,0.003436,0.009835,0.002180,0.011403,0.002200,0.011400,True,recomputed
+S5 lahaja Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_all,verification trial,79800,0.008333,0.003762,0.014800,0.003327,0.016674,0.003300,0.016700,True,recomputed
+S5 vaani hi Hindi,campp+ecapa,top1,query clip,400,0.995000,0.987500,1.000000,0.987500,1.000000,0.987500,1.000000,True,recomputed
+S5 vaani hi Hindi,ecapa+rdn2_b6_mel,top1,query clip,400,0.995000,0.987500,1.000000,0.987500,1.000000,0.987500,1.000000,True,recomputed
+S5 vaani hi Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,top1,query clip,400,1.000000,1.000000,1.000000,1.000000,1.000000,1.000000,1.000000,True,recomputed
+S5 vaani hi Hindi,campp+ecapa,eer_all,verification trial,79800,0.008333,0.004838,0.012184,0.003343,0.013346,0.003300,0.013300,True,recomputed
+S5 vaani hi Hindi,ecapa+rdn2_b6_mel,eer_all,verification trial,79800,0.005107,0.002952,0.008641,0.001802,0.008335,0.001800,0.008300,True,recomputed
+S5 vaani hi Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,eer_all,verification trial,79800,0.005000,0.002885,0.008360,0.001914,0.008335,0.001900,0.008300,True,recomputed

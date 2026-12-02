@@ -1,0 +1,4 @@
+# Pronunciation baselines (Python 3.11): the system's pins plus the IndicConformer runtime.
+-r ../pronunciation/requirements.txt
+onnxruntime==1.20.1
+sentencepiece==0.2.0

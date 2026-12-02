@@ -1,0 +1,502 @@
+{
+ "criteria": [
+  "genuine language switching: English phrase(s) said as English next to native phrases (prefilter: gold AND tagger labels give a 3+ word English run, a 3+ word native run and 2+ switches between 2+-word runs)",
+  "a realistic agent reply (not a user message or social-media post)",
+  "coherent, clean text (no all caps, glued typos, garbled or implausible content)",
+  "PS script format: hi-en in Latin script, ta-en in Tamil script with English in Latin",
+  "at most 40 words (PS)"
+ ],
+ "reviewer": "Claude (agent), 2026-11-12, read in Appendix A hash order until 25 accepted per pair",
+ "reviews": {
+  "hi-en": [
+   {
+    "accept": false,
+    "item": "balance:hi-en:0347",
+    "rank": 0,
+    "why": "incoherent: '½ month ka plan'"
+   },
+   {
+    "accept": true,
+    "item": "abbr:hi-en:068",
+    "rank": 1,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "grid:hi-en:103",
+    "rank": 2,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "grid:hi-en:072",
+    "rank": 3,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0000",
+    "rank": 4,
+    "why": "incoherent: 'policy share 1/2 fix'"
+   },
+   {
+    "accept": true,
+    "item": "grid:hi-en:124",
+    "rank": 5,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:hi-en:0045",
+    "rank": 6,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C15_self_correction:1",
+    "rank": 7,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0233",
+    "rank": 8,
+    "why": "incoherent: 'current share 3/4 fix'"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0084",
+    "rank": 9,
+    "why": "mixed script in a Latin hi-en reply ('10वां')"
+   },
+   {
+    "accept": false,
+    "item": "trap:hi-en:C08_legal_sections:4",
+    "rank": 10,
+    "why": "incoherent: Section 498A has nothing to do with an RTI application"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0085",
+    "rank": 11,
+    "why": "garbled: 'service renewal <email> / phone number se link'"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C03_vitals_lab:3",
+    "rank": 12,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "trap:hi-en:C09_scores_ratios:2",
+    "rank": 13,
+    "why": "incoherent: '2-1 score wala contest ... 178/6 match pass'"
+   },
+   {
+    "accept": true,
+    "item": "cucom_agent:14d50bbbd6f0",
+    "rank": 14,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C02_prescription_dosage:2",
+    "rank": 15,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "cucom_user:62d4b460cc74",
+    "rank": 16,
+    "why": "user message, not an agent reply"
+   },
+   {
+    "accept": false,
+    "item": "setu:531d01918960",
+    "rank": 17,
+    "why": "user message with emoji"
+   },
+   {
+    "accept": false,
+    "item": "grid:hi-en:135",
+    "rank": 18,
+    "why": "weak mixing: one English phrase"
+   },
+   {
+    "accept": true,
+    "item": "cucom_agent:e4b2e41e6d7c",
+    "rank": 19,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0111",
+    "rank": 20,
+    "why": "run-on, no punctuation, garbled"
+   },
+   {
+    "accept": true,
+    "item": "balance:hi-en:0349",
+    "rank": 21,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "cucom_agent:f9b247c4e360",
+    "rank": 22,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "cucom_user:b64a39f6972c",
+    "rank": 23,
+    "why": "user message"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0042",
+    "rank": 24,
+    "why": "incoherent: 'data limit 9-12 set karein'"
+   },
+   {
+    "accept": false,
+    "item": "grid:hi-en:046",
+    "rank": 25,
+    "why": "all caps"
+   },
+   {
+    "accept": true,
+    "item": "cucom_agent:9759cb83ca6b",
+    "rank": 26,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "grid:hi-en:088",
+    "rank": 27,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0071",
+    "rank": 28,
+    "why": "'/' used as 'or', unnatural"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C27_number_words_next_to_digits:0",
+    "rank": 29,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "abbr:hi-en:069",
+    "rank": 30,
+    "why": "incomplete: 'Total amount incl. taxes hai' has no amount"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0204",
+    "rank": 31,
+    "why": "garbled: 'delivery / pickup option se <email> pe confirm'"
+   },
+   {
+    "accept": true,
+    "item": "balance:hi-en:0009",
+    "rank": 32,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0255",
+    "rank": 33,
+    "why": "'@ fixed interest rate', unnatural"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C10_versions_addresses:0",
+    "rank": 34,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "cucom_user:ad1b89e3cdde",
+    "rank": 35,
+    "why": "user message, ends in Devanagari"
+   },
+   {
+    "accept": false,
+    "item": "abbr:hi-en:013",
+    "rank": 36,
+    "why": "unclear: 'BD medicine separate hai'"
+   },
+   {
+    "accept": true,
+    "item": "grid:hi-en:139",
+    "rank": 37,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C19_approx_bounds:3",
+    "rank": 38,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:hi-en:0190",
+    "rank": 39,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C04_address_numbers:4",
+    "rank": 40,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "cucom_agent:cd4f5e7fbac6",
+    "rank": 41,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:hi-en:0019",
+    "rank": 42,
+    "why": "implausible: ₹5,000 to ₹20,000 data recharge"
+   },
+   {
+    "accept": true,
+    "item": "balance:hi-en:0231",
+    "rank": 43,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C19_approx_bounds:0",
+    "rank": 44,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:hi-en:C05_salary_ctc:1",
+    "rank": 45,
+    "why": "genuine switching, realistic agent reply, clean"
+   }
+  ],
+  "ta-en": [
+   {
+    "accept": true,
+    "item": "trap:ta-en:C01_rail_berth_status:3",
+    "rank": 0,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:ta-en:0006",
+    "rank": 1,
+    "why": "incoherent: 'share 1/3 மற்றும் ratio 2:1'"
+   },
+   {
+    "accept": true,
+    "item": "grid:ta-en:163",
+    "rank": 2,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:ta-en:0062",
+    "rank": 3,
+    "why": "incoherent: '₹20,000 to ₹60,000 credit / debit balance'"
+   },
+   {
+    "accept": false,
+    "item": "balance:ta-en:0050",
+    "rank": 4,
+    "why": "incoherent: payment and a medicine dose in one sentence"
+   },
+   {
+    "accept": true,
+    "item": "abbr:ta-en:025",
+    "rank": 5,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "grid:ta-en:148",
+    "rank": 6,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "abbr:ta-en:022",
+    "rank": 7,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:ta-en:0274",
+    "rank": 8,
+    "why": "incoherent: '12,500 customers-க்கு option ... 1/3 share'"
+   },
+   {
+    "accept": true,
+    "item": "trap:ta-en:C27_number_words_next_to_digits:0",
+    "rank": 9,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:ta-en:C19_approx_bounds:0",
+    "rank": 10,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:ta-en:C14_roman_numerals:4",
+    "rank": 11,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0064",
+    "rank": 12,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "grid:ta-en:023",
+    "rank": 13,
+    "why": "all caps English clause"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0334",
+    "rank": 14,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0223",
+    "rank": 15,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0244",
+    "rank": 16,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "grid:ta-en:154",
+    "rank": 17,
+    "why": "implausible: ₹45 crore cover"
+   },
+   {
+    "accept": false,
+    "item": "balance:ta-en:0181",
+    "rank": 18,
+    "why": "implausible: 20 litres oil change"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0367",
+    "rank": 19,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:ta-en:C04_address_numbers:5",
+    "rank": 20,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0036",
+    "rank": 21,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "grid:ta-en:098",
+    "rank": 22,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "trap:ta-en:C04_address_numbers:4",
+    "rank": 23,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0124",
+    "rank": 24,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0285",
+    "rank": 25,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "balance:ta-en:0337",
+    "rank": 26,
+    "why": "typo: 'இதconfirm' glued"
+   },
+   {
+    "accept": true,
+    "item": "grid:ta-en:075",
+    "rank": 27,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "tanglish:8b4f969d269d",
+    "rank": 28,
+    "why": "romanized Tamil social-media post, not an agent reply"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0352",
+    "rank": 29,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "balance:ta-en:0142",
+    "rank": 30,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "grid:ta-en:043",
+    "rank": 31,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": true,
+    "item": "abbr:ta-en:044",
+    "rank": 32,
+    "why": "genuine switching, realistic agent reply, clean"
+   },
+   {
+    "accept": false,
+    "item": "tanglish:609c53d23c2b",
+    "rank": 33,
+    "why": "romanized Tamil social-media post, not an agent reply"
+   },
+   {
+    "accept": true,
+    "item": "grid:ta-en:040",
+    "rank": 34,
+    "why": "genuine switching, realistic agent reply, clean"
+   }
+  ]
+ }
+}

@@ -1,0 +1,244 @@
+%----------------------------------------------------------------------------------------------------------------------
+\section{The name tables: what they hold and how they were built}\label{sec:tables}
+
+\subsection{The files}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The tables the name reader reads (\code{frontend/data/}), counted on 2 Dec. Only Hindi and Tamil have tables: an
+English-only reply reads names in English and Bhojpuri borrows Hindi.}
+\label{tab:files}
+\begin{tabularx}{\linewidth}{@{}lp{30mm}rX@{}}
+\toprule
+File & Columns & Rows & What it is \\
+\midrule
+\code{names.tsv} & key, Latin spellings (\code{|}), Devanagari, Tamil, pools & 694 keys, 835 spellings & hand-written Indian given names and surnames; also the name pools of the synthetic data and the eval generator \\
+\code{name_lexicon.tsv} & lang, Latin word, native & 79,364 (hi 71,048, ta 8,316) & one word of a proper noun, by majority over gazetteer titles \\
+\code{name_phrases.tsv} & lang, Latin title, native & 314,771 (hi 287,362, ta 27,409) & whole titles of 2 or more words, same word count on both sides \\
+\code{name_titles.tsv} & short, lang, spoken, mode, dot cue & 34 & Dr, Smt, Mohd, Pt, Fr, Jr \ldots \\
+\code{acronyms.tsv} & & 183 & spelled (ICICI) or read as a word (AIIMS) \\
+\code{function_words.tsv} & word, lang, native, source, note & & chat words (ji, ke, pe); \code{hand} rows win everywhere \\
+\code{name_audit_drop.tsv} & lang, Latin, native & 245 (hi 216, ta 29) & Gemma spellings an audit found wrong; kept out at build \\
+\code{en_common.txt} & one word per line & 25,810 & common English words: a row of only these is not a proper noun \\
+\code{roman_colliders.tsv} & & 33 & romanised Hindi words that are English words (main, to, par): no word entry \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\code{name_lexicon.tsv} and \code{name_phrases.tsv} are generated: "do not edit by hand, rebuild". Their rows carry no source
+column. The reference spelling always wins over Gemma's, and comparing the tables with the reference-only tables first shipped
+(commit \code{18a3d65c}) puts the share of Gemma-only keys at about 90\% of the lexicon (hi 93\%, ta 66\%) and 93\% of the phrases
+(hi 95\%, ta 75\%). That is an estimate: some reference rows were removed later as common words.
+
+\subsection{The build pipeline}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm, proc/.append style={font=\footnotesize}, data/.append style={font=\footnotesize}, model/.append style={font=\footnotesize}]
+\node[data, text width=34mm] (wd) {Wikidata labels (CC0)\\Wikipedia titles via\\interlanguage links (CC BY-SA)\\en, hi, ta dumps of Nov--Dec};
+\node[data, right=10mm of wd, text width=30mm] (gaz) {gazetteer\\804,704 entities\\(person, place, org,\\brand, work)};
+\node[model, right=14mm of gaz, text width=36mm] (gem) {Gemma 4 31B-it fills\\empty hi / ta cells\\(temp 0, seed 4, 25 names\\per request, the cluster)};
+\node[proc, below=9mm of gem, text width=36mm] (val) {\code{valid()}: script only,\\word count $\pm$1, length ratio\\0.35--2.6; else empty};
+\node[proc, below=9mm of gaz, text width=30mm] (vote) {vote (\code{lexicon.py})\\split titles into word pairs,\\sound test, Tamil filters,\\$\ge$2 votes and 60\% share};
+\node[proc, below=9mm of wd, text width=34mm] (gap) {gap merge: a Gemma\\spelling only where the\\reference vote has none};
+\coordinate (row3) at (gap |- vote.south);
+\node[proc, below=9mm of row3, text width=34mm] (guards) {\code{build_name_lexicon.py}\\1 proper nouns only\\2 chat-word guard\\3 audit drop};
+\node[data, right=10mm of guards, text width=30mm] (out) {\code{name_lexicon.tsv} 79,364\\\code{name_phrases.tsv} 314,771};
+\node[data, left=7mm of guards, text width=28mm, yshift=6mm] (enc) {\code{en_common.txt}\\(web2 + wordfreq)};
+\node[data, left=7mm of guards, text width=28mm, yshift=-7mm] (aud) {\code{name_audit_drop.tsv}\\(Sonnet flags)};
+\node[data, text width=30mm] (fw) at (gem |- out) {\code{function_words.tsv}\\(chat words)};
+\draw[arr] (wd) -- (gaz); \draw[arr] (gaz) -- (gem); \draw[arr] (gem) -- (val);
+\draw[arr] (gaz) -- node[note, right]{reference} (vote);
+\draw[arr] (val) -- node[note, above]{Gemma} (vote);
+\draw[arr] (vote) -- (gap); \draw[arr] (gap) -- (guards); \draw[arr] (guards) -- (out);
+\draw[darr] (enc.east) -- ([yshift=6mm]guards.west);
+\draw[darr] (aud.east) -- ([yshift=-7mm]guards.west);
+\draw[darr] (fw.south) -- ++(0,-5mm) -| ([xshift=10mm]guards.south);
+\end{tikzpicture}
+\caption{How the two large tables are built. The vote runs twice: once on reference spellings only, once on Gemma's; the gap merge
+takes a Gemma key only where the reference has none.}
+\label{fig:build}
+\end{figure}
+
+\subsubsection{The gazetteer}
+
+The gazetteer is a list of named entities with their English title and, where one exists, a Hindi and a Tamil spelling. It was built
+first as tagger training data (name swaps); the name tables are its second use. Sources:
+
+\begin{itemize}
+\item Wikidata labels (CC0) and Wikipedia article titles through the dumps' interlanguage links (CC BY-SA 4.0), from the English
+  and Tamil Wikipedia dumps of 1 Nov and the Hindi dump of 1 Dec 2026: 804,704 entities in 11 files. Titles filled hi 38.6k and ta
+  41.9k cells; the rest were empty for Gemma.
+\item Not used: Aksharantar spellings and any hand-typed name. \code{names.tsv} is a separate hand-written table.
+\end{itemize}
+
+\subsubsection{The vote}\label{sec:vote}
+
+\path{frontend/experiments/name_path/lexicon.py} turns titles into word spellings.
+
+\begin{enumerate}
+\item \textbf{Word pairs.} The English title and the native title are split on spaces and hyphens (brackets and commas removed).
+  The two must have the same number of words, or the entity is dropped. Each English word must be ASCII letters; each native word
+  must be in the language's script.
+\item \textbf{Sound test.} A pair counts only if the two sound alike: \code{fuzz.ratio} of their sound keys is at least 70. This keeps
+  translations out (\emph{One Hundred Years of Solitude} has a Hindi title that is a translation).
+\item \textbf{Rescue.} A pair that fails the sound test still counts if the native word sounds like one of IndicXlit's top 5 readings
+  at ratio 75: Delhi \hi{दिल्ली}, Mysore \hi{मैसूर}, Iyer \hi{अय्यर}.
+\item \textbf{Tamil filters.} Tamil Wikipedia often spells names in a purist way a speaker would not say. A Tamil spelling is dropped
+  when it puts a vowel before an initial r or l (Ragini $\to$ \ta{இராகினி}), drops an initial h (Hardik $\to$ \ta{அர்திக்}), writes a
+  final -a as -ai (Ganga $\to$ \ta{கங்கை}), or has fewer grantha letters than IndicXlit's reading (Thomas \ta{தாமசு}, not
+  \ta{தாமஸ்}). Tamil votes come from Indian entities only: Tamil Wikipedia spells foreign names its own way (Albert
+  \ta{அல்பேர்ட்}). Keys are folded for voicing, and a joining form before the next word is undone.
+\item \textbf{Vote.} Spellings are grouped into classes that differ only in nukta, chandrabindu or a nasal before a stop
+  (\hi{इन्दौर} = \hi{इंदौर}). The biggest class wins if it has at least 2 votes and at least 60\% of them; the written form is the class's
+  commonest. Words in \code{roman_colliders.tsv} (main, me, to) get no word entry, though a whole title keeps its phrase.
+\item \textbf{Phrases.} A title of 2 or more words whose every word pair sounds alike becomes a phrase (a trailing ", place" is
+  dropped). A title shared by entities with different spelling classes is left out.
+\end{enumerate}
+
+\subsubsection{The Gemma fill}\label{sec:gemma}
+
+Most gazetteer entities have no Hindi or Tamil title. Gemma 4 31B-it wrote a spelling for each empty cell
+(\path{dataset_generation/data/final_v7/spell_names.py}, job \path{jobs/spell_names.sh}).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Model & \code{google/gemma-4-31B-it}, snapshot \code{3548789868c5}, fp8 weights, vLLM, bf16 compute \\
+Sampling & temperature 0, seed 4, thinking off, JSON-object output, max tokens $60 \times \text{names} + 100$ \\
+Batching & 25 names per request, 64 requests in flight, prefix caching, context 8,192 \\
+Few-shot & up to 6 reference spellings (Wikidata or Wikipedia, one per category) drawn with \code{rng_for(..., seed=4)} from the 200 most-linked entities that pass the sound test; never from the held-out sample \\
+Order & held-out sample first, then Indian files, then by number of sitelinks \\
+Compute & the cluster, one A100 per job; final fill 4 shards of 4,410--4,571 s each plus a 19 s merge (about 5 GPU-hours, after a partial 8-shard start) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The system prompt (\code{{script}} is "Devanagari (Hindi)" or "Tamil"):
+
+{\small\begin{verbatim}
+You write names in Indian scripts for a text-to-speech system. For each numbered English name,
+write it in {script} script the way an Indian speaker would say and spell it.
+- A name of Indian origin: its usual native spelling.
+- A foreign person, place, brand, company or product: the phonetic spelling an Indian speaker
+  would use, not a translation.
+- Keep the same number of words as the English name.
+- Use only {script} letters, spaces and hyphens: no Latin letters, no digits, no punctuation,
+  no explanation.
+Answer with one JSON object that maps each number (as a string) to its spelling.
+\end{verbatim}}
+
+The user message lists optional examples (\code{English name [kind] -> spelling}) and then the names as \code{1. {en} [{category}]}.
+Each answer is checked by code (\code{valid}): only the script's letters, spaces and hyphens; word count within one of the English
+name's; length ratio between 0.35 and 2.6. A rejected answer leaves the cell empty, and a Wikidata value is never overwritten.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Hindi & Tamil \\
+\midrule
+empty cells & 766,073 & 762,804 \\
+unique names asked & 732,750 & 729,626 \\
+accepted & 724,539 & 707,745 \\
+rejected: script / words / ratio & 3,809 / 3,749 / 561 & 18,610 / 2,626 / 645 \\
+cells filled & 758,026 & 741,179 \\
+\midrule
+held out (30,000 with a reference): exact & 0.385 & 0.240 \\
+held out: character error rate & 0.270 & 0.317 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Gemma's own spelling matches the Wikipedia title only 38.5\% (Hindi) and 24\% (Tamil) of the time, and Tamil references are often
+the purist spellings the vote filters out. The vote then reads 1,432,284 valid answers. The fill still helps (round 10,
+\S\ref{sec:rounds}) because the alternative for a word with no reference is IndicXlit with no context, which does worse.
+
+\subsubsection{The guards}\label{sec:guards}
+
+\path{frontend/data/build_name_lexicon.py} writes the shipped tables and applies three guards, in this order.
+
+\begin{enumerate}
+\item \textbf{Proper nouns only} (Member A, 2 Dec: "tables hold proper nouns only"). A row whose \emph{every} word is in
+  \code{en_common.txt} is dropped, from reference and Gemma rows alike: the lexicon key \code{pay}, the phrase \emph{yours truly}.
+  A common word inside a proper name keeps its phrase only if the phrase has a word that is not common.
+\item \textbf{Chat words} (Gemma-only lexicon keys). A key that \code{function_words.tsv} spells otherwise is dropped: hame
+  (Gemma \hi{हामे}, chat \hi{हमें}), bahar, hein, kyu, isse. Reference keys are never touched.
+\item \textbf{Audit drop.} Gemma-only rows in which any (word, spelling) pair is in \code{name_audit_drop.tsv}: pay \hi{पाय},
+  ray \hi{राय}, page \hi{पागे}, hue \hi{हुए}, cougars \hi{कूपर्स}.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step (final build, 2 Dec 14:40) & \code{name_lexicon} & \code{name_phrases} \\
+\midrule
+after the vote and the full Gemma gap fill & 90,807 & 354,572 \\
+$-$ all words common English & $-$11,342 (hi 10,141, ta 1,201) & $-$39,075 (hi 38,432, ta 643) \\
+$-$ chat words & $-$56 & \\
+$-$ audit drop & $-$45 & $-$726 \\
+\textbf{shipped} & \textbf{79,364} & \textbf{314,771} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the guards exist: the Google Pay bug.} Gemma spelled whole entity names. A common English word that the reference
+vote never saw on its own got the spelling it has inside some foreign name: pay \hi{पाय}, so \emph{Google Pay} read
+\hi{गूगल पाय}; also date \hi{दाते}, ray \hi{राय}, Tamil lakh \ta{லக்}. Round 11 tried a word-frequency guard on the Gemma gap only.
+Member A then set the rule that the tables hold proper nouns only, so a common word inside a name goes to IndicXlit (pay \hi{पे}).
+Seven Claude Sonnet auditors then read the 15,052 Gemma-only keys that are English words and 6,033 (common word, spelling) pairs
+inside Gemma phrases, and flagged clear misreadings; 245 pairs were kept. The auditors only flagged; none wrote a spelling.
+
+\subsubsection{The common-word list}
+
+\code{en_common.txt} (\path{frontend/data/build_en_words.py --common}) starts from \code{en_words.txt} (wordfreq Zipf $\ge$ 2.5,
+a--z only, 51,078 words). A word is common if Webster's Second International (public domain, the \code{english-words} package) lists
+it in lower case (pay, gate, hay), or if its wordfreq Zipf is at least 4.0 and Webster's does not list it as a proper noun (online,
+email). Delhi, Rahul, Sharma and Nagar are not in it; London is. 25,810 words.
+
+\subsubsection{The held-out split}
+
+The name study scores tables on entities they were not built from: an entity is held out when \code{crc32(qid) mod 10 = 0}
+(1 in 10). Scores use 1,500 held-out titles per language whose words all sound alike. The shipped tables use every entity; the split
+is for the study's scores only.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{How the name path was built: rounds 1--11}\label{sec:rounds}
+
+The study lives in \path{frontend/experiments/name_path/} (README with findings F1--F12, declared criteria per round). Rounds 1--7
+ran on the laptop CPU, the rest on the cluster. Three test sets:
+
+\begin{itemize}
+\item \textbf{Held-out gazetteer titles}: 1,500 per language (Tamil 920 in rounds 1--3, 886 in round 4). Each round prints its own
+  baselines; the sample changes in rounds 6 and 8, so compare arms within a round.
+\item \textbf{dev-R names}: 271 Latin name spans with gold spellings, and an end-to-end set of 923 replies with 442 gold name words.
+  "No pool" means \code{names.tsv} without the eval pool's names, so the tables are what gets measured.
+\item \textbf{Validation} (1,187 replies, aggregates only), for the go or no-go at each ship.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Rounds of the name study. Held-out numbers are exact whole titles. "Rule" = the reader's steps with no lexicon.}
+\label{tab:rounds}
+\begin{tabularx}{\linewidth}{@{}p{12mm}Xp{58mm}p{22mm}@{}}
+\toprule
+Round & Change & Result & Decision \\
+\midrule
+1--3 & reader rules; lexicon voted from reference spellings; gated or not by IndicXlit's 8 candidates & held out hi: old path 0.457, rule 0.465, rule + lexicon 0.495 (gated 0.490); ta 0.420 / 0.420 / 0.476. dev-R no pool exact 0.701 $\to$ 0.797 & gate removed \\
+4 & Tamil purist filter, Tamil from Indian entities, phrase table, "dot" for .com & hi rule 0.451, + lexicon 0.480; ta rule 0.435, + lexicon 0.490, Indian only 0.472; dev-R no pool 0.712 $\to$ 0.823 & kept \\
+5 & collider words get no entry & no run of its own & kept \\
+6 & Tamil voicing fold; Tamil sample 1,500; Tamil lexicon 2,789 $\to$ 4,178 & ta rule 0.326, + lexicon 0.375, Indian + grantha 0.356 & kept \\
+7 & spelling classes; hand words before the names table (Anna \ta{அண்ணா}); alias defers to lexicon & hi rule 0.451, + lexicon 0.477; ta Indian + grantha 0.360; dev-R tune exact 0.889 $\to$ 0.911 & kept (last-word rule dropped: Jai \ta{ஜே}) \\
+8 & citation form, grantha check, IndicXlit rescue, acronym step, vowel-less letters, slash split & hi old 0.443, rule 0.451, + lexicon \textbf{0.479}; ta rule 0.321, Indian + grantha \textbf{0.353}. dev-R no pool exact 0.834; e2e 0.891 decode & \textbf{shipped as the default reader} (12:20, 2 Dec) \\
+9 & rescue only fills a gap, Hindi only & held out unchanged; Tamil lost 108 entries (Erode, Salem, Iyer) to fix Delhi & reverted \\
+ship & validation, table $\to$ reader & names 90.9 $\to$ 91.3 decode, 90.8 $\to$ 91.1 e2e; ta-en 87.5 $\to$ 88.2; facts unchanged; 3 replies better, 1 worse per level & shipped \\
+10 g1 & Gemma gap fill, partial (1.06M valid answers) & hi 0.479 $\to$ 0.507, ta 0.353 $\to$ 0.362; dev-R no pool exact 0.834 $\to$ 0.893; e2e 0.887 $\to$ 0.912; validation 0 replies changed & adopted (lexicon 9,311 $\to$ 79,254) \\
+10 g2 & full Gemma fill (1.43M valid) & hi \textbf{0.508}, ta \textbf{0.362}; better / worse titles hi 51 / 26; dev-R as g1; validation 0 changed & adopted (90,737 / 354,572) \\
+11 & Zipf $\ge$ 4 guard on the Gemma gap (pay \hi{पाय}) & smoke: held out unchanged, brands \hi{गूगल पे}, \hi{अमेज़न पे} & superseded \\
+final & proper nouns only + audit drop & validation names 91.3 / 91.1, facts 97.1 / 96.8, 0 replies changed & \textbf{shipped} (79,364 / 314,771) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each adoption had a criterion written before the run. Round 10's: the new tables replace the old if held-out exact is not lower and
+character error is not higher in both languages, dev-R names exact and "said" are not lower, the end-to-end dev-R score is not worse,
+and validation names stay at or above 91.1 (e2e) and 91.3 (decode). It passed.

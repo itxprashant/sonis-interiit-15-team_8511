@@ -1,0 +1,19 @@
+Rewrite the agent reply below so that a text-to-speech system can read it aloud
+correctly.
+
+Rules:
+1. Keep the meaning and the word order. Don't add, remove or translate anything.
+2. Write Hindi words in Devanagari and Tamil words in Tamil script. English words
+may stay in Latin letters or be written as they sound in the reply's Indian
+script. A word may keep an English stem with a Tamil suffix, as in meeting-ல.
+3. Write every amount, date, time and other number as the words a fluent bilingual
+speaker would say on a phone call, using Indian conventions such as lakh and
+crore.
+4. Read IDs character by character: letters as English letter names, digits as
+number words, "@" as "at the rate" and "." as "dot".
+5. Keep names as they are said, written in the script of the language they come
+from.
+6. Output only the rewritten reply.
+
+Reply:
+{reply}

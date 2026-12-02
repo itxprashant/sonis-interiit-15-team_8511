@@ -1,0 +1,75 @@
+# surface	lang	expansion	cost	note       (cost: lower = preferred; equal costs = a tie for the context scorer)
+Mr	en	Mister	0	honorific
+Mr.	en	Mister	0	honorific
+Mrs	en	Missus	0	honorific
+Mrs.	en	Missus	0	honorific
+Ms	en	Miz	0	honorific
+Ms.	en	Miz	0	honorific
+Dr	en	Doctor	0	before a person name; "Drive" in an address is rarer
+Dr.	en	Doctor	0	before a person name
+Dr	en	Drive	2	address
+Prof	en	Professor	0	
+Prof.	en	Professor	0	
+Sr	en	Senior	0	after a name; sister in a church context
+Sr.	en	Senior	0	
+Sr	en	Sister	1	
+Jr	en	Junior	0	
+Jr.	en	Junior	0	
+St	en	Saint	0	before a capitalised name
+St.	en	Saint	0	before a capitalised name
+St	en	Street	0	after a name or number (address): tie with Saint, context decides
+St.	en	Street	0	
+Hon	en	Honourable	0	
+Hon.	en	Honourable	0	
+Capt	en	Captain	0	
+Col	en	Colonel	0	
+Gen	en	General	0	
+Lt	en	Lieutenant	0	
+Maj	en	Major	0	
+Rev	en	Reverend	0	
+Pvt	en	Private	0	company suffix
+Ltd	en	Limited	0	company suffix
+Ltd.	en	Limited	0	
+Co	en	Company	0	
+Inc	en	Incorporated	0	
+Govt	en	Government	0	
+Govt.	en	Government	0	
+Dept	en	Department	0	
+Univ	en	University	0	
+Assn	en	Association	0	
+No	en	Number	0	before digits ("No. 5")
+No.	en	Number	0	
+Nos	en	Numbers	0	
+vs	en	versus	0	
+vs.	en	versus	0	
+etc	en	et cetera	0	
+etc.	en	et cetera	0	
+approx	en	approximately	0	
+Tel	en	Telephone	0	
+Ph	en	Phone	0	
+Ave	en	Avenue	0	address
+Rd	en	Road	0	address
+Apt	en	Apartment	0	address
+Bldg	en	Building	0	address
+Blvd	en	Boulevard	0	address
+Mr	hi	मिस्टर	0	
+Mrs	hi	मिसेज़	0	
+Ms	hi	मिज़	0	
+Dr	hi	डॉक्टर	0	
+Prof	hi	प्रोफेसर	0	
+डॉ.	hi	डॉक्टर	0	NeMo hi whitelist
+प्रो.	hi	प्रोफेसर	0	NeMo hi whitelist
+कु.	hi	कुमारी	0	NeMo hi whitelist
+मा.	hi	मास्टर	0	NeMo hi whitelist
+श्री	hi	श्री	0	kept as is (already a word)
+श्रीमती	hi	श्रीमती	0	kept as is
+Mr	ta	மிஸ்டர்	0	
+Mrs	ta	மிசஸ்	0	
+Ms	ta	மிஸ்	0	
+Dr	ta	டாக்டர்	0	
+Prof	ta	பேராசிரியர்	0	
+டாக்.	ta	டாக்டர்	0	Kenpath ta whitelist
+புரோ.	ta	பேராசிரியர்	0	Kenpath ta whitelist
+கு.	ta	குமாரி	0	Kenpath ta whitelist
+திரு	ta	திரு	0	kept as is
+திருமதி	ta	திருமதி	0	kept as is

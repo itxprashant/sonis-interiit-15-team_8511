@@ -1,0 +1,23 @@
+{
+"sim": 0.78,
+"keep": 3,
+"model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+"drop": {
+"comi_lid_test:04c85e4b6d56": 3,
+"comi_lid_test:0bd631f65ee4": 3,
+"comi_lid_test:19608847079e": 3,
+"comi_lid_test:1cfa66a7ebc0": 3,
+"comi_lid_test:248ac0244575": 3,
+"comi_lid_test:53e85c463e20": 3,
+"comi_lid_test:7f55b34f88ae": 3,
+"comi_lid_test:82b52f45815d": 3,
+"comi_lid_test:950c5e12b530": 3,
+"comi_lid_test:97b725fdebd9": 3,
+"comi_lid_test:aafb6d132edb": 3,
+"comi_lid_test:b1208730e752": 3,
+"comi_lid_test:b3c122b5b2fd": 3,
+"comi_lid_test:bcb29924e372": 3,
+"comi_lid_test:f0703204c6fc": 3,
+"comi_lid_test:f30e392f4447": 3
+}
+}

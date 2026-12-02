@@ -1,0 +1,16 @@
+system,description,tgt,n,sim,ecapa,cer,cer_main,utmos,part4_evaluator_naturalness,part4_evaluator_pronunciation,part4_evaluator_speaker_similarity
+P_JD3_lf,final: denoised enrollment + joined prompt + round-3 c3 50k,bho,360,0.9544,0.7157,0.209,0.1475,2.5946,,,
+P_JD3_lf,final: denoised enrollment + joined prompt + round-3 c3 50k,en,120,0.9497,0.6971,0.009,0.009,2.7246,,,
+P_JD3_lf,final: denoised enrollment + joined prompt + round-3 c3 50k,hi,120,0.9532,0.7064,0.1018,0.0324,2.6206,3.8457,0.4155,6.2467
+P_JD3_lf,final: denoised enrollment + joined prompt + round-3 c3 50k,ta,120,0.9442,0.6686,0.1413,0.0648,2.6153,3.7576,0.3437,5.9854
+P_JD3_lf,final: denoised enrollment + joined prompt + round-3 c3 50k,all,720,0.9517,0.7032,0.1465,0.0914,2.624,3.8017,0.3796,6.1161
+P_JD_lf,denoised enrollment + joined prompt + round-2 GOP model 30k,bho,360,0.9547,0.7146,0.2025,0.1364,2.6737,,,
+P_JD_lf,denoised enrollment + joined prompt + round-2 GOP model 30k,en,120,0.954,0.706,0.0124,0.0124,2.7553,,,
+P_JD_lf,denoised enrollment + joined prompt + round-2 GOP model 30k,hi,120,0.9537,0.7039,0.099,0.0342,2.6777,3.8571,0.4087,6.2255
+P_JD_lf,denoised enrollment + joined prompt + round-2 GOP model 30k,ta,120,0.9477,0.671,0.1411,0.0612,2.6851,3.7625,0.4115,5.8036
+P_JD_lf,denoised enrollment + joined prompt + round-2 GOP model 30k,all,720,0.9533,0.7041,0.1433,0.0862,2.6899,3.8098,0.4101,6.0146
+P_G_beta075_g,previous final: original enrollment + guidance blend + round-2 GOP model 30k,bho,360,0.9596,0.7662,0.2026,0.1366,2.6185,,,
+P_G_beta075_g,previous final: original enrollment + guidance blend + round-2 GOP model 30k,en,120,0.959,0.7666,0.0026,0.0026,2.6935,,,
+P_G_beta075_g,previous final: original enrollment + guidance blend + round-2 GOP model 30k,hi,120,0.96,0.7673,0.0956,0.0329,2.6267,4.1011,0.418,7.1129
+P_G_beta075_g,previous final: original enrollment + guidance blend + round-2 GOP model 30k,ta,120,0.9562,0.7412,0.136,0.0562,2.5974,3.8874,0.3393,6.6037
+P_G_beta075_g,previous final: original enrollment + guidance blend + round-2 GOP model 30k,all,720,0.959,0.7623,0.1403,0.0836,2.6289,3.9943,0.3787,6.8583

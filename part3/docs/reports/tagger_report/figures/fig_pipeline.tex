@@ -1,0 +1,19 @@
+\begin{tikzpicture}[node distance=7mm and 9mm, every node/.style={font=\small}]
+  \node[box, minimum width=27mm] (raw) {Raw agent reply};
+  \node[box, right=of raw, minimum width=30mm, fill=blue!8] (tag) {Tagger\\[-1pt]{\scriptsize MuRIL + CRF}};
+  \node[box, right=of tag, minimum width=30mm] (ren) {Renderer\\[-1pt]{\scriptsize one reader per span}};
+  \node[box, right=of ren, minimum width=24mm] (spk) {Spoken text};
+  \node[box, right=of spk, minimum width=14mm] (tts) {TTS};
+  \draw[arr] (raw) -- (tag);
+  \draw[arr] (tag) -- (ren);
+  \draw[arr] (ren) -- (spk);
+  \draw[arr] (spk) -- (tts);
+  \node[small, below=9mm of tag] (xl) {IndicXlit\\[-1pt]{\scriptsize native spelling of words and names}};
+  \draw[arr] (xl) -| (ren);
+  \node[small, above=5mm of tag, text width=42mm, align=center] (tg) {class + language per word,\\ grouped into spans};
+  \draw[dashed, gray] (tg) -- (tag);
+  \node[small, above=5mm of ren, text width=42mm, align=center] (rg) {regex renderer now,\\ span renderer in progress};
+  \draw[dashed, gray] (rg) -- (ren);
+  \node[small, below=9mm of tts, text width=24mm, align=center] (asr) {ASR transcript\\ scored (\textit{oracle})};
+  \draw[arr, dashed] (tts) -- (asr);
+\end{tikzpicture}

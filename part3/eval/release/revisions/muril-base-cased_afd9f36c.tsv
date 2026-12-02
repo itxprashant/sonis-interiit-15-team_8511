@@ -1,0 +1,11 @@
+# google/muril-base-cased @ afd9f36c7923d54e97903922ff1b260d091d202f: relpath, bytes, sha256 of every file of the revision.
+# LFS files: the sha256 the Hugging Face API gives; other files: downloaded at the revision and hashed (git blob id checked).
+.gitattributes	736	989510633921a32875e2290fefbac3b82b1803a98c40d489ee3e7d7c47ae7d21
+README.md	9037	b825f744cd6d70c0170bb0eadce356595a6b78aa1916f5baac62994a88ea9e61
+config.json	411	be7bd5c3ffdc23ce6151d589b6844a9fe488beab2324ac854060ae6ba61fd1af
+flax_model.msgpack	951027451	e84d19fc67481a06fc4cfbe8293454d9afb3a353fe1f202b36218d0915977d20
+pytorch_model.bin	953477430	e65e3b7aaa3ce16d23fc4218783efd0417880655f8f398e6cb1a111a0de0c95f
+special_tokens_map.json	113	88bbdf754dd64c44fff9e61b2c7d4380ded1bdf5c6d386be827ee28d79596cb9
+tf_model.h5	1558943652	309c169a97534f335823e2be39fd85315f228012a68a4cefb5bc8f9c7dcd0aa0
+tokenizer_config.json	206	0f2c28bab3018be1dff3f9989db82107a21c802250864f4c63e8defaad39025f
+vocab.txt	3162999	b96cc938b4009d063a605930cb82aef2c91ee52a94e94e6fcb78510d4ee5310b

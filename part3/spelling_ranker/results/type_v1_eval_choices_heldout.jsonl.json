@@ -1,0 +1,218 @@
+{
+ "all": {
+  "n": 550,
+  "ranker": 79.64,
+  "chance": 45.48,
+  "first": 77.82,
+  "n_first": 550,
+  "pll": 54.0
+ },
+ "FRACTION": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 0.0
+ },
+ "DATETIME": {
+  "n": 66,
+  "ranker": 87.88,
+  "chance": 42.42,
+  "first": 93.94,
+  "n_first": 66,
+  "pll": 62.12
+ },
+ "LETTERS": {
+  "n": 143,
+  "ranker": 95.1,
+  "chance": 48.08,
+  "first": 80.42,
+  "n_first": 143,
+  "pll": 31.47
+ },
+ "ID": {
+  "n": 54,
+  "ranker": 81.48,
+  "chance": 45.37,
+  "first": 83.33,
+  "n_first": 54,
+  "pll": 37.04
+ },
+ "MONEY": {
+  "n": 18,
+  "ranker": 100.0,
+  "chance": 41.67,
+  "first": 83.33,
+  "n_first": 18,
+  "pll": 88.89
+ },
+ "RANGE": {
+  "n": 10,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 10,
+  "pll": 70.0
+ },
+ "LETTERS+MEASURE": {
+  "n": 4,
+  "ranker": 75.0,
+  "chance": 33.33,
+  "first": 100.0,
+  "n_first": 4,
+  "pll": 25.0
+ },
+ "MEASURE": {
+  "n": 43,
+  "ranker": 93.02,
+  "chance": 48.45,
+  "first": 90.7,
+  "n_first": 43,
+  "pll": 86.05
+ },
+ "DATETIME+LETTERS": {
+  "n": 9,
+  "ranker": 100.0,
+  "chance": 27.78,
+  "first": 100.0,
+  "n_first": 9,
+  "pll": 33.33
+ },
+ "CARDINAL": {
+  "n": 88,
+  "ranker": 79.55,
+  "chance": 45.55,
+  "first": 87.5,
+  "n_first": 88,
+  "pll": 64.77
+ },
+ "CARDINAL+LETTERS": {
+  "n": 8,
+  "ranker": 100.0,
+  "chance": 25.0,
+  "first": 100.0,
+  "n_first": 8,
+  "pll": 37.5
+ },
+ "PHONE": {
+  "n": 13,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 13,
+  "pll": 7.69
+ },
+ "": {
+  "n": 58,
+  "ranker": 1.72,
+  "chance": 50.0,
+  "first": 0.0,
+  "n_first": 58,
+  "pll": 89.66
+ },
+ "LETTERS+ORDINAL": {
+  "n": 4,
+  "ranker": 100.0,
+  "chance": 31.25,
+  "first": 75.0,
+  "n_first": 4,
+  "pll": 50.0
+ },
+ "ID+LETTERS": {
+  "n": 10,
+  "ranker": 30.0,
+  "chance": 35.33,
+  "first": 60.0,
+  "n_first": 10,
+  "pll": 40.0
+ },
+ "ABBREVIATION": {
+  "n": 6,
+  "ranker": 100.0,
+  "chance": 47.22,
+  "first": 100.0,
+  "n_first": 6,
+  "pll": 0.0
+ },
+ "CARDINAL+ID": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 100.0
+ },
+ "DATETIME+LETTERS+ORDINAL": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 25.0,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 100.0
+ },
+ "LETTERS+RANGE": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 25.0,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 100.0
+ },
+ "DATETIME+MEASURE": {
+  "n": 1,
+  "ranker": 0.0,
+  "chance": 33.33,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 0.0
+ },
+ "LETTERS+MONEY": {
+  "n": 2,
+  "ranker": 100.0,
+  "chance": 25.0,
+  "first": 100.0,
+  "n_first": 2,
+  "pll": 0.0
+ },
+ "ORDINAL": {
+  "n": 5,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 5,
+  "pll": 60.0
+ },
+ "EMAIL": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 0.0
+ },
+ "CARDINAL+LETTERS+MEASURE": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 33.33,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 0.0
+ },
+ "CARDINAL+MEASURE": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 50.0,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 100.0
+ },
+ "LETTERS+MEASURE+MONEY": {
+  "n": 1,
+  "ranker": 100.0,
+  "chance": 33.33,
+  "first": 100.0,
+  "n_first": 1,
+  "pll": 100.0
+ }
+}

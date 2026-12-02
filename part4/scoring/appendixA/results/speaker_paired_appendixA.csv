@@ -1,0 +1,35 @@
+pool,system,vs,measure,diff,item_lo,item_hi,spk_lo,spk_hi
+S6 TEST,wavlm_sv@raw,campp+ecapa,top1,-0.428058,-0.485612,-0.363309,-0.543147,-0.331325
+S6 TEST,ecapa+rdn2_b6_mel,campp+ecapa,top1,-0.003597,-0.017986,0.010791,-0.020243,0.012780
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1,-0.010791,-0.032374,0.010791,-0.034722,0.013245
+S6 TEST,wavlm_sv@raw,campp+ecapa,top1_Hindi,-0.421053,-0.497076,-0.333333,-0.559748,-0.290323
+S6 TEST,ecapa+rdn2_b6_mel,campp+ecapa,top1_Hindi,-0.011696,-0.035088,0.011696,-0.037975,0.013158
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1_Hindi,-0.017544,-0.052632,0.023392,-0.054545,0.022472
+S6 TEST,wavlm_sv@raw,campp+ecapa,top1_Tamil,-0.439252,-0.542056,-0.336449,-0.627907,-0.280374
+S6 TEST,ecapa+rdn2_b6_mel,campp+ecapa,top1_Tamil,0.009346,0.000000,0.028037,0.000000,0.032967
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1_Tamil,0.000000,0.000000,0.000000,0.000000,0.000000
+S6 TEST,wavlm_sv@raw,campp+ecapa,eer_all,0.052472,0.043466,0.058637,0.037414,0.067002
+S6 TEST,ecapa+rdn2_b6_mel,campp+ecapa,eer_all,-0.002745,-0.005550,-0.000968,-0.006678,0.000000
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_all,-0.002092,-0.004312,-0.000686,-0.005066,0.000000
+S6 TEST,wavlm_sv@raw,campp+ecapa,eer_Hindi,0.037756,0.028002,0.049117,0.016641,0.066422
+S6 TEST,ecapa+rdn2_b6_mel,campp+ecapa,eer_Hindi,-0.002892,-0.006823,0.000012,-0.008652,0.000073
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_Hindi,-0.002892,-0.007384,0.000000,-0.008995,0.000037
+S6 TEST,wavlm_sv@raw,campp+ecapa,eer_Tamil,0.063024,0.054290,0.073030,0.046599,0.079136
+S6 TEST,ecapa+rdn2_b6_mel,campp+ecapa,eer_Tamil,-0.004210,-0.008289,0.000000,-0.011313,0.000005
+S6 TEST,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_Tamil,-0.001132,-0.004176,0.000005,-0.004329,0.000019
+S5 kathbath Hindi,ecapa+rdn2_b6_mel,campp+ecapa,top1,-0.008152,-0.021739,0.005435,-0.024457,0.005435
+S5 kathbath Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1,-0.005435,-0.013587,0.000000,-0.013587,0.000000
+S5 kathbath Hindi,ecapa+rdn2_b6_mel,campp+ecapa,eer_all,0.000000,-0.005638,0.008524,-0.010477,0.011438
+S5 kathbath Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_all,0.003603,-0.002073,0.008679,-0.004708,0.008787
+S5 kathbath Tamil,ecapa+rdn2_b6_mel,campp+ecapa,top1,0.000000,-0.019608,0.019608,-0.019608,0.019608
+S5 kathbath Tamil,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1,0.000000,-0.014706,0.014706,-0.014706,0.014706
+S5 kathbath Tamil,ecapa+rdn2_b6_mel,campp+ecapa,eer_all,-0.006552,-0.016281,0.006584,-0.019588,0.006614
+S5 kathbath Tamil,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_all,-0.003276,-0.012612,0.005902,-0.013110,0.003260
+S5 lahaja Hindi,ecapa+rdn2_b6_mel,campp+ecapa,top1,0.007812,-0.002604,0.018229,-0.005263,0.026042
+S5 lahaja Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1,0.010417,0.002604,0.020833,0.000000,0.026596
+S5 lahaja Hindi,ecapa+rdn2_b6_mel,campp+ecapa,eer_all,-0.003453,-0.008375,0.000000,-0.009629,0.000388
+S5 lahaja Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_all,-0.001787,-0.004082,0.000006,-0.005012,0.000038
+S5 vaani hi Hindi,ecapa+rdn2_b6_mel,campp+ecapa,top1,0.000000,0.000000,0.000000,0.000000,0.000000
+S5 vaani hi Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,top1,0.005000,0.000000,0.012500,0.000000,0.012500
+S5 vaani hi Hindi,ecapa+rdn2_b6_mel,campp+ecapa,eer_all,-0.003226,-0.006649,0.000000,-0.007964,0.000314
+S5 vaani hi Hindi,campp+ecapa+wavlm_l_sv+wespeaker_r293,campp+ecapa,eer_all,-0.003333,-0.006821,-0.000429,-0.006662,-0.000404

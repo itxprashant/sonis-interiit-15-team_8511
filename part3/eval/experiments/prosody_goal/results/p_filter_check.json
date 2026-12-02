@@ -1,0 +1,12 @@
+{
+ "boot": 10000,
+ "difference": 0.1935483870967742,
+ "lower": 0.03225806451612906,
+ "n": 187,
+ "ok": true,
+ "pass_rate_bottom": 0.1935483870967742,
+ "pass_rate_top": 0.3870967741935484,
+ "third": 62,
+ "upper": 0.3548387096774193
+}
+filter check: ok (lower bound > 0)

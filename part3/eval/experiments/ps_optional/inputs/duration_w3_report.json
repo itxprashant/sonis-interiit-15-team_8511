@@ -1,0 +1,75 @@
+{
+ "train_rows": 364944,
+ "features": [
+  "w",
+  "chars",
+  "vowels",
+  "script",
+  "punct",
+  "upper",
+  "pos",
+  "first",
+  "last",
+  "nb",
+  "lang",
+  "log_local",
+  "log_clip",
+  "log_rule_local",
+  "log_rule_clip"
+ ],
+ "seen voices, held-out replies": {
+  "n": 93208,
+  "mae_ms": {
+   "model": 31.3,
+   "rule_local": 50.0,
+   "rule_clip": 46.9
+  },
+  "rel_err": {
+   "model": 0.147,
+   "rule_local": 0.228,
+   "rule_clip": 0.213
+  },
+  "gain_vs_best_rule": 0.333,
+  "gain_ci": [
+   0.319,
+   0.347
+  ]
+ },
+ "held-out voice v3_gu_male_en, held-out replies": {
+  "n": 23302,
+  "mae_ms": {
+   "model": 42.4,
+   "rule_local": 62.1,
+   "rule_clip": 57.8
+  },
+  "rel_err": {
+   "model": 0.175,
+   "rule_local": 0.255,
+   "rule_clip": 0.241
+  },
+  "gain_vs_best_rule": 0.266,
+  "gain_ci": [
+   0.247,
+   0.286
+  ]
+ },
+ "FLEURS, held-out replies": {
+  "n": 18388,
+  "mae_ms": {
+   "model": 32.8,
+   "rule_local": 50.9,
+   "rule_clip": 47.1
+  },
+  "rel_err": {
+   "model": 0.154,
+   "rule_local": 0.234,
+   "rule_clip": 0.215
+  },
+  "gain_vs_best_rule": 0.303,
+  "gain_ci": [
+   0.28,
+   0.323
+  ]
+ },
+ "w3_passes": true
+}

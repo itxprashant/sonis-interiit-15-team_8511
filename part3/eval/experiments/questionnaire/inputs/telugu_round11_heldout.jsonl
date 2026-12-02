@@ -1,0 +1,27 @@
+{"family": "fraction", "surface": "1/2 dozen"}
+{"family": "fraction", "surface": "3/4 hour"}
+{"family": "fraction", "surface": "1/4 cup"}
+{"family": "fraction", "surface": "2/5"}
+{"family": "fraction", "surface": "3 1/2 kg"}
+{"family": "fraction", "surface": "9/10"}
+{"family": "per_unit", "surface": "₹70/kg"}
+{"family": "per_unit", "surface": "₹45 per litre"}
+{"family": "per_unit", "surface": "₹600 per day"}
+{"family": "per_unit", "surface": "₹18,000/month"}
+{"family": "per_unit", "surface": "₹3/min"}
+{"family": "amount", "surface": "₹6.50"}
+{"family": "amount", "surface": "₹11.25"}
+{"family": "amount", "surface": "₹75.75"}
+{"family": "amount", "surface": "₹299.50"}
+{"family": "decade", "surface": "1940s"}
+{"family": "decade", "surface": "50s"}
+{"family": "decade", "surface": "2020s"}
+{"family": "date", "surface": "09-11-24"}
+{"family": "date", "surface": "21/03/26"}
+{"family": "date", "surface": "18.08.25"}
+{"family": "ussd", "surface": "*222#"}
+{"family": "ussd", "surface": "*141#"}
+{"family": "ussd", "surface": "*#21#"}
+{"family": "email", "surface": "deepa.r@gmail.com"}
+{"family": "email", "surface": "kumar_77@outlook.com"}
+{"family": "email", "surface": "9988776655@ybl"}

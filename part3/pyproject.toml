@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rime"
+version = "0.6.0"
+description = "Part 3 text frontend: tagger, span renderer, training data, and the eval sets and benchmark"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.optional-dependencies]
+ingest = ["numpy", "pyarrow"]
+harvest = ["huggingface_hub", "pyarrow"]
+mix = ["huggingface_hub", "transformers>=4.41.0", "sentencepiece"]
+jobs = [
+  "transformers>=5.3.0",
+  "accelerate",
+  "huggingface_hub",
+  "bitsandbytes",
+  "numpy",
+  "soundfile",
+  "librosa",
+  "sentencepiece",
+  "omnivoice",
+]
+frontend = ["rapidfuzz", "numpy", "starlark-pyo3"]          # starlark-pyo3: evaluates frontend/common/reading/rules/
+retrieval = ["numpy", "scikit-learn", "torch", "transformers>=5.3.0", "peft>=0.19.0"]
+eval = ["pandas", "soundfile", "rapidfuzz", "numpy", "indic_transliteration"]          # the benchmark runner, its scorer and the FAKE test
+diversity = ["sentence-transformers", "scikit-learn"]                                   # python -m eval.curation.diversity
+dev = ["pytest", "rapidfuzz", "numpy", "starlark-pyo3", "pyarrow", "huggingface_hub", "pandas", "soundfile", "indic_transliteration", "scikit-learn"]
+tag-gpu = [
+  "transformers>=5.3.0",
+  "accelerate",
+  "huggingface_hub",
+  "bitsandbytes",
+]
+
+[tool.setuptools.packages.find]
+include = ["shared*", "dataset_generation*", "tagger*", "frontend*", "eval*", "spelling_ranker"]
+
+[tool.setuptools.package-data]
+"eval.runner" = ["appendix_c.txt"]
+"frontend" = ["data/*.tsv", "data/numerals.json", "common/reading/rules/**/*.star", "common/reading/rules/**/*.md", "renderer/rules/**/*.star", "questionnaire/generated/*.json", "data/lang/*/*.tsv"]
+
+[tool.pytest.ini_options]
+testpaths = ["eval/tests", "shared/tests", "dataset_generation/tests", "tagger", "frontend/experiments", "eval/experiments", "dataset_generation/experiments", "frontend/renderer/tests", "frontend/bridge/tests", "frontend/retrieval/tests", "frontend/editor/tests", "frontend/common/tests", "frontend/common/reading/tests/test_languages.py", "frontend/fallback/tests", "frontend/planner/tests", "frontend/questionnaire/tests", "dataset_generation/data/final_v7/tests", "eval/release/tests"]

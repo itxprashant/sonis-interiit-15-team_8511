@@ -1,0 +1,31 @@
+# Foreign currencies: ISO code, spoken unit words (English, Hindi and Tamil, major and minor unit), written surfaces (| separated,
+# matched case-insensitively; symbols and native words included), decimals when not 2 (a 3-decimal currency keeps 1.500 as a decimal,
+# any other reads it as 1500). An empty Tamil word: the amount is read in English. Rupees are not here: they are the default currency.
+# upper_only: surfaces that are a currency only when written in capitals (TRY, SAR, RM; try, sar, rub, rm are words of a reply).
+code	en_major	en_minor	hi_major	hi_minor	ta_major	ta_minor	surfaces	decimals	te_major	te_minor	upper_only
+AED	dirhams	fils	दिरहम	फ़िल्स	திர்ஹாம்		aed|dhs|dirham|dirhams|திர்ஹாம்|திர்ஹம்|दिरहम				
+AUD	Australian dollars	cents	ऑस्ट्रेलियन डॉलर	सेंट	ஆஸ்திரேலிய டாலர்	சென்ட்	aud|a$				aud
+BDT	taka	poisha	टका	पोइशा	டாக்கா		bdt|taka				
+BHD	Bahraini dinars	fils	बहरीनी दीनार	फ़िल्स			bhd	3			
+CAD	Canadian dollars	cents	कैनेडियन डॉलर	सेंट	கனடிய டாலர்	சென்ட்	cad|c$				cad
+CHF	Swiss francs	centimes	स्विस फ़्रैंक	सेंटीम	சுவிஸ் பிராங்க்		chf|franc|francs|பிராங்க்|फ़्रैंक				
+CNY	Chinese yuan	fen	युआन	फ़ेन	சீன யுவான்		cny|rmb|yuan|யுவான்|युआन				
+EUR	euros	cents	यूरो	सेंट	யூரோ	சென்ட்	€|eur|euro|euros|யூரோ|யூரோக்கள்|यूरो		యూరోలు		
+GBP	pounds	pence	पाउंड	पेंस	பவுண்டு	பென்ஸ்	£|gbp|pound|pounds|பவுண்டு|பவுண்டுகள்|பவுண்ட்|पाउंड		పౌండ్లు	పెన్స్	
+HKD	Hong Kong dollars	cents	हॉन्ग कॉन्ग डॉलर	सेंट			hkd|hk$				
+JPY	Japanese yen	sen	येन	सेन	ஜப்பானிய யென்		jpy|¥|yen|யென்|येन		యెన్		
+KRW	won	jeon	वॉन	जिओन	வோன்		krw|₩|won|வோன்|वॉन				
+KWD	Kuwaiti dinars	fils	कुवैती दीनार	फ़िल्स	குவைத் தினார்		kwd	3			
+LKR	Sri Lankan rupees	cents	श्रीलंकाई रुपये	सेंट			lkr				
+MYR	ringgit	sen	रिंगिट	सेन	ரிங்கிட்		myr|rm|ringgit|ரிங்கிட்|रिंगिट				rm
+NPR	Nepali rupees	paise	नेपाली रुपये	पैसे			npr				
+NZD	New Zealand dollars	cents	न्यूज़ीलैंड डॉलर	सेंट			nzd|nz$				
+OMR	Omani riyals	baisa	ओमानी रियाल	बैसा			omr	3			
+PKR	Pakistani rupees	paise	पाकिस्तानी रुपये	पैसे			pkr				
+QAR	Qatari riyals	dirhams	क़तरी रियाल	दिरहम			qar				
+RUB	rubles	kopeks	रूबल	कोपेक	ரூபிள்	கோபெக்	rub|₽|ruble|rubles|rouble|roubles|ரூபிள்|ரூபிள்கள்|रूबल				rub
+SAR	Saudi riyals	halalas	सऊदी रियाल	हलाला	சவுதி ரியால்		sar|riyal|riyals|ரியால்|रियाल				sar
+SGD	Singapore dollars	cents	सिंगापुर डॉलर	सेंट	சிங்கப்பூர் டாலர்	சென்ட்	sgd|s$				
+THB	baht	satang	बाट	सतांग	பாட்		thb|฿|baht				
+TRY	Turkish lira	kurus	तुर्की लीरा	कुरुश	துருக்கிய லிரா		try|tl|₺|lira|லிரா|लीरा				try|tl
+USD	dollars	cents	डॉलर	सेंट	டாலர்	சென்ட்	$|usd|dollar|dollars|டாலர்|டாலர்கள்|डॉलर		డాలర్లు	సెంట్లు	

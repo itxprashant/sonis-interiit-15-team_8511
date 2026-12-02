@@ -1,0 +1,10 @@
+{
+ "hi": {
+  "_note": "Read on 22 Nov 2026 (layer_pilot.py over prosody_hi_twoprompt_01 with prosody_spk_30), before any audio of cases_hi_v10: HtW421 (the tightened prompt with the plan's held silences, pushes 4 / 2, and a push towards the voice alone at 1.0 from the prompt as served) passes S1-S6 (unmarked -0.682 [-0.921, -0.460]; similarity -0.019 [-0.025, -0.012]; HtW422 passes with the smaller fall, -0.619). Carried to the three held-out Hindi slow voices on cases_hi_v10 (tenth_confirm_slow_hi_v1; two of three).",
+  "slow": "HtW421"
+ },
+ "ta": {
+  "_note": "Read on 22 Nov 2026 (layer_pilot.py over prosody_ta_twoprompt_01 with prosody_spk_30), before any audio of cases_ta_v10: HtW421 (the tightened prompt with the plan's held silences, pushes 4 / 2, and a push towards the voice alone at 1.0 from the prompt as served) passes S1-S6 (unmarked -1.905 [-2.413, -1.413]; similarity -0.020 [-0.028, -0.013]; HtW422 fails S1, codes 13 of 15). Carried to the three held-out Tamil slow voices on cases_ta_v10 (tenth_confirm_slow_ta_v1; two of three).",
+  "slow": "HtW421"
+ }
+}

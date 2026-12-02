@@ -1,0 +1,71 @@
+{
+  "_comment": "Round 3 (team 2026-11-29 23:20: more conversational-natural, longer audio; inference keeps the long-text chunking). c5_conv_long_base: conv_long from BASE OmniVoice (no warm start); isolates the warm start. Data cache/train_long/pairs/conv_long (train/long/make_pairs_long.py). From BASE OmniVoice, round-2 LR 1e-4 / prompts 1e-3, warmup 1000. GOP loss as a_gop. 60000 steps (~0.9 step/s -> ~17-19 h), checkpoints every 5000.",
+  "output_dir": "${P2_WORK_DIR}/runs/c5_conv_long_base",
+  "data_config": "${P2_WORK_DIR}/cache/train_long/pairs/conv_long/data_config.json",
+  "use_lora": true,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "use_prompts": true,
+  "prompt_langs": [
+    "hi",
+    "ta",
+    "en",
+    "bho"
+  ],
+  "prompt_tokens": 32,
+  "prompt_lr": 0.001,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_type": "steps",
+  "warmup_steps": 1000,
+  "lr_scheduler_type": "cosine",
+  "max_grad_norm": 1.0,
+  "steps": 60000,
+  "seed": 42,
+  "batch_tokens": 16384,
+  "num_workers": 3,
+  "attn_implementation": "flex_attention",
+  "mixed_precision": "bf16",
+  "audio_codebook_weights": [
+    8,
+    8,
+    6,
+    6,
+    4,
+    4,
+    2,
+    2
+  ],
+  "drop_cond_ratio": 0.1,
+  "prompt_ratio_range": [
+    0.0,
+    0.3
+  ],
+  "mask_ratio_range": [
+    0.0,
+    1.0
+  ],
+  "language_ratio": 0.8,
+  "use_pinyin_ratio": 0.3,
+  "instruct_ratio": 1.0,
+  "only_instruct_ratio": 0.5,
+  "log_every": 50,
+  "save_every": 5000,
+  "prompt_weight_decay": 0.01,
+  "gop": {
+    "weight": 0.1,
+    "start": 1000,
+    "k_letters": 6,
+    "n_rivals": 4
+  }
+}

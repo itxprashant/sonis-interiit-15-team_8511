@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eval Set Review</title>
+<!-- Open in a browser, load eval/data/vN/final.jsonl. Reviews live in this browser (localStorage); Export saves them. -->
+<style>
+:root {
+  --bg: #fafaf8; --fg: #1d1d1b; --muted: #6b6b66; --card: #fff; --line: #e2e1dc; --tip: #fff;
+  --MONEY: #f6c94c; --DATETIME: #7cc4f2; --ID: #c9a2f0; --PHONE: #f59a8b; --EMAIL: #8fdcb4; --RANGE: #f2a8d6;
+  --ABBREVIATION: #f0b36b; --NAME: #a8d672; --CARDINAL: #b9d3e8; --ORDINAL: #d9c7a3; --FRACTION: #c3e0c3; --MEASURE: #e6d36a;
+  --LETTERS: #e3b9a6; --PLAIN: #d8d6cf; --other: #c8c6bd;
+  --ok: #2e8b57; --fix: #c88a10; --drop: #c0392b; --bad: #c0392b;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17171a; --fg: #e8e6e1; --muted: #9a988f; --card: #212125; --line: #34343a; --tip: #2a2a30;
+  --MONEY: #8a6d16; --DATETIME: #1f5f86; --ID: #5f3f8a; --PHONE: #8a3a2e; --EMAIL: #2a7a52; --RANGE: #85406b;
+  --ABBREVIATION: #8a5a1c; --NAME: #4d7322; --CARDINAL: #2f4d66; --ORDINAL: #5c4c2c; --FRACTION: #2f5a2f; --MEASURE: #6b5f17;
+  --LETTERS: #6b3f2c; --PLAIN: #44433f; --other: #4a4944;
+}}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+header select, header input, button { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; padding: 6px 16px; border-bottom: 1px solid var(--line); }
+.legend span { padding: 0 6px; border-radius: 4px; }
+main { max-width: 980px; margin: 0 auto; padding: 12px 16px 80px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.card.r-ok { border-left-color: var(--ok); } .card.r-fix { border-left-color: var(--fix); } .card.r-drop { border-left-color: var(--drop); opacity: .7; }
+.meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+.meta .flag { color: var(--fix); } .meta .failed { color: var(--drop); font-weight: 600; }
+.text { font-size: 17px; margin: 6px 0; }
+.sp { border-radius: 4px; padding: 1px 2px; cursor: pointer; }
+.sp.marked { outline: 2px solid var(--bad); }
+.tg { border-bottom: 2px dashed var(--other); }
+.norm { font-size: 13px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.actions button.on-ok { background: var(--ok); color: #fff; } .actions button.on-fix { background: var(--fix); color: #fff; } .actions button.on-drop { background: var(--drop); color: #fff; }
+.actions input { flex: 1; min-width: 200px; }
+.detail { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 14px; }
+.detail h4 { margin: 0 0 4px; font-size: 14px; }
+.rd { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.rd.pref { font-weight: 600; } .rd.wrong { text-decoration: line-through; color: var(--bad); border-color: var(--bad); }
+.rej { color: var(--muted); }
+#tip { position: fixed; z-index: 10; max-width: 480px; background: var(--tip); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.18); pointer-events: none; display: none; }
+#tip .h { font-weight: 600; } #tip ul { margin: 2px 0 4px; padding-left: 18px; } #tip .no li { color: var(--bad); }
+#tip .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 12px 0; }
+#empty { text-align: center; color: var(--muted); margin-top: 80px; }
+</style>
+</head>
+<body>
+<header>
+  <input type="file" id="file" accept=".jsonl,.json">
+  <select id="fPair"><option value="">all pairs</option><option>hi-en</option><option>ta-en</option></select>
+  <select id="fSlice"><option value="">all slices</option></select>
+  <select id="fSplit"><option value="">all splits</option><option>validation</option><option>test</option><option>midterm</option></select>
+  <select id="fState"><option value="">all rows</option><option value="todo">not reviewed</option><option value="attn">failed or flagged</option><option value="failed">failed</option><option value="flagged">flagged</option><option value="ok">reviewed ok</option><option value="fix">reviewed fix</option><option value="drop">reviewed drop</option></select>
+  <input id="fText" placeholder="search text / id" size="14">
+  <span id="count" class="meta"></span>
+  <span style="flex:1"></span>
+  <button id="exp">Export review</button>
+  <label><button id="impBtn" type="button">Import review</button><input type="file" id="imp" accept=".json" hidden></label>
+</header>
+<div class="legend" id="legend"></div>
+<main><div id="empty">Load <code>eval/data/clean/final.jsonl</code> with the file picker (or open this page over http next to it).<br>Hover a highlighted span to see its readings. Click a span to review it. Your review is saved in this browser; Export writes it to a file.</div><div id="list"></div></main>
+<div id="tip"></div>
+<script>
+"use strict";
+const CLASSES = ["MONEY", "DATETIME", "ID", "PHONE", "EMAIL", "RANGE", "NAME", "CARDINAL", "ORDINAL", "FRACTION", "MEASURE",
+                 "LETTERS", "ABBREVIATION", "PLAIN"];   // shared/semiotic.py TAGGER_CLASSES
+const PAGE = 25;
+let ROWS = [], VIEW = [], page = 0, SRC = "final.jsonl", open = {};   // open[rowId] = span key shown in the detail box
+let REV = {};
+const KEY = () => "evalset-review:" + SRC;
+const save = () => { try { localStorage.setItem(KEY(), JSON.stringify(REV)); } catch (e) {} };
+const loadRev = () => { try { REV = JSON.parse(localStorage.getItem(KEY()) || "{}"); } catch (e) { REV = {}; } };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const color = c => `var(--${CLASSES.includes(c) ? c : "other"})`;
+
+$("legend").innerHTML = CLASSES.map(c => `<span style="background:${color(c)}">${c}</span>`).join("") +
+  `<span class="tg">tagger-only tag (dashed)</span><span class="meta">keys: hover = readings · click = review span · a/f/d = ok/fix/drop on the hovered card</span>`;
+
+function spansOf(r) {   // gold spans: facts, abbreviations/others, names; located by surface, no overlaps
+  const out = [], used = [];
+  const items = [...(r.facts || []).map((f, i) => ({ key: "f" + i, cls: f.cls, item: f })),
+                 ...(r.others || []).map((o, i) => ({ key: "o" + i, cls: o.kind || "other", item: o })),
+                 ...(r.names || []).map((n, i) => ({ key: "n" + i, cls: "NAME", item: n }))];
+  for (const s of items) {
+    const surf = s.item.surface; if (!surf) continue;
+    let from = 0, at = -1;
+    while ((at = r.text.indexOf(surf, from)) >= 0) {
+      const end = at + surf.length;
+      if (!used.some(([a, b]) => at < b && end > a)) break;
+      from = at + 1;
+    }
+    s.start = at; s.end = at + surf.length;
+    if (at >= 0) used.push([at, s.end]);
+    out.push(s);
+  }
+  return out;
+}
+
+function tokenRanges(r) {   // char ranges of tokens with a non-PLAIN tagger tag
+  const out = []; let pos = 0;
+  (r.tokens || []).forEach((t, i) => {
+    const at = r.text.indexOf(t, pos); if (at < 0) return; pos = at + t.length;
+    const tag = (r.tags || [])[i]; if (tag && tag !== "PLAIN") out.push([at, pos, tag]);
+  });
+  return out;
+}
+
+function renderText(r, spans) {
+  const placed = spans.filter(s => s.start >= 0).sort((a, b) => a.start - b.start);
+  const toks = tokenRanges(r);
+  const rv = REV[r.id]?.spans || {};
+  let html = "", pos = 0;
+  const plain = (a, b) => {   // plain stretch: underline tagger-only tags
+    let h = "", p = a;
+    for (const [s, e, tag] of toks) {
+      if (e <= a || s >= b) continue;
+      const ss = Math.max(s, a), ee = Math.min(e, b);
+      h += esc(r.text.slice(p, ss)) + `<span class="tg" title="tagger: ${esc(tag)}" style="border-color:${color(tag)}">${esc(r.text.slice(ss, ee))}</span>`;
+      p = ee;
+    }
+    return h + esc(r.text.slice(p, b));
+  };
+  for (const s of placed) {
+    html += plain(pos, s.start);
+    const marked = rv[s.key] && (rv[s.key].bad_span || rv[s.key].wrong?.length || rv[s.key].missing || rv[s.key].note);
+    html += `<span class="sp${marked ? " marked" : ""}" data-row="${esc(r.id)}" data-key="${s.key}" style="background:${color(s.cls)}">${esc(r.text.slice(s.start, s.end))}</span>`;
+    pos = s.end;
+  }
+  html += plain(pos, r.text.length);
+  const lost = spans.filter(s => s.start < 0);
+  if (lost.length) html += ` <span class="meta">[not found in text: ${lost.map(s => `<span class="sp" data-row="${esc(r.id)}" data-key="${s.key}" style="background:${color(s.cls)}">${esc(s.item.surface)}</span>`).join(" ")}]</span>`;
+  return html;
+}
+
+function tipHtml(r, s) {
+  const it = s.item, wrong = new Set(REV[r.id]?.spans?.[s.key]?.wrong || []);
+  const li = a => a.map(x => `<li${wrong.has(x) ? ' style="text-decoration:line-through"' : ""}>${esc(x)}</li>`).join("");
+  let h = `<div class="h">${esc(s.cls)} · ${esc(it.surface)}</div>`;
+  if (s.cls === "NAME") return h + `<div class="k">native</div>${esc(it.native)}`;
+  if (it.value) h += `<div class="k">value</div><code>${esc(JSON.stringify(it.value))}</code>`;
+  if (it.preferred) h += `<div class="k">preferred (used in rewrite)</div>${esc(it.preferred)}`;
+  h += `<div class="k">accepted (${(it.readings || []).length})</div><ul>${li(it.readings || [])}</ul>`;
+  const rej = [...(it.forbidden || []).map(x => [x, "forbidden"]), ...(it.dropped || []).map(d => [d.reading, "dropped: " + d.why])];
+  if (rej.length) h += `<div class="k">rejected (${rej.length})</div><ul class="no">${rej.map(([x, w]) => `<li>${esc(x)} <span class="rej">(${esc(w)})</span></li>`).join("")}</ul>`;
+  if (it.verdicts?.length) h += `<div class="k">critic verdicts (info only)</div><ul>${it.verdicts.map(v => `<li>${esc(v.reading)} → ${esc(v.verdict)}</li>`).join("")}</ul>`;
+  if (it.suggested?.length) h += `<div class="k">critic suggested</div><ul>${li(it.suggested)}</ul>`;
+  if (it.note) h += `<div class="k">note</div>${esc(it.note)}`;
+  return h;
+}
+
+function detailHtml(r, s) {
+  const it = s.item, rv = REV[r.id]?.spans?.[s.key] || {}, wrong = new Set(rv.wrong || []);
+  const rd = (x, cls) => `<span class="rd ${cls}${wrong.has(x) ? " wrong" : ""}" data-act="wrong" data-val="${esc(x)}">${esc(x)}</span>`;
+  let h = `<h4><span class="sp" style="background:${color(s.cls)}">${esc(it.surface)}</span> ${esc(s.cls)} — click a reading to mark it wrong</h4>`;
+  if (s.cls !== "NAME") {
+    h += `<div>${(it.readings || []).map(x => rd(x, x === it.preferred ? "pref" : "")).join("")}</div>`;
+    const rej = [...(it.forbidden || []), ...(it.dropped || []).map(d => d.reading)];
+    if (rej.length) h += `<div class="rej">rejected: ${rej.map(esc).join(" · ")}</div>`;
+  } else h += `<div>native: ${esc(it.native)}</div>`;
+  h += `<div class="actions"><label><input type="checkbox" data-act="bad_span"${rv.bad_span ? " checked" : ""}> span or class wrong</label>
+    <input data-act="missing" placeholder="missing readings (| separated)" value="${esc(rv.missing || "")}">
+    <input data-act="note" placeholder="span note" value="${esc(rv.note || "")}"></div>`;
+  return h;
+}
+
+function cardHtml(r) {
+  const spans = spansOf(r), rv = REV[r.id] || {};
+  const k = open[r.id], s = spans.find(x => x.key === k);
+  return `<div class="card${rv.verdict ? " r-" + rv.verdict : ""}" data-id="${esc(r.id)}">
+    <div class="meta"><b>${esc(r.id)}</b><span>${esc(r.pair)}</span><span>${esc(r.slice)}</span><span>${esc(r.split)}</span><span>${esc(r.source)}</span>${r.trap ? `<span>trap ${esc(r.trap)}</span>` : ""}
+      ${r.status !== "ok" ? `<span class="failed">${esc(r.status)}</span>` : ""}${(r.flags || []).map(f => `<span class="flag">${esc(f)}</span>`).join("")}
+      ${(r.errors || []).length ? `<span class="failed" title="${esc(r.errors.join("\n"))}">${r.errors.length} error(s)</span>` : ""}</div>
+    <div class="text">${renderText(r, spans)}</div>
+    <div class="norm">→ ${esc(r.normalised)}</div>
+    <div class="actions">
+      ${["ok", "fix", "drop"].map(v => `<button data-act="verdict" data-val="${v}" class="${rv.verdict === v ? "on-" + v : ""}">${v}</button>`).join("")}
+      <input data-act="comment" placeholder="row comment" value="${esc(rv.comment || "")}">
+    </div>
+    ${s ? `<div class="detail" data-key="${s.key}">${detailHtml(r, s)}</div>` : ""}
+  </div>`;
+}
+
+const byId = id => ROWS.find(r => r.id === id);
+function rerenderCard(id) {
+  const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (el) el.outerHTML = cardHtml(byId(id));
+}
+
+function applyFilters() {
+  const p = $("fPair").value, sl = $("fSlice").value, sp = $("fSplit").value, st = $("fState").value, q = $("fText").value.trim().toLowerCase();
+  VIEW = ROWS.filter(r => (!p || r.pair === p) && (!sl || r.slice === sl) && (!sp || r.split === sp) &&
+    (!q || r.text.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)) &&
+    (!st || (st === "todo" ? !REV[r.id]?.verdict : st === "attn" ? (r.status !== "ok" || r.flags?.length) :
+      st === "failed" ? r.status !== "ok" : st === "flagged" ? r.flags?.length : REV[r.id]?.verdict === st)));
+  page = 0; render();
+}
+
+function render() {
+  const n = Object.values(REV).filter(v => v.verdict).length;
+  $("count").textContent = `${VIEW.length} shown · ${n}/${ROWS.length} reviewed`;
+  const pages = Math.max(1, Math.ceil(VIEW.length / PAGE));
+  const pager = `<div class="pager"><button data-pg="-1">‹ prev</button>page ${page + 1} / ${pages}<button data-pg="1">next ›</button></div>`;
+  $("list").innerHTML = pager + VIEW.slice(page * PAGE, (page + 1) * PAGE).map(cardHtml).join("") + pager;
+}
+
+function setRev(id, fn) {
+  const v = REV[id] || (REV[id] = {});
+  fn(v); v.t = new Date().toISOString(); save();
+}
+
+function load(text, name) {
+  SRC = name;
+  ROWS = text.split("\n").filter(l => l.trim()).map(l => JSON.parse(l));
+  loadRev();
+  const slices = [...new Set(ROWS.map(r => r.slice))];
+  $("fSlice").innerHTML = `<option value="">all slices</option>` + slices.map(s => `<option>${esc(s)}</option>`).join("");
+  $("empty").style.display = "none";
+  applyFilters();
+}
+
+$("file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => load(t, f.name)); };
+fetch("../data/clean/final.jsonl").then(r => r.ok ? r.text() : Promise.reject()).then(t => load(t, "final.jsonl")).catch(() => {});
+["fPair", "fSlice", "fSplit", "fState"].forEach(id => $(id).onchange = applyFilters);
+$("fText").oninput = applyFilters;
+
+const list = $("list"), tip = $("tip");
+let hoverCard = null;
+list.addEventListener("mouseover", e => {
+  hoverCard = e.target.closest(".card")?.dataset.id || null;
+  const sp = e.target.closest(".sp[data-key]");
+  if (!sp) { tip.style.display = "none"; return; }
+  const r = byId(sp.dataset.row), s = spansOf(r).find(x => x.key === sp.dataset.key);
+  tip.innerHTML = tipHtml(r, s); tip.style.display = "block";
+});
+list.addEventListener("mousemove", e => {
+  if (tip.style.display !== "block") return;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - w - 8)) + "px";
+  tip.style.top = (e.clientY + 18 + h > innerHeight ? e.clientY - h - 12 : e.clientY + 18) + "px";
+});
+list.addEventListener("mouseleave", () => { tip.style.display = "none"; hoverCard = null; });
+
+list.addEventListener("click", e => {
+  const pg = e.target.closest("[data-pg]");
+  if (pg) { page = Math.max(0, Math.min(page + +pg.dataset.pg, Math.ceil(VIEW.length / PAGE) - 1)); render(); scrollTo(0, 0); return; }
+  const card = e.target.closest(".card"); if (!card) return;
+  const id = card.dataset.id, sp = e.target.closest(".sp[data-key]"), act = e.target.closest("[data-act]");
+  if (sp && !e.target.closest(".detail")) { open[id] = open[id] === sp.dataset.key ? null : sp.dataset.key; rerenderCard(id); return; }
+  if (!act) return;
+  if (act.dataset.act === "verdict") { setRev(id, v => v.verdict = v.verdict === act.dataset.val ? null : act.dataset.val); rerenderCard(id); render0(); }
+  if (act.dataset.act === "wrong") {
+    const key = e.target.closest(".detail").dataset.key;
+    setRev(id, v => { const s = ((v.spans ||= {})[key] ||= {}); const w = new Set(s.wrong || []); w.has(act.dataset.val) ? w.delete(act.dataset.val) : w.add(act.dataset.val); s.wrong = [...w]; });
+    rerenderCard(id);
+  }
+});
+list.addEventListener("change", e => {
+  const act = e.target.closest("[data-act]"), card = e.target.closest(".card"); if (!act || !card) return;
+  const id = card.dataset.id, a = act.dataset.act, det = e.target.closest(".detail");
+  if (a === "comment") setRev(id, v => v.comment = act.value);
+  else if (det) setRev(id, v => { const s = ((v.spans ||= {})[det.dataset.key] ||= {}); s[a] = a === "bad_span" ? act.checked : act.value; });
+  rerenderCard(id);
+});
+function render0() { const n = Object.values(REV).filter(v => v.verdict).length; $("count").textContent = `${VIEW.length} shown · ${n}/${ROWS.length} reviewed`; }
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, select, textarea") || !hoverCard) return;
+  const v = { a: "ok", f: "fix", d: "drop" }[e.key]; if (!v) return;
+  setRev(hoverCard, x => x.verdict = v); rerenderCard(hoverCard); render0();
+});
+
+$("exp").onclick = () => {
+  const out = {};
+  for (const [id, v] of Object.entries(REV)) {
+    const r = byId(id); if (!r) continue;
+    const spans = {};
+    for (const s of spansOf(r)) { const x = v.spans?.[s.key]; if (x && (x.bad_span || x.wrong?.length || x.missing || x.note)) spans[s.key] = { surface: s.item.surface, cls: s.cls, ...x }; }
+    if (v.verdict || v.comment || Object.keys(spans).length) out[id] = { verdict: v.verdict || null, comment: v.comment || "", spans, t: v.t };
+  }
+  const blob = new Blob([JSON.stringify({ source: SRC, exported: new Date().toISOString(), reviews: out }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `review_${SRC.replace(/\W+/g, "_")}_${new Date().toISOString().slice(0, 16).replace(/\D/g, "")}.json`; a.click();
+};
+$("impBtn").onclick = () => $("imp").click();
+$("imp").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const j = JSON.parse(t);
+    for (const [id, v] of Object.entries(j.reviews || {})) {
+      REV[id] = { verdict: v.verdict, comment: v.comment, spans: v.spans || {}, t: v.t };
+    }
+    save(); render();
+  });
+};
+</script>
+</body>
+</html>

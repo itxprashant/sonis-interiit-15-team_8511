@@ -1,0 +1,563 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\urlstyle{tt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The tagger, explained}
+\fancyhead[R]{\small 28 Nov 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{\footnote{Source: \path{#1}}}
+\newcommand{\Rs}{Rs}
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, fill=white, align=center, inner sep=4pt},
+  small/.style={align=center, font=\footnotesize},
+  fam/.style={draw, rounded corners=2pt, fill=green!10, minimum width=14mm, align=center, inner sep=3pt},
+  leaf/.style={align=center, font=\footnotesize, inner sep=1pt},
+  src/.style={draw, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  proc/.style={draw, rounded corners=2pt, fill=blue!6, align=center, inner sep=3pt},
+  data/.style={draw, thick, rounded corners=2pt, fill=green!8, align=center, inner sep=3pt},
+  drop/.style={draw, dashed, red!60!black, rounded corners=2pt, align=center, inner sep=2pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}},
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries The tagger of the rime project}\\[4pt]
+{\large What it does, how it was built, how well it works}\\[6pt]
+{\small Inter-IIT Tech Meet, Part 3 \quad Branch \code{refactor/v5-renderer} \quad 28 November 2026}
+\end{center}
+
+\vspace{2pt}
+\begin{abstract}\noindent
+The project turns raw text from a voice agent (Hinglish or Tamil-English) into text that a speech synthesizer can read aloud correctly.
+Amounts, dates, codes, and names need special treatment. The tagger is the first stage. It marks which words belong to such items, which class each item has, and which language it should be read in.
+This report explains the tag set, the training data and where it came from, the two tagger designs that matter (\textit{L\_final}, a flat tagger, and \textit{m\_ind}, a two-level tagger), the history of the work, the evaluation, and the open problems.
+It also describes the renderer that is being rewritten to read the tagger's output directly. The numbers in the report come from project documents, configuration files, and commits. Each table names its source in a footnote. Section~\ref{sec:unverified} lists what could not be checked.
+\end{abstract}
+
+\tableofcontents
+
+\section{Summary}
+
+\begin{itemize}
+\item \textbf{Job.} For every whitespace-separated word of a reply, the tagger outputs one \emph{class} (for example \code{MONEY}, \code{DATETIME}, \code{NAME}, \code{PLAIN}) and one \emph{language} (\code{hi}, \code{en}, or \code{ta}). Consecutive words with the same class and language form a \emph{span}. A separate renderer then writes each span in its spoken form.
+\item \textbf{Model.} All taggers are the public MuRIL encoder (\code{google/muril-base-cased}) with a linear layer and a CRF on top. Small extra heads can predict a \emph{context subclass} for a span, such as \code{ORDINAL.fem} (a feminine Hindi ordinal).
+\item \textbf{What won.} The largest gain came from labels, not from the model. Relabelling the same 58k real rows with a prompt that matches the eval definitions gave +8.3 points on the ``others'' score. Five thousand rows with the right definitions beat 355k rows with the old ones.\src{docs/reports/tagger_v5_sprint.md}
+\item \textbf{Current taggers.} \textit{e2\_v5\_plus\_v1} (also called B0) is the flat v16 CRF chosen in the v5 sprint. \textit{L\_final} is B0 frozen plus a small attribute head. \textit{m\_ind} is a two-level tagger with a trained encoder. All three have the same leaf quality within seed noise.
+\item \textbf{Provenance.} The v5 taggers use no Claude-written training text. Two older artifacts do, and must not ship (Section~\ref{sec:open}). One open question remains on a public dataset named CuCom.
+\item \textbf{Now.} A new rule-book span renderer reads the tagger's spans and subclasses directly. Its end-to-end numbers are still being measured (Section~\ref{sec:renderer}).
+\end{itemize}
+
+\subsection*{Terms used in this report}
+
+\begin{description}[leftmargin=2.2cm,style=nextline,labelwidth=2cm]
+\item[Reply] One piece of agent text, for example one SMS-like message.
+\item[Pair] The language pair of a reply: \code{hi-en} (Hindi-English) or \code{ta-en} (Tamil-English).
+\item[Span] A run of consecutive words with the same class and language, for example \code{Rs 2.5 lakh} tagged \code{MONEY hi}.
+\item[Class, leaf] One of the tag values in Section~\ref{sec:tags}. ``Leaf'' means a class at the lowest level (the 16 tags of schema v5).
+\item[Reading language] The language in which a span is read aloud. It can differ from the language of the surrounding words.
+\item[BIO] A label format. \code{B-} marks the first word of a span, \code{I-} a later word, and a label with no prefix marks a word outside any fact.
+\item[CRF] Conditional random field. A layer that scores a whole label sequence, so that an \code{I-} label cannot follow the wrong class.
+\item[e2e, decode] Two benchmark levels. \emph{e2e} runs the whole pipeline on raw text with the tagger's labels. \emph{decode} gives the renderer the gold labels, so it measures the renderer alone.
+\item[Facts, names, others] Three score groups. Facts are amounts, dates and times, phone numbers, emails, IDs, and ranges. Names are person names. Others are ordinals, fractions, measures, abbreviations, letters, and similar.
+\item[Reply score] The share of a reply's facts and names that are read right. Others do not count.
+\end{description}
+
+\section{The pipeline at a glance}
+
+Figure~\ref{fig:pipeline} shows the stages.\src{docs/architecture.md} The tagger sees raw text and decides what each word is. The renderer sees the tagger's spans and writes the spoken form of each span with a reader that is specific to its class and language. IndicXlit, a transliteration model, supplies native-script spellings for words and names. The spoken text then goes to a TTS system. The benchmark can also play the audio back through speech recognition to check that a fact survives the voice.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_pipeline.tex}}
+\caption{The pipeline from agent reply to audio. The tagger is the first trained component. Dashed boxes describe a stage.}
+\label{fig:pipeline}
+\end{figure}
+
+An example makes the split concrete. Take an invented reply built from the guide's examples, \code{aapka EMI Rs 2.5 lakh hai}. The tagger marks \code{EMI} as \code{LETTERS en} and \code{Rs 2.5 lakh} as one \code{MONEY hi} span. It marks the other words as plain Hindi words. The tagger never produces spoken text. The renderer never decides what a word is. This split is deliberate: a tagging mistake and a reading mistake are fixed in different places.\src{docs/architecture.md}
+
+\section{The tags}\label{sec:tags}
+
+Three generations of the tag set exist. The tagger code and the data files for each still live in the repository.
+
+\subsection{The 14 runtime classes}
+
+Every word gets one class and one language. When two classes could apply, the first in this order wins:\src{docs/tags.md}
+
+\begin{center}\small
+\code{RANGE} $\cdot$ \code{MONEY} $\cdot$ \code{MEASURE} $\cdot$ \code{DATETIME} $\cdot$ \code{PHONE} $\cdot$ \code{EMAIL} $\cdot$ \code{ID} $\cdot$ \code{ORDINAL} $\cdot$ \code{FRACTION} $\cdot$ \code{CARDINAL} $\cdot$ \code{LETTERS} $\cdot$ \code{ABBREVIATION} $\cdot$ \code{NAME} $\cdot$ \code{PLAIN}
+\end{center}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Class & What it is & Examples (from the tag guide) \\
+\midrule
+\code{RANGE} & Two numbers joined by a dash or slash, with their shared unit; also scores & \code{2-3}, \code{4-7 PM}, \texttt{10-15\%}, \code{4.9/10} \\
+\code{MONEY} & An amount: currency mark or word, number, scale word & \code{Rs 4,500}, \code{2.5 lakh rupaye}, \code{INR 499.00} \\
+\code{MEASURE} & Number with a unit, percent, or duration & \code{2GB}, \code{1.5 kg}, \texttt{7.25\%}, \code{20 minutes}, \code{3 din} \\
+\code{DATETIME} & Calendar date, clock time, or year & \code{15 Nov}, \code{15/08/2025}, \code{4:30}, \code{9 baje} \\
+\code{PHONE} & A telephone number, all groups & \code{+91 98765 43210}, \code{1800-103-1906} \\
+\code{EMAIL} & Email address or UPI ID (anything with @) & \code{meena.k@gmail.com}, \code{priya99@ybl} \\
+\code{ID} & Any other code read character by character & OTP \code{482913}, \code{MH 12 AB 1234}, \code{SBIN0001234} \\
+\code{ORDINAL} & A rank with an ordinal ending & \code{1st}, \code{21st} \\
+\code{FRACTION} & A fraction on its own & \code{1/2}, \code{2 1/2}, \code{3/4} \\
+\code{CARDINAL} & Any other number in digits & seat \code{23}, \code{3 tickets}, \code{press 1} \\
+\code{LETTERS} & A token spoken letter by letter & \code{OTP}, \code{PNR}, \code{KYC}, \code{UPI}, \code{IFSC} \\
+\code{ABBREVIATION} & A title before a name & \code{Mr}, \code{Mrs}, \code{Dr}, \code{Prof}, \code{Smt} \\
+\code{NAME} & A person's given name, surname, or nickname & \code{Meera}, \code{Laxmi Iyer}, \code{Imran Qureshi} \\
+\code{PLAIN} & Everything else & \code{aapka}, \code{hai}, \code{account}, \code{Chennai}, \code{Paytm} \\
+\bottomrule
+\end{tabularx}
+\caption{The 14 classes of schema v3e (the original runtime set). The rupee sign is printed as \code{Rs}.}
+\end{table}
+
+Some boundaries are subtle, and the guide states them. A range joined by a word (\code{4 se 7 baje}) was two facts with a plain word between them in v3e. A count of things (\code{3 tickets}) is \code{CARDINAL} plus a plain word, but a number with a unit (\code{3 din}) is \code{MEASURE}. The title before a name is \code{ABBREVIATION}, but \code{ji} and \code{sir} after a name are plain.\src{docs/tags.md}
+
+\textbf{Language.} The tag \code{lang} is \code{hi}, \code{en}, or \code{ta}. In a \code{hi-en} reply \code{ta} is never used, and the reverse. A plain word takes its own language, and Latin-script loanwords are \code{en}. Codes, phones, emails, and letter spans are always \code{en}. A name takes the native language of the reply. For a number fact the rule is the language the number is \emph{read} in: a native cue inside or next to the span (\code{baje}, \code{rupaye}) decides first, then an English clock cue (\code{AM}, \code{PM}), then the majority of the two nearest plain words on each side.\src{docs/tags.md}
+
+\subsection{Schema v5: 16 tags aligned to the eval}
+
+The v5 sprint found that the tagger had learned definitions that the eval did not use (Section~\ref{sec:timeline}). Prompt v5a changes four things.\src{docs/tags_v5.md}
+
+\begin{itemize}
+\item A range joined by a word (\code{5 se 7}) is one \code{RANGE}, with the joining word inside the span.
+\item \code{SCORE} is new. It holds scores, ratios, ``x by y'' pairs, and dose patterns (\code{3-1}, \code{178/6}, \code{4.9/10}, \code{1-0-1}) that v3e labelled \code{RANGE}.
+\item \code{ABBREVIATION} splits into \code{TITLE} (before a name) and \code{SHORT}, a written short form spoken in full (\code{Opp.}, \code{A/c}, \code{Govt.}, \code{asap}).
+\item Short dial codes are \code{PHONE}. Station codes and unseen acronyms are \code{LETTERS}.
+\end{itemize}
+
+The leaf tags fall into four families (Figure~\ref{fig:tags}). The two-level tagger of Section~\ref{sec:mind} predicts the family first.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.85\textwidth}{!}{\input{figures/fig_tags.tex}}
+\caption{Schema v5: 15 leaf classes in four families, and \code{PLAIN} for every word outside a span. Each word also carries a language.}
+\label{fig:tags}
+\end{figure}
+
+\subsection{Schema v6: context subclasses}
+
+Some readings depend on context that the class alone does not carry. Schema v6 adds a context value per span, written \code{leaf.context}. The value \code{leaf.default} means ``read as the renderer reads it today''. There are 18 subclasses in total: one default per leaf and three context values.\src{docs/tags_v6.md}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Subclass & Meaning & Effect in the renderer \\
+\midrule
+\code{ORDINAL.fem} & A Hindi ordinal whose noun is feminine (\code{aapki 4th kist}, \code{2nd baar}) & Reads the feminine form, \code{chauthi} \\
+\code{ID.as_number} & A code whose digits are one number (Section 498A, coach B2, model X200) & Reads the digits as one number, not digit by digit \\
+\code{SCORE.by} & A slash pair said ``X by Y'' (BP 130/85, sizes) & Reads ``one thirty by eighty five'' \\
+\bottomrule
+\end{tabularx}
+\caption{The three context values, frozen on 19 Nov 2026.}
+\end{table}
+
+The inventory is small on purpose. The designers kept only values that context decides, that the renderer read wrongly, and that have a consumer. Kinds that the written form decides (a date versus a clock time, the kind of a range) stay in the renderer's code.
+
+Two shape guards, \code{attr_ok} in \code{shared/tags_v6.py}, protect the consumers and the training targets. \code{ID.as_number} applies only to a 1 to 3 digit run with a Latin letter and no hyphenated word. It never applies to flight or fleet codes such as \code{SG-990}. \code{ORDINAL.fem} never applies to a written masculine Devanagari ordinal. Without the guards, the raw Gemma attributes cost 0.4 points on others.\src{shared/tags_v6.py}
+
+\section{Training data}\label{sec:data}
+
+\subsection{The provenance rule}
+
+The problem statement (PS section 9) requires that every training sentence and label comes from an open model, a licensed human-written source, or deterministic code. The project applies it this way:\src{AGENTS.md}
+
+\begin{itemize}
+\item Claude may write code, rules, briefs, and audits. Claude may not write training text or labels.
+\item Rows named \texttt{claude\_synth*} are dropped in every loader.
+\item Every generator's checkpoint, prompt, settings, and data size go into a manifest.
+\end{itemize}
+
+The open model used for all training text and labels is Gemma 4 31B (snapshot \texttt{3548789\ldots}, served locally with vLLM).\src{docs/reports/v5_merge_and_ps_audit.md} Settings: the labeller uses temperature 0 and seed 4; the synthetic writer uses temperature 0.9, top-p 0.95, and a seed per brief.\src{docs/reports/v5_merge_and_ps_audit.md}
+
+\subsection{Data flow}
+
+Figure~\ref{fig:data} shows how the sets relate.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_data.tex}}
+\caption{Data flow. Boxes with thick borders are training files. Row counts are the ones recorded in the build report and the data docs.}
+\label{fig:data}
+\end{figure}
+
+\subsection{gemma\_v1 (2 Nov 2026)}
+
+The first training set was built by tagging real, public, code-mixed replies with Gemma 4 31B and prompt v3e (14 tags, plus a language per word). The prompt text lives in \code{dataset_generation/data/gemma_labels/prompt.py}, and the sha1 recorded for the run is \code{7547a3a8ac}.\src{dataset_generation/data/gemma_labels/README.md}
+
+\begin{itemize}
+\item \textbf{Sources} (see \code{QUOTA} in \code{clean.py}): CuCom agent and user turns, COMI-LINGUA, Tanglish-Corpus, Sangraha Tamil, PHINC tweets, Hinglish-TOP, CMU-DoG, MASSIVE, Naamapadam, a bank SMS set. SETU and CivicDex are kept as held-out tests.
+\item \textbf{Size.} 411,498 rows: train 386,074, dev 7,638, \code{test_in} 7,039, \code{test_b} 5,915, \code{test_c} 4,832.
+\item \textbf{Mask.} Words where Gemma was unsure (probability below 0.99, 3.4\% of train words) carry \code{mask=0}.
+\item \textbf{Claude rows.} The train split also held 30,409 \code{claude_synth} rows (17,182 Hindi and 13,227 Tamil), rendered from Claude-written templates. The 17 Nov audit found them. They are why the tagger \textit{V2} cannot ship.\src{docs/LOGBOOK.md}
+\end{itemize}
+
+\subsection{The v5 set (19 Nov 2026)}
+
+\begin{itemize}
+\item \textbf{Real rows.} Gemma relabelled 60,000 \code{gemma_v1} rows with prompt v5a. One failed, and 173 more were dropped by the eval overlap checks below, leaving \code{v5_real_train} with 58,554 rows.
+\item \textbf{Synthetic rows.} Gemma wrote 5 replies for each of 12,000 briefs. A brief names the pair, domain, register, dialogue act, script, and target classes, and about half include a \emph{confuser}, text that looks like a fact but is not. The briefs and the class catalogue are written by the team as code. Gemma wrote the 59,993 replies and labelled them with v5a. After the filters, \code{v5_synth_train} has 57,080 rows.\src{dataset_generation/data/tagging_v5/README.md}
+\item \textbf{Rule-moved rows.} \code{gemma_v1_rule16} holds the other \code{gemma_v1} train rows, 296,335 after filtering. Deterministic rules move their v3e labels to v16 (for example, short forms in a table become \code{SHORT}, and \code{NUM se NUM} becomes one \code{RANGE}).\src{tagger/experiments/two_level/results/build_report.md}
+\item \textbf{Decontamination.} \code{build_data.py} drops any row that shares an 8-gram with the eval sets or the hand-written replies, or that holds an eval phone, email, or ID value. It dropped 173 real and 676 synthetic rows from the v5 sets, and 612 plus 164 rows from the rule-moved set.\src{tagger/experiments/two_level/results/build_report.md}
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+File & Rows & What it is & Used in \\
+\midrule
+\code{gemma_v1} (train) & 386,074 & v3e labels, includes Claude rows & V2 (legacy) \\
+\code{v5_real_train} & 58,554 & real rows, v5a labels & v5 tagger \\
+\code{v5_synth_train} & 57,080 & Gemma synthetic, v5a labels & v5 tagger \\
+\code{v5_train} & 115,634 & the two above & all v5, v6 arms \\
+\code{v5_dev} & 3,509 & held-out real and synthetic & dev span F1 \\
+\code{gemma_v1_rule16} & 296,335 & v3e moved to v16 by rule & 100k rows in B0 \\
+\code{v1sub_rule16} & 58,554 & the real rows, rule labels (control) & ablation \\
+\bottomrule
+\end{tabular}
+\caption{Training files of the v5 sprint.\protect\footnotemark}
+\end{table}
+\footnotetext{Source: \path{docs/reports/tagger_v5_sprint.md}, section 4.}
+
+The synthetic rows carry what real text rarely has. In the build report, \code{SCORE} spans number 3,544 synthetic against 522 real, \code{FRACTION} 1,619 against 34, \code{RANGE} 13,669 against 2,625, and \code{SHORT} 12,552 against 3,883. Alone, synthetic rows lowered the names score (90.1 against 90.6), so the final mix keeps both.\src{tagger/experiments/two_level/results/build_report.md}
+
+\subsection{Attribute data (v6, 19 Nov 2026)}
+
+For the context subclasses, a second Gemma pass reads each span of a labelled row and chooses a context value from an enumerated list (xgrammar-constrained, temperature 0, seed 4). The pass covered \code{v5_train}, \code{v5_dev}, validation (for acceptance only), and \code{gemma_v1_rule16}. A further 29,997 synthetic rows (\code{synth6}) were written by Gemma from briefs and labelled the same way. Agreement between Gemma and gold derived by code was 0.880 on 560 validation spans, above the gate of 0.85. The training sums to 145,631 attribute rows for \code{m_ind} and 440,851 for \code{L_final}.\src{docs/reports/tagger_v6_goal2.md}
+
+\subsection{CuCom: an open question}
+
+CuCom is a public dataset of synthetic user and agent conversations. Its README does not name the language model that generated it. CuCom supplies 119,460 of the 386k \code{gemma_v1} train rows, 20,205 of the 60,000 real rows in v5, and about a third of the rule-moved rows. In total this is about 53k of about 216k tagger rows (25\%). If the generator was a closed model, this would conflict with PS section 9. The audit asks for a ruling from the organisers or a retrain without CuCom.\src{docs/reports/v5_merge_and_ps_audit.md}
+
+\section{The models}\label{sec:models}
+
+\subsection{Shared base}
+
+Every tagger starts from the public \code{google/muril-base-cased} encoder (768 hidden units). The trainer takes the first sub-word vector of each whitespace word. Replies longer than 60 words are tagged in windows cut after a sentence end. The maximum is 192 sub-word positions per window.\src{tagger/muril.py}
+
+Training uses AdamW with weight decay 0.01, a linear schedule with 6\% warm-up, bf16 autocast, batch size 32, learning rate $5\cdot10^{-5}$ for the encoder and $10^{-3}$ for the heads, and seed 4.\src{tagger/experiments/two_level/train.py}
+
+\subsection{The flat tagger: B0 and L\_final}\label{sec:lfinal}
+
+\textbf{B0 (\textit{e2\_v5\_plus\_v1}).} This is the flat tagger chosen in the v5 sprint. A linear layer maps each word vector to 93 joint labels (3 plain words in \code{hi}, \code{en}, \code{ta}, plus 15 leaf classes $\times$ 3 languages $\times$ B and I), and a CRF picks the best sequence. One label per word therefore carries both the class and the language. It trained on \code{v5_train} plus 100,000 rows of \code{gemma_v1_rule16} (about 216k rows) for 20,000 steps. At batch size 32 this is about three passes over the data (computed from these figures).\src{tagger/experiments/two_level/arms.tsv}
+
+\textbf{L\_final.} This is B0 with the encoder, linear layer, and CRF frozen, plus the small attribute heads of Figure~\ref{fig:lfinal}. Its leaf labels are identical to B0's by construction. The heads see a span vector made of the first and last word states, the mean over the span, and the mean over the three words on each side, which is $4\times768$ numbers. One small MLP per leaf class with a context value (\code{ORDINAL}, \code{ID}, \code{SCORE}) predicts that leaf's subclasses. Training settings from the pre-registration: 6,000 steps, \code{lambda 1.0}, seed 4, \code{attr_ok} guards on the targets, a probability threshold of 0.9 for emitting a context value.\src{tagger/experiments/attr_v6/FINAL.md}
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.9\textwidth}{!}{\input{figures/fig_lfinal.tex}}
+\caption{L\_final. Grey boxes are B0 and stay frozen. Blue boxes are the new part.}
+\label{fig:lfinal}
+\end{figure}
+
+\subsection{The two-level tagger: m\_ind}\label{sec:mind}
+
+\textbf{What the name means.} In the arms table of the v6 experiment, \code{ind} is a \emph{head type}: independent heads, one MLP per parent class over only that parent's subclasses. The other types are \code{mask} (one shared head, masked to the parent), \code{fact} (leaf head times context head), \code{tok} (per-token), and \code{flat16} (the reference). The prefix \code{m_} marks stage M, the run with all 145,631 attribute rows. So \code{m_ind} is the \code{ind} arm at stage M.\src{tagger/experiments/attr_v6/train.py}
+
+\textbf{Structure.} Level 1 is a CRF over the four parent families (NUM, CODE, ABBR, NAME), with a language, in BIO form: 27 labels. Level 2 takes each parent span and picks one subclass among that parent's own subclasses with a separate MLP: NUM has 10, CODE 5, ABBR 2, NAME 1. The chosen subclass gives the leaf class and, when it is not \code{default}, a context value. The encoder is trained, not frozen. \code{m_ind} ran 10,000 steps, cut from a planned 20,000 by the deadline of 19 Nov.\src{docs/reports/tagger_v6_goal2.md}
+
+Level 2 trains on spans from the gold labels. At decode time it runs on spans from the CRF. Rows with no attribute label give a \emph{partial} loss: the model is only asked that the right leaf gets the probability mass.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.9\textwidth}{!}{\input{figures/fig_mind.tex}}
+\caption{m\_ind. The encoder is trained. Level 1 picks the family and the language, level 2 picks the subclass.}
+\label{fig:mind}
+\end{figure}
+
+\subsection{Other designs that were tried}
+
+\begin{itemize}
+\item \textbf{V1 and V2 (2 Nov).} V1 is one softmax over joint labels. V2 adds a CRF. On Gemma labels, V2 reached fact F1 90.1 on \code{test_in} against 89.4 for V1, and 80.6 against 79.3 on names, so V2 was picked.\src{docs/LOGBOOK.md} A separate ablation on 30k synthetic replies also tried two heads (type and language) and BIES labels (\code{tagger/experiments/tagger_heads_ablation/}).
+\item \textbf{Two-level and composition schemes (v5 sprint).} A root CRF over families with a 16-way sub head, and \code{RANGE} as two kinds of endpoint plus a \code{JOIN} word. Both scored within seed noise of the flat CRF over three seeds.
+\item \textbf{Head designs at stage S (v6).} \code{mask}, \code{fact}, and \code{ind} heads were within noise of each other and of B0 on 30k rows.
+\end{itemize}
+
+\section{What was done and when}\label{sec:timeline}
+
+Dates are from commit dates and the logbook. The v5 sprint ran on 18 and 19 Nov, and the v6 goal on 19 Nov.\src{docs/LOGBOOK.md}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date (2026) & Step & What happened \\
+\midrule
+1 Nov & Repo layout & Restructure into \code{shared}, \code{dataset_generation}, \code{tagger}, \code{frontend}, \code{eval}. \\
+2 Nov & gemma\_v1, V1 vs V2 & Gemma 4 31B labels 411k real replies with prompt v3e. MuRIL V2 (CRF) beats V1 and becomes the tagger. \\
+3 to 5 Nov & First pipelines & V2 labels feed the regex renderer and IndicXlit. Eval and bench harness added. An escalation layer uses CRF marginals. \\
+12 Nov & Mid-term & Mid-term code: V2 plus regex renderer. 100 hand-written replies. \\
+15 Nov & Error analysis & Read the V2 errors on the benchmark run. \\
+17 Nov & Source audit & Finds 30,409 Claude-written rows in \code{gemma_v1}. V2 is tainted. \\
+18 Nov & Sprint set-up & Failure dossier. The tagger lost 1.7 facts points e2e, mostly a definition mismatch. Prompt v5a written. \\
+19 Nov & v5 sprint & Gemma relabels and writes data. Ladder of arms. Choice of \code{e2_v5_plus_v1}. Test split run once. \\
+19 Nov & v6, goal 2 & Context subclasses. Stage S, stage M, pre-registered FINAL. \code{m_ind} is the best arm. L chain fails on a vLLM hang, then lands at 23:20. \\
+20 Nov & Planner & Rules plus a meaning planner (\code{frontend/planner/}). \code{RIME_ATTRS} on by default after \code{L_final} lands. \\
+22 Nov & Sense resolver P2 & A learned resolver fails its gate. Not promoted. Mid-term versus now comparison. \\
+25 Nov & Promotion & Tested research changes merge into \code{main}. \\
+27 Nov & Merge and audit & v5 sprint merges into \code{main}. PS audit finds the open items of Section~\ref{sec:open}. Regex renderer moves into a Starlark rule book with identical output. \\
+28 Nov & Span renderer & New renderer reads spans and subclasses (Section~\ref{sec:renderer}). In progress. \\
+\bottomrule
+\end{tabularx}
+\caption{Timeline.}
+\end{table}
+
+\subsection{What each change was worth}
+
+The v5 sprint changed one thing per arm, with seed 4 and the renderer fixed. Figure~\ref{fig:ladder} shows the ``others'' score on validation.\src{docs/reports/tagger_v5_sprint.md}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.92\textwidth, height=62mm, bar width=7pt,
+  xmin=70, xmax=100, xlabel={validation e2e score},
+  symbolic y coords={{V2 (Claude rows, v3e)},{no Claude rows, v14},{58k real, rule labels},{58k real, v5a labels},{+ 57k Gemma synthetic},{+ 100k rule-moved (B0)}},
+  ytick=data, y dir=reverse, yticklabel style={font=\footnotesize},
+  xticklabel style={font=\footnotesize},
+  nodes near coords, nodes near coords style={font=\scriptsize}, enlarge y limits=0.12,
+  legend style={at={(0.5,-0.22)},anchor=north,legend columns=2,font=\footnotesize},
+  legend image post style={xshift=0pt}]
+\addplot[fill=blue!35,draw=blue!60] coordinates {(93.9,{V2 (Claude rows, v3e)}) (93.2,{no Claude rows, v14}) (93.6,{58k real, rule labels}) (94.3,{58k real, v5a labels}) (94.5,{+ 57k Gemma synthetic}) (94.9,{+ 100k rule-moved (B0)})};
+\addplot[fill=orange!60,draw=orange!80!black] coordinates {(75.3,{V2 (Claude rows, v3e)}) (75.0,{no Claude rows, v14}) (73.6,{58k real, rule labels}) (81.9,{58k real, v5a labels}) (84.9,{+ 57k Gemma synthetic}) (86.1,{+ 100k rule-moved (B0)})};
+\legend{facts, others}
+\end{axis}
+\end{tikzpicture}
+\caption{The v5 ladder on validation (strict facts and others, renderer at commit \code{660583d}). The v5a relabel is the largest step on others.}
+\label{fig:ladder}
+\end{figure}
+
+Reading of the ladder:
+
+\begin{enumerate}
+\item The labels mattered more than the model. On the same 58k real rows, v5a labels beat rule-moved v3e labels by 0.7 facts and 8.3 others.
+\item Synthetic rows with confusers add about 3 points of others. They matter most for classes real text rarely has (\code{SCORE}, \code{FRACTION}, \code{RANGE}).
+\item The curve is flat after about 10k aligned rows. 5,000 rows with eval-aligned labels scored 94.4 facts and 84.2 others. 355k rows with the old labels scored 93.2 and 75.0.
+\item Seed spread is up to 1.7 points of others, as large as any scheme effect. So the two-level and composition outputs are not promoted.
+\end{enumerate}
+
+The v6 attribute work found little room. With gold labels and gold attributes, others rise by only 0.3 on validation (4 spans). The gap between B0 and gold labels is 2.1 others and 0.7 facts, which is seven times larger.\src{docs/reports/tagger_v6_goal2.md}
+
+\subsection{What was dropped, and why}
+
+\begin{itemize}
+\item \textbf{V2\_s1234.} Trained on Claude-written rows. Replaced by the v5 tagger.
+\item \textbf{Prompt v4a.} Written to match the eval, but never run at scale. Replaced by v5a.
+\item \textbf{Two-level and composition output (v5).} Within seed noise. Kept as code only.
+\item \textbf{Unsure-token weights, longer runs, more data.} No gain past about 10k aligned rows.
+\item \textbf{Frozen-encoder attribute head as the final choice.} The pre-registered choice \code{L_final} was the weaker design. It left the heads imprecise (feminine-ordinal recall 0.45 in the \code{m_v16attr} proxy). Training the encoder (\code{m_ind}) gave precision 0.93 and recall 0.91 on \code{ORDINAL.fem}.
+\item \textbf{P2 sense resolver.} A learned reader of ambiguous spans passed one gate of four and was not promoted.
+\end{itemize}
+
+\section{Evaluation}\label{sec:eval}
+
+\subsection{Eval sets}
+
+\begin{itemize}
+\item \textbf{\code{eval/data/clean/}.} 1,706 replies written by Gemma 4 31B, then reviewed and patched by hand, with every edit recorded. Rebuilt by \code{python -m eval.curation.clean}, never hand-edited. Split 70/30 by class and pair (seed 4): \code{validation} has 614 \code{hi-en} and 573 \code{ta-en} replies (1,187), \code{test} has 269 and 250 (519). Tuning uses validation only.\src{eval/data/README.md}
+\item \textbf{dev-R.} 1,312 harder Gemma-written replies, split \code{tune} 923 and \code{hold} 389, with a meaning check. The renderer is tuned here.\src{eval/data/README.md}
+\item \textbf{Hand-written slice.} 100 replies (50 per pair), the quota of the PS mid-term.
+\item \textbf{Token gold.} 425 rows of human-checked token-level tags, used to compare tagging systems.\src{docs/tagger.md}
+\end{itemize}
+
+\subsection{Metrics}
+
+\begin{itemize}
+\item \textbf{Strict verdict.} A span passes if an accepted reading is in the output and no forbidden reading is. Comparison ignores script, spacing, and punctuation.
+\item \textbf{Judge v2.} Gemma 4 31B reads the output under constrained decoding and gives a verdict per span. It agrees with a hand reading of 160 spans 94.9\% of the time, against 85.5\% for judge v1 and 87.9\% for the strict check.\src{docs/reports/tagger_v5_sprint.md}
+\item \textbf{Reply score.} The share of a reply's facts and names that are right. This is the PS measure.
+\item \textbf{Levels.} \emph{e2e} uses the tagger's labels. \emph{decode} uses gold labels, so it measures the renderer alone. \emph{oracle} adds TTS and speech recognition.\src{eval/runner/README.md}
+\end{itemize}
+
+\subsection{Headline numbers}
+
+All numbers are percent. Validation numbers are for tuned data, so read the test rows with the exposure caveat in Section~\ref{sec:open}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Split & Tagger (renderer v5) & Facts & Names & Others & Reply \\
+\midrule
+validation & V2 (legacy) & 94.5 & 90.6 & 86.6 & 93.0 \\
+validation & \code{e2_v5_plus_v1} (B0) & 95.4 & 90.6 & 88.7 & 94.5 \\
+validation & gold tags (decode) & 96.2 & 90.8 & 90.5 & -- \\
+\midrule
+test, run once & V2 (legacy) & 94.2 & 91.6 & 83.2 & 93.5 \\
+test, run once & \code{e2_v5_plus_v1} & 94.9 & 91.6 & 85.0 & 94.6 \\
+test & gold tags (decode) & 96.0 & 92.0 & 87.9 & 95.4 \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end scores with the same renderer, so only the tagger differs. Facts lost to the tagger on test: 2.3\% (V2) against 1.4\%.\protect\footnotemark}
+\end{table}
+\footnotetext{Source: \path{docs/reports/tagger_v5_sprint.md}, sections 6 and 7.}
+
+By pair on test, Hindi-English is unchanged at a reply score of 95.3, and Tamil-English moves from 91.4 to 93.8. The gain is all in Tamil-English.\src{docs/reports/v5_merge_and_ps_audit.md}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Validation e2e & Facts & Names & Others & Reply \\
+\midrule
+B0 (\code{e2_v5_plus_v1}), no attributes & 95.4 & 90.6 & 88.5 & 94.5 \\
+L\_final, no attributes & 95.4 & 90.6 & 88.5 & 94.5 \\
+L\_final, with attributes & 95.4 & 90.6 & 88.7 & 94.5 \\
+\code{m_ind}, no attributes & 95.3 & 90.6 & 88.6 & 94.5 \\
+\code{m_ind}, with attributes & -- & -- & 88.9 & -- \\
+\bottomrule
+\end{tabular}
+\caption{The v6 arms on validation. Attributes add 2 spans with 0 losses for L\_final, and 5 spans with 0 losses for \texttt{m\_ind}.\protect\footnotemark}
+\end{table}
+\footnotetext{Sources: \path{tagger/experiments/attr_v6/FINAL.md} and \path{docs/reports/tagger_v6_goal2.md}, sections 5 and 6. The docs give B0 as 88.7 others in one table and 88.5 in another, which come from different pipeline runs.}
+
+Dev span F1 on \code{v5_dev} is 0.930 for L\_final and 0.928 for \code{m_ind}. Seed noise is about 1.7 points of others, so none of these arms separates from another. L\_final was promoted by the pre-registered rule (0 losses, 2 gains), and \code{RIME_ATTRS} is on by default (\code{RIME_ATTRS=0} turns it off).
+
+\subsection{Where the renderer, not the tagger, limits the score}
+
+With gold tags, the renderer's per-class others scores on validation moved as follows in the renderer v5 work.\src{docs/reports/v5_merge_and_ps_audit.md}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Class (decode, others) & Before & After \\
+\midrule
+Abbreviations & 51.6 & 95.3 \\
+Measures & 57.2 & 85.1 \\
+Symbols & 60.1 & 92.9 \\
+Fractions & 74.7 & 97.0 \\
+Ordinals & 68.4 & 79.7 \\
+IDs & 54.8 & 71.8 \\
+\bottomrule
+\end{tabular}
+\caption{Renderer v5 on gold tags, validation. The sprint's own conclusion is that 83 of 103 e2e fact misses happen on gold tags, so the renderer and the accepted-reading lists limit the score more than the tagger does.}
+\end{table}
+
+\section{Work in progress: the span renderer}\label{sec:renderer}
+
+The old regex renderer (\code{frontend/regex_based/}) does not read the tagger's output as it is. An adapter, \code{route.py}, maps tagger labels to the renderer's own 31-label markup and re-types spans by what parses. The new \emph{span renderer} (\code{frontend/renderer/}) removes that layer.\src{frontend/renderer/rules/README.md}
+
+\begin{itemize}
+\item The renderer takes spans as the tagger gives them: class, parent family, language per word, the distribution over context subclasses, and the per-word confidence.
+\item Everything it knows about written shapes and languages sits in Starlark rule files in \code{frontend/renderer/rules/}. The engine in Python holds no word of any language. Each language folder (\code{hi}, \code{en}, \code{ta}) supplies lexicons and readers. A \code{common/} file exists for each tagger class.
+\item A span's class picks a \emph{chain} of links tried in order until one gives words: grammar, resolver, trim, an opt-in literal reader, the LLM escalator, and a baseline that spells digits and capitals.
+\item Readers declare their cases in the rule files. The Hindi ordinal reader, for example, keeps a written masculine ending, then uses \code{ORDINAL.fem}, then looks at the neighbouring words (a feminine possessive before, a feminine noun after). This is how \code{m_ind}'s subclasses reach the voice.
+\end{itemize}
+
+Figure~\ref{fig:render} follows one span through the renderer, with the example given in the rule book's README.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_render.tex}}
+\caption{One span through the span renderer. The Hindi reading is written in Latin letters here.}
+\label{fig:render}
+\end{figure}
+
+\textbf{Status.} The rule book for the old renderer was moved into Starlark with identical output on 34,314 renders (logbook, 27 Nov), and the span renderer is the next step. It is untracked work in the working tree, with one test file so far. The end-to-end figures below were supplied by the project lead. No document in the repository records them yet, and the \code{m_ind} plus spans figure comes from an older run that is being measured again.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Validation e2e reply score & Regex renderer & Span renderer \\
+\midrule
+L\_final & 94.6 & about 94.7 \\
+\code{m_ind} & 94.5 & 93.9 (older run, being re-measured) \\
+\bottomrule
+\end{tabular}
+\caption{Work in progress. Numbers are not final.}
+\end{table}
+
+At this stage the span renderer is on par with the regex renderer for L\_final, and one older measurement is lower for \code{m_ind}. It is too early to say that reading subclasses directly helps, which fits the earlier finding that the attribute ceiling on this eval is small.
+
+\section{Open issues and what must not ship}\label{sec:open}
+
+The audit of 27 Nov lists nine items.\src{docs/reports/v5_merge_and_ps_audit.md} The three that concern the tagger:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{40mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Item & Problem & Fix \\
+\midrule
+A1 & \textbf{V2\_s1234 must not ship.} It was trained on 30,409 Claude-written rows, yet, at the 27 Nov audit, the benchmark job \code{eval/jobs/holy.sh} still defaulted to it. & Make \code{e2_v5_plus_v1} or \code{L_final} the runtime and job default. \\
+A2 & \textbf{The fallback adapter \code{out4_1b_r4} must not ship.} It was trained on data built from Claude templates. & Freeze without the fallback, or rebuild without template rows and retrain. \\
+A3 & \textbf{CuCom} is synthetic with an unnamed generator. About 25\% of the v5 tagger's rows come from it. L\_final has the same exposure. & Ask the judges or the dataset authors. Hedge with a no-CuCom arm: the rows are labelled and training takes about 35 minutes on one A100. \\
+\bottomrule
+\end{tabularx}
+\caption{Tagger-related blockers before the freeze.}
+\end{table}
+
+The other six items are not about the tagger: the baseline runner edits Sarvam-M's output (A4); no clean controlled comparison for the trained part (A5); the test split is exposed (A6); robustness to markdown and all-caps input (A7); freeze bookkeeping (A8); and anonymity in the code archive (A9).
+
+\textbf{Known weaknesses of the tagger and its heads.}
+
+\begin{itemize}
+\item \textbf{Test exposure.} An error analysis read the test split to choose work, so it is not fully held out. The hand-written slice is the cleanest evidence (reply score +2.8 [+0.2, +5.4] over the mid-term system).
+\item \textbf{Names inside email handles} cap the names score at 90.6 for every tagger: 46 of 56 name misses. The gold tags the whole handle \code{EMAIL}, and the renderer spells it. This is a renderer change.
+\item \textbf{\code{SCORE.by} is over-assigned} by Gemma (about a third of \code{v5_dev} \code{SCORE} spans), and \code{as_number_ok} still lets three-digit aircraft models through (wrong cases WC-V1 and WC-V2).
+\item \textbf{The flat versus two-level question is open.} All designs are within seed noise on this eval, and the eval is too small to rank them.
+\item \textbf{Next run planned for m\_ind:} its configuration at stage L (20,000 steps with the rule-moved attributes), a second seed, then the promotion rule again.
+\end{itemize}
+
+\section{What could not be verified}\label{sec:unverified}
+
+\begin{itemize}
+\item The span-renderer scores in Section~\ref{sec:renderer} are not recorded in any document of the repository. They are quoted from the project lead.
+\item L\_final's training rows: the docs give 440,851 attribute rows, while the three sets sum to 441,966. The 1,115 difference is not explained.
+\item \code{m_ind} ran 10,000 steps instead of a planned 20,000 and used less data than B0, so its equal leaf quality is a result at a smaller budget. No run at the full budget is recorded.
+\item The B0 ``others'' score appears as 88.7 and as 88.5 in the v6 report. The two come from different pipeline runs.
+\item The ``about three passes'' figure for B0 is computed from steps, batch size, and row counts, not read from a log.
+\item The Hindi-English and Tamil-English spoken readings in the figures are Latin-letter renderings of the Devanagari readings given in the rule-book README.
+\item The relative order of the early V2 and mid-term dates comes from the logbook. Commit dates on the shared history can differ from the run dates.
+\item Model weights and the large data files live on the cluster and were not opened. Sizes come from the docs.
+\end{itemize}
+
+\section*{Sources}
+
+All paths are relative to the repository root.
+
+\begin{itemize}\small
+\item Overview: \path{AGENTS.md}, \path{docs/architecture.md}, \path{docs/tagger.md}
+\item Tags: \path{docs/tags.md}, \path{docs/tags_v5.md}, \path{docs/tags_v6.md}, \path{shared/semiotic.py}, \path{shared/tags_v6.py}
+\item Data: \path{docs/dataset_generation.md}, \path{dataset_generation/data/gemma_labels/}, \path{dataset_generation/data/tagging_v5/}, \path{tagger/experiments/two_level/results/build_report.md}
+\item Models: \path{tagger/muril.py}, \path{tagger/experiments/two_level/} (\path{train.py}, \path{schemes.py}, \path{arms.tsv}), \path{tagger/experiments/attr_v6/} (\path{train.py}, \path{arms.tsv}, \path{FINAL.md})
+\item Reports: \path{docs/reports/tagger_v5_sprint.md}, \path{docs/reports/tagger_v6_goal2.md}, \path{docs/reports/v5_merge_and_ps_audit.md}, \path{docs/LOGBOOK.md}
+\item Evaluation: \path{docs/eval.md}, \path{eval/data/README.md}, \path{eval/runner/README.md}
+\item Renderer: \path{frontend/renderer/rules/README.md}, \path{frontend/renderer/spans.py}
+\end{itemize}
+
+\end{document}

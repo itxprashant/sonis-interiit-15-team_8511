@@ -1,0 +1,33 @@
+% Next step for Part 3: an agentic builder for the rule renderer. Self-contained: \input{agentic_pipeline/agentic-renderer}
+% from the report's future-work part. Numbers: agentic_renderer/ run ta_blind2 (blind Tamil-English, 2026-11-12).
+\subsection{Next step: agents that write the rules}
+\label{sec:agentic}
+\input{agentic_pipeline/fig-agentic}
+
+\paragraph{Why.} The rules are the one part of our frontend that does not scale. Every tag in every language is
+hand-written, so a new language needs someone who knows both the language and the code, and the misses we found above
+(measures, ordinals, abbreviations) are all in the rules.
+
+\paragraph{Idea.} A harness in which coding agents write the rule module for each tag of a new language from a raw
+corpus (Fig.~\ref{fig:agentic}). A writer studies the corpus and writes rules and tests. A red team from a different
+model family looks for inputs where a listener, writing down what they hear, would not get the same fact, which is how
+Appendix~B scores a reply. A third model judges each finding, and accepted ones become tests. Plain code, not a model,
+runs the loop and its gates: all tests pass, at least 90\% of tagged spans read, no crashes. Every convention and every
+finding must cite corpus lines, and every change goes into an append-only ledger. Our hand-written renderer is the
+\emph{ruler, never the teacher}: the agents never see it, and it scores their rules from outside. This takes an
+operating-system sandbox (own user, no network, no API key), not an instruction: the writer in our first run found the
+ruler and read it, so we voided that run.
+
+\paragraph{First result.} Blind on Tamil--English, the harness built numbers, ordinals and amounts in 25 agent steps
+for \$11, with 264 tests and 23 accepted findings. On amounts it never saw, its readings say the same words as ours for
+94\% of English-read spans and 69\% of Tamil-read ones. Many of the Tamil differences are other valid readings
+(\emph{2 crore 25 lakh} for Rs~2.25~crore) or errors in our own rules, so agreement understates it. One lesson is
+that the red team's prompt mattered more than its model. Rewritten around the Appendix~B listener test, the same red
+team went from 0 to 3 fact-changing bugs in a round. A second family, ten times cheaper, found 5, including one that no
+earlier red team or check had caught (\emph{18 crs} read as ``eighteen rupees''). Together they found 12 distinct bugs, against at most 8
+for either alone.
+
+\paragraph{Next.} A red team of two model families in every round; a pinned reference pack of public pages (Wikipedia,
+Wiktionary, Unicode CLDR) so the agents check the language instead of guessing it; the remaining tags and Hindi; then a
+low-resource language such as Bhojpuri, to measure how far corpus, references and a related language's pack get with no
+rules written by hand.
